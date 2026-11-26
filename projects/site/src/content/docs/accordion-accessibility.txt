@@ -1,0 +1,1 @@
+Accordion follows the WAI-ARIA APG pattern with `aria-expanded`, `aria-controls`, `aria-labelledby`, `aria-disabled`, and `ArrowUp`, `ArrowDown`, `Home`, and `End` keyboard navigation across headers.

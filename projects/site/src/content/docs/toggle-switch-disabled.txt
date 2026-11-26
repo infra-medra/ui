@@ -1,0 +1,1 @@
+When `disabled` is `true`, the switch cannot be toggled and displays muted styling.

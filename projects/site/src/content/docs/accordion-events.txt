@@ -1,5 +1,3 @@
-## Events and custom icons
-
 `opened`/`closed` fire with the toggled panel's index whenever a panel's state changes — in
 single mode, switching from one panel to another only fires `opened` for the new one (no `closed`
 for the one that got replaced). `expandIcon`/`collapseIcon`

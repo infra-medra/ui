@@ -1,0 +1,14 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(checked())" class="flex flex-col items-start gap-3">
+  <div class="flex items-center gap-2">
+    <med-toggle-switch
+      name="accepted"
+      inputId="td-toggle"
+      [(ngModel)]="checked"
+      [invalid]="submitted() && !checked()"
+    />
+    <label for="td-toggle" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+      Accept notifications
+    </label>
+  </div>
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

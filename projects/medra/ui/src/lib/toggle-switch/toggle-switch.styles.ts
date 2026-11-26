@@ -42,7 +42,7 @@ export type TrackVariantProps = VariantProps<typeof trackVariants>;
 /** Decorative thumb — same `peer-*`-driven convention, translated sideways on `peer-checked`. */
 export const thumbVariants = cva(
   [
-    'pointer-events-none absolute left-0.5 top-0.5 rounded-full bg-white shadow-overlay-sm',
+    'pointer-events-none absolute left-0.5 top-0.5 flex items-center justify-center rounded-full bg-white text-surface-700 shadow-overlay-sm dark:text-surface-700',
     'transition-transform duration-(--transition-duration-base)',
   ],
   {

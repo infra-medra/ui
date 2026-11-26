@@ -1,0 +1,130 @@
+change: document-toggle-switch-parity
+created: 2026-11-26
+track: fast
+phase: archived
+diff_base: c205169
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T16:12:23Z
+    hash: 86af61eeee02e9bccf3a07a4a130e1ec5eaae2c12da7b5da0f75424e0d4fbf2c
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T16:15:47Z
+    hash: 84d86f13e8118d30ebdc95c21892499cf0ccacc5f00251c242b00d9bb0f69a23
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T14:25:11Z
+    recorded_at: 2026-11-26T14:25:11.724Z
+    hash: 914a8f059b5875126d5fbf2c9c25ebb85fd89090c578362e0db39733d8b709e6
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T14:44:50Z
+    recorded_at: 2026-11-26T14:44:50.986Z
+    hash: d0e20210e82c9142d0a985fb56eb66848ec4516f3ac6131606be055b822f0464
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r2.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T15:37:21Z
+    recorded_at: 2026-11-26T15:37:21.670Z
+    hash: 11d05e09ca6373f752857a3f3405adf65fb89ad2fcd61b1848aa3f96f4611a67
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r3.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T16:10:05Z
+    recorded_at: 2026-11-26T16:10:05.963Z
+    hash: 91f01a5cacd353cd1600f9046fb10ea3d9b85230c2f5eedd550276c82b315d08
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r4.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T16:15:18Z
+    recorded_at: 2026-11-26T16:15:18.229Z
+    hash: 92baea34998813b012fa776f419b02e3d7475381ee89b1ec759bc834a533be45
+    verdict: pass-with-findings
+    report: reviews/2026-11-26-verify-reviewer-r5.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-26T15:30:44.787Z
+suite:
+  at: 2026-11-26T16:05:37Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 2f0c473e9ec411da18daf017ae6ead496448a8e7218165b19b02131e2fd4fc5a
+handoff_snapshots:
+  check:
+    "4":
+      e2e/site/toggle-switch-docs.spec.ts: 454cfbfab94f6f1ad68f4c87e3a0c23c6defc76f15d068f39c8efec1cffbcec2
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.html: 5e467704eb8b373643fff204b0f1915597248daf3780f3ec08544a2b43b675c1
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.ts: 672f1fafb255a82354dc3a6417730cf93bfc3cc068639e928e4d3a527f34f665
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.html: cace2387dc1a529c9b9a3e2e0ad4bbee6d939e4a9525d77dd5f39eca029f628b
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.ts: 835912b57f9c2baeb6054ffae44c6bba46bda160c2409efd7e177a2049d01d75
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.html: 1c908ad266d9d72f18150f429b222f237d98af7bb776af27800db643bd41a81f
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.ts: 6b75401e3103a3503ef5fe3da7909b40e504664726e978fe85b67a968bb0a8e3
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.html: ba9965d6a4ef4bce0b74fafc23ef86f65ab670601e81f6f86430522f04292a36
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.ts: c521b2bc179fa91b3480c25bd771e6539e57b8e087ea9482e633a2a2f3a12029
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.html: 5453f16005125ba7ad2c36ccddcb551f7f79553c6c613ed2f21c4e01022edc03
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.ts: ca61bd57f45012648807ef745831f45e56f12fb9d3a5ef369df22e44b05eed6c
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.html: f926756883f369f75bbf666dbb759c379e538ebfc5e95ec17c14ec9ba0390ad5
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.ts: 6286e502083338faa6c5443c94b9412fec3594f2ebd83e97c7f3d498aafab50d
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.html: 7e101290e7fd6b7fc48e3fe7b338f31412ec79b743d338712fa12eed1dfa53d7
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.ts: 14b02a491f30ee72ed0edc002508013e79a152f19f405048f1fd5267d3ede791
+      projects/site/src/app/pages/docs/components/toggle-switch.page.ts: c1fdd23ea3f6f3b03cab8bf8662b377771b8fdf62cbd939e417bf432bd7b936e
+      projects/site/src/content/docs/toggle-switch-accessibility.txt: 3c9e51841c522c4493eddf4dadf1854e48e12e4654793f0dea815b6a6f921ed6
+      projects/site/src/content/docs/toggle-switch-basic.txt: 95d9c76b994f02588e0b799f2b4c9b0f1103ee4550a9e636de297d3ee797482f
+      projects/site/src/content/docs/toggle-switch-controlled.txt: aaba62295730183386781d72ed29be9fc3da4aaaea33421f9dccd6a7c54ada54
+      projects/site/src/content/docs/toggle-switch-disabled.txt: f77250906729344855baecb298201ec85bfd65d0844932ab728afc5cfcff6d03
+      projects/site/src/content/docs/toggle-switch-invalid.txt: d7766f82c11ae2631f28a8d4a656e89810dcb594bd38df1ebc378c2a6d6f8b35
+      projects/site/src/content/docs/toggle-switch-reactive-forms.txt: 91ca2245b94f83be571b02fcce879d815d5c2fc0fc193422aec165e16fa9c4c4
+      projects/site/src/content/docs/toggle-switch-signal-forms.txt: 2e00742c70f58c50f6fcea134d7292593b4599888c29ab5e5d7c921ba7cef312
+      projects/site/src/content/docs/toggle-switch-template-driven.txt: 9a51e10175e324d2446b8ea2045b4248248b4355b140760afdaeec9fd8eb2543
+    "5":
+      e2e/site/toggle-switch-docs.spec.ts: 454cfbfab94f6f1ad68f4c87e3a0c23c6defc76f15d068f39c8efec1cffbcec2
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.html: 5e467704eb8b373643fff204b0f1915597248daf3780f3ec08544a2b43b675c1
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.ts: 672f1fafb255a82354dc3a6417730cf93bfc3cc068639e928e4d3a527f34f665
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.html: cace2387dc1a529c9b9a3e2e0ad4bbee6d939e4a9525d77dd5f39eca029f628b
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.ts: 835912b57f9c2baeb6054ffae44c6bba46bda160c2409efd7e177a2049d01d75
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.html: 1c908ad266d9d72f18150f429b222f237d98af7bb776af27800db643bd41a81f
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.ts: 6b75401e3103a3503ef5fe3da7909b40e504664726e978fe85b67a968bb0a8e3
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.html: ba9965d6a4ef4bce0b74fafc23ef86f65ab670601e81f6f86430522f04292a36
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.ts: c521b2bc179fa91b3480c25bd771e6539e57b8e087ea9482e633a2a2f3a12029
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.html: 5453f16005125ba7ad2c36ccddcb551f7f79553c6c613ed2f21c4e01022edc03
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.ts: ca61bd57f45012648807ef745831f45e56f12fb9d3a5ef369df22e44b05eed6c
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.html: f926756883f369f75bbf666dbb759c379e538ebfc5e95ec17c14ec9ba0390ad5
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.ts: 6286e502083338faa6c5443c94b9412fec3594f2ebd83e97c7f3d498aafab50d
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.html: 7e101290e7fd6b7fc48e3fe7b338f31412ec79b743d338712fa12eed1dfa53d7
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.ts: 14b02a491f30ee72ed0edc002508013e79a152f19f405048f1fd5267d3ede791
+      projects/site/src/app/pages/docs/components/toggle-switch.page.ts: c1fdd23ea3f6f3b03cab8bf8662b377771b8fdf62cbd939e417bf432bd7b936e
+      projects/site/src/content/docs/toggle-switch-accessibility.txt: 3c9e51841c522c4493eddf4dadf1854e48e12e4654793f0dea815b6a6f921ed6
+      projects/site/src/content/docs/toggle-switch-basic.txt: 95d9c76b994f02588e0b799f2b4c9b0f1103ee4550a9e636de297d3ee797482f
+      projects/site/src/content/docs/toggle-switch-controlled.txt: aaba62295730183386781d72ed29be9fc3da4aaaea33421f9dccd6a7c54ada54
+      projects/site/src/content/docs/toggle-switch-disabled.txt: f77250906729344855baecb298201ec85bfd65d0844932ab728afc5cfcff6d03
+      projects/site/src/content/docs/toggle-switch-invalid.txt: d7766f82c11ae2631f28a8d4a656e89810dcb594bd38df1ebc378c2a6d6f8b35
+      projects/site/src/content/docs/toggle-switch-reactive-forms.txt: 91ca2245b94f83be571b02fcce879d815d5c2fc0fc193422aec165e16fa9c4c4
+      projects/site/src/content/docs/toggle-switch-signal-forms.txt: 2e00742c70f58c50f6fcea134d7292593b4599888c29ab5e5d7c921ba7cef312
+      projects/site/src/content/docs/toggle-switch-template-driven.txt: 9a51e10175e324d2446b8ea2045b4248248b4355b140760afdaeec9fd8eb2543
+last_task_done_at: 2026-11-26T16:12:22.992Z
+test_hashes:
+  T002:
+    e2e/site/toggle-switch-docs.spec.ts: 454cfbfab94f6f1ad68f4c87e3a0c23c6defc76f15d068f39c8efec1cffbcec2
+test_snapshots:
+  454cfbfab94f6f1ad68f4c87e3a0c23c6defc76f15d068f39c8efec1cffbcec2: H4sIAAAAAAAAA6VXbW8iNxD+zq8Y0dN5kXhR+q2JqNrkru1JVVI1Ub8g1DPeWbDitbf2QIJy/PfKNrAvELLhPkRB9szzzDzjGXtlXhhL8AL4XKCgPhA6gg1k1uTAfikUXz9ZOV/QyG+wq05HGO0I7j/fPHy5u/33y6d7GMOkA8DwmeeFwsGMOylYv7okjCZrlMK0vi71iivZWEyl47MDU8K8UJxwkFq5Ql3ftMgFyRUOMmNzV99zcq65OrbDhUDn5EwqSWvW70yvOh2f5TBFJ6ycYcIezHyu8P5JklhAaoSDgs+R9SHpwfhneOlAECxhFnWK1gFXCv6yMsfb36HgVtIaHAqSRrs+PNzdgJL60fWhsMZhH4RJEWbKCL/GdQpSE9qYDKSYG8f6wN1aC0heAjds9swAsRZorbHuEhxZqeeTqS/I9CoYeI+h0QnzP4Kdjx2tDSDRcVgs3cKvDXN0js+x12s4exqjQtq5m1f4AWQW1oa0LtBrMh4Dizzw7dvh1hO3Wuo5g48fYbRYp5Z7aUZyGFQM1vhMSa/X6+0poBZnxeZqa7AJ/ze9q074wZ+4pBj83JBJ2MgXbiRMXhiNmtyIQlUHLpSVbXGiW2yDJHojXa//NgoTtkCe+rj78AKa53gJtaPB+qBwheoSLmDT6w3JXOM/0smZwmQXVqwVGXHLVzCO8SkjOBmbMM1XE24lHyg+QzXu3mmghYynrTvdhZgZC0nEkSmYrNqFpV6Hiexovi5+/OHDi0w3Xw9jPOIbYy29+WRhMfsw7kaQ7vQVmE3nFUH36fKiGIQOYAHhD77CG7PUlPz0ajFqvr5tBqFtjgFU5A6zaNu+Tc09UO0kxMk18G0HUhdLmlijcNyNu2UZasFVGKIYNwsUj5gmNeOK1VAoKR6TN7G0oSZeJbFyol6TbpFaaR/zmy2JjN5l1MRsrVgTtrVstfi9cDdGE5f6wbc2u8uyulfN/ISCb8Dq11DfLE2reCtabm+21kJu7d+pYo1l1wi/Elk5WxImLIyU/SULjOwS60A1hBP5N5ji4WzJVpFld7dHHHQtlNm5vFOaJtMwk9b5WyM01aft7tFcD1w1LZKLI57VuZ7+ZmzeIp3GOyZkVW9DKk9NRC3hWmdP51WqxGkyx3kx8Xf5uOuWs1ySpz5xYuj9x7Iigs1a6ll/+h2R02Z7OSPoGXLuMM6Ws8n8fjnLEM6R07WVs/paPiKmK8V054rpvlfMJvP7xXTfJSa/uFi3Huy1j4y3Z1jJ8Kd/CZ5HEB6RR7UvQz/6wCjt9xGcULEKdhJoe7sUFp1L2H3BBZ4TXXDYmsZPAs/7+b8lV8lkGgD9R4D/+x/4O74M1w4AAA==
+archived:
+  at: 2026-11-26
+  sequence: 41

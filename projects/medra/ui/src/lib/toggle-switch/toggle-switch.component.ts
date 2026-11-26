@@ -1,7 +1,14 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, input, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { mergeClasses } from '../utils/merge-classes';
 import { ToggleSwitchSize, thumbVariants, trackVariants } from './toggle-switch.styles';
+
+/** Template context exposed to `#handle` inside `ToggleSwitchComponent`. */
+export interface ToggleSwitchHandleContext {
+  $implicit: boolean;
+  checked: boolean;
+}
 
 /**
  * ToggleSwitch primitive (Tier 2). Same architecture as Checkbox: a real,
@@ -20,6 +27,7 @@ import { ToggleSwitchSize, thumbVariants, trackVariants } from './toggle-switch.
 @Component({
   selector: 'med-toggle-switch',
   standalone: true,
+  imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex items-center' },
   providers: [
@@ -44,11 +52,17 @@ import { ToggleSwitchSize, thumbVariants, trackVariants } from './toggle-switch.
         (blur)="onTouched()"
       />
       <span [class]="trackClass()" aria-hidden="true"></span>
-      <span [class]="thumbClass()" aria-hidden="true"></span>
+      <span [class]="thumbClass()" aria-hidden="true">
+        @if (handleTemplate(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: checked(), checked: checked() }" />
+        }
+      </span>
     </span>
   `,
 })
 export class ToggleSwitchComponent implements ControlValueAccessor {
+  /** Optional custom handle template (`<ng-template #handle let-checked="checked">`). */
+  readonly handleTemplate = contentChild<TemplateRef<ToggleSwitchHandleContext>>('handle');
   readonly size = input<ToggleSwitchSize>('default');
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });

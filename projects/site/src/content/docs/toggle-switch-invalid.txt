@@ -1,0 +1,1 @@
+Set `invalid` to `true` to indicate a validation error. This applies error styling to the track and sets `aria-invalid="true"` on the underlying switch input.

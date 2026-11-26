@@ -1,0 +1,12 @@
+<form (submit)="onSubmit($event)" class="flex flex-col items-start gap-3">
+  <div class="flex items-center gap-2">
+    <med-toggle-switch
+      inputId="sf-toggle"
+      [formField]="toggleForm.checked"
+    />
+    <label for="sf-toggle" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+      Enable dark mode
+    </label>
+  </div>
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

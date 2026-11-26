@@ -1,0 +1,1 @@
+Customize the switch thumb content using `<ng-template #handle let-checked="checked">`. The template receives the current boolean `checked` state.

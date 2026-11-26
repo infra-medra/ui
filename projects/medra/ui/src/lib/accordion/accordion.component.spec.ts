@@ -280,5 +280,41 @@ describe('AccordionComponent', () => {
       const fixture = create();
       expect(headerButtons(fixture)[0].textContent?.trim()).toBe('General');
     });
+
+    it('[CNT-099.S1] renders custom #toggleicon template with active and $implicit context', () => {
+      @Component({
+        standalone: true,
+        imports: [AccordionComponent, AccordionTabComponent],
+        template: `
+          <med-accordion>
+            <med-accordion-tab header="Custom icon">
+              <ng-template #toggleicon let-implicitActive let-active="active">
+                <span class="custom-toggleicon">{{ active ? 'OPEN' : 'CLOSED' }}-{{ implicitActive ? '1' : '0' }}</span>
+              </ng-template>
+              <p>Body</p>
+            </med-accordion-tab>
+          </med-accordion>
+        `,
+      })
+      class HostWithToggleIcon {}
+
+      const fixture = TestBed.createComponent(HostWithToggleIcon);
+      fixture.detectChanges();
+
+      const button = headerButtons(fixture)[0];
+      expect(button.querySelector('med-icon')).toBeNull();
+      expect(button.querySelector('.custom-toggleicon')?.textContent?.trim()).toBe('CLOSED-0');
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(button.querySelector('med-icon')).toBeNull();
+      expect(button.querySelector('.custom-toggleicon')?.textContent?.trim()).toBe('OPEN-1');
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(button.querySelector('.custom-toggleicon')?.textContent?.trim()).toBe('CLOSED-0');
+    });
   });
 });

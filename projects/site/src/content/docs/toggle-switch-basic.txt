@@ -1,0 +1,1 @@
+ToggleSwitch is used to select a boolean value. Bind it with `[(ngModel)]` or reactive/signal forms to reflect and update the current state.

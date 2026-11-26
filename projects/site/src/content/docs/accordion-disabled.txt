@@ -1,0 +1,1 @@
+Set `disabled` on `<med-accordion-tab>` to prevent a panel from being expanded, collapsed, or focused via arrow-key navigation.

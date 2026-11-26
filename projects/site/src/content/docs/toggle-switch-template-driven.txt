@@ -1,0 +1,1 @@
+ToggleSwitch implements `ControlValueAccessor` and works seamlessly with Angular template-driven forms via `[(ngModel)]` and `invalid` state binding.

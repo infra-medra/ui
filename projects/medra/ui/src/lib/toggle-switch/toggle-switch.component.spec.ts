@@ -148,4 +148,32 @@ describe('ToggleSwitchComponent', () => {
     fixture.detectChanges();
     expect(emitted).toEqual(['Y']);
   });
+
+  it('[CHO-099.S1] renders custom #handle template with checked and $implicit context inside thumb', () => {
+    @Component({
+      standalone: true,
+      imports: [ToggleSwitchComponent],
+      template: `
+        <med-toggle-switch>
+          <ng-template #handle let-implicitChecked let-checked="checked">
+            <span class="custom-handle">{{ checked ? 'ON' : 'OFF' }}-{{ implicitChecked ? '1' : '0' }}</span>
+          </ng-template>
+        </med-toggle-switch>
+      `,
+    })
+    class HandleHostComponent {}
+
+    const fixture = TestBed.createComponent(HandleHostComponent);
+    fixture.detectChanges();
+
+    const thumb = fixture.nativeElement.querySelectorAll('span[aria-hidden="true"]')[1] as HTMLElement;
+    const handle = thumb.querySelector('.custom-handle') as HTMLElement | null;
+    expect(handle?.textContent?.trim()).toBe('OFF-0');
+
+    const input = fixture.nativeElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    input.click();
+    fixture.detectChanges();
+
+    expect(thumb.querySelector('.custom-handle')?.textContent?.trim()).toBe('ON-1');
+  });
 });

@@ -1,8 +1,15 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, contentChild, inject, input, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, inject, input, signal, viewChild } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
 import { AccordionHost } from './accordion.tokens';
 import { AccordionTabHeaderDirective } from './accordion-tab.directives';
+
+/** Template context exposed to `#toggleicon` inside `AccordionTabComponent`. */
+export interface AccordionToggleIconContext {
+  $implicit: boolean;
+  active: boolean;
+}
 
 /**
  * One panel of a `<med-accordion>` group:
@@ -29,7 +36,7 @@ import { AccordionTabHeaderDirective } from './accordion-tab.directives';
 @Component({
   selector: 'med-accordion-tab',
   standalone: true,
-  imports: [IconComponent, AccordionTabHeaderDirective],
+  imports: [NgTemplateOutlet, IconComponent, AccordionTabHeaderDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block border-b border-surface-200 last:border-b-0 dark:border-surface-700' },
   template: `
@@ -45,7 +52,11 @@ import { AccordionTabHeaderDirective } from './accordion-tab.directives';
         (click)="onClick()"
         (keydown)="onKeydown($event)"
       >
-        <med-icon [name]="iconName()" variant="mini" [class]="chevronClass()" />
+        @if (toggleIconTemplate(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: expanded(), active: expanded() }" />
+        } @else {
+          <med-icon [name]="iconName()" variant="mini" [class]="chevronClass()" />
+        }
         <ng-content select="[medAccordionTabHeader]" />
         @if (!hasHeaderSlot() && header()) {
           {{ header() }}
@@ -65,6 +76,8 @@ export class AccordionTabComponent {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly headerSlot = contentChild(AccordionTabHeaderDirective);
+  /** Optional custom toggle icon template (`<ng-template #toggleicon let-active="active">`). */
+  readonly toggleIconTemplate = contentChild<TemplateRef<AccordionToggleIconContext>>('toggleicon');
   protected readonly hasHeaderSlot = computed(() => !!this.headerSlot());
 
   readonly expanded = signal(false);

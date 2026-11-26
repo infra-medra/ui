@@ -1,0 +1,1 @@
+ToggleSwitch integrates with Angular Signal Forms via `[formField]` and exposes validation and disabled state automatically.
