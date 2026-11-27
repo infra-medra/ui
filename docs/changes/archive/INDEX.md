@@ -49,3 +49,4 @@
 | 45 | 2026-11-27 | document-input-otp-parity |  |  | InputOtp documentation (`projects/site/src/app/pages/docs/components/input-otp.page.ts`) currently has only the intro... |
 | 46 | 2026-11-27 | document-split-button-parity |  |  | SplitButton documentation (`projects/site/src/app/pages/docs/components/split-button.page.ts`) currently has only Bas... |
 | 47 | 2026-11-27 | document-rating-parity |  |  | Rating documentation (`projects/site/src/app/pages/docs/components/rating.page.ts`) currently has only Basic and Half... |
+| 48 | 2026-11-27 | document-tree-select-parity |  |  | TreeSelect documentation (`projects/site/src/app/pages/docs/components/tree-select.page.ts`) currently has only Basic... |

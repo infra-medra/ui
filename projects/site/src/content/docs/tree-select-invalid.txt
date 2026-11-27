@@ -1,0 +1,1 @@
+Bind `[invalid]` to a boolean or form-control validity expression (for example `control.invalid && control.touched`) to apply danger borders and `aria-invalid="true"`. In Signal Forms, `[formField]` syncs `invalid` automatically.

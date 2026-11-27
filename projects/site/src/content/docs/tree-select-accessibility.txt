@@ -1,0 +1,1 @@
+The trigger renders with `role="combobox"`, `aria-haspopup="tree"`, `aria-expanded`, `aria-disabled`, and `aria-invalid`. Pressing `ArrowDown`, `ArrowUp`, `Enter`, or `Space` opens the tree panel, and `Escape` closes it.

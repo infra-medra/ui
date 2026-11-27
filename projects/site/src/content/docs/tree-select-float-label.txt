@@ -1,0 +1,1 @@
+Wrap `med-tree-select` inside `med-float-label` with `variant="over"` and a `medFloatLabelText` label. Because `med-tree-select` renders a `<div role="combobox">` trigger rather than an `<input>`, use `variant="over"` so the label stays floated above the trigger instead of resting inside it.

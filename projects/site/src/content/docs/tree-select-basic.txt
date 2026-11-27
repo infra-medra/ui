@@ -1,0 +1,1 @@
+`TreeSelect` pairs a combobox trigger with a hierarchical tree panel. Bind a selected `TreeNode | null` with `[(ngModel)]` and supply hierarchical items via `[options]`.

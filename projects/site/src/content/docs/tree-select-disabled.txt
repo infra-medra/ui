@@ -1,0 +1,1 @@
+Set `[disabled]="true"` to prevent user interaction and apply disabled styling along with `aria-disabled="true"`.
