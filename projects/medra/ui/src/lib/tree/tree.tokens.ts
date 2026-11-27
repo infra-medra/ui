@@ -25,4 +25,5 @@ export abstract class TreeHost {
   abstract droppableNodes(): boolean;
   abstract onNodeDragStart(node: TreeNode): void;
   abstract onNodeDrop(node: TreeNode): void;
+  abstract onNodeExpand(node: TreeNode): void;
 }

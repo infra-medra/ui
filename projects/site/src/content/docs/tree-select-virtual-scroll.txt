@@ -1,0 +1,1 @@
+Enable `virtualScroll` with `[virtualScrollItemSize]` to render large trees inside a CDK virtual scroll viewport inside the panel.

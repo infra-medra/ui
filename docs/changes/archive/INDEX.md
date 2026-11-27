@@ -50,3 +50,4 @@
 | 46 | 2026-11-27 | document-split-button-parity |  |  | SplitButton documentation (`projects/site/src/app/pages/docs/components/split-button.page.ts`) currently has only Bas... |
 | 47 | 2026-11-27 | document-rating-parity |  |  | Rating documentation (`projects/site/src/app/pages/docs/components/rating.page.ts`) currently has only Basic and Half... |
 | 48 | 2026-11-27 | document-tree-select-parity |  |  | TreeSelect documentation (`projects/site/src/app/pages/docs/components/tree-select.page.ts`) currently has only Basic... |
+| 49 | 2026-11-27 | enhance-tree-select-parity | form-selection-lists | +SEL-025 +SEL-026 +SEL-027 | Change 1 (`document-tree-select-parity`) documented the 12 already-supported PrimeNG sections for `TreeSelect`, leavi... |

@@ -9,8 +9,15 @@ import { TreeSelectBasicDemo } from './demos/tree-select-basic.demo';
 import { TreeSelectFilterableDemo } from './demos/tree-select-filterable.demo';
 import { TreeSelectLoadingDemo } from './demos/tree-select-loading.demo';
 import { TreeSelectSizesDemo } from './demos/tree-select-sizes.demo';
+import { TreeSelectFilledDemo } from './demos/tree-select-filled.demo';
+import { TreeSelectFluidDemo } from './demos/tree-select-fluid.demo';
 import { TreeSelectDisabledDemo } from './demos/tree-select-disabled.demo';
 import { TreeSelectInvalidDemo } from './demos/tree-select-invalid.demo';
+import { TreeSelectMultipleDemo } from './demos/tree-select-multiple.demo';
+import { TreeSelectCheckboxDemo } from './demos/tree-select-checkbox.demo';
+import { TreeSelectTemplateDemo } from './demos/tree-select-template.demo';
+import { TreeSelectVirtualScrollDemo } from './demos/tree-select-virtual-scroll.demo';
+import { TreeSelectLazyDemo } from './demos/tree-select-lazy.demo';
 import { TreeSelectFloatLabelDemo } from './demos/tree-select-float-label.demo';
 import { TreeSelectIftaLabelDemo } from './demos/tree-select-ifta-label.demo';
 import { TreeSelectTemplateDrivenDemo } from './demos/tree-select-template-driven.demo';
@@ -22,8 +29,15 @@ import treeSelectBasicCode from './demos/tree-select-basic.demo.html?raw';
 import treeSelectFilterableCode from './demos/tree-select-filterable.demo.html?raw';
 import treeSelectLoadingCode from './demos/tree-select-loading.demo.html?raw';
 import treeSelectSizesCode from './demos/tree-select-sizes.demo.html?raw';
+import treeSelectFilledCode from './demos/tree-select-filled.demo.html?raw';
+import treeSelectFluidCode from './demos/tree-select-fluid.demo.html?raw';
 import treeSelectDisabledCode from './demos/tree-select-disabled.demo.html?raw';
 import treeSelectInvalidCode from './demos/tree-select-invalid.demo.html?raw';
+import treeSelectMultipleCode from './demos/tree-select-multiple.demo.html?raw';
+import treeSelectCheckboxCode from './demos/tree-select-checkbox.demo.html?raw';
+import treeSelectTemplateCode from './demos/tree-select-template.demo.html?raw';
+import treeSelectVirtualScrollCode from './demos/tree-select-virtual-scroll.demo.html?raw';
+import treeSelectLazyCode from './demos/tree-select-lazy.demo.html?raw';
 import treeSelectFloatLabelCode from './demos/tree-select-float-label.demo.html?raw';
 import treeSelectIftaLabelCode from './demos/tree-select-ifta-label.demo.html?raw';
 import treeSelectTemplateDrivenCode from './demos/tree-select-template-driven.demo.html?raw';
@@ -37,8 +51,15 @@ import basicContent from '../../../../content/docs/tree-select-basic.txt?raw';
 import filterableContent from '../../../../content/docs/tree-select-filterable.txt?raw';
 import loadingContent from '../../../../content/docs/tree-select-loading.txt?raw';
 import sizesContent from '../../../../content/docs/tree-select-sizes.txt?raw';
+import filledContent from '../../../../content/docs/tree-select-filled.txt?raw';
+import fluidContent from '../../../../content/docs/tree-select-fluid.txt?raw';
 import disabledContent from '../../../../content/docs/tree-select-disabled.txt?raw';
 import invalidContent from '../../../../content/docs/tree-select-invalid.txt?raw';
+import multipleContent from '../../../../content/docs/tree-select-multiple.txt?raw';
+import checkboxContent from '../../../../content/docs/tree-select-checkbox.txt?raw';
+import templateContent from '../../../../content/docs/tree-select-template.txt?raw';
+import virtualScrollContent from '../../../../content/docs/tree-select-virtual-scroll.txt?raw';
+import lazyContent from '../../../../content/docs/tree-select-lazy.txt?raw';
 import floatLabelContent from '../../../../content/docs/tree-select-float-label.txt?raw';
 import iftaLabelContent from '../../../../content/docs/tree-select-ifta-label.txt?raw';
 import templateDrivenContent from '../../../../content/docs/tree-select-template-driven.txt?raw';
@@ -53,8 +74,15 @@ const EXAMPLES = [
   { id: 'example-filter-clear', label: 'Filter & Clear' },
   { id: 'example-loading', label: 'Loading' },
   { id: 'example-sizes', label: 'Sizes' },
+  { id: 'example-filled', label: 'Filled' },
+  { id: 'example-fluid', label: 'Fluid' },
   { id: 'example-disabled', label: 'Disabled' },
   { id: 'example-invalid', label: 'Invalid' },
+  { id: 'example-multiple', label: 'Multiple' },
+  { id: 'example-checkbox', label: 'Checkbox' },
+  { id: 'example-template', label: 'Template' },
+  { id: 'example-virtual-scroll', label: 'Virtual Scroll' },
+  { id: 'example-lazy', label: 'Lazy' },
   { id: 'example-float-label', label: 'Float Label' },
   { id: 'example-ifta-label', label: 'Ifta Label' },
   { id: 'example-template-driven', label: 'Template Driven' },
@@ -84,8 +112,15 @@ export const routeMeta: RouteMeta = {
     TreeSelectFilterableDemo,
     TreeSelectLoadingDemo,
     TreeSelectSizesDemo,
+    TreeSelectFilledDemo,
+    TreeSelectFluidDemo,
     TreeSelectDisabledDemo,
     TreeSelectInvalidDemo,
+    TreeSelectMultipleDemo,
+    TreeSelectCheckboxDemo,
+    TreeSelectTemplateDemo,
+    TreeSelectVirtualScrollDemo,
+    TreeSelectLazyDemo,
     TreeSelectFloatLabelDemo,
     TreeSelectIftaLabelDemo,
     TreeSelectTemplateDrivenDemo,
@@ -128,6 +163,20 @@ export const routeMeta: RouteMeta = {
         <div class="mt-3"><app-code-block [code]="treeSelectSizesCode" /></div>
       </div>
 
+      <h2 id="example-filled" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Filled</h2>
+      <app-prose class="block" [content]="filledContent" />
+      <div class="mt-4">
+        <app-tree-select-filled-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectFilledCode" /></div>
+      </div>
+
+      <h2 id="example-fluid" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Fluid</h2>
+      <app-prose class="block" [content]="fluidContent" />
+      <div class="mt-4">
+        <app-tree-select-fluid-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectFluidCode" /></div>
+      </div>
+
       <h2 id="example-disabled" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Disabled</h2>
       <app-prose class="block" [content]="disabledContent" />
       <div class="mt-4">
@@ -140,6 +189,41 @@ export const routeMeta: RouteMeta = {
       <div class="mt-4">
         <app-tree-select-invalid-demo />
         <div class="mt-3"><app-code-block [code]="treeSelectInvalidCode" /></div>
+      </div>
+
+      <h2 id="example-multiple" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Multiple</h2>
+      <app-prose class="block" [content]="multipleContent" />
+      <div class="mt-4">
+        <app-tree-select-multiple-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectMultipleCode" /></div>
+      </div>
+
+      <h2 id="example-checkbox" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Checkbox</h2>
+      <app-prose class="block" [content]="checkboxContent" />
+      <div class="mt-4">
+        <app-tree-select-checkbox-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectCheckboxCode" /></div>
+      </div>
+
+      <h2 id="example-template" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Template</h2>
+      <app-prose class="block" [content]="templateContent" />
+      <div class="mt-4">
+        <app-tree-select-template-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectTemplateCode" /></div>
+      </div>
+
+      <h2 id="example-virtual-scroll" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Virtual Scroll</h2>
+      <app-prose class="block" [content]="virtualScrollContent" />
+      <div class="mt-4">
+        <app-tree-select-virtual-scroll-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectVirtualScrollCode" /></div>
+      </div>
+
+      <h2 id="example-lazy" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Lazy</h2>
+      <app-prose class="block" [content]="lazyContent" />
+      <div class="mt-4">
+        <app-tree-select-lazy-demo />
+        <div class="mt-3"><app-code-block [code]="treeSelectLazyCode" /></div>
       </div>
 
       <h2 id="example-float-label" class="mt-10 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Float Label</h2>
@@ -196,8 +280,15 @@ export default class DocsTreeSelect {
   protected readonly filterableContent = filterableContent;
   protected readonly loadingContent = loadingContent;
   protected readonly sizesContent = sizesContent;
+  protected readonly filledContent = filledContent;
+  protected readonly fluidContent = fluidContent;
   protected readonly disabledContent = disabledContent;
   protected readonly invalidContent = invalidContent;
+  protected readonly multipleContent = multipleContent;
+  protected readonly checkboxContent = checkboxContent;
+  protected readonly templateContent = templateContent;
+  protected readonly virtualScrollContent = virtualScrollContent;
+  protected readonly lazyContent = lazyContent;
   protected readonly floatLabelContent = floatLabelContent;
   protected readonly iftaLabelContent = iftaLabelContent;
   protected readonly templateDrivenContent = templateDrivenContent;
@@ -209,8 +300,15 @@ export default class DocsTreeSelect {
   protected readonly treeSelectFilterableCode = treeSelectFilterableCode;
   protected readonly treeSelectLoadingCode = treeSelectLoadingCode;
   protected readonly treeSelectSizesCode = treeSelectSizesCode;
+  protected readonly treeSelectFilledCode = treeSelectFilledCode;
+  protected readonly treeSelectFluidCode = treeSelectFluidCode;
   protected readonly treeSelectDisabledCode = treeSelectDisabledCode;
   protected readonly treeSelectInvalidCode = treeSelectInvalidCode;
+  protected readonly treeSelectMultipleCode = treeSelectMultipleCode;
+  protected readonly treeSelectCheckboxCode = treeSelectCheckboxCode;
+  protected readonly treeSelectTemplateCode = treeSelectTemplateCode;
+  protected readonly treeSelectVirtualScrollCode = treeSelectVirtualScrollCode;
+  protected readonly treeSelectLazyCode = treeSelectLazyCode;
   protected readonly treeSelectFloatLabelCode = treeSelectFloatLabelCode;
   protected readonly treeSelectIftaLabelCode = treeSelectIftaLabelCode;
   protected readonly treeSelectTemplateDrivenCode = treeSelectTemplateDrivenCode;

@@ -1,0 +1,1 @@
+Project `#value`, `#header`, `#footer`, and `#empty` templates to customize the selected display and panel chrome.

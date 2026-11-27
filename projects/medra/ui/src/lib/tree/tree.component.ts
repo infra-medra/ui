@@ -203,6 +203,7 @@ export class TreeComponent implements TreeHost {
   readonly class = input('', { alias: 'class' });
 
   readonly nodeDrop = output<{ readonly dragNode: TreeNode; readonly dropNode: TreeNode }>();
+  readonly nodeExpand = output<TreeNode>();
 
   protected readonly filterTextSignal = signal('');
   private readonly expandedOverrides = signal<ReadonlyMap<TreeNode, boolean>>(new Map());
@@ -226,10 +227,10 @@ export class TreeComponent implements TreeHost {
   private flatten(nodes: readonly TreeNode[], level: number, rows: FlatTreeRow[]): void {
     const visible = nodes.filter((node) => this.nodeVisible(node));
     visible.forEach((node, index) => {
-      const hasChildren = (node.children?.length ?? 0) > 0;
+      const hasChildren = (node.children?.length ?? 0) > 0 || node.leaf === false;
       rows.push({ node, level, posinset: index + 1, setsize: visible.length, hasChildren });
-      if (hasChildren && (this.isExpanded(node) || this.filterTextSignal().trim() !== '')) {
-        this.flatten(node.children!, level + 1, rows);
+      if (node.children?.length && (this.isExpanded(node) || this.filterTextSignal().trim() !== '')) {
+        this.flatten(node.children, level + 1, rows);
       }
     });
   }
@@ -372,6 +373,13 @@ export class TreeComponent implements TreeHost {
     const next = new Map(this.expandedOverrides());
     next.set(node, expanded);
     this.expandedOverrides.set(next);
+    if (expanded) {
+      this.nodeExpand.emit(node);
+    }
+  }
+
+  onNodeExpand(node: TreeNode): void {
+    this.nodeExpand.emit(node);
   }
 
   protected onFlatRowKeydown(event: KeyboardEvent, row: FlatTreeRow, index: number): void {

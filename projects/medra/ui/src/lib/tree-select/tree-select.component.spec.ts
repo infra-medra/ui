@@ -1,5 +1,7 @@
+import { Component, getDebugNode, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
+import { TreeComponent } from '../tree/tree.component';
 import { TreeSelectComponent } from './tree-select.component';
 import { TreeNode } from '../tree/tree.types';
 
@@ -338,6 +340,172 @@ describe('TreeSelectComponent', () => {
       fixture.detectChanges();
 
       expect(document.querySelector('.cdk-overlay-container')?.textContent).toContain('Fetching tree...');
+    });
+  });
+
+  describe('parity enhancements (SEL-025, SEL-026, SEL-027)', () => {
+    it('[SEL-025.S1] supports variant="filled" and fluid host class', () => {
+      const fixture = create();
+      fixture.componentRef.setInput('variant', 'filled');
+      fixture.componentRef.setInput('fluid', true);
+      fixture.detectChanges();
+
+      expect(trigger(fixture).className).toContain('bg-surface-100');
+      expect((fixture.nativeElement as HTMLElement).classList.contains('med-tree-select-fluid')).toBe(true);
+    });
+
+    it('[SEL-025.S2] supports selectionMode="checkbox" and display="chip" without closing panel on toggle', () => {
+      const fixture = create();
+      fixture.componentRef.setInput('selectionMode', 'checkbox');
+      fixture.componentRef.setInput('display', 'chip');
+      fixture.detectChanges();
+
+      const onChange = jest.fn();
+      fixture.componentInstance.registerOnChange(onChange);
+
+      trigger(fixture).click();
+      fixture.detectChanges();
+
+      rowByLabel('Resume.pdf').click();
+      fixture.detectChanges();
+      rowByLabel('README.md').click();
+      fixture.detectChanges();
+
+      expect(panelRows().length).toBeGreaterThan(0);
+      expect(onChange).toHaveBeenLastCalledWith([OPTIONS[0].children![0], OPTIONS[2]]);
+      const chips = Array.from(trigger(fixture).querySelectorAll('[data-slot="chip"]'));
+      expect(chips).toHaveLength(2);
+      expect(chips.map((el) => el.textContent?.trim())).toEqual(['Resume.pdf', 'README.md']);
+    });
+
+    it('supports selectionMode="multiple" with default comma display, deselection, and writeValue(TreeNode[])', () => {
+      const fixture = create();
+      fixture.componentRef.setInput('selectionMode', 'multiple');
+      fixture.detectChanges();
+
+      const onChange = jest.fn();
+      fixture.componentInstance.registerOnChange(onChange);
+
+      fixture.componentInstance.writeValue([OPTIONS[0].children![0]]);
+      fixture.detectChanges();
+      expect(trigger(fixture).textContent).toContain('Resume.pdf');
+
+      trigger(fixture).click();
+      fixture.detectChanges();
+
+      rowByLabel('README.md').click();
+      fixture.detectChanges();
+      expect(trigger(fixture).textContent).toContain('Resume.pdf, README.md');
+      expect(onChange).toHaveBeenLastCalledWith([OPTIONS[0].children![0], OPTIONS[2]]);
+
+      rowByLabel('Resume.pdf').click();
+      fixture.detectChanges();
+      expect(trigger(fixture).textContent).toContain('README.md');
+      expect(onChange).toHaveBeenLastCalledWith([OPTIONS[2]]);
+    });
+
+    it('[SEL-026.S1] renders custom #value, #header, #footer, and #empty templates', () => {
+      @Component({
+        standalone: true,
+        imports: [TreeSelectComponent],
+        template: `
+          <med-tree-select [options]="options()">
+            <ng-template #value let-val>
+              <span data-testid="custom-value">{{ val?.label }}!</span>
+            </ng-template>
+            <ng-template #header>
+              <div data-testid="custom-header">Panel Header</div>
+            </ng-template>
+            <ng-template #footer>
+              <div data-testid="custom-footer">Panel Footer</div>
+            </ng-template>
+            <ng-template #empty>
+              <div data-testid="custom-empty">No tree items</div>
+            </ng-template>
+          </med-tree-select>
+        `,
+      })
+      class HostComponent {
+        readonly options = signal<TreeNode[]>([]);
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const ts = fixture.debugElement.children[0].componentInstance as TreeSelectComponent;
+      ts.writeValue({ label: 'CustomNode' });
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-value"]')?.textContent).toContain('CustomNode!');
+
+      trigger(fixture).click();
+      fixture.detectChanges();
+
+      expect(document.querySelector('[data-testid="custom-header"]')?.textContent).toContain('Panel Header');
+      expect(document.querySelector('[data-testid="custom-footer"]')?.textContent).toContain('Panel Footer');
+      expect(document.querySelector('[data-testid="custom-empty"]')?.textContent).toContain('No tree items');
+    });
+
+    it('[SEL-026.S2] forwards virtualScroll and virtualScrollItemSize to the inner tree', () => {
+      const fixture = create();
+      const many: TreeNode[] = Array.from({ length: 40 }, (_, i) => ({ label: `Node ${i}` }));
+      fixture.componentRef.setInput('options', many);
+      fixture.componentRef.setInput('virtualScroll', true);
+      fixture.componentRef.setInput('virtualScrollItemSize', 40);
+      fixture.detectChanges();
+
+      trigger(fixture).click();
+      fixture.detectChanges();
+
+      const viewport = document.querySelector('cdk-virtual-scroll-viewport');
+      expect(viewport).not.toBeNull();
+      const treeEl = document.querySelector('med-tree');
+      expect(treeEl).not.toBeNull();
+      const treeCmp = getDebugNode(treeEl!)?.componentInstance as TreeComponent;
+      expect(treeCmp.virtualScrollItemSize()).toBe(40);
+    });
+
+    it('[SEL-027.S1] emits nodeExpand for leaf:false nodes and syncs updated options into the open panel', () => {
+      const lazyNodes: TreeNode[] = [{ label: 'Remote Folder', leaf: false, expanded: false }];
+      const fixture = create();
+      fixture.componentRef.setInput('options', lazyNodes);
+      fixture.detectChanges();
+
+      const expanded: TreeNode[] = [];
+      fixture.componentInstance.nodeExpand.subscribe((n: TreeNode) => expanded.push(n));
+
+      trigger(fixture).click();
+      fixture.detectChanges();
+
+      const toggleBtn = document.querySelector('med-tree-node button[aria-label="Expand"]') as HTMLButtonElement;
+      expect(toggleBtn).not.toBeNull();
+      toggleBtn.click();
+      fixture.detectChanges();
+
+      expect(expanded).toEqual([lazyNodes[0]]);
+
+      const loaded: TreeNode[] = [{ label: 'Remote Folder', leaf: false, expanded: true, children: [{ label: 'Loaded.txt' }] }];
+      fixture.componentRef.setInput('options', loaded);
+      fixture.detectChanges();
+
+      expect(document.querySelector('.cdk-overlay-container')?.textContent).toContain('Loaded.txt');
+    });
+
+    it('syncs loading true/false changes into an already open panel', () => {
+      const fixture = create();
+      trigger(fixture).click();
+      fixture.detectChanges();
+      expect(panelRows().length).toBeGreaterThan(0);
+
+      fixture.componentRef.setInput('loading', true);
+      fixture.detectChanges();
+      expect(document.querySelector('.cdk-overlay-container')?.textContent).toContain('Loading...');
+      expect(panelRows()).toHaveLength(0);
+
+      fixture.componentRef.setInput('loading', false);
+      fixture.detectChanges();
+      expect(document.querySelector('.cdk-overlay-container')?.textContent).not.toContain('Loading...');
+      expect(panelRows().length).toBeGreaterThan(0);
     });
   });
 });

@@ -5,8 +5,15 @@ const SECTION_IDS = [
   'example-filter-clear',
   'example-loading',
   'example-sizes',
+  'example-filled',
+  'example-fluid',
   'example-disabled',
   'example-invalid',
+  'example-multiple',
+  'example-checkbox',
+  'example-template',
+  'example-virtual-scroll',
+  'example-lazy',
   'example-float-label',
   'example-ifta-label',
   'example-template-driven',
@@ -34,9 +41,9 @@ test.describe('TreeSelect docs page', () => {
       await expect(tocNav.locator(`a[href$="#${id}"]`)).toBeVisible();
     }
 
-    await expect(page.locator('app-prose')).toHaveCount(13);
+    await expect(page.locator('app-prose')).toHaveCount(20);
     await expect(page.locator('app-prose').first()).toBeVisible();
-    await expect(page.locator('app-code-block')).toHaveCount(13);
+    await expect(page.locator('app-code-block')).toHaveCount(20);
     await expect(page.locator('app-code-block').first()).toBeVisible();
 
     const basicTrigger = page.locator('app-tree-select-basic-demo [role="combobox"]');
@@ -114,6 +121,40 @@ test.describe('TreeSelect docs page', () => {
     await expect(a11yTrigger).toHaveAttribute('aria-expanded', 'true');
     await a11yTrigger.press('Escape');
     await expect(a11yTrigger).toHaveAttribute('aria-expanded', 'false');
+
+    await expect(page.locator('app-tree-select-filled-demo [role="combobox"]')).toHaveClass(/bg-surface-100/);
+    await expect(page.locator('app-tree-select-fluid-demo med-tree-select')).toHaveClass(/med-tree-select-fluid/);
+
+    const multipleTrigger = page.locator('app-tree-select-multiple-demo [role="combobox"]');
+    await multipleTrigger.click();
+    await page.getByRole('treeitem', { name: /Bin 12/ }).click();
+    await page.getByRole('treeitem', { name: /Bin 13/ }).click();
+    await expect(multipleTrigger).toContainText('Bin 12');
+    await expect(multipleTrigger).toContainText('Bin 13');
+    await multipleTrigger.press('Escape');
+
+    const checkboxTrigger = page.locator('app-tree-select-checkbox-demo [role="combobox"]');
+    await checkboxTrigger.click();
+    await page.getByRole('treeitem', { name: /Bin 12/ }).click();
+    await expect(checkboxTrigger.locator('[data-slot="chip"]')).toHaveCount(1);
+    await checkboxTrigger.press('Escape');
+
+    const templateTrigger = page.locator('app-tree-select-template-demo [role="combobox"]');
+    await templateTrigger.click();
+    await expect(page.getByText('Select a storage bin', { exact: true })).toBeVisible();
+    await page.getByRole('treeitem', { name: /Bin 12/ }).click();
+    await expect(templateTrigger).toContainText('Selected: Bin 12');
+
+    const virtualTrigger = page.locator('app-tree-select-virtual-scroll-demo [role="combobox"]');
+    await virtualTrigger.click();
+    await expect(page.locator('cdk-virtual-scroll-viewport')).toBeVisible();
+    await virtualTrigger.press('Escape');
+
+    const lazyTrigger = page.locator('app-tree-select-lazy-demo [role="combobox"]');
+    await lazyTrigger.click();
+    await page.locator('med-tree-node button[aria-label="Expand"]').first().click();
+    await expect(page.getByRole('treeitem', { name: /Lazy Bin 1/ })).toBeVisible();
+    await lazyTrigger.press('Escape');
 
     expect(errors).toEqual([]);
   });

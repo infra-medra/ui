@@ -1,0 +1,15 @@
+<med-tree-select [options]="bins" [(ngModel)]="selectedBin" placeholder="Select a bin" class="w-64">
+  <ng-template #value let-val>
+    @if (val) {
+      <span>Selected: {{ val.label }}</span>
+    } @else {
+      <span class="text-surface-400 dark:text-surface-500">Select a bin</span>
+    }
+  </ng-template>
+  <ng-template #header>
+    <div class="text-xs font-medium text-surface-500 dark:text-surface-400">Select a storage bin</div>
+  </ng-template>
+  <ng-template #footer>
+    <div class="text-xs text-surface-500 dark:text-surface-400">Warehouse inventory</div>
+  </ng-template>
+</med-tree-select>

@@ -138,7 +138,7 @@ export class TreeNodeComponent {
     ),
   );
 
-  protected readonly hasChildren = computed(() => (this.node().children?.length ?? 0) > 0);
+  protected readonly hasChildren = computed(() => (this.node().children?.length ?? 0) > 0 || this.node().leaf === false);
   protected readonly mode = computed(() => this.host.mode());
   protected readonly isSelectable = computed(() => this.mode() !== null && this.node().selectable !== false);
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
@@ -218,6 +218,7 @@ export class TreeNodeComponent {
         if (this.hasChildren()) {
           if (!this.effectiveExpanded()) {
             this.expanded.set(true);
+            this.host.onNodeExpand(this.node());
           } else {
             this.focusRelative(1);
           }
@@ -252,7 +253,11 @@ export class TreeNodeComponent {
 
   protected toggleExpanded(event: Event): void {
     event.stopPropagation();
-    this.expanded.update((value) => !value);
+    const next = !this.expanded();
+    this.expanded.set(next);
+    if (next) {
+      this.host.onNodeExpand(this.node());
+    }
   }
 
   private visibleRows(): HTMLElement[] {

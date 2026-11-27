@@ -4,6 +4,8 @@ export interface TreeNode {
   readonly children?: readonly TreeNode[];
   /** Initial expand state for this node's children. Default `true`. */
   readonly expanded?: boolean;
+  /** Set to `false` to show an expand toggle for lazy-loaded nodes before `children` are populated. */
+  readonly leaf?: boolean;
   /** Opts this node out of selection even when `selectionMode` is set. Default `true`. */
   readonly selectable?: boolean;
   /**

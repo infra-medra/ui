@@ -1,51 +1,46 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, forwardRef, inject, input, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnDestroy,
+  TemplateRef,
+  booleanAttribute,
+  computed,
+  contentChild,
+  effect,
+  forwardRef,
+  inject,
+  input,
+  numberAttribute,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
+import { FieldVariant } from '../input-text/input-text.styles';
 import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
 import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '../select/select.styles';
-import { TreeNode } from '../tree/tree.types';
+import { TreeNode, TreeSelectionMode } from '../tree/tree.types';
 import { mergeClasses } from '../utils/merge-classes';
 import { TreeSelectPanelComponent } from './tree-select-panel.component';
 
-let nextTreeSelectId = 0;
+export type TreeSelectValue = TreeNode | readonly TreeNode[] | null;
 
 /**
  * TreeSelect primitive (Tier 4): a `Select`-style combobox trigger
- * (reuses `selectTriggerVariants`/`SelectSize` unchanged, same precedent
- * `CascadeSelectComponent` already established for its own trigger) opening
- * `TreeSelectPanelComponent` — a thin wrapper around `TreeComponent` itself
- * (see that file's doc). No manual `closeRequested` plumbing to the overlay,
- * unlike `SelectComponent`/`CascadeSelectComponent`: those need it because
- * their panels have submenu/nested-overlay mechanics of their own that can
- * request a close from deep inside; a flat `TreeComponent` picker has
- * nothing like that, so `OverlayService`'s own default Escape/outside-click
- * handling is already the whole story.
- *
- * **Single selection only for v1** — same scope cut `CascadeSelectComponent`
- * already made (no `multiple`/checkbox picking): the overlay + tree
- * rendering is already the hard part this component adds over a plain
- * `Select`; layering multi-pick on top doesn't change that shape and can
- * follow later without an API break.
- *
- * **`filterable`, reopening a documented cut**. Forwarded straight through
- * to `TreeSelectPanelComponent`/`TreeComponent`, which already own the
- * actual search box and match/force-expand logic — see either's doc.
- *
- * **`showClear`/`loading`**: same affordance/placement as
- * `SelectComponent`'s/`CascadeSelectComponent`'s own — `showClear` renders
- * an inline clear button (only once a value is actually selected and the
- * trigger isn't disabled) that stops the click from also opening the
- * panel; `loading`/`loadingLabel` forward straight through to
- * `TreeSelectPanelComponent`, same as `filterable` already does, since the
- * panel — not this trigger — is what actually needs to show a loading
- * state in place of the tree.
+ * opening `TreeSelectPanelComponent` (`TreeComponent` in a connected overlay).
+ * Supports single, multiple, and checkbox selection modes, `filled` variant,
+ * `fluid` layout, custom templates (`#value`, `#header`, `#footer`, `#empty`),
+ * virtual scrolling, and lazy node expansion via `nodeExpand`.
  */
 @Component({
   selector: 'med-tree-select',
   standalone: true,
-  imports: [IconComponent],
+  imports: [NgTemplateOutlet, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'inline-block w-full' },
+  host: { class: 'inline-block w-full', '[class.med-tree-select-fluid]': 'fluid()' },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -67,13 +62,30 @@ let nextTreeSelectId = 0;
       (keydown)="onTriggerKeydown($event)"
       (blur)="onTouched()"
     >
-      @if (displayLabel(); as label) {
-        <span class="truncate">{{ label }}</span>
+      @if (valueTemplate(); as tpl) {
+        <span class="min-w-0 flex-1 truncate">
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: value() }" />
+        </span>
+      } @else if (hasValue()) {
+        @if (display() === 'chip' && selectionMode() !== 'single') {
+          <span class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            @for (node of selectedNodes(); track node) {
+              <span
+                data-slot="chip"
+                class="inline-flex items-center rounded-sm bg-surface-100 px-1.5 py-0.5 text-xs font-medium text-surface-700 dark:bg-surface-800 dark:text-surface-200"
+              >
+                {{ node.label }}
+              </span>
+            }
+          </span>
+        } @else {
+          <span class="truncate">{{ displayLabel() }}</span>
+        }
       } @else {
         <span class="truncate text-surface-400 dark:text-surface-500">{{ placeholder() }}</span>
       }
       <span class="flex shrink-0 items-center gap-1">
-        @if (showClear() && displayLabel() && !isDisabled()) {
+        @if (showClear() && hasValue() && !isDisabled()) {
           <button
             type="button"
             class="inline-flex items-center justify-center rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
@@ -90,10 +102,13 @@ let nextTreeSelectId = 0;
 })
 export class TreeSelectComponent implements ControlValueAccessor, OnDestroy {
   private readonly overlayService = inject(OverlayService);
-  private readonly instanceId = nextTreeSelectId++;
 
   readonly options = input<readonly TreeNode[]>([]);
   readonly size = input<SelectSize>('default');
+  readonly variant = input<FieldVariant>('outlined');
+  readonly fluid = input(false, { transform: booleanAttribute });
+  readonly selectionMode = input<Exclude<TreeSelectionMode, null>>('single');
+  readonly display = input<'comma' | 'chip'>('comma');
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly placeholder = input('Select an item');
@@ -103,21 +118,64 @@ export class TreeSelectComponent implements ControlValueAccessor, OnDestroy {
   readonly clearLabel = input('Clear');
   readonly loading = input(false, { transform: booleanAttribute });
   readonly loadingLabel = input('Loading...');
+  readonly virtualScroll = input(false, { transform: booleanAttribute });
+  readonly virtualScrollItemSize = input(36, { transform: numberAttribute });
   readonly class = input('', { alias: 'class' });
 
-  private readonly value = signal<TreeNode | null>(null);
+  readonly valueTemplate = contentChild<TemplateRef<{ $implicit: TreeSelectValue }>>('value');
+  readonly headerTemplate = contentChild<TemplateRef<void>>('header');
+  readonly footerTemplate = contentChild<TemplateRef<void>>('footer');
+  readonly emptyTemplate = contentChild<TemplateRef<void>>('empty');
+
+  readonly nodeExpand = output<TreeNode>();
+
+  protected readonly value = signal<TreeSelectValue>(null);
   private readonly formsDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.formsDisabled());
   protected readonly isOpen = signal(false);
-  protected readonly displayLabel = computed(() => this.value()?.label ?? null);
+  protected readonly selectedNodes = computed<readonly TreeNode[]>(() => {
+    const current = this.value();
+    if (Array.isArray(current)) {
+      return current;
+    }
+    return current ? [current as TreeNode] : [];
+  });
+  protected readonly hasValue = computed(() => this.selectedNodes().length > 0);
+  protected readonly displayLabel = computed(() => {
+    const labels = this.selectedNodes().map((node) => node.label);
+    return labels.length > 0 ? labels.join(', ') : null;
+  });
 
   private readonly triggerRef = viewChild.required<ElementRef<HTMLElement>>('trigger');
-  private handle: OverlayHandle<TreeSelectPanelComponent, void> | null = null;
+  private readonly openHandle = signal<OverlayHandle<TreeSelectPanelComponent, void> | null>(null);
 
-  private onChange: (value: TreeNode | null) => void = () => {};
+  private onChange: (value: TreeSelectValue) => void = () => {};
   protected onTouched: () => void = () => {};
 
-  protected readonly triggerClass = computed(() => mergeClasses(selectTriggerVariants({ size: this.size(), invalid: this.invalid() }), this.class()));
+  protected readonly triggerClass = computed(() =>
+    mergeClasses(selectTriggerVariants({ size: this.size(), invalid: this.invalid(), variant: this.variant() }), this.class()),
+  );
+
+  constructor() {
+    effect(() => {
+      const handle = this.openHandle();
+      if (!handle) {
+        return;
+      }
+      handle.componentRef.setInput('options', this.options());
+      handle.componentRef.setInput('selectionMode', this.selectionMode());
+      handle.componentRef.setInput('selection', this.value());
+      handle.componentRef.setInput('filterable', this.filterable());
+      handle.componentRef.setInput('filterPlaceholder', this.filterPlaceholder());
+      handle.componentRef.setInput('loading', this.loading());
+      handle.componentRef.setInput('loadingLabel', this.loadingLabel());
+      handle.componentRef.setInput('virtualScroll', this.virtualScroll());
+      handle.componentRef.setInput('virtualScrollItemSize', this.virtualScrollItemSize());
+      handle.componentRef.setInput('headerTemplate', this.headerTemplate() ?? null);
+      handle.componentRef.setInput('footerTemplate', this.footerTemplate() ?? null);
+      handle.componentRef.setInput('emptyTemplate', this.emptyTemplate() ?? null);
+    });
+  }
 
   protected onTriggerClick(): void {
     if (!this.isDisabled()) {
@@ -147,12 +205,13 @@ export class TreeSelectComponent implements ControlValueAccessor, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.handle?.close();
+    this.openHandle()?.close();
   }
 
   private toggle(): void {
-    if (this.isOpen()) {
-      this.handle?.close();
+    const handle = this.openHandle();
+    if (handle) {
+      handle.close();
     } else {
       this.open();
     }
@@ -167,32 +226,38 @@ export class TreeSelectComponent implements ControlValueAccessor, OnDestroy {
     const handle = this.overlayService.openConnected<TreeSelectPanelComponent, void>(this.triggerRef().nativeElement, TreeSelectPanelComponent, {
       panelClass: SELECT_PANEL_CLASS,
     });
-    this.handle = handle;
     handle.overlayRef.overlayElement.style.minWidth = `${this.triggerRef().nativeElement.offsetWidth}px`;
+    this.openHandle.set(handle);
 
-    handle.componentRef.setInput('options', this.options());
-    handle.componentRef.setInput('filterable', this.filterable());
-    handle.componentRef.setInput('filterPlaceholder', this.filterPlaceholder());
-    handle.componentRef.setInput('loading', this.loading());
-    handle.componentRef.setInput('loadingLabel', this.loadingLabel());
-    handle.componentRef.instance.nodeSelected.subscribe((node: TreeNode) => {
+    handle.componentRef.instance.selectionUpdated.subscribe((selection: TreeSelectValue) => {
       this.onTouched();
-      this.value.set(node);
-      this.onChange(node);
-      handle.close();
+      if (this.selectionMode() === 'single') {
+        const single = Array.isArray(selection) ? (selection[0] ?? null) : selection;
+        this.value.set(single);
+        this.onChange(single);
+        handle.close();
+      } else {
+        const multi = Array.isArray(selection) ? selection : selection ? [selection as TreeNode] : [];
+        this.value.set(multi);
+        this.onChange(multi);
+      }
+    });
+
+    handle.componentRef.instance.nodeExpand.subscribe((node: TreeNode) => {
+      this.nodeExpand.emit(node);
     });
 
     handle.closed$.subscribe(() => {
       this.isOpen.set(false);
-      this.handle = null;
+      this.openHandle.set(null);
     });
   }
 
-  writeValue(value: TreeNode | null | undefined): void {
+  writeValue(value: TreeSelectValue | undefined): void {
     this.value.set(value ?? null);
   }
 
-  registerOnChange(fn: (value: TreeNode | null) => void): void {
+  registerOnChange(fn: (value: TreeSelectValue) => void): void {
     this.onChange = fn;
   }
 

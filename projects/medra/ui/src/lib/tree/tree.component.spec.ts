@@ -500,4 +500,59 @@ describe('TreeComponent Wave 2 (draggableNodes/droppableNodes, propagateSelectio
     expect(fixture.componentInstance.drops[0].dragNode).toBe(HIERARCHY[0].children![0]);
     expect(fixture.componentInstance.drops[0].dropNode).toBe(HIERARCHY[0].children![1]);
   });
+
+  describe('lazy leaf:false & nodeExpand', () => {
+    it('renders an expand toggle for leaf:false nodes without children and emits nodeExpand on click and ArrowRight', () => {
+      const lazyNodes: TreeNode[] = [
+        { label: 'Lazy Click', leaf: false, expanded: false },
+        { label: 'Lazy Key', leaf: false, expanded: false },
+      ];
+      const fixture = TestBed.createComponent(TreeComponent);
+      fixture.componentRef.setInput('value', lazyNodes);
+      fixture.componentRef.setInput('selectionMode', 'single');
+      fixture.detectChanges();
+
+      const expanded: TreeNode[] = [];
+      fixture.componentInstance.nodeExpand.subscribe((n) => expanded.push(n));
+
+      const expandBtns = Array.from(fixture.nativeElement.querySelectorAll('button[aria-label="Expand"]')) as HTMLButtonElement[];
+      expect(expandBtns).toHaveLength(2);
+      expandBtns[0].click();
+      fixture.detectChanges();
+
+      const rows = Array.from(fixture.nativeElement.querySelectorAll('[role="treeitem"]')) as HTMLElement[];
+      rows[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+
+      expect(expanded).toEqual([lazyNodes[0], lazyNodes[1]]);
+    });
+
+    it('handles leaf:false nodes without children in virtualScroll mode when expanded or filtered without throwing', () => {
+      const lazyNodes: TreeNode[] = [{ label: 'Lazy Virtual', leaf: false, expanded: false }];
+      const fixture = TestBed.createComponent(TreeComponent);
+      fixture.componentRef.setInput('value', lazyNodes);
+      fixture.componentRef.setInput('selectionMode', 'single');
+      fixture.componentRef.setInput('virtualScroll', true);
+      fixture.componentRef.setInput('filterable', true);
+      fixture.detectChanges();
+
+      const expanded: TreeNode[] = [];
+      fixture.componentInstance.nodeExpand.subscribe((n) => expanded.push(n));
+
+      (fixture.componentInstance as unknown as { toggleFlatExpanded(e: Event, n: TreeNode): void }).toggleFlatExpanded(
+        new Event('click'),
+        lazyNodes[0],
+      );
+      fixture.detectChanges();
+      expect(expanded).toEqual([lazyNodes[0]]);
+
+      const filterInput = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+      filterInput.value = 'Lazy';
+      filterInput.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      const rows = (fixture.componentInstance as unknown as { flatRows(): Array<{ node: TreeNode; hasChildren: boolean }> }).flatRows();
+      expect(rows).toHaveLength(1);
+      expect(rows[0].hasChildren).toBe(true);
+    });
+  });
 });
