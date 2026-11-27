@@ -1,0 +1,1 @@
+`integerOnly` defaults to `true`, rejecting non-digit input. Set `[integerOnly]="false"` to allow alphanumeric characters.

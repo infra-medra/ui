@@ -1,0 +1,1 @@
+When `disabled` is `true`, all digit boxes are disabled and ignore input.

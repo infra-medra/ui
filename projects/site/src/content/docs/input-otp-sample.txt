@@ -1,0 +1,1 @@
+A complete two-factor authentication verification card combining InputOtp with resend and submit actions.

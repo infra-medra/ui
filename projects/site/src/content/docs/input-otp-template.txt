@@ -1,0 +1,1 @@
+Provide `<ng-template #input let-token let-events="events">` to customize each OTP box while forwarding `events.input`, `events.keydown`, `events.paste`, and `events.blur`.

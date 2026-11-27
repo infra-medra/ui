@@ -1,0 +1,9 @@
+<form (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <med-input-otp
+    name="otp"
+    [length]="4"
+    [(ngModel)]="code"
+    [invalid]="submitted() && code().length < 4"
+  />
+  <button medButton type="submit" size="sm">Submit</button>
+</form>
