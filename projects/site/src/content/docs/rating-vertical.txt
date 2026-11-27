@@ -1,0 +1,1 @@
+Pass `class="flex-col"` to stack the rating items vertically.

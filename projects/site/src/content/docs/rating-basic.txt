@@ -1,0 +1,1 @@
+Rating renders a row of stars backed by a single numeric value or `null` when cleared.

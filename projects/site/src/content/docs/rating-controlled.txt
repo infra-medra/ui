@@ -1,0 +1,1 @@
+Use two-way binding with `[(ngModel)]` to read and update the rating value programmatically.

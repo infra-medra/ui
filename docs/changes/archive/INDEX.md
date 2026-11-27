@@ -48,3 +48,4 @@
 | 44 | 2026-11-26 | add-accordion-toggleicon-template | content-containers | +CNT-099 | PrimeNG Accordion supports a `#toggleicon` template (`<ng-template #toggleicon let-active="active">`) to customize th... |
 | 45 | 2026-11-27 | document-input-otp-parity |  |  | InputOtp documentation (`projects/site/src/app/pages/docs/components/input-otp.page.ts`) currently has only the intro... |
 | 46 | 2026-11-27 | document-split-button-parity |  |  | SplitButton documentation (`projects/site/src/app/pages/docs/components/split-button.page.ts`) currently has only Bas... |
+| 47 | 2026-11-27 | document-rating-parity |  |  | Rating documentation (`projects/site/src/app/pages/docs/components/rating.page.ts`) currently has only Basic and Half... |

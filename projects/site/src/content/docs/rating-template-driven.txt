@@ -1,0 +1,1 @@
+Rating implements `ControlValueAccessor` for Angular template-driven forms via `[(ngModel)]` and `required` validation.

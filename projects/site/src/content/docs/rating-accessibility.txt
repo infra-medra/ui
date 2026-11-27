@@ -1,0 +1,1 @@
+Rating implements a `radiogroup` of `radio` options with roving tabindex, `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End` navigation, and configurable `ariaLabel` and `clearLabel`.
