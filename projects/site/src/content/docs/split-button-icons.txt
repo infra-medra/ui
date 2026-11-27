@@ -1,0 +1,1 @@
+Set `icon` on the primary button and `dropdownIcon` on the menu toggle button using icon names registered with `provideIcons`.

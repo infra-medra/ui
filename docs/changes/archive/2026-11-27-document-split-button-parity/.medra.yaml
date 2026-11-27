@@ -1,0 +1,83 @@
+change: document-split-button-parity
+created: 2026-11-27
+track: fast
+phase: archived
+diff_base: "58e5650"
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T06:14:40Z
+    hash: ef8154e879b4602e219a30348b4fbe1e0d9262481e9ea75ae614bd6c84140970
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T13:02:37Z
+    hash: 20eeb72398e1ccc513d90af69593e14e27a9642ec243ce7e01805caba17f95e8
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-27T06:29:49Z
+    recorded_at: 2026-11-27T06:29:49.992Z
+    hash: 39958f6570954354a857a069e189e20f9b661610af713368d6b5439b63b3dc61
+    verdict: pass-with-findings
+    report: reviews/2026-11-27-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/split-button-docs.spec.ts: 6713868546619f57b9a3de261a9c647dc7976ad7f49fa947b5e59b6a8e89a78d
+test_snapshots:
+  6713868546619f57b9a3de261a9c647dc7976ad7f49fa947b5e59b6a8e89a78d: H4sIAAAAAAAAA71WW28aORR+51ccsZU8SDCEripVQVRtSNT2JVltsvuC0NbjOYAVj+3aHgJL+O+VbS4zXNRsVO0DAh3O+b7v3GzzQivjYAW40MhcGxxaB2uYGFUA+agFXT4ZPp25rv+D9BsNpqR1cH8zfPh6d/vP1+t7GMCoAUBwQQstsJNRyxlpV03cB9VNEq3DvG6zOEfD3bJuzbmlmTj0NaqU+aHR4cLVLap0gssjIv4v2sPQQgvqsG6ljKG1POMiyhr3Gw1fiDRHywzPMCH3WnB3VTqnJOSKWdB0iqQNSQsGH2DVgFDShBiUORoLVAj4w/ACbz+Dpj5dsMgcV9K24eFuCILLR9sGbZTFNjCVI2RCMW+jMgcuHRrKHJ8j5FgoS9pA7VIySFaBG9Y7ZoDYLTRGGXsJ1hkup6Oxb9m4Hxx8RKpkQvyP4Oe1ozEBJAamurQzb0sLtJZOsdU6CPY0SoS0Czut8APwSbClbqnR12QwABJ54PkZurefL95djC4678bPs2VuqC9El6ehZiEMFy5ptVo7PKiJqrj0Nw7r8L1u9RvhB32i3EWlU+VUQrq+S12mCq0kSme71newk4UWkjaswEf8JR0Xl0AkuidlHnkukATQPWZcmSRCo7ta/qkEJmSGNOdyGpAkLfASqjNC2iBwjuISerButVKnrvBvbnkmMNlKjk1zit3SOQyidqEYdcokRNL5iBpOO4JmKAbNOwluxuPYNcdko3CiDCQRh+egJtWF3dfyOI8tzbfZ29/erHi+/nas8URs1LqPpqOZwcmbQTOCNMdnYNaNM/XcpUu17oRVIAHhC53jUJXSJb23Z5txKjidcGP9mJyS8RMIv4OdsIOvFVFFOKuk0vtwhj6o6VTg0QB4vOrIxgO3488CiJY4HzNqtdKlHjQLlOV+NKLUCkPKBGePJ2tR8dom/sk5w7PSYUICDS40jScxEGdKrNME6Y+4zBQ1eaoNWpuQG8uoPnB8HeGEChuAKrXb3hfXviA/Ld7WO9TvpKQq3h6owLwGtO/r3ufwn9jx6w3eyYL/AjLpZknvl3JFxP8nr7Nc1bRu5I7pJdtXa/j2kREX5lhBfcHfv2y/6wz+dfEy+N9fAb99qWwm1gMOlXSUywd/EZJhaZ0qDpaC9nrLl54ntUfPfz1XNjns+c6tcbi+/A5/YszXAmh8BO2Eb5Dibe9Rbr6XVCSjceDzV7H//AAG6fKWwQoAAA==
+last_task_done_at: 2026-11-27T06:17:37.928Z
+suite:
+  at: 2026-11-27T06:35:16Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 504a2955b98b4b708a3422e94cf8bbbae8edc1ce0b0cdc3a2ed189bca7d1dfb5
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/split-button-docs.spec.ts: 748fb9293283be4788f2d113e47058d3291af281b8bca8f6aa49ea17e7e34f04
+      projects/site/src/app/pages/docs/components/demos/split-button-accessibility.demo.html: 79a8068dacee04a5be2796290aeadf60fa127ca2818eb6fd04dde2fad034d32b
+      projects/site/src/app/pages/docs/components/demos/split-button-accessibility.demo.ts: 34609ec76e3c0483f429a39462dd993672ad22dd42bbd401ecf03cab4d04cc17
+      projects/site/src/app/pages/docs/components/demos/split-button-disabled.demo.html: 6765f4731768c163c66a288ad8e4494d084dc6ce7fc0fd0564a9ac0b065629a9
+      projects/site/src/app/pages/docs/components/demos/split-button-disabled.demo.ts: 88d8b6141726b94d47cd53262697d7267322b6ca92792bedc7b7cb02cf77b524
+      projects/site/src/app/pages/docs/components/demos/split-button-icons.demo.html: 6c34140b6249e64b89545d50d2a08c3c941bb0a315a1f0a1b74568712da40eea
+      projects/site/src/app/pages/docs/components/demos/split-button-icons.demo.ts: 6646cecce758ac06f1c7dae3b7cb66338df2362a553dade6287d5edeb053b4a6
+      projects/site/src/app/pages/docs/components/demos/split-button-outlined.demo.html: f7c859353f53db30d7697a0ff798ed1c3ac9b2051ed0cd72cdfeeacc4472efa4
+      projects/site/src/app/pages/docs/components/demos/split-button-outlined.demo.ts: 3f452dcf07ae84b5372ff9164fdc135e637db9279fdf44803173526eb808a35e
+      projects/site/src/app/pages/docs/components/demos/split-button-rounded.demo.html: 658011e1b4a563662d3d79897932f6fb29909336953b3cb0bd87727f2df9b094
+      projects/site/src/app/pages/docs/components/demos/split-button-rounded.demo.ts: 24ed902ef6888a39e9e7acb09da0d4b8fa6fcd2e5e66fca5163695975c307758
+      projects/site/src/app/pages/docs/components/demos/split-button-severity.demo.html: 00d76131a8828e6369de613ba86ff4c0506a1f49cf5374032205d929223143ec
+      projects/site/src/app/pages/docs/components/demos/split-button-severity.demo.ts: 0296f774a6db50a6dd7ddc2e0583d64670f0e7ba1336b505fb4b54f7f16566de
+      projects/site/src/app/pages/docs/components/demos/split-button-sizes.demo.html: d2782554e38b1cf6828aef9ba445734533082706f71fd4e9217de79f490ba9ef
+      projects/site/src/app/pages/docs/components/demos/split-button-sizes.demo.ts: ac2eee1e0ded2a8fe9a6b1d057e2179e6cb839c0381685a78ab53d971164e85f
+      projects/site/src/app/pages/docs/components/demos/split-button-template.demo.html: fd7775d50ece6ffdeff99d662d6e74675e8f564879e4c22da50536136bfe5d4d
+      projects/site/src/app/pages/docs/components/demos/split-button-template.demo.ts: 94e048dd4ac9ca7eb9b0f02bc9df6de8ce651d240c7be11c4ef0c620e7bc3b15
+      projects/site/src/app/pages/docs/components/demos/split-button-text.demo.html: d61a077d795d1252da4cabadcc3f80c54c29dff246c6338399a60fd56b7dee79
+      projects/site/src/app/pages/docs/components/demos/split-button-text.demo.ts: 8cb1f876faec75d11889021f9c3564356ac86f6beebd04ba09c1dda8fc993e45
+      projects/site/src/app/pages/docs/components/split-button.page.ts: 05b7591c186ca68ff65cdf2cf02f0cae4a9976faba07bf624a4d472992ebc21c
+      projects/site/src/content/docs/split-button-accessibility.txt: 558328ba7d2f0ae41d4985d1fe9d50ac0affdee69edb9afcf8d1efc38a7b9c37
+      projects/site/src/content/docs/split-button-basic.txt: c939df74e6a104efcc5cc2d144286e8549b63e9cef1f3732bc265856457dbfdb
+      projects/site/src/content/docs/split-button-disabled.txt: 3e836cd056a9d5feef4f8233f5be21b7d1c51e5672ae0c6f7c94a4f36031e0d1
+      projects/site/src/content/docs/split-button-icons.txt: dfee335beb4926f093630e5a024a9871ace4d153e7ad5ec3aa4d425503b2d496
+      projects/site/src/content/docs/split-button-outlined.txt: 4f4f73d32347a7a17530bda7de2bc47b01e8e421fc45e8663c1c9fbed7892f56
+      projects/site/src/content/docs/split-button-rounded.txt: 3ec5434cac93aa35c2226db112da872d0c3bacd4a935fd49dfa605e7cdd1ffcd
+      projects/site/src/content/docs/split-button-severity.txt: 3c0e7988b3db65eeb2912a61639f14ea3b86810617c976e19ac690e876e0f670
+      projects/site/src/content/docs/split-button-sizes.txt: 63ea426c3b7ed7f3028048bcfc5813fa0d3dcb3d34045cb2dcffa16bc63263fc
+      projects/site/src/content/docs/split-button-template.txt: 8679c8c82e192abfca9263f39fa3a6eac552ca41832975e0834eda3e3bd5afc7
+      projects/site/src/content/docs/split-button-text.txt: 3d271b9143ba73a32802ef899b102a46ad2a07e6773a7ec4749d1d2df3a38c6e
+archived:
+  at: 2026-11-27
+  sequence: 46

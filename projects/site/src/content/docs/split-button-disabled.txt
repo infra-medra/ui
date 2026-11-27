@@ -1,0 +1,1 @@
+Disable the entire SplitButton with `disabled`, or disable only the primary action (`buttonDisabled`) or dropdown toggle (`menuButtonDisabled`).

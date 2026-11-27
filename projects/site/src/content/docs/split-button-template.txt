@@ -1,0 +1,1 @@
+Project custom markup into the primary action button using `<ng-template #content>`.
