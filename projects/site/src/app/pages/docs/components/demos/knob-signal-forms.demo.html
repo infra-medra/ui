@@ -1,0 +1,7 @@
+<form (submit)="onSubmit($event)" class="flex flex-col items-start gap-3">
+  <med-knob [formField]="knobForm.value" [step]="10" ariaLabel="Level" />
+  @if (knobForm.value().invalid()) {
+    <span class="text-xs text-danger-600 dark:text-danger-400">Value must be at least 10.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

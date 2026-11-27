@@ -1,0 +1,7 @@
+<div class="flex flex-col items-start gap-3">
+  <med-knob [(ngModel)]="value" ariaLabel="Reactive value" />
+  <div class="flex items-center gap-2">
+    <button medButton type="button" size="sm" (click)="increment()" [disabled]="value >= 100">+</button>
+    <button medButton type="button" size="sm" variant="outlined" (click)="decrement()" [disabled]="value <= 0">-</button>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+Set `[disabled]="true"` to dim the dial, remove it from tab order, and expose `aria-disabled="true"`.

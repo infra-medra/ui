@@ -1,0 +1,1 @@
+Set `min` and `max` to constrain the numeric range; defaults are `0` and `100`.

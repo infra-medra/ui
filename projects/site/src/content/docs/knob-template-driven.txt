@@ -1,0 +1,1 @@
+`KnobComponent` works with Angular template-driven forms via `FormsModule`, `[(ngModel)]`, and explicit `[invalid]` binding for validation styling.

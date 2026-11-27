@@ -1,0 +1,13 @@
+<form #knobForm="ngForm" (ngSubmit)="knobForm.valid" class="flex flex-col items-start gap-3">
+  <med-knob
+    [(ngModel)]="value"
+    name="level"
+    [step]="10"
+    [invalid]="knobForm.submitted && value < 10"
+    ariaLabel="Level"
+  />
+  @if (knobForm.submitted && value < 10) {
+    <span class="text-xs text-danger-600 dark:text-danger-400">Value must be at least 10.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

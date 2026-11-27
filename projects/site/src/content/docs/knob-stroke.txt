@@ -1,0 +1,1 @@
+Adjust `strokeWidth` to change the thickness of the track and value arcs on the `100x100` SVG viewBox.
