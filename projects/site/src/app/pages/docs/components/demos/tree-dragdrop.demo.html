@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-2">
+  <med-tree
+    [value]="nodes()"
+    selectionMode="single"
+    [draggableNodes]="true"
+    [droppableNodes]="true"
+    (nodeDrop)="onNodeDrop($event)"
+    class="max-w-md"
+  />
+  @if (lastDrop) {
+    <p class="text-xs text-surface-500 dark:text-surface-400">{{ lastDrop }}</p>
+  }
+</div>

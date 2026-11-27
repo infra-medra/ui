@@ -1,0 +1,1 @@
+Set `selectionMode="single"` and bind `[(selection)]` to a `TreeNode | null` to allow picking one node at a time.

@@ -1,0 +1,86 @@
+change: document-tree-parity
+created: 2026-11-27
+track: fast
+phase: archived
+diff_base: "2050482"
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T18:39:04Z
+    hash: fbfc11fd0c277571839fb9b6902896f9b569b9ec591c4df9cb4ecc50136e0e49
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T19:20:04Z
+    hash: af82447fa1a8a804e54169dbe012fae1ed88168739b051d5ae63fc397463e33a
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-27T18:58:44Z
+    recorded_at: 2026-11-27T18:58:44.562Z
+    hash: 17c169f320f8d806ede34fa7e9af3383dc97618045c1fee040159ed5a8482981
+    verdict: pass-with-findings
+    report: reviews/2026-11-27-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/tree-docs.spec.ts: fada51dc85a41c557534d06c903fdea6c6bcba15796a887b44483b6df6029a1c
+test_snapshots:
+  fada51dc85a41c557534d06c903fdea6c6bcba15796a887b44483b6df6029a1c: H4sIAAAAAAAAA71X3W8bNwx/919BZAV0BvyRrOhLAg9rnaztS1I02V4MY5V19J1gnXST5K8l/t8HST7fnXN2UrfYQxCbJn/8kRQpime50hYeAVc5MtsBi8bCBqZaZUB+zwVdLzVPUtt3P5CrVospaSzc3wwfPt/d/v35+h4GMGoBEFzRLBfYnVDDGelURUxJq5UQGNflhstEYF2WzYXl+b6UpchmE7WqSy1muaB2T3fKhUVdly24tnMquoY5HvXfBP13XZfEmiaxVnldiguU1tRllDE0hk+44NaBjK9aLZepXoyGaT7BiDxoRIgVM5DTBEkHojYMfoPHFvhkR0SjjFEboELAF80zvP0IOdXcrsEgs1xJ04GHuyEILmemA7lWBjvAVIwwEYo5GZUxcGlRU2b5AiHGTBnSAWrWkkH06H3DZucZINQRtVbaXIKxmstkNHbFHF95BWfRUzIi7oPXc9xRaw8SDHv53KRO1svQGJpgu71n7Nwo4cPOTFLxD8CnXtaz6xxdTgYDIMEPPD1B//bj+bvz0Xn33fgpXceaukT0ec/nzJvhykbtdnuHBzVSFZWrrcLG/9+0r1r+A11SbgPTRFkVkb6rUp+pLFfSlbpvNTrmj+A0/5SWi0sgEu1S6RmPBRIPVmKFJooCJNoP669KYERSpDGXiUeSNMNL8IeCdEDgAsUlXMCm3e5Z9QH/4oZPBEYFx1Alq9gtXcAgkBWKUat0RCRdjKjmtCvoBMXg7E6CTXk4Z2djsqU2VRqigMNjUNNq75bJex5A4eZb+usvbx55vPn2nGODbeBaWtNRqnH6ZnAWQM7GB2A2rQOJ3IVL87zrzz7xCJ/oAodqLm108fZgFZqMe1OujTsXTTRegHBN1/VNdyqJKsJBJpXa+3HqZ8h++R2aO6Fh4nZdy8NIK4GDMycuT0CN0Q7vmNNyYF871IOeSz3vvu6wDlJtiMncWiWr/TBUQtDcoBuCpAO4osxegtVzN7R6THA2a6zQYR+OH7eYVb38wZOMkl2zfeJxjDI6mfTNKndz9/+k3FyucI8eL1XQaShTafxqLkeiOwGt6KP31mo+mVuMiJ9qBgUy63YGIC6tpB50sSgcD7vQagi8CvBDoX8P0P0MLUtfSOJJzL4njT/ksQzhxMoVy9wLs2Wr1TRZKgA/49CehHcoeA/WEPsL94KPWbrLodhqt4E7P0MlLeXywe0z5EYmXCK6hW0vsWHzPZ7WoNOQ1NI4pOCLoAxTJWLUEblHqlkKjp/x95YQUXEQmjK6D/ba03T8Pn496sFJ/+pSbPNUfziES5bFs335guPSvaTI0TntXhrHq+M0GmpTGJYW4TaqrX/hOnLXfrFXHDnyO8QXEvkVM2URhikXMVwcvohek9LiWbVdVdzXhE7CvjLHKvFjSQzPsONpDDoNiSyNf8bcKNGeNWkwrzOnFxfrzxazw7xrz8lnG52jWM1SlVGB3ZsqNjcHfss1GhOR91qr5bVaysbWPYmao9VctCJV/mnmVG7+mVMRjcbet3s/ub//AERj3dyIEAAA
+last_task_done_at: 2026-11-27T18:50:36.955Z
+suite:
+  at: 2026-11-27T19:05:46Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: c12675e28ff1c527752ff501ebd5e1709aa5cdb20bdb50f12c00ce2d068cd7dc
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/component-toc.spec.ts: 7463e5ccf553c1b1371fe2d3d85735afb70ab1759c92e53d26817ccfc26aec29
+      e2e/site/tree-docs.spec.ts: 615789cc094a5a7938555cccc6ee02f3daba7a147400c3a2de0f6a9e47f72362
+      projects/site/src/app/pages/docs/components/demos/tree-accessibility.demo.html: 9a1b1d5e33622a358bf0e403954d632e6545d57206933551d80bc0af2ee40013
+      projects/site/src/app/pages/docs/components/demos/tree-accessibility.demo.ts: 0434a68747bcfe1850e34119315b21940744b82dffe4614a45811521d13a8132
+      projects/site/src/app/pages/docs/components/demos/tree-checkbox.demo.html: e137b82634a312061a535854423cb5055392317b2b68d8e2a6f04290733ae32b
+      projects/site/src/app/pages/docs/components/demos/tree-checkbox.demo.ts: 10cd2ad3ed93d4798fb8a5ce1cf05ff7467014cd72b784011fd5773323395b9c
+      projects/site/src/app/pages/docs/components/demos/tree-controlled.demo.html: e8a213cf7e1de2797242a1986552f2e2ce68645a5f2395608c30ff787e6d9854
+      projects/site/src/app/pages/docs/components/demos/tree-controlled.demo.ts: ceb7c40ee4101a30f4593c5782caea24944151b1e4e9dd3da610303ff4b01801
+      projects/site/src/app/pages/docs/components/demos/tree-dragdrop.demo.html: 8622e8cc7b0ccd417ed3a9c9e2fa0c473bfffdeb786332833ecd96e9e5d2e62b
+      projects/site/src/app/pages/docs/components/demos/tree-dragdrop.demo.ts: ed6f0dc9e1e64545d7015492e5b9460887d2a33b52af258c73110812e5b4037b
+      projects/site/src/app/pages/docs/components/demos/tree-events.demo.html: 2a1d370b740582d0f93f6082c38849dc93731dc277fede4f6b094a549ace033b
+      projects/site/src/app/pages/docs/components/demos/tree-events.demo.ts: dead888d4c9788762affae14a9b91642e839aa27f48b7fc6c0c75f1c6be616c3
+      projects/site/src/app/pages/docs/components/demos/tree-filter.demo.html: 62c8cca5b88c5f84b9cf7b6ee336dfb4baae662976e50f47d3194ec20ce4b666
+      projects/site/src/app/pages/docs/components/demos/tree-filter.demo.ts: 442e7615978b74b6a589142c293a8c0ac653ea2528d9c034f1b51fe7d07908b9
+      projects/site/src/app/pages/docs/components/demos/tree-lazy.demo.html: fc85a57f6f89ee387a89b2439d1a8a499088d9d4555fa6a6e2a66c6507f222d5
+      projects/site/src/app/pages/docs/components/demos/tree-lazy.demo.ts: 3f264db33c16641b3cc93abdbb6b8e8a4262087d5c7b80b26034a524e1a100f6
+      projects/site/src/app/pages/docs/components/demos/tree-multiple.demo.html: c78aea2586e5cd75a21da2698b3480405e9af3b29744b4199073ffb25fa36c14
+      projects/site/src/app/pages/docs/components/demos/tree-multiple.demo.ts: 6fa4a60636ecfb0d37e9b9eb2465c5a49edbc4e9c8cdbc63d49a5ba38daa2dc1
+      projects/site/src/app/pages/docs/components/demos/tree-single.demo.html: a19c17e560cff45edbdf9bd3a38e842763fb6e8c2a87bbf797fa1d5a0f55e32d
+      projects/site/src/app/pages/docs/components/demos/tree-single.demo.ts: 6eb376e2d7088b53698fd76d019a6cc76c78458c463ec564f7a07d2070350a66
+      projects/site/src/app/pages/docs/components/tree.page.ts: 28795725aec18bd0ba17d7078b50e0c0622124672955be6d1df0112e3dded08b
+      projects/site/src/content/docs/tree-accessibility.txt: 252de7d95d21df40543fd3c3b607ecd4cebbb7578a81d1cbc7f21c705104282d
+      projects/site/src/content/docs/tree-basic.txt: ee48702e6a1bb05b07bb3f5bb299c014b9a76254184cb9bbe27f579ceea2015d
+      projects/site/src/content/docs/tree-checkbox.txt: e6694baa9b49805971419173e5ffe06934aff315dddd8b18d05777d52a0fd522
+      projects/site/src/content/docs/tree-controlled.txt: ebe58eca6291d56a69cc79b3d5d0257d49bdf94df0e1aa79f805f2ee9cd8e092
+      projects/site/src/content/docs/tree-dragdrop.txt: 9b79c837966b099cb821f339541e2f11a24f919c10a6d31cd80a36997fdefa40
+      projects/site/src/content/docs/tree-events.txt: e6ba4a36ac6cf7b9fa9ff3d88da4a863b08db6b4bd9c8049acc21ba9170435bd
+      projects/site/src/content/docs/tree-filter-virtual-scroll.txt: 0fc7437561589faf2fd8b2356e7593fe5f362809a74ffc2d765926ca5f2a1cb9
+      projects/site/src/content/docs/tree-filter.txt: 5268ccaeb9e638ce62d3ceec695427d670d7fd34f4f88f0bfec53f58faf03b5c
+      projects/site/src/content/docs/tree-lazy.txt: 52355e2e39ca383267258d40df53a390b1e8a997e1dc45df40c1df21b6073167
+      projects/site/src/content/docs/tree-multiple.txt: b401d32f0efc6cb1801e6a90859cec7e7158ef0e7e3347348e9d2d3c7555514c
+      projects/site/src/content/docs/tree-node-template.txt: a9f160e563349753a1014eeb49eb97db8e69f257b7007c541fe6ff35a54b6347
+      projects/site/src/content/docs/tree-single.txt: 39ee63daf0b3da130805f23ae5c2325f45b59d3a053e90682f8d2331a189a53c
+archived:
+  at: 2026-11-27
+  sequence: 51

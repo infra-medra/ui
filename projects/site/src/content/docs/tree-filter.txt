@@ -1,0 +1,1 @@
+Enable `filterable` with `filterPlaceholder` to add a case-insensitive search box that preserves ancestor paths to matching nodes.

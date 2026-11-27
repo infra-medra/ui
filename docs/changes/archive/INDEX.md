@@ -52,3 +52,4 @@
 | 48 | 2026-11-27 | document-tree-select-parity |  |  | TreeSelect documentation (`projects/site/src/app/pages/docs/components/tree-select.page.ts`) currently has only Basic... |
 | 49 | 2026-11-27 | enhance-tree-select-parity | form-selection-lists | +SEL-025 +SEL-026 +SEL-027 | Change 1 (`document-tree-select-parity`) documented the 12 already-supported PrimeNG sections for `TreeSelect`, leavi... |
 | 50 | 2026-11-27 | document-knob-parity |  |  | Knob documentation (`projects/site/src/app/pages/docs/components/knob.page.ts`) currently has only Basic and Custom c... |
+| 51 | 2026-11-27 | document-tree-parity |  |  | Tree documentation (`projects/site/src/app/pages/docs/components/tree.page.ts`) currently has only Basic, Filtering a... |

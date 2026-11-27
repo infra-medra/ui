@@ -1,0 +1,1 @@
+Control node expansion programmatically by updating each `TreeNode`'s `expanded` property in `[value]`.

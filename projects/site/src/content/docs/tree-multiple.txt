@@ -1,0 +1,1 @@
+Set `selectionMode="multiple"` and bind `[(selection)]` to a `TreeNode[]` array to toggle multiple nodes independently.
