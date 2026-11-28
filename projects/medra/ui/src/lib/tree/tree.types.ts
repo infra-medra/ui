@@ -6,6 +6,8 @@ export interface TreeNode {
   readonly expanded?: boolean;
   /** Set to `false` to show an expand toggle for lazy-loaded nodes before `children` are populated. */
   readonly leaf?: boolean;
+  /** Marks this node as currently loading children (renders a spinning indicator on its toggle). */
+  readonly loading?: boolean;
   /** Opts this node out of selection even when `selectionMode` is set. Default `true`. */
   readonly selectable?: boolean;
   /**

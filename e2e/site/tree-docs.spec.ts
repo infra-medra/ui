@@ -7,11 +7,15 @@ const SECTION_IDS = [
   'example-multiple',
   'example-checkbox',
   'example-template',
+  'example-toggle-indicator',
   'example-filter',
   'example-virtual-scroll',
   'example-lazy',
+  'example-loading',
+  'example-empty',
   'example-dragdrop',
   'example-events',
+  'example-context-menu',
   'example-accessibility',
 ];
 
@@ -34,9 +38,9 @@ test.describe('Tree docs page', () => {
       await expect(tocNav.locator(`a[href$="#${id}"]`)).toBeVisible();
     }
 
-    await expect(page.locator('app-prose')).toHaveCount(13);
+    await expect(page.locator('app-prose')).toHaveCount(17);
     await expect(page.locator('app-prose').first()).toBeVisible();
-    await expect(page.locator('app-code-block')).toHaveCount(13);
+    await expect(page.locator('app-code-block')).toHaveCount(17);
     await expect(page.locator('app-code-block').first()).toBeVisible();
 
     const basicTree = page.locator('app-tree-basic-demo [role="tree"]');
@@ -90,6 +94,25 @@ test.describe('Tree docs page', () => {
     await a11yItems.first().focus();
     await a11yItems.first().press('ArrowDown');
     await expect(a11yItems.nth(1)).toBeFocused();
+
+    const toggleDemo = page.locator('app-tree-toggle-indicator-demo');
+    await expect(toggleDemo.locator('[data-testid="toggle-indicator"]').first()).toBeVisible();
+    await expect(toggleDemo.locator('[data-testid="virtual-toggle-indicator"]').first()).toBeVisible();
+    await expect(toggleDemo.locator('med-icon[name="chevron-down"]')).toHaveCount(0);
+    await toggleDemo.locator('button[aria-label="Collapse"]').first().click();
+    await expect(toggleDemo.locator('med-tree').first().getByRole('treeitem', { name: 'Figma' })).toBeHidden();
+
+    const loadingDemo = page.locator('app-tree-loading-demo');
+    await expect(loadingDemo.locator('[data-slot="loading-mask"]')).toBeVisible();
+    await expect(loadingDemo.locator('[data-slot="loading-mask"]')).toHaveAttribute('role', 'status');
+    await expect(loadingDemo.locator('[role="tree"]')).toHaveAttribute('aria-busy', 'true');
+    await expect(loadingDemo.locator('[role="tree"]')).toHaveAttribute('inert', 'true');
+
+    await expect(page.locator('app-tree-empty-demo')).toContainText('No tree items found.');
+
+    const ctxDemo = page.locator('app-tree-context-menu-demo');
+    await ctxDemo.getByRole('treeitem', { name: 'Figma' }).click({ button: 'right' });
+    await expect(ctxDemo).toContainText('Context menu: Figma');
 
     expect(errors).toEqual([]);
   });

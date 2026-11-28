@@ -45,23 +45,33 @@ import { TreeNode } from './tree.types';
       [attr.aria-posinset]="isSelectable() ? posinset() : null"
       [attr.aria-selected]="mode() === 'single' || mode() === 'multiple' ? isSelected() : null"
       [attr.aria-checked]="mode() === 'checkbox' ? isSelected() : null"
+      [attr.aria-busy]="isNodeLoading() ? 'true' : null"
       [attr.draggable]="draggableNodes() ? 'true' : null"
       (click)="onSelect()"
       (keydown)="onKeydown($event)"
+      (contextmenu)="onContextMenu($event)"
       (dragstart)="onDragStart($event)"
       (dragover)="onDragOver($event)"
       (drop)="onDrop($event)"
     >
       @if (hasChildren()) {
-        <button
-          type="button"
-          class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
-          [attr.aria-expanded]="effectiveExpanded()"
-          [attr.aria-label]="effectiveExpanded() ? collapseLabel() : expandLabel()"
-          (click)="toggleExpanded($event)"
-        >
-          <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="effectiveExpanded() ? '' : '-rotate-90'" />
-        </button>
+        @if (isNodeLoading()) {
+          <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="arrow-path" variant="mini" class="size-3.5 shrink-0 animate-spin text-surface-400" />
+        } @else {
+          <button
+            type="button"
+            class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
+            [attr.aria-expanded]="effectiveExpanded()"
+            [attr.aria-label]="effectiveExpanded() ? collapseLabel() : expandLabel()"
+            (click)="toggleExpanded($event)"
+          >
+            @if (togglerIconTemplate(); as t) {
+              <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: effectiveExpanded() }" />
+            } @else {
+              <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="effectiveExpanded() ? '' : '-rotate-90'" />
+            }
+          </button>
+        }
       } @else {
         <span class="size-4 shrink-0"></span>
       }
@@ -118,6 +128,9 @@ export class TreeNodeComponent {
   protected readonly effectiveExpanded = computed(() => this.host.filterText().trim() !== '' || this.expanded());
   protected readonly visibleChildren = computed(() => (this.node().children ?? []).filter((child) => this.host.nodeVisible(child)));
   protected readonly nodeTemplate = computed(() => this.host.getTemplateForNode(this.node()));
+  protected readonly togglerIconTemplate = computed(() => this.host.togglerIconTemplate());
+  protected readonly loadingLabel = computed(() => this.host.loadingLabel());
+  protected readonly isNodeLoading = computed(() => Boolean(this.node().loading || (this.host.loading() && this.host.loadingMode() === 'icon')));
 
   /**
    * Deliberately not `checkboxBoxVariants` (Checkbox's own decorative-box
@@ -228,6 +241,7 @@ export class TreeNodeComponent {
         event.preventDefault();
         if (this.hasChildren() && this.effectiveExpanded()) {
           this.expanded.set(false);
+          this.host.onNodeCollapse(this.node());
         } else {
           this.focusAncestorRow();
         }
@@ -251,12 +265,18 @@ export class TreeNodeComponent {
     }
   }
 
+  protected onContextMenu(event: MouseEvent): void {
+    this.host.onNodeContextMenu(event, this.node());
+  }
+
   protected toggleExpanded(event: Event): void {
     event.stopPropagation();
     const next = !this.expanded();
     this.expanded.set(next);
     if (next) {
       this.host.onNodeExpand(this.node());
+    } else {
+      this.host.onNodeCollapse(this.node());
     }
   }
 

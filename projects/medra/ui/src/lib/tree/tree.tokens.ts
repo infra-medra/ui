@@ -21,9 +21,15 @@ export abstract class TreeHost {
   abstract nodeVisible(node: TreeNode): boolean;
   /** The projected `[medTreeNodeTemplate]` for this node's own `type` (falling back to the default one), or `null` if neither exists — see `TreeComponent`'s own doc. */
   abstract getTemplateForNode(node: TreeNode): TemplateRef<{ $implicit: TreeNode }> | null;
+  abstract togglerIconTemplate(): TemplateRef<{ $implicit: boolean }> | null;
+  abstract loading(): boolean;
+  abstract loadingMode(): 'mask' | 'icon';
+  abstract loadingLabel(): string;
   abstract draggableNodes(): boolean;
   abstract droppableNodes(): boolean;
   abstract onNodeDragStart(node: TreeNode): void;
   abstract onNodeDrop(node: TreeNode): void;
   abstract onNodeExpand(node: TreeNode): void;
+  abstract onNodeCollapse(node: TreeNode): void;
+  abstract onNodeContextMenu(event: MouseEvent, node: TreeNode): void;
 }

@@ -1,0 +1,1 @@
+Provide an `#empty` template or customize `emptyMessage` when the tree has no visible nodes to display.

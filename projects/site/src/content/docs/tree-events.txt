@@ -1,1 +1,1 @@
-Listen to `(selectionChange)`, `(nodeExpand)`, and `(nodeDrop)` to react to user interactions with the tree.
+Listen to `(selectionChange)`, `(nodeSelect)`, `(nodeUnselect)`, `(nodeExpand)`, `(nodeCollapse)`, and `(nodeDrop)` to react to user interactions with the tree.

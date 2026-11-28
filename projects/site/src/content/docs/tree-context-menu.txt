@@ -1,0 +1,1 @@
+Listen to `(nodeContextMenu)` (`{ originalEvent, node }`) to respond to right-clicks on tree rows or integrate with a context menu.

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TreeComponent } from './tree.component';
@@ -553,6 +553,137 @@ describe('TreeComponent Wave 2 (draggableNodes/droppableNodes, propagateSelectio
       const rows = (fixture.componentInstance as unknown as { flatRows(): Array<{ node: TreeNode; hasChildren: boolean }> }).flatRows();
       expect(rows).toHaveLength(1);
       expect(rows[0].hasChildren).toBe(true);
+    });
+  });
+
+  describe('parity enhancements (DAT-064, DAT-065, DAT-066)', () => {
+    it('[DAT-064.S1] renders custom #togglericon template and #empty / emptyMessage fallback', () => {
+      @Component({
+        standalone: true,
+        imports: [TreeComponent],
+        template: `
+          <med-tree [value]="nodes()" [virtualScroll]="virtual()">
+            <ng-template #togglericon let-expanded>
+              <span data-testid="custom-toggler">{{ expanded ? 'OPEN' : 'CLOSED' }}</span>
+            </ng-template>
+            <ng-template #empty>
+              <div data-testid="custom-empty">Nothing here</div>
+            </ng-template>
+          </med-tree>
+        `,
+      })
+      class HostComponent {
+        readonly nodes = signal<TreeNode[]>([{ label: 'Root', expanded: true, children: [{ label: 'Child' }] }]);
+        readonly virtual = signal(false);
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-toggler"]')?.textContent).toContain('OPEN');
+      expect(fixture.nativeElement.querySelector('med-icon[name="chevron-down"]')).toBeNull();
+
+      (fixture.nativeElement.querySelector('button[aria-label="Collapse"]') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-toggler"]')?.textContent).toContain('CLOSED');
+
+      fixture.componentInstance.nodes.set([]);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-empty"]')?.textContent).toContain('Nothing here');
+
+      fixture.componentInstance.virtual.set(true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-empty"]')?.textContent).toContain('Nothing here');
+
+      const defaultEmptyFixture = TestBed.createComponent(TreeComponent);
+      defaultEmptyFixture.componentRef.setInput('value', []);
+      defaultEmptyFixture.detectChanges();
+      expect(defaultEmptyFixture.nativeElement.textContent).toContain('No records found');
+
+      defaultEmptyFixture.componentRef.setInput('virtualScroll', true);
+      defaultEmptyFixture.detectChanges();
+      expect(defaultEmptyFixture.nativeElement.textContent).toContain('No records found');
+
+      defaultEmptyFixture.componentRef.setInput('emptyMessage', 'Empty custom text');
+      defaultEmptyFixture.detectChanges();
+      expect(defaultEmptyFixture.nativeElement.textContent).toContain('Empty custom text');
+    });
+
+    it('[DAT-065.S1] renders loading mask overlay in mask mode and spinning icon on node.loading and loadingMode="icon"', () => {
+      const fixture = TestBed.createComponent(TreeComponent);
+      fixture.componentRef.setInput('value', [{ label: 'Loading Parent', leaf: false }]);
+      fixture.componentRef.setInput('selectionMode', 'single');
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-slot="loading-mask"]')).toBeNull();
+      expect(fixture.nativeElement.querySelector('[data-slot="node-loading-icon"]')).toBeNull();
+
+      fixture.componentRef.setInput('value', []);
+      fixture.componentRef.setInput('loading', true);
+      fixture.detectChanges();
+      const emptyMask = fixture.nativeElement.querySelector('[data-slot="loading-mask"]') as HTMLElement;
+      expect(emptyMask).not.toBeNull();
+      expect(emptyMask.getAttribute('role')).toBe('status');
+      expect(emptyMask.getAttribute('aria-label')).toBe('Loading...');
+      expect((fixture.nativeElement as HTMLElement).className).toContain('min-h-24');
+      expect(fixture.nativeElement.textContent).not.toContain('No records found');
+
+      fixture.componentRef.setInput('value', [{ label: 'Loading Parent', leaf: false, loading: true }]);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('[role="tree"]')?.getAttribute('aria-busy')).toBe('true');
+      expect(fixture.nativeElement.querySelector('[role="tree"]')?.hasAttribute('inert')).toBe(true);
+      expect(fixture.nativeElement.querySelector('[role="treeitem"]')?.getAttribute('aria-busy')).toBe('true');
+
+      const nodeIcon = fixture.nativeElement.querySelector('[data-slot="node-loading-icon"]') as HTMLElement;
+      expect(nodeIcon).not.toBeNull();
+      expect(nodeIcon.className).toContain('animate-spin');
+      expect(fixture.nativeElement.querySelector('button[aria-label="Collapse"]')).toBeNull();
+
+      fixture.componentRef.setInput('value', [{ label: 'Normal Parent', leaf: false }]);
+      fixture.componentRef.setInput('loadingMode', 'icon');
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('[data-slot="loading-mask"]')).toBeNull();
+      expect(fixture.nativeElement.querySelector('[data-slot="node-loading-icon"]')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('[role="tree"]')?.hasAttribute('inert')).toBe(false);
+    });
+
+    it('[DAT-066.S1] emits nodeSelect, nodeUnselect, nodeCollapse, and nodeContextMenu', () => {
+      const nodes: TreeNode[] = [{ label: 'Parent', expanded: true, children: [{ label: 'Leaf' }] }];
+      const fixture = TestBed.createComponent(TreeComponent);
+      fixture.componentRef.setInput('value', nodes);
+      fixture.componentRef.setInput('selectionMode', 'multiple');
+      fixture.detectChanges();
+
+      const selected: TreeNode[] = [];
+      const unselected: TreeNode[] = [];
+      const collapsed: TreeNode[] = [];
+      const ctxEvents: Array<{ originalEvent: MouseEvent; node: TreeNode }> = [];
+
+      fixture.componentInstance.nodeSelect.subscribe((n) => selected.push(n));
+      fixture.componentInstance.nodeUnselect.subscribe((n) => unselected.push(n));
+      fixture.componentInstance.nodeCollapse.subscribe((n) => collapsed.push(n));
+      fixture.componentInstance.nodeContextMenu.subscribe((e) => ctxEvents.push(e));
+
+      const leafRow = Array.from(fixture.nativeElement.querySelectorAll('[role="treeitem"]')).find((el: unknown) =>
+        (el as HTMLElement).textContent?.includes('Leaf'),
+      ) as HTMLElement;
+      leafRow.click();
+      fixture.detectChanges();
+      expect(selected).toEqual([nodes[0].children![0]]);
+
+      leafRow.click();
+      fixture.detectChanges();
+      expect(unselected).toEqual([nodes[0].children![0]]);
+
+      const ctxEvent = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      leafRow.dispatchEvent(ctxEvent);
+      fixture.detectChanges();
+      expect(ctxEvents).toHaveLength(1);
+      expect(ctxEvents[0].originalEvent).toBe(ctxEvent);
+      expect(ctxEvents[0].node).toBe(nodes[0].children![0]);
+
+      (fixture.nativeElement.querySelector('button[aria-label="Collapse"]') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(collapsed).toEqual([nodes[0]]);
     });
   });
 });

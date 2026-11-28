@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChildren, numberAttribute, input, model, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, numberAttribute, input, model, output, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { IconComponent } from '../icon/icon.component';
@@ -111,49 +111,77 @@ interface FlatTreeRow {
   host: { '[class]': 'hostClass()' },
   providers: [{ provide: TreeHost, useExisting: TreeComponent }],
   template: `
+    @if (loading() && loadingMode() === 'mask') {
+      <div
+        data-slot="loading-mask"
+        role="status"
+        [attr.aria-label]="loadingLabel()"
+        class="absolute inset-0 z-20 flex items-center justify-center rounded-md bg-surface-0/70 dark:bg-surface-900/70"
+      >
+        <med-icon name="arrow-path" variant="mini" class="size-5 animate-spin text-brand-500" />
+      </div>
+    }
     @if (filterable()) {
       <input
         type="text"
         class="sticky top-0 z-10 mb-2 w-full rounded-md border border-surface-300 bg-surface-0 px-2 py-1.5 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-surface-600 dark:bg-surface-800 dark:text-surface-50 dark:placeholder:text-surface-500"
         [placeholder]="filterPlaceholder()"
         [attr.aria-label]="filterPlaceholder()"
+        [attr.inert]="loading() && loadingMode() === 'mask' ? true : null"
         [value]="filterTextSignal()"
         (input)="filterTextSignal.set($any($event.target).value)"
       />
     }
 
     @if (virtualScroll()) {
-      <cdk-virtual-scroll-viewport [itemSize]="virtualScrollItemSize()" [class]="viewportClass" role="tree" [attr.aria-multiselectable]="selectionMode() === 'multiple' || selectionMode() === 'checkbox' ? 'true' : null">
-        <div
-          *cdkVirtualFor="let row of flatRows(); trackBy: trackFlatRow; let i = index"
-          [attr.data-tree-row-index]="i"
-          [attr.role]="isRowSelectable(row.node) ? 'treeitem' : null"
-          [attr.tabindex]="isRowSelectable(row.node) ? 0 : null"
-          [attr.aria-expanded]="row.hasChildren ? isExpanded(row.node) : null"
-          [attr.aria-level]="isRowSelectable(row.node) ? row.level : null"
-          [attr.aria-setsize]="isRowSelectable(row.node) ? row.setsize : null"
-          [attr.aria-posinset]="isRowSelectable(row.node) ? row.posinset : null"
-          [attr.aria-selected]="selectionMode() === 'single' || selectionMode() === 'multiple' ? isSelected(row.node) : null"
-          [attr.aria-checked]="selectionMode() === 'checkbox' ? isSelected(row.node) : null"
-          [class]="flatRowClass(row.node)"
-          [style.paddingLeft.px]="(row.level - 1) * 20"
-          [style.height.px]="virtualScrollItemSize()"
-          (click)="onFlatRowSelect(row.node)"
-          (keydown)="onFlatRowKeydown($event, row, i)"
-        >
-          @if (row.hasChildren) {
-            <button
-              type="button"
-              class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
-              [attr.aria-expanded]="isExpanded(row.node)"
-              [attr.aria-label]="isExpanded(row.node) ? collapseLabel() : expandLabel()"
-              (click)="toggleFlatExpanded($event, row.node)"
-            >
-              <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="isExpanded(row.node) ? '' : '-rotate-90'" />
-            </button>
-          } @else {
-            <span class="size-4 shrink-0"></span>
-          }
+      @if (flatRows().length === 0 && !loading()) {
+        @if (emptyTemplate(); as empty) {
+          <ng-container [ngTemplateOutlet]="empty" />
+        } @else {
+          <div class="px-2 py-3 text-sm text-surface-500 dark:text-surface-400">{{ emptyMessage() }}</div>
+        }
+      } @else {
+        <cdk-virtual-scroll-viewport [itemSize]="virtualScrollItemSize()" [class]="viewportClass" role="tree" [attr.aria-busy]="loading() ? 'true' : null" [attr.inert]="loading() && loadingMode() === 'mask' ? true : null" [attr.aria-multiselectable]="selectionMode() === 'multiple' || selectionMode() === 'checkbox' ? 'true' : null">
+          <div
+            *cdkVirtualFor="let row of flatRows(); trackBy: trackFlatRow; let i = index"
+            [attr.data-tree-row-index]="i"
+            [attr.role]="isRowSelectable(row.node) ? 'treeitem' : null"
+            [attr.tabindex]="isRowSelectable(row.node) ? 0 : null"
+            [attr.aria-expanded]="row.hasChildren ? effectiveFlatExpanded(row.node) : null"
+            [attr.aria-level]="isRowSelectable(row.node) ? row.level : null"
+            [attr.aria-setsize]="isRowSelectable(row.node) ? row.setsize : null"
+            [attr.aria-posinset]="isRowSelectable(row.node) ? row.posinset : null"
+            [attr.aria-selected]="selectionMode() === 'single' || selectionMode() === 'multiple' ? isSelected(row.node) : null"
+            [attr.aria-checked]="selectionMode() === 'checkbox' ? isSelected(row.node) : null"
+            [attr.aria-busy]="row.node.loading || (loading() && loadingMode() === 'icon') ? 'true' : null"
+            [class]="flatRowClass(row.node)"
+            [style.paddingLeft.px]="(row.level - 1) * 20"
+            [style.height.px]="virtualScrollItemSize()"
+            (click)="onFlatRowSelect(row.node)"
+            (keydown)="onFlatRowKeydown($event, row, i)"
+            (contextmenu)="onNodeContextMenu($event, row.node)"
+          >
+            @if (row.hasChildren) {
+              @if (row.node.loading || (loading() && loadingMode() === 'icon')) {
+                <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="arrow-path" variant="mini" class="size-3.5 shrink-0 animate-spin text-surface-400" />
+              } @else {
+                <button
+                  type="button"
+                  class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
+                  [attr.aria-expanded]="effectiveFlatExpanded(row.node)"
+                  [attr.aria-label]="effectiveFlatExpanded(row.node) ? collapseLabel() : expandLabel()"
+                  (click)="toggleFlatExpanded($event, row.node)"
+                >
+                  @if (togglerIconTemplate(); as t) {
+                    <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: effectiveFlatExpanded(row.node) }" />
+                  } @else {
+                    <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="effectiveFlatExpanded(row.node) ? '' : '-rotate-90'" />
+                  }
+                </button>
+              }
+            } @else {
+              <span class="size-4 shrink-0"></span>
+            }
           @if (selectionMode() === 'checkbox') {
             <span [class]="flatCheckboxBoxClass(row.node)" aria-hidden="true">
               @if (isSelected(row.node)) {
@@ -171,14 +199,23 @@ interface FlatTreeRow {
           }
         </div>
       </cdk-virtual-scroll-viewport>
+      }
     } @else {
-      <ul role="tree" [attr.aria-multiselectable]="selectionMode() === 'multiple' || selectionMode() === 'checkbox' ? 'true' : null">
-        @for (node of visibleRoots(); track node; let i = $index) {
-          <li>
-            <med-tree-node [node]="node" [expandLabel]="expandLabel()" [collapseLabel]="collapseLabel()" [level]="1" [posinset]="i + 1" [setsize]="visibleRoots().length" />
-          </li>
+      @if (visibleRoots().length === 0 && !loading()) {
+        @if (emptyTemplate(); as empty) {
+          <ng-container [ngTemplateOutlet]="empty" />
+        } @else {
+          <div class="px-2 py-3 text-sm text-surface-500 dark:text-surface-400">{{ emptyMessage() }}</div>
         }
-      </ul>
+      } @else {
+        <ul role="tree" [attr.aria-busy]="loading() ? 'true' : null" [attr.inert]="loading() && loadingMode() === 'mask' ? true : null" [attr.aria-multiselectable]="selectionMode() === 'multiple' || selectionMode() === 'checkbox' ? 'true' : null">
+          @for (node of visibleRoots(); track node; let i = $index) {
+            <li>
+              <med-tree-node [node]="node" [expandLabel]="expandLabel()" [collapseLabel]="collapseLabel()" [level]="1" [posinset]="i + 1" [setsize]="visibleRoots().length" />
+            </li>
+          }
+        </ul>
+      }
     }
   `,
 })
@@ -200,10 +237,18 @@ export class TreeComponent implements TreeHost {
   readonly droppableNodes = input(false, { transform: booleanAttribute });
   readonly propagateSelectionUp = input(true, { transform: booleanAttribute });
   readonly propagateSelectionDown = input(true, { transform: booleanAttribute });
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly loadingMode = input<'mask' | 'icon'>('mask');
+  readonly loadingLabel = input('Loading...');
+  readonly emptyMessage = input('No records found');
   readonly class = input('', { alias: 'class' });
 
   readonly nodeDrop = output<{ readonly dragNode: TreeNode; readonly dropNode: TreeNode }>();
   readonly nodeExpand = output<TreeNode>();
+  readonly nodeCollapse = output<TreeNode>();
+  readonly nodeSelect = output<TreeNode>();
+  readonly nodeUnselect = output<TreeNode>();
+  readonly nodeContextMenu = output<{ readonly originalEvent: MouseEvent; readonly node: TreeNode }>();
 
   protected readonly filterTextSignal = signal('');
   private readonly expandedOverrides = signal<ReadonlyMap<TreeNode, boolean>>(new Map());
@@ -212,8 +257,12 @@ export class TreeComponent implements TreeHost {
 
   private readonly nodeTemplates = contentChildren(TreeNodeTemplateDirective);
   private readonly nodeTemplateMap = computed(() => new Map(this.nodeTemplates().map((t) => [t.type(), t.templateRef])));
+  private readonly togglerIconTemplateRef = contentChild<TemplateRef<{ $implicit: boolean }>>('togglericon');
+  protected readonly emptyTemplate = contentChild<TemplateRef<void>>('empty');
 
-  protected readonly hostClass = computed(() => mergeClasses('block', this.class()));
+  protected readonly hostClass = computed(() =>
+    mergeClasses('relative block', this.loading() && this.loadingMode() === 'mask' ? 'min-h-24' : '', this.class()),
+  );
   protected readonly viewportClass = 'h-96 w-full';
 
   protected readonly visibleRoots = computed(() => this.value().filter((node) => this.nodeVisible(node)));
@@ -253,6 +302,10 @@ export class TreeComponent implements TreeHost {
     return templates.get(node.type ?? '') ?? templates.get('') ?? null;
   }
 
+  togglerIconTemplate(): TemplateRef<{ $implicit: boolean }> | null {
+    return this.togglerIconTemplateRef() ?? null;
+  }
+
   isSelected(node: TreeNode): boolean {
     const sel = this.selection();
     return this.selectionMode() === 'single' ? sel === node : Array.isArray(sel) && (sel as readonly TreeNode[]).includes(node);
@@ -264,6 +317,7 @@ export class TreeComponent implements TreeHost {
         return;
       }
       this.selection.set(node);
+      this.nodeSelect.emit(node);
       return;
     }
     const current = (this.selection() as readonly TreeNode[] | null) ?? [];
@@ -289,10 +343,20 @@ export class TreeComponent implements TreeHost {
         this.syncParentsSelection(this.value(), selectedSet, node);
       }
       this.selection.set(Array.from(selectedSet));
+      if (willSelect) {
+        this.nodeSelect.emit(node);
+      } else {
+        this.nodeUnselect.emit(node);
+      }
       return;
     }
 
     this.selection.set(willSelect ? [...current, node] : current.filter((n) => n !== node));
+    if (willSelect) {
+      this.nodeSelect.emit(node);
+    } else {
+      this.nodeUnselect.emit(node);
+    }
   }
 
   onNodeDragStart(node: TreeNode): void {
@@ -328,6 +392,10 @@ export class TreeComponent implements TreeHost {
 
   protected isRowSelectable(node: TreeNode): boolean {
     return this.selectionMode() !== null && node.selectable !== false;
+  }
+
+  protected effectiveFlatExpanded(node: TreeNode): boolean {
+    return this.isExpanded(node) || this.filterTextSignal().trim() !== '';
   }
 
   protected isExpanded(node: TreeNode): boolean {
@@ -375,11 +443,21 @@ export class TreeComponent implements TreeHost {
     this.expandedOverrides.set(next);
     if (expanded) {
       this.nodeExpand.emit(node);
+    } else {
+      this.nodeCollapse.emit(node);
     }
   }
 
   onNodeExpand(node: TreeNode): void {
     this.nodeExpand.emit(node);
+  }
+
+  onNodeCollapse(node: TreeNode): void {
+    this.nodeCollapse.emit(node);
+  }
+
+  onNodeContextMenu(event: MouseEvent, node: TreeNode): void {
+    this.nodeContextMenu.emit({ originalEvent: event, node });
   }
 
   protected onFlatRowKeydown(event: KeyboardEvent, row: FlatTreeRow, index: number): void {

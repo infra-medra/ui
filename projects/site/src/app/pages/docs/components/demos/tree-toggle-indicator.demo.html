@@ -1,0 +1,12 @@
+<div class="flex flex-col gap-4">
+  <med-tree [value]="nodes" selectionMode="single" class="max-w-md">
+    <ng-template #togglericon let-expanded>
+      <med-icon data-testid="toggle-indicator" [name]="expanded ? 'minus' : 'plus'" variant="mini" class="size-3.5" />
+    </ng-template>
+  </med-tree>
+  <med-tree [value]="nodes" selectionMode="single" [virtualScroll]="true" [virtualScrollItemSize]="36" class="max-w-md">
+    <ng-template #togglericon let-expanded>
+      <med-icon data-testid="virtual-toggle-indicator" [name]="expanded ? 'minus' : 'plus'" variant="mini" class="size-3.5" />
+    </ng-template>
+  </med-tree>
+</div>

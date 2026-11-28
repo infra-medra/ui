@@ -1,0 +1,1 @@
+Provide a `#togglericon` `<ng-template let-expanded>` to customize the expand/collapse toggle icon for both standard and virtual-scroll trees.
