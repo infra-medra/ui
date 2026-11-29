@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, booleanAttribute, computed, forwardRef, inject, input, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, booleanAttribute, computed, forwardRef, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ChipComponent } from '../chip/chip.component';
 import { mergeClasses } from '../utils/merge-classes';
@@ -92,13 +92,13 @@ export class InputChipsComponent implements ControlValueAccessor {
   /** Default: `false` — a repeated exact entry is rejected (Enter becomes a no-op, text stays put so the user can edit or delete it). */
   readonly allowDuplicates = input(false, { transform: booleanAttribute });
   /** Default: `null` (no limit). Once reached, `Enter` is a no-op the same way a rejected duplicate is. */
-  readonly max = input<number | null>(null);
+  readonly max = input<number | null | undefined>(null);
   /** Default: `false`. When `true`, Tab also commits the current draft as a chip (same rules as Enter — a duplicate/over-max/empty draft is a no-op) *without* blocking Tab's own default focus-move; the browser moves focus on exactly as it would have anyway. */
   readonly addOnTab = input(false, { transform: booleanAttribute });
   readonly separator = input<string | RegExp | null>(null);
   readonly class = input('', { alias: 'class' });
 
-  protected readonly value = signal<readonly string[]>([]);
+  readonly value = model<readonly string[]>([]);
   protected readonly draft = signal('');
   /** Visually-hidden `aria-live="polite"` announcement text for the most recent add/remove (Wave 2 fix). */
   protected readonly liveMessage = signal('');
@@ -131,7 +131,7 @@ export class InputChipsComponent implements ControlValueAccessor {
       const toCommit = trailing ? parts : parts;
       if (toCommit.length > 0 && !this.isDisabled()) {
         const next = [...this.value()];
-        const max = this.max();
+        const max = this.max() ?? null;
         for (const token of toCommit) {
           if (max !== null && next.length >= max) break;
           if (!this.allowDuplicates() && next.includes(token)) continue;
@@ -262,7 +262,7 @@ export class InputChipsComponent implements ControlValueAccessor {
     if (!text) {
       return;
     }
-    const max = this.max();
+    const max = this.max() ?? null;
     if (max !== null && this.value().length >= max) {
       return;
     }

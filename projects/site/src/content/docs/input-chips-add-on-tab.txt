@@ -1,0 +1,1 @@
+Enable `addOnTab` so pressing Tab commits any non-empty draft as a chip before focus moves to the next control.

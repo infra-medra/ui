@@ -1,0 +1,1 @@
+Use ArrowLeft/ArrowRight to move roving keyboard focus between chip remove buttons and the text input, Backspace/Delete to remove the focused chip, and an `aria-live="polite"` region to announce additions and removals.
