@@ -1,0 +1,9 @@
+<med-tree-table [value]="locations" ariaLabel="Custom cell templates">
+  <med-table-column field="name" header="Location" />
+  <med-table-column field="itemCount" header="Inventory">
+    <ng-template let-row>
+      <span class="font-mono text-xs">{{ row.itemCount }} items</span>
+    </ng-template>
+  </med-table-column>
+  <med-table-column field="utilization" header="Utilization" />
+</med-tree-table>

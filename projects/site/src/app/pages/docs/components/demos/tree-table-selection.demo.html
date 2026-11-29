@@ -1,0 +1,9 @@
+<div class="flex flex-col gap-2">
+  <med-tree-table [value]="locations" selectionMode="single" [(selection)]="selectedNode" ariaLabel="Row selection">
+    <med-table-column field="name" header="Location" />
+    <med-table-column field="itemCount" header="Items" />
+  </med-tree-table>
+  @if (selectedNode) {
+    <p class="text-xs text-surface-500 dark:text-surface-400">Selected: {{ selectedNode.data.name }}</p>
+  }
+</div>

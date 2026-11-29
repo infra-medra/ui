@@ -1,0 +1,1 @@
+`TreeTable` renders a semantic `<table>` with `aria-label`, `aria-level`, `aria-posinset`, `aria-setsize`, `aria-expanded`, `aria-selected`, and roving `tabindex` supporting `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, and `End`.

@@ -1,0 +1,1 @@
+Set `selectionMode="single"` or `"multiple"` with `[(selection)]`, and listen to `(nodeSelect)` and `(nodeUnselect)` events.
