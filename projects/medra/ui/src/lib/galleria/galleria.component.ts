@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +12,7 @@ import {
   effect,
   inject,
   input,
+  PLATFORM_ID,
   model,
   numberAttribute,
   output,
@@ -186,6 +187,7 @@ function parseBreakpointPx(breakpoint: string): number {
   `,
 })
 export class GalleriaComponent {
+  private readonly document = inject(DOCUMENT);
   readonly items = input<readonly GalleriaItem[]>([]);
   readonly activeIndex = model(0);
   readonly fullScreen = input(false, { transform: booleanAttribute });
@@ -288,10 +290,13 @@ export class GalleriaComponent {
     return this.isVerticalThumbnails() ? { height: this.verticalThumbnailViewportHeight(), maxWidth: '100%' } : { width: lengthPx, maxWidth: '100%' };
   });
 
+  private readonly platformId = inject(PLATFORM_ID);
+
   constructor() {
+    // Autoplay is a browser-only side effect: on the server the active item renders and no timer starts.
     effect((onCleanup) => {
       const interval = this.transitionInterval();
-      if (!this.autoPlay() || this.paused() || this.items().length <= 1) {
+      if (!this.autoPlay() || this.paused() || this.items().length <= 1 || !isPlatformBrowser(this.platformId)) {
         return;
       }
       const id = setInterval(() => this.advanceAutoplay(), interval);
@@ -300,13 +305,14 @@ export class GalleriaComponent {
 
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      if (typeof window === 'undefined') {
+      const view = this.document.defaultView;
+      if (!view) {
         return;
       }
-      this.viewportWidth.set(window.innerWidth);
-      const onResize = () => this.viewportWidth.set(window.innerWidth);
-      window.addEventListener('resize', onResize, { passive: true });
-      destroyRef.onDestroy(() => window.removeEventListener('resize', onResize));
+      this.viewportWidth.set(view.innerWidth);
+      const onResize = () => this.viewportWidth.set(view.innerWidth);
+      view.addEventListener('resize', onResize, { passive: true });
+      destroyRef.onDestroy(() => view.removeEventListener('resize', onResize));
     });
   }
 

@@ -34,7 +34,7 @@ Communicates state to users through messages, badges, tags, chips, avatars, prog
 
 ### REQ FBK-002: Message closing
 
-`med-message` SHALL render a close button (labeled by `closeLabel`, default "Close") only when `closable` is true. Activating it, or the elapse of `life` milliseconds, SHALL emit `closed`. The component SHALL NOT remove itself, and SHALL NOT auto-close when `life` is unset; destroying it SHALL cancel a pending `life` timer.
+`med-message` SHALL render a close button (labeled by `closeLabel`, default "Close") only when `closable` is true. Activating it, or the elapse of `life` milliseconds, SHALL emit `closed`. The component SHALL NOT remove itself, and SHALL NOT auto-close when `life` is unset; destroying it SHALL cancel a pending `life` timer. When rendered on the server, a message with `life` set SHALL render and SHALL NOT start the `life` timer.
 
 #### Scenario FBK-002.S1: No close button by default
 
@@ -58,6 +58,12 @@ Communicates state to users through messages, badges, tags, chips, avatars, prog
 
 - **Given** a message with `life` set
 - **When** it is destroyed before the time elapses
+- **Then** `closed` never emits
+
+#### Scenario FBK-002.S5: Life on the server
+
+- **Given** a message with `life` 3000, rendered on the server platform
+- **When** 3000 ms elapse
 - **Then** `closed` never emits
 
 ### REQ FBK-003: Inline message

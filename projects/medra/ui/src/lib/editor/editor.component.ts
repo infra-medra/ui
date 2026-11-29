@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, SecurityContext, afterRenderEffect, booleanAttribute, computed, forwardRef, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -171,6 +172,7 @@ type HeadingBlock = 'p' | 'h1' | 'h2' | 'h3';
   `,
 })
 export class EditorComponent implements ControlValueAccessor {
+  private readonly document = inject(DOCUMENT);
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -277,7 +279,7 @@ export class EditorComponent implements ControlValueAccessor {
       return;
     }
     this.editorRef()!.nativeElement.focus();
-    document.execCommand(command);
+    this.document.execCommand(command);
     this.onTouched();
     this.syncFromDom();
     this.refreshActiveStates();
@@ -297,7 +299,7 @@ export class EditorComponent implements ControlValueAccessor {
       return;
     }
     this.editorRef()!.nativeElement.focus();
-    document.execCommand('formatBlock', false, `<${value}>`);
+    this.document.execCommand('formatBlock', false, `<${value}>`);
     this.onTouched();
     this.syncFromDom();
   }
@@ -306,7 +308,7 @@ export class EditorComponent implements ControlValueAccessor {
     if (this.isNonEditable() || this.linkHandle) {
       return;
     }
-    const selection = document.getSelection();
+    const selection = this.document.getSelection();
     this.savedRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0).cloneRange() : null;
 
     const anchor = this.toolbarButtons()[EditorComponent.LINK_BUTTON_INDEX]?.nativeElement;
@@ -336,20 +338,20 @@ export class EditorComponent implements ControlValueAccessor {
   private insertLink(url: string): void {
     const el = this.editorRef()!.nativeElement;
     el.focus();
-    const selection = document.getSelection();
+    const selection = this.document.getSelection();
     if (selection && this.savedRange) {
       selection.removeAllRanges();
       selection.addRange(this.savedRange);
     }
-    document.execCommand('createLink', false, url);
+    this.document.execCommand('createLink', false, url);
     this.onTouched();
     this.syncFromDom();
   }
 
   protected refreshActiveStates(): void {
-    this.activeBold.set(document.queryCommandState('bold'));
-    this.activeItalic.set(document.queryCommandState('italic'));
-    this.activeUnderline.set(document.queryCommandState('underline'));
+    this.activeBold.set(this.document.queryCommandState('bold'));
+    this.activeItalic.set(this.document.queryCommandState('italic'));
+    this.activeUnderline.set(this.document.queryCommandState('underline'));
   }
 
   private syncFromDom(): void {

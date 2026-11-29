@@ -14,7 +14,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
 import { OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
@@ -163,6 +163,7 @@ const EXIT_TRANSITION_MS = 200;
   `,
 })
 export class DrawerComponent implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly overlayService = inject(OverlayService);
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly panelTemplate = viewChild.required('panelTemplate', { read: TemplateRef });
@@ -234,18 +235,24 @@ export class DrawerComponent implements OnDestroy {
     this.shown.emit();
 
     if (this.blockScroll()) {
-      this.previousBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      this.previousBodyOverflow = this.document.body.style.overflow;
+      this.document.body.style.overflow = 'hidden';
     }
 
-    requestAnimationFrame(() => requestAnimationFrame(() => this.setTransformEntered(true)));
+    // A server DOM has a `defaultView` without animation frames, so check the function itself.
+    const view = this.document.defaultView;
+    if (typeof view?.requestAnimationFrame === 'function') {
+      view.requestAnimationFrame(() => view.requestAnimationFrame(() => this.setTransformEntered(true)));
+    } else {
+      this.setTransformEntered(true);
+    }
 
     handle.closed$.subscribe(() => {
       this.handle = null;
       this.panelEl = null;
       this.visible.set(false);
       if (this.previousBodyOverflow !== null) {
-        document.body.style.overflow = this.previousBodyOverflow;
+        this.document.body.style.overflow = this.previousBodyOverflow;
         this.previousBodyOverflow = null;
       }
       this.hidden.emit();

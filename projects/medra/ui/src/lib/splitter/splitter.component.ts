@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, PLATFORM_ID, computed, contentChildren, effect, inject, input, model, output } from '@angular/core';
 import { mergeClasses } from '../utils/merge-classes';
 import { SplitterGutterComponent } from './splitter-gutter.component';
@@ -71,6 +71,7 @@ const KEYBOARD_STEP = 1;
   template: `<ng-content />`,
 })
 export class SplitterComponent implements SplitterHost {
+  private readonly document = inject(DOCUMENT);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -242,7 +243,11 @@ export class SplitterComponent implements SplitterHost {
       return null;
     }
     try {
-      return this.stateStorage() === 'local' ? window.localStorage : window.sessionStorage;
+      const view = this.document.defaultView;
+      if (!view) {
+        return null;
+      }
+      return this.stateStorage() === 'local' ? view.localStorage : view.sessionStorage;
     } catch {
       return null;
     }

@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ComponentRef, Injectable, Injector, TemplateRef, ViewContainerRef, inject } from '@angular/core';
 import {
   ConnectedPosition,
@@ -133,6 +134,7 @@ const DEFAULT_CONNECTED_POSITIONS: ConnectedPosition[] = [
  */
 @Injectable({ providedIn: 'root' })
 export class OverlayService {
+  private readonly document = inject(DOCUMENT);
   private readonly overlay = inject(Overlay);
   private readonly focusTrapFactory = inject(FocusTrapFactory);
 
@@ -333,7 +335,7 @@ export class OverlayService {
     const overlayRef = this.overlay.create(config);
     const attachResult = overlayRef.attach(portal);
 
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previouslyFocused = this.document.activeElement as HTMLElement | null;
     const trapFocus = options.trapFocus ?? hasBackdrop;
     const focusTrap = trapFocus ? this.focusTrapFactory.create(overlayRef.overlayElement) : null;
     focusTrap?.focusInitialElementWhenReady();

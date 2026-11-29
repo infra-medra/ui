@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
@@ -134,6 +134,7 @@ function findPath<T>(
   `,
 })
 export class CascadeSelectComponent<T = unknown> implements ControlValueAccessor, AfterViewInit, OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly overlayService = inject(OverlayService);
   private readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly instanceId = nextCascadeSelectId++;
@@ -377,7 +378,8 @@ export class CascadeSelectComponent<T = unknown> implements ControlValueAccessor
     handle.componentRef.setInput('panelId', `med-cascade-select-${this.instanceId}-panel`);
     handle.componentRef.setInput('options', this.tree());
     handle.componentRef.setInput('path', []);
-    handle.componentRef.setInput('mobile', window.innerWidth < parseInt(this.breakpoint(), 10));
+    const viewportWidth = this.document.defaultView?.innerWidth ?? Number.POSITIVE_INFINITY;
+    handle.componentRef.setInput('mobile', viewportWidth < parseInt(this.breakpoint(), 10));
     handle.componentRef.setInput('optionTemplate', this.optionTemplate());
     handle.componentRef.setInput('groupIconTemplate', this.groupIconTemplate());
     handle.componentRef.setInput('headerTemplate', this.headerTemplate());

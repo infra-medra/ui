@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, contentChildren, input, linkedSignal, model, numberAttribute, output, signal, viewChild, viewChildren } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, contentChildren, input, linkedSignal, model, numberAttribute, output, signal, viewChild, viewChildren, inject } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { IconComponent } from '../icon/icon.component';
 import { PaginatorComponent } from '../paginator/paginator.component';
@@ -354,6 +354,7 @@ const DEFAULT_GRID_COLUMN_WIDTH = 'minmax(120px, 1fr)';
   `,
 })
 export class TreeTableComponent<T> {
+  private readonly document = inject(DOCUMENT);
   readonly value = input<readonly TreeTableNode<T>[]>([]);
   readonly ariaLabel = input<string | null>(null);
   readonly emptyLabel = input('No results found');
@@ -969,10 +970,11 @@ export class TreeTableComponent<T> {
   }
 
   private pollFocusVirtualRow(index: number, framesRemaining: number): void {
-    if (framesRemaining <= 0) {
+    const view = this.document.defaultView;
+    if (framesRemaining <= 0 || typeof view?.requestAnimationFrame !== 'function') {
       return;
     }
-    requestAnimationFrame(() => {
+    view.requestAnimationFrame(() => {
       this.viewport()
         ?.elementRef.nativeElement.querySelector<HTMLElement>(`[data-row-index="${index}"]`)
         ?.focus();

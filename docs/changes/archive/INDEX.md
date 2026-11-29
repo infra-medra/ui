@@ -72,3 +72,4 @@
 | 68 | 2026-11-29 | fix-site-ssr-server-mode |  |  | The docs site's prerender logs `ReferenceError: ResizeObserver is not defined` because its server bundle is built as ... |
 | 69 | 2026-11-29 | fix-tree-table-spec-types |  |  | Type-checking the library's specs (`npx tsc -p projects/medra/ui/tsconfig.spec.json --noEmit`) fails with six errors ... |
 | 70 | 2026-11-29 | fix-context-menu-ssr | menus-and-navigation | ~NAV-010 | Apps that server-render a page with a global context menu (`[medContextMenu]` with `global`) get `ReferenceError: doc... |
+| 71 | 2026-11-29 | fix-ssr-browser-globals | content-containers, feedback-and-status, utilities-and-misc | ~CNT-015 ~CNT-016 ~FBK-002 +UTL-018 | Effects run on the server too. |

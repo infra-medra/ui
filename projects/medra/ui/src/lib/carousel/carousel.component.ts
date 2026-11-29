@@ -10,11 +10,12 @@ import {
   effect,
   inject,
   input,
+  PLATFORM_ID,
   numberAttribute,
   output,
   signal,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 
 /** One breakpoint tier for `responsiveOptions` — `breakpoint` is a plain pixel length (e.g. `'768px'`), applied via `window.innerWidth <= <that value>`, not a real CSS media query. */
@@ -195,6 +196,7 @@ function parseBreakpointPx(breakpoint: string): number {
   `,
 })
 export class CarouselComponent<T> {
+  private readonly document = inject(DOCUMENT);
   readonly value = input<readonly T[]>([]);
   readonly numVisible = input(1, { transform: numberAttribute });
   /** Default: same as `numVisible` — how many items prev/next advance by. */
@@ -279,10 +281,13 @@ export class CarouselComponent<T> {
   );
   protected readonly liveAnnouncement = computed(() => `Page ${this.currentPage() + 1} of ${this.pageCount()}`);
 
+  private readonly platformId = inject(PLATFORM_ID);
+
   constructor() {
+    // Autoplay is a browser-only side effect: on the server the first page renders and no timer starts.
     effect((onCleanup) => {
       const interval = this.autoplayInterval();
-      if (interval === null || this.paused()) {
+      if (interval === null || this.paused() || !isPlatformBrowser(this.platformId)) {
         return;
       }
       const id = setInterval(() => this.advanceAutoplay(), interval);
@@ -291,13 +296,14 @@ export class CarouselComponent<T> {
 
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      if (typeof window === 'undefined') {
+      const view = this.document.defaultView;
+      if (!view) {
         return;
       }
-      this.viewportWidth.set(window.innerWidth);
-      const onResize = () => this.viewportWidth.set(window.innerWidth);
-      window.addEventListener('resize', onResize, { passive: true });
-      destroyRef.onDestroy(() => window.removeEventListener('resize', onResize));
+      this.viewportWidth.set(view.innerWidth);
+      const onResize = () => this.viewportWidth.set(view.innerWidth);
+      view.addEventListener('resize', onResize, { passive: true });
+      destroyRef.onDestroy(() => view.removeEventListener('resize', onResize));
     });
   }
 

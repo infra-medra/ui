@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { GalleriaComponent } from './galleria.component';
 import { GalleriaItem } from './galleria.types';
@@ -75,7 +75,7 @@ describe('GalleriaComponent', () => {
     expect(mainImage(fixture).src).toContain('/c-full.jpg');
   });
 
-  it('circular=false (default): Next/Previous hide at the ends instead of wrapping', () => {
+  it('CNT-016.S1: circular=false (default): Next/Previous hide at the ends instead of wrapping', () => {
     const fixture = create((h) => (h.activeIndex = 2));
     expect(navButton(fixture, 'Next image')).toBeNull();
     expect(navButton(fixture, 'Previous image')).not.toBeNull();
@@ -85,7 +85,7 @@ describe('GalleriaComponent', () => {
     expect(navButton(fixtureAtStart, 'Next image')).not.toBeNull();
   });
 
-  it('circular=true: Next/Previous wrap around at the ends', () => {
+  it('CNT-016.S2: circular=true: Next/Previous wrap around at the ends', () => {
     const fixture = create((h) => {
       h.activeIndex = 2;
       h.circular = true;
@@ -207,6 +207,22 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
   }
 
   describe('autoPlay', () => {
+    it('CNT-016.S4: on the server, an autoplaying galleria shows the item at activeIndex and starts no interval timer', () => {
+      TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+      const setIntervalSpy = jest.spyOn(globalThis, 'setInterval');
+      try {
+        const fixture = createExt((h) => {
+          h.autoPlay = true;
+          h.activeIndex = 1;
+        });
+
+        expect(setIntervalSpy).not.toHaveBeenCalled();
+        expect(fixture.nativeElement.querySelector('med-image img').src).toContain('/b-full.jpg');
+      } finally {
+        setIntervalSpy.mockRestore();
+      }
+    });
+
     it('no pause/play button renders when autoPlay is false', () => {
       const fixture = createExt();
       expect(fixture.nativeElement.querySelector('[aria-label="Pause"], [aria-label="Play"]')).toBeNull();
@@ -234,7 +250,7 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
       }
     });
 
-    it('the pause/play toggle stops and resumes autoplay', () => {
+    it('CNT-016.S3: the pause/play toggle stops and resumes autoplay', () => {
       jest.useFakeTimers();
       try {
         const fixture = createExt((h) => (h.autoPlay = true));

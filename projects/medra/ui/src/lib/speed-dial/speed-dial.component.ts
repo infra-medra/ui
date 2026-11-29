@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, booleanAttribute, computed, input, model, output, viewChild, viewChildren } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, booleanAttribute, computed, input, model, output, viewChild, viewChildren, inject } from '@angular/core';
 import { ButtonSeverity, buttonVariants } from '../button/button.styles';
 import { IconComponent } from '../icon/icon.component';
 import { MenuItem } from '../menu/menu.types';
@@ -80,6 +81,7 @@ export type SpeedDialType = 'linear' | 'circle' | 'semi-circle' | 'quarter-circl
   `,
 })
 export class SpeedDialComponent {
+  private readonly document = inject(DOCUMENT);
   readonly items = input<readonly MenuItem[]>([]);
   readonly direction = input<SpeedDialDirection>('up');
   readonly severity = input<ButtonSeverity>('primary');
@@ -247,7 +249,7 @@ export class SpeedDialComponent {
     }
 
     const buttons = this.itemButtonRefs();
-    const currentIndex = buttons.findIndex((ref) => ref.nativeElement === document.activeElement);
+    const currentIndex = buttons.findIndex((ref) => ref.nativeElement === this.document.activeElement);
     if (currentIndex === -1) {
       return;
     }

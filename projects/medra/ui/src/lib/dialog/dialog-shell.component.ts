@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewContainerRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ButtonDirective } from '../button/button.directive';
@@ -195,6 +196,7 @@ const MIN_HEIGHT_PX = 160;
   `,
 })
 export class DialogShellComponent implements AfterViewInit {
+  private readonly document = inject(DOCUMENT);
   protected readonly dialogRef = inject(DIALOG_REF);
   protected readonly options = inject(DIALOG_SHELL_OPTIONS);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -223,14 +225,14 @@ export class DialogShellComponent implements AfterViewInit {
     }
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const style = document.createElement('style');
+      const style = this.document.createElement('style');
       // `:not([data-maximized="true"])` keeps this rule from applying while maximized — without it,
       // a breakpoint's `width` would fight the maximized (full-viewport) width `sizeStyle()` sets
       // inline whenever both apply at once.
       style.textContent = Object.entries(breakpoints)
         .map(([breakpoint, width]) => `@media (max-width: ${breakpoint}) { [data-dialog-id="${this.dialogId}"]:not([data-maximized="true"]) { width: ${width} !important; } }`)
         .join('\n');
-      document.head.appendChild(style);
+      this.document.head.appendChild(style);
       destroyRef.onDestroy(() => style.remove());
     });
   }
@@ -248,8 +250,9 @@ export class DialogShellComponent implements AfterViewInit {
   });
 
   protected readonly sizeStyle = computed(() => {
-    if (this.maximized()) {
-      return { width: window.innerWidth - 32, height: window.innerHeight - 32 };
+    const view = this.document.defaultView;
+    if (this.maximized() && typeof view?.innerWidth === 'number' && typeof view.innerHeight === 'number') {
+      return { width: view.innerWidth - 32, height: view.innerHeight - 32 };
     }
     return this.customSize();
   });

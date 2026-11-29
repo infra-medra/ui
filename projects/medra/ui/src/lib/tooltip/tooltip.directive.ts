@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Directive, ElementRef, OnDestroy, TemplateRef, booleanAttribute, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
@@ -96,6 +97,7 @@ let nextTooltipId = 0;
   },
 })
 export class TooltipDirective implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly overlayService = inject(OverlayService);
 
@@ -133,8 +135,8 @@ export class TooltipDirective implements OnDestroy {
           this.hide();
         }
       };
-      document.addEventListener('keydown', handler);
-      onCleanup(() => document.removeEventListener('keydown', handler));
+      this.document.addEventListener('keydown', handler);
+      onCleanup(() => this.document.removeEventListener('keydown', handler));
     });
   }
 

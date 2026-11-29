@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, effect, input, output } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, booleanAttribute, computed, effect, inject, input, output } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ButtonDirective } from '../button/button.directive';
 import { mergeClasses } from '../utils/merge-classes';
@@ -97,10 +98,13 @@ export class MessageComponent {
   protected readonly roleAttr = computed(() => (this.severity() === 'danger' ? 'alert' : 'status'));
   protected readonly ariaLiveAttr = computed(() => (this.severity() === 'danger' ? 'assertive' : 'polite'));
 
+  private readonly platformId = inject(PLATFORM_ID);
+
   constructor() {
+    // The `life` timer is a browser-only side effect: on the server the message renders and never auto-closes.
     effect((onCleanup) => {
       const life = this.life();
-      if (!life || life <= 0) {
+      if (!life || life <= 0 || !isPlatformBrowser(this.platformId)) {
         return;
       }
       const timer = setTimeout(() => this.closed.emit(), life);

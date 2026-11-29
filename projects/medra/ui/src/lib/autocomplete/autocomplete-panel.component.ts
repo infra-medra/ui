@@ -1,6 +1,6 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
-import { ChangeDetectionStrategy, Component, TemplateRef, computed, effect, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, TemplateRef, computed, effect, input, output, viewChild, inject } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { buildPanelRows, PanelRow } from '../select/select-panel.component';
 import { selectOptionVariants } from '../select/select.styles';
@@ -111,6 +111,7 @@ const NEAR_END_ROWS = 10;
   `,
 })
 export class AutocompletePanelComponent<T = unknown> {
+  private readonly document = inject(DOCUMENT);
   readonly panelId = input.required<string>();
   readonly options = input.required<readonly SelectOption<T>[]>();
   readonly activeIndex = input(-1);
@@ -164,7 +165,7 @@ export class AutocompletePanelComponent<T = unknown> {
     if (index >= 0 && this.virtualScroll()) {
       this.scrollVirtualRowIntoView(index);
     } else if (index >= 0) {
-      document.getElementById(this.optionElementId(index))?.scrollIntoView({ block: 'nearest' });
+      this.document.getElementById(this.optionElementId(index))?.scrollIntoView({ block: 'nearest' });
     }
   });
 

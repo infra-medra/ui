@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, TemplateRef, booleanAttribute, computed, effect, inject, input, numberAttribute, output, signal, viewChild, viewChildren } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { selectOptionVariants } from '../select/select.styles';
@@ -423,6 +423,7 @@ const YEAR_LIST_WINDOW = 100;
   `,
 })
 export class DatePickerPanelComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
   readonly panelId = input.required<string>();
   readonly selectionMode = input<DatePickerSelectionMode>('single');
   /** Named differently from the internal `view` signal (`'year'|'month'|'day'`, the *current* rendered level) — this is the *terminal* level the picker settles at. Single mode only, see `DatePickerComponent`'s class doc. */
@@ -695,7 +696,7 @@ export class DatePickerPanelComponent implements OnInit {
       // (`focusedYear()` is read here specifically so this effect re-runs
       // on `ArrowUp`/`ArrowDown`/`PageUp`/`PageDown`/`Home`/`End` too, not
       // just once).
-      document.getElementById(this.yearRowId(this.focusedYear()))?.scrollIntoView({ block: 'center' });
+      this.document.getElementById(this.yearRowId(this.focusedYear()))?.scrollIntoView({ block: 'center' });
     }
   });
 

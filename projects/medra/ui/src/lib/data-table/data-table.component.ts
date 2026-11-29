@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, Injector, PLATFORM_ID, TemplateRef, afterEveryRender, afterNextRender, booleanAttribute, computed, contentChild, contentChildren, effect, ElementRef, inject, input, linkedSignal, model, numberAttribute, output, signal, untracked, viewChild, WritableSignal } from '@angular/core';
-import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, takeUntil } from 'rxjs';
@@ -1107,6 +1107,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
   `,
 })
 export class DataTableComponent<T> {
+  private readonly document = inject(DOCUMENT);
   readonly value = input<readonly T[]>([]);
   readonly selectionMode = input<TableSelectionMode>(null);
   /** Enables selecting individual data cells instead of whole rows when `selectionMode` is `'single'` or `'multiple'`. */
@@ -1444,10 +1445,14 @@ export class DataTableComponent<T> {
     if (unit === 'px') {
       return num;
     }
-    const baseEl = unit === 'em' ? this.host.nativeElement : document.documentElement;
+    const view = this.document.defaultView;
+    if (!view) {
+      return null;
+    }
+    const baseEl = unit === 'em' ? this.host.nativeElement : this.document.documentElement;
     const baseSize =
-      Number.parseFloat(getComputedStyle(baseEl).fontSize || '') ||
-      Number.parseFloat(getComputedStyle(document.documentElement).fontSize || '16') ||
+      Number.parseFloat(view.getComputedStyle(baseEl).fontSize || '') ||
+      Number.parseFloat(view.getComputedStyle(this.document.documentElement).fontSize || '16') ||
       16;
     return num * baseSize;
   });
@@ -1457,10 +1462,11 @@ export class DataTableComponent<T> {
       return null;
     }
     const length = this.breakpoint().trim();
-    if (!isPlatformBrowser(this.platformId) || typeof window.matchMedia !== 'function' || !CSS_LENGTH_PATTERN.test(length)) {
+    const view = this.document.defaultView;
+    if (!isPlatformBrowser(this.platformId) || typeof view?.matchMedia !== 'function' || !CSS_LENGTH_PATTERN.test(length)) {
       return null;
     }
-    return window.matchMedia(`(width < ${length})`);
+    return view.matchMedia(`(width < ${length})`);
   });
   /**
    * True while the table is stacked: `responsiveLayout` is `stack`, the measured width is narrower than `breakpoint` and `virtualScroll` is off.
@@ -4334,8 +4340,8 @@ export class DataTableComponent<T> {
     this.cellDragEndedOnAnchor = false;
     if (isPlatformBrowser(this.platformId)) {
       const onUp = () => this.onCellMouseUp();
-      document.addEventListener('mouseup', onUp);
-      this.removeCellDragMouseUp = () => document.removeEventListener('mouseup', onUp);
+      this.document.addEventListener('mouseup', onUp);
+      this.removeCellDragMouseUp = () => this.document.removeEventListener('mouseup', onUp);
     }
   }
 
@@ -4642,7 +4648,7 @@ export class DataTableComponent<T> {
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = this.document.createElement('a');
     link.href = url;
     link.download = `${this.exportFilename()}.csv`;
     link.click();
@@ -4842,7 +4848,11 @@ export class DataTableComponent<T> {
       return null;
     }
     try {
-      return this.stateStorage() === 'local' ? window.localStorage : window.sessionStorage;
+      const view = this.document.defaultView;
+      if (!view) {
+        return null;
+      }
+      return this.stateStorage() === 'local' ? view.localStorage : view.sessionStorage;
     } catch {
       return null;
     }

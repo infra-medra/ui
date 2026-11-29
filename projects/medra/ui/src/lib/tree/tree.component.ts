@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, numberAttribute, input, model, output, signal, viewChild } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, numberAttribute, input, model, output, signal, viewChild, inject } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
@@ -220,6 +220,7 @@ interface FlatTreeRow {
   `,
 })
 export class TreeComponent implements TreeHost {
+  private readonly document = inject(DOCUMENT);
   readonly value = input<readonly TreeNode[]>([]);
   readonly selectionMode = input<TreeSelectionMode>(null);
   readonly selection = model<TreeNode | readonly TreeNode[] | null>(null);
@@ -543,10 +544,11 @@ export class TreeComponent implements TreeHost {
   }
 
   private pollFocusRow(index: number, framesRemaining: number): void {
-    if (framesRemaining <= 0) {
+    const view = this.document.defaultView;
+    if (framesRemaining <= 0 || typeof view?.requestAnimationFrame !== 'function') {
       return;
     }
-    requestAnimationFrame(() => {
+    view.requestAnimationFrame(() => {
       this.viewport()
         ?.elementRef.nativeElement.querySelector<HTMLElement>(`[data-tree-row-index="${index}"]`)
         ?.focus();
