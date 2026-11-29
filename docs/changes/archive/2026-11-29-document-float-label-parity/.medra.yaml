@@ -1,0 +1,85 @@
+change: document-float-label-parity
+created: 2026-11-29
+track: fast
+phase: archived
+diff_base: 264ad48
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T15:40:59Z
+    hash: f6b3b6773a9d7d2f56273499281d1ebff459e131bc8acff34cacb4a0fb893354
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T16:09:14Z
+    hash: a2aaf98432faf865685220a44f770284479d9a51fb91de717787bd92df2161e1
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T15:53:53Z
+    recorded_at: 2026-11-29T15:53:53.362Z
+    hash: dd4bbaadd8d285a550ac6bbaf9ecd8091f21b67536384cfb405aa10628d026a7
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T16:05:35Z
+    recorded_at: 2026-11-29T16:05:35.261Z
+    hash: 946a7e3a678154f92452f92df594b67c3c001586d6707bdde5dda0a2d00d42a6
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-29T16:02:32.061Z
+test_hashes:
+  T001:
+    e2e/site/float-label-docs.spec.ts: 316eaeaac79c4387fdeb4c8c7ac969967f1fe1ff1c88d9274ce8876ebdda2af3
+test_snapshots:
+  316eaeaac79c4387fdeb4c8c7ac969967f1fe1ff1c88d9274ce8876ebdda2af3: H4sIAAAAAAAAA6VU32/aMBB+z19xopWcSAHaTX0BMW3tum7SRKe12wtCq0kuYNWxM/ugRZT/fbJNIaywrd0DIjrffd93P0VZaUOwALyvMKMUCC3BEgqjS2BvK8nnd0aMJ9R2D6wbRZlWluDq/Oz602X/x6f3V9CDQQTA8J6XlcTmiFuRsbRumnEjuCK7bRVqxqXIt408y9BaMRJS0Jyl0bAbRY66laPNjBhhzD5IzekzH6GEXGcWKj5GlkKcQO8NLCLwOcTMoMrRWOBSwhcjSuxfQMWNoDlYzEhoZVO4vjwDKdStTaEy2mIKmc4RRlJnzsZVDkIRGp6RmCHkWGrLUuB2rjKIF54blmtmgFAeNEYb2wFLRqjxYOhqNOx6BxfR0ipm7sP7Oe1ojAcJga1qaifO1irRWj7GJPkt2NFo6dMu7bjGDyAKb2vRvEJXk14PWOCBhwdo9y+OTo4GR82T4cNknhvuCtEWLV8zH4b3FCdJssaDLVE1l+7KYen/l0k38h/8jgsKSseadMzarkvtTJeVVqjItgvXwKZ0HWQpLMAFfFMkZAeYQrrT5lbkEpnH3ECGEY0DMtLp/KuWGLMJ8lyosUdSvMQO1CaEpSBxhrIDx7BMkhbpU/wurBhJjB8Fh5aRzvp8Br2gXOqMkzYxU3w2cNMb5PYalwpoIsLQNYZsJbDQBuKAI3LQRX0/NpV8msYjzc3k1cHhQuTLm6cad8QGrZtoPpgYLA57jQDSGO6BWUZ7yrlOl1dV0y8C8wgf+QzP9FRRfLK3FbtiW4Uw1s3ILhV/gXAL2PQL+EINdYC9Qv4FqDan4ao13f5DiXn9ib0oyzr243n8A/ymCK+fj786tAFeqGpKG9B3REaMpoQx82O+PsrAyEyRPZ9t64IHTv8wKLTpNQrZ5MfHc7c6/1u2HUQ+uYMVxw4GT7ECD1fNuZz/nHIZD4Zegrs57vcL8XUxbxoHAAA=
+last_task_done_at: 2026-11-29T15:49:59.862Z
+suite:
+  at: 2026-11-29T16:04:47Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: da06f7459b2e5fe44207d6ab6552fe7cb1f69139e2b745ccef4ad59fd09b0298
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/float-label-docs.spec.ts: 316eaeaac79c4387fdeb4c8c7ac969967f1fe1ff1c88d9274ce8876ebdda2af3
+      projects/site/src/app/pages/docs/components/demos/float-label-accessibility.demo.html: da44669c9942e512fb2439c9801d6577e0a9b91da231196a5199fd142304175a
+      projects/site/src/app/pages/docs/components/demos/float-label-accessibility.demo.ts: 22d349b96164babafa74ba5346685181bff271ed6a462cbfc52a4a83a44b431e
+      projects/site/src/app/pages/docs/components/demos/float-label-invalid.demo.html: 8fc9b4ed727ba3d2de5d0a4de31d5e3d35ac35fef349f4499e0c750ea8cfa2b5
+      projects/site/src/app/pages/docs/components/demos/float-label-invalid.demo.ts: 7d4064ac2701f3051432bcf621ee78b265d0b53e88d8b8e5bc51964cb5b4afcd
+      projects/site/src/app/pages/docs/components/demos/float-label-variants.demo.html: c055bcab760beb9d7e0c28e429c50a0ef0fbd11e73e7bb7ef7b27c3ccdbe9b17
+      projects/site/src/app/pages/docs/components/demos/float-label-variants.demo.ts: 0c606b60c21f194678f1a40d887c48a07a26ac566264ea19a6384691dbbfd6c6
+      projects/site/src/app/pages/docs/components/float-label.page.ts: 9399d971fb137bb217ac97a35aadf2639631bca185d948b2810b1dc8d4b3c91d
+      projects/site/src/content/docs/float-label-accessibility.txt: dadf35d5da6f330a91ef7fe48989e8e8cd46b1e2526ec19079d8d06e0c11bb63
+      projects/site/src/content/docs/float-label-basic.txt: 8ec02b2e97697aa43e6d093a531d1635320f39ee9a4857edbbef94024669d0fc
+      projects/site/src/content/docs/float-label-invalid.txt: 164d8de9a6caec8be1fc41f0aff3e12fb3052aaad76b834d0b444e1cf3f0f591
+      projects/site/src/content/docs/float-label-variants.txt: 86a307f214f67231e7289dfd78d3cb4f8d9b92d09df8254413d71c663de2040f
+    "2":
+      e2e/site/float-label-docs.spec.ts: b864c91d3b3deac6e371111c84780071368d83c463f63fe1124124dea498db4e
+      projects/site/src/app/pages/docs/components/demos/float-label-accessibility.demo.html: da44669c9942e512fb2439c9801d6577e0a9b91da231196a5199fd142304175a
+      projects/site/src/app/pages/docs/components/demos/float-label-accessibility.demo.ts: 22d349b96164babafa74ba5346685181bff271ed6a462cbfc52a4a83a44b431e
+      projects/site/src/app/pages/docs/components/demos/float-label-invalid.demo.html: 8fc9b4ed727ba3d2de5d0a4de31d5e3d35ac35fef349f4499e0c750ea8cfa2b5
+      projects/site/src/app/pages/docs/components/demos/float-label-invalid.demo.ts: 7d4064ac2701f3051432bcf621ee78b265d0b53e88d8b8e5bc51964cb5b4afcd
+      projects/site/src/app/pages/docs/components/demos/float-label-variants.demo.html: c055bcab760beb9d7e0c28e429c50a0ef0fbd11e73e7bb7ef7b27c3ccdbe9b17
+      projects/site/src/app/pages/docs/components/demos/float-label-variants.demo.ts: 0c606b60c21f194678f1a40d887c48a07a26ac566264ea19a6384691dbbfd6c6
+      projects/site/src/app/pages/docs/components/float-label.page.ts: 9399d971fb137bb217ac97a35aadf2639631bca185d948b2810b1dc8d4b3c91d
+      projects/site/src/content/docs/float-label-accessibility.txt: dadf35d5da6f330a91ef7fe48989e8e8cd46b1e2526ec19079d8d06e0c11bb63
+      projects/site/src/content/docs/float-label-basic.txt: 8ec02b2e97697aa43e6d093a531d1635320f39ee9a4857edbbef94024669d0fc
+      projects/site/src/content/docs/float-label-invalid.txt: 164d8de9a6caec8be1fc41f0aff3e12fb3052aaad76b834d0b444e1cf3f0f591
+      projects/site/src/content/docs/float-label-variants.txt: 86a307f214f67231e7289dfd78d3cb4f8d9b92d09df8254413d71c663de2040f
+archived:
+  at: 2026-11-29
+  sequence: 64
