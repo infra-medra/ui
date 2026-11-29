@@ -1,0 +1,1 @@
+Group an input with leading and trailing `[medInputGroupAddon]` elements. Use utility classes like `rounded-r-none`, `rounded-none`, and `rounded-l-none` on joined pieces so outer corners stay rounded.

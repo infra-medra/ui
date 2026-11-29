@@ -1,0 +1,1 @@
+Provide an explicit `<label for>` or `aria-label` on the grouped input, and mark purely decorative icons inside addons with `aria-hidden="true"`.

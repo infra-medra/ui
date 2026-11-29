@@ -64,3 +64,4 @@
 | 60 | 2026-11-29 | enhance-input-chips-parity | form-text-inputs | +TXT-022 | `/docs/components/input-chips` currently renders only `Basic` without `EXAMPLES` or an "On this page" TOC. |
 | 61 | 2026-11-29 | enhance-editor-parity | utilities-and-misc | +UTL-016 +UTL-017 | `/docs/components/editor` currently renders only `Basic` without `EXAMPLES` or an "On this page" TOC. |
 | 62 | 2026-11-29 | enhance-toggle-button-parity | form-choice-inputs | +CHO-101 | `/docs/components/toggle-button` currently renders only `Basic` without `EXAMPLES` or an "On this page" TOC. |
+| 63 | 2026-11-29 | document-input-group-parity |  |  | `/docs/components/input-group` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this pag... |

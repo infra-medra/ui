@@ -1,0 +1,1 @@
+Pair `<med-input-group>` with `<med-float-label>` so the floating label aligns cleanly beside leading addons.

@@ -1,0 +1,1 @@
+Place a `med-checkbox` or `med-radio-button` inside a `[medInputGroupAddon]` cell to toggle or enable the adjacent input.

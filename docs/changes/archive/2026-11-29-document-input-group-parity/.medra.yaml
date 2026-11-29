@@ -1,0 +1,74 @@
+change: document-input-group-parity
+created: 2026-11-29
+track: fast
+phase: archived
+diff_base: b678a96
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T15:05:27Z
+    hash: 6fd3811fece98ca6c025a2df10ce1f61b513aebb3c6c751380b6ff8ff85c2dbf
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T15:38:38Z
+    hash: 829baf28b4f4a6249e076c142e6d7550bf5ec040fdd827391c5e0764dddda6e7
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T15:19:28Z
+    recorded_at: 2026-11-29T15:19:28.418Z
+    hash: 9b6f4e28f50c406573c51c0ccf59b1a70bf281b38f4c49640137a05ddb6f173e
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/input-group-docs.spec.ts: 2141312690a9ee0456e975c39e4d08a9115c0c811f8d003a8abdc4fe17d3679e
+test_snapshots:
+  2141312690a9ee0456e975c39e4d08a9115c0c811f8d003a8abdc4fe17d3679e: H4sIAAAAAAAAA6VVTW/bOBC961cMsgUoAbKcbVGgiOGibVqkuSSLTdo9GEZLUWOLCEVqybET1/F/L0jZlpQ43W17MCwM+d48zqesamMJ1oB3NQpKgdARbGBmTQXsTa346tbKeUlDf8BGUSSMdgRXH06vzy8vvpy/v4IxTCIAhne8qhUOcu6kYGnXVC0UyVph35oviIzu20SJ4iY3d33rTBlOA8VzVP0DJ7+h65u4EOiczKWStGJpNB1FkdeeFeiElTnG7FzXCzqzZlFDYYSDms+RpRAnMH4N6whCEGJmURdoHXCl4C8rK7w4g5pbSStwKEga7VK4vjwFJfWNS6G2xmEKwhQIuTLC27guQGpCywXJJUKBlXEsBe5WWkC8Dr5hs/cM0MQXrTXWnYAjK/V8MvVBno7CBY/IjI6Z/wj3vHa0NpA0wKxeuNLbsgqd43NMkgdg78ao8OzKzTv+AeQs2DJa1ehjMh4Da/zA/T0ML86OXx5Pjgcvp/flqrDcB2IosxCzAMM7ipMk2fNBT1Tnymh7YRP+N8koCh/8lktqlM4NmZgNfZaGwlS10ajJDaVP4GDuM8hSWIMHfNIk1QkwjXRr7I0sFLLA2VI2NR43zEjvVn8bhTErkRdSzwOT5hWeQKdCWAoKl6hO4E/YJElG5h1+lk7mCuOd4CZlZMQFX8K4Ua6M4GRszDRfTriVvCnf8dGlBiplU3RHU7YVODMW4oZHFmBm3QZrI/n4GTs3X8vnfzxby2Lz9bHGA9hGa4vmk9Li7Nn4qCE5mj5Bs4meCOf+ubyuB6ERWGD4yJd4ahaa4ldPpuIQNptJ63yNHFLxHxS+AQehAX9RQ5fgSSH/h6hTp81YHPj+hwqL7hH7pVd2uXfztaGfVFi0Bfy2KIyePozEi37t5qTfe+jD4n30iDCygxvWk7klaJEBFcKnVMwqLCw/jOg04m4htH14hdyK0vdxJpQUNwdjs2XyDzw1mrjU136+tE5/Npy7JdRma7+WfjtVnVXW0nf32297CDvxB4XWL4KfJO9t18bJNtM76rdEVuYLwpi1Y4+lwP7B3ElCKEzFpd7nZeu2WRGe5MO/C67iyTSI8wPc/74DOwHY56gIAAA=
+last_task_done_at: 2026-11-29T15:15:42.050Z
+suite:
+  at: 2026-11-29T15:18:09Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 2a6db9c70686044a68f360c1587cfb5805f384eece71956645842b3bd583ccfe
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/input-group-docs.spec.ts: 2141312690a9ee0456e975c39e4d08a9115c0c811f8d003a8abdc4fe17d3679e
+      projects/site/src/app/pages/docs/components/demos/input-group-accessibility.demo.html: e21fbbfcb7238b606d7023eeb5c3dbd4f5ded18a703b8a2352ac664a0a54d854
+      projects/site/src/app/pages/docs/components/demos/input-group-accessibility.demo.ts: b59eb6c9cd7adc794d5f9d62c8b1138df9c97a1a1ba8cc25ab89a8823f71f6b3
+      projects/site/src/app/pages/docs/components/demos/input-group-button.demo.html: ec88baea6d762658458636be78032c51ba7418ac7ffdc2b5b059b5b0f1b95001
+      projects/site/src/app/pages/docs/components/demos/input-group-button.demo.ts: d8f13f50c47eeb480e8313f4c3641413e189c958e1cbaafe814e94052c47c75d
+      projects/site/src/app/pages/docs/components/demos/input-group-checkbox.demo.html: ee0bc443a57652114e7563c60e8747a31d1688ce0327fbd87fc49c6487b4ab7d
+      projects/site/src/app/pages/docs/components/demos/input-group-checkbox.demo.ts: 388a0c119a8cb39a9f7adf530bf8b219405dc9e325a4defb7b1c8c615ce55fd5
+      projects/site/src/app/pages/docs/components/demos/input-group-float-label.demo.html: c4807c6bef09f075dd1ab5d00126cdf8bed798447011abedb4742dbe8f80c892
+      projects/site/src/app/pages/docs/components/demos/input-group-float-label.demo.ts: acef80daab9cc08a4be1349cba77cd2b9720bd08084af7ba9791a59a246308f9
+      projects/site/src/app/pages/docs/components/demos/input-group-multiple.demo.html: 9ba7e76d07e9bd2ff212ff6819a288e56b9bad4829dea81ebfbaaada17aad5fd
+      projects/site/src/app/pages/docs/components/demos/input-group-multiple.demo.ts: 6f7b9afd1c9558598149af3fa46d42317240fb252c0879aea83a33f1ef559858
+      projects/site/src/app/pages/docs/components/demos/input-group-sizes.demo.html: 0439c818d88b5d11c5340aff86c498de65f168f8d74598b5cf5ce8b441e6f968
+      projects/site/src/app/pages/docs/components/demos/input-group-sizes.demo.ts: fe7ef03c7c3d02953765706fa510f95b8afb4f43ce0fe7b474542a1e9aac5235
+      projects/site/src/app/pages/docs/components/input-group.page.ts: 30f5310365018a5ff6e3adace9613dd6f13d97319ce207f46c89e9ca74574151
+      projects/site/src/content/docs/input-group-accessibility.txt: 04d48b62ff09920f3d2fca267e4fdcefcaf02e2c3154531da9b365ec25990aad
+      projects/site/src/content/docs/input-group-basic.txt: 0e6f12045a16cb2c43da5aaf4932bcbd1139f4346b380c1f36ec7acf7b92ebd3
+      projects/site/src/content/docs/input-group-button.txt: 91dc9f05fca50343d13b15a16276b00737b1b3141e2176c98449406b1f1c5b43
+      projects/site/src/content/docs/input-group-checkbox.txt: d95068c11b498807388800b6bd5ae66d1bdbf4d0388a8af8a0a269e4ff68ea85
+      projects/site/src/content/docs/input-group-float-label.txt: e7bde16d56c41d4c7360937d92491f085b0c90627c38e02a761fb89a8bd5f7c5
+      projects/site/src/content/docs/input-group-multiple.txt: 7bb74e3d6eb568d458e5a66f01f66a33f5632845a633ade81d0de79b5cf489d8
+      projects/site/src/content/docs/input-group-sizes.txt: 39a67c9e73c79df9dc38d685c0fad6ee703948fd45e6950dc00d230dca0112cd
+archived:
+  at: 2026-11-29
+  sequence: 63

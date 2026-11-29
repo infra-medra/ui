@@ -1,0 +1,1 @@
+Match `size="sm"`, `"default"`, or `"lg"` across `[medInputGroupAddon]` and `medInputText` so addon and field heights stay aligned.
