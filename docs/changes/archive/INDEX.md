@@ -67,3 +67,4 @@
 | 63 | 2026-11-29 | document-input-group-parity |  |  | `/docs/components/input-group` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this pag... |
 | 64 | 2026-11-29 | document-float-label-parity |  |  | `/docs/components/float-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this pag... |
 | 65 | 2026-11-29 | document-ifta-label-parity |  |  | `/docs/components/ifta-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |
+| 66 | 2026-11-29 | document-icon-field-parity |  |  | `/docs/components/icon-field` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |

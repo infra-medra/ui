@@ -1,0 +1,1 @@
+Associate an explicit `<label for>` with the input and set `aria-hidden="true"` on decorative field icons so screen readers announce the field cleanly.
