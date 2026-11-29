@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
 import tailwindcss from '@tailwindcss/vite';
 import { SECTIONS, itemUrl } from './src/app/nav/site-nav';
+import { ssrServerModePlugin } from './vite-ssr-server-mode';
 
 /**
  * Prerender list derived from the navigation model, so a page registered in
@@ -80,6 +81,8 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     devtoolsProbePlugin(),
+    // Keeps Angular's server guards in the SSR bundle (see vite-ssr-server-mode.ts).
+    ssrServerModePlugin(),
     analog({
       // Real SSR at build time (not just an empty client shell) so
       // prerendered pages carry actual HTML content — needed both for SEO

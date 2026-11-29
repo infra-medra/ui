@@ -1,0 +1,62 @@
+change: fix-site-ssr-server-mode
+created: 2026-11-29
+track: fast
+phase: archived
+diff_base: 2a1472c
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:50:09Z
+    hash: 9ea577e64dda7837b7b18a0cfcea7542d3502bff8b4f8beed4d1953a5864546c
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T23:03:10Z
+    hash: 7e84579bedf77c0eef6849c5641a428cf16cb4c5ba89c9e24b42ff4ee35df2c5
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T22:43:45Z
+    recorded_at: 2026-11-29T22:43:45.461Z
+    hash: 1a9c183d15e90ae6bb01150cc66b4cced5ab930f0f65864a2f6fa236e216c237
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/site/vite.config.ts: c88d616b95b347452396fbf7048f5fe4d83a9a06384f7514c4cf4a1242b3a2a7
+    tests/docs-site/ssr-server-mode.test.ts: 28f99addaacc6078f0ee4cc8de3f217293b35402c14568d041c77e0c29c73f26
+test_snapshots:
+  28f99addaacc6078f0ee4cc8de3f217293b35402c14568d041c77e0c29c73f26: H4sIAAAAAAAAA51UTXPaSBC961e8PY2gZOm6JdZxZbN411Wb2AVOLlYKhNSCicUMOz0DcWH+e2okBNimNlU56AM03e/169ctlyttLPrIGRWjMnoJoXRJacViEMiTz6vcLk4P+N/HI1swmzGZNZmPuqS72s2lwm4fEMdJHCcro79RYTlhaSlZS0sXzOaCm6iLpS5JDIKg0IotRsO728no9vYelw1ybIh1vaZwMimlUfmSon1a0RvsY77c3A8nH24/Xd/8Pbm++XfYhX7TUoWHhBHEWyJxoVUl57Flny6wTyvCh+avoVpLo9WSlP1H60dcIvToKdgaqeYR2sgUW//GbknmKoUoaknKCjxDtPUJ7CKQWqdw6lHpjerh8l33PgiCyqnCSq32+U5g3+I1KGdBep5HSZVUdJViRIU25R9dZPt8hx2eoVxd4xlOtYdLbAOglXHRlnmmn2EvfsPOW+O8UifZBwFA31dU2NBLq6sGpBdb/SeFoivdSw8Yss6o5sBvYdvoo7RexC28VdKmjaVrIyNIvjO0lrRJUeU1E3Y9T+3X1BgEuyBI+v0AfdwvCKUuGN4sgtEqjZlTZU1YOraYEWZO1hYbaReYqvlRuCmYLKzG1BpH0wjaLshsJBPeq7mrc4NCL1eyJvZg+SZ/grQHlLnLTcnIVQnjFGNm9IbJXGhVP6HQJSFkVyx8pdO8smQ+0Xc7IlWSmaLI63qWF4/cw2Yha8LKkGm+STWPA/SToCQujJxRKP7qSsR4POrgm5mMEDZe9Q6RNhStRozTMj0BXyAqbWAX1CWgoyde5DnY4a3bBbMR0dHRV3EL6N0y/M/ldbh9AZ1CeGSBXWMff98TrSlfEzd02kk5pdP0SjuLXL2sRK/JGPmq7v/ju5/C6DCPB8pX8YM4zS2+tpb/3PksfE1ZMgzNJVsyVEKqVkvflS/+1qK/YtZOLWtnCsIlKo4N5eW1rGn8pIrw9VaMIJytfm+H7VBXG+7pfcxtsQiT/V7Pzi/2rNvsWZyd3+TJT/KvmkScZtzPHh4yzsZf+2eQsjDrJQeV/PUDCUNSVbMGAAA=
+  c88d616b95b347452396fbf7048f5fe4d83a9a06384f7514c4cf4a1242b3a2a7: H4sIAAAAAAAAA3VX747buBH/7qcYpIezvLWlbZBPzm2abS69HHqXLLLb64cgOI3JscUsRSocyo6xMNCH6BP2SYohJdvZSwNsIIvD+fub34yqqoIfAq0pkFMEcd8RXz3Zmkgcn0D1YjIxbedDTCfwADe23xgHB1gH38JUBKfPR5kH0LQ2jl55tzab/yOEDq3fDEcv869PXHUW49qH9iQY0didcVoxj9Jnr6rHpm9fv7r7+d3b2zmYSO0/gz3aLysOqsKuqxxuKzaRFg6353eZwy2FLYVfvaZHIZbJ0oI5LDjJLFqvxfKkuriYwAXcBEmepgDWcARNwWxJ59uxIXC4NRuMxjuQm3YO7AGhww1BoI3hSIE0GCfK6tG9MnINhgHtDvcM1JoYSZcTuKgm696ppK8bTb/3fSQuZkvgGIzbfPgIDxMA5R1HCOkQrsDRDm4p/pBlXhQfptV0DtNKe8XTj7PnE4C1D1Dka0zZiF8fcztLWr+S2gTfdyIziJfpBY+SX8lKYUQ0iZTy60wOBj9L1LoYSlgMSnNNZ8nD/K+q4NplhTsTG0BQPUffQt0HW0Pxs4vB6z5HsHgBKcYZcDTWQoMMJjL4nctl6FP5pFhjFEdDZg3Jm7IPFr7//iiwQqYbjM3s3O36u4fH54fqu4d0n22/OdTHEA6T8X/5CxT74OBDWZZZ3cfnk8NkktP24+vf7t69++X295v37/72+veb67s3cAXTqtyRtYt753dO0M0dKbM2qlK+LVUTfEulpm303nL5ib07w+yrdAw/0vZOjqELfkUM9TdM1YB99C1Go9DaPewacrSlACZOWXT5jhzgBo34imC9QguatpDbZQ7W+3vjNgkJvpPsoIWdD/fcoaLF2ltNQTSpzBv//fd/IDYmefWJVEz1ct4RRA9+vRad0kIOqO3iHvwqSRmWCmY9IcibQNx5xwRFjneaSx5I+bYlp1NTzqSn5NZbL+6/NTF4qLPvVS5GdXFRQ4NOWwpLuE6UNWWJcaAEaI3WlnYYkv2iPvFaIo8uUcrCie56Bt7ZvWRjh0EzBPrcE0c+Q2GNnalFUxdobb5I3Nkv3UvnQi1axX4NRZ2z1gfKFFbnKBOZBPosuP1ryRFD5H+Z2BSDyj8DduYmPc9qUA2p+1nKPLp9bMQIWaZ5UpP8LocEcD3WyThle016DhkQgVA1xNnVnJ8BA4BOi6Y1WstCUWg2TYTYBN9vGgnvmNRrt+kthsXt7XtQGFWzQGvnsGuMagYgiKZWjsTLVCHRn7TtGBCcN7yHtz9dPru8fAregXi3P4FdAFvCdcqvRePgtyGbZ2Wcn1MzNoRaiKvOZS1mNRiXKpUrm/oAQ8C9ANNECL1jWNHaB4LYYDwPJeM0gyBnepBINTMuUlDUxRSIW9SVYAE6jI3YTF56TaWEs0g6DAP367VRhlxcps4RRTJIpqmHRhpc9cbqJC5F0YAM615amqN092mayPQyljhjOUmDNhyrHH7V9StrVD0HJoK6Q3WPG0oUI+Cru0BbQ7saWAXTxZl0a0qQIMTC1rCJPkwZVlIwCjkVCUIbilLBXJbBrWeXzxJ1jIGlVGSOILi9uZ4yKCuxL9hoyoAIIySlDnIZYYXqXgZPRmK9pqgaKeQRFi3eE8+PzSn8gir2aM8m+KP5O9LrjdBn3htkBg8bxMOJ2POQc9jSEqbjrUVi3QXHfjWdJ4FHrVzk7jnNyPy7PMGUy56pKAJ9FsCydOKXOIOrF2djVSbYQARwdXX1rXFyPoXFZy6Z4htCTaGYvvIuSnbv9h3JuoBdZ41K6ajSWDkby/kyOV1MHw6PDyQTpzeH45P4XJwG4/B0kJQc0hisKmhi7HhZJTr9xDLXqpysakJf0hanaY29jV+toEXxkLoFDiknhUSZumA5BBwxbCgu4cOU+Onl08vpx2R1nirH3m5plGzRuL8bsppFuvW6t5Sl0zLyPkvn1n7ysiUdMHnZmycwLrQe6rKsyrJKzZRkqt7UUEgfRc4BpT6aHRWnpQRbArQGGV5i5scqNzPaQKj30HjnAw9tQsCN3ylkAuy6vMqM2mUl4SXE0NMxUuYwRun86y+RgkMrUR6NKX1/lpmB85bwId35ZhMc/f8HUXdk9SmPA2HTp9k3sKiQ/aqX8ZJz8a2Nu4w8y7F8Y1sfDQ78PKI5FQZt0o9xIMBoWoLC+QifetlYxjUikwhwQ9bOEmWNOs6JUfZFBoUh7Ed6eHP36y/SutIliZgckSYNKx+bVJLb1+9OyorOovOLjV9Ev2gx3FMsWz1l+NNfANXnXthRuEU16BxZ4WsfNuiMAiYMqpmddMnYW5HCnilvTAPpy7J79MgwtIQu4c+icKP2/coSIJ80JdT4Piga6PL99U/AfZc/2ZgNR1FRaFKGPSXu0n30Zatn47KccDQiK71IBP71u2Mul3/Y/Jd//J4Zbx3yw2F4cfYdWEg6Ps4nB/k6+B+x5Bipzg4AAA==
+last_task_done_at: 2026-11-29T22:31:43.414Z
+suite:
+  at: 2026-11-29T22:49:07Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 3ba7d8628ceece06cee0fccae7628e6773050bcdcceac17f0fdf97850815627a
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/context-menu-ssr.md: 755b9591b2d17b30b06063cfd9dc05499f9f05e85e14bc3ebeb40ff05c1cfd9b
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.spec.ts: 7effc3b8b3a68c2b9771428519cd327c4d002ddfe6336a6983977920ce2def20
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.ts: 6469952011b2eb4cbcdcc9a1202dfd6cf538ec18fe0397549b9981d19b78ea26
+      projects/medra/ui/src/lib/tree-table/tree-table.component.spec.ts: 3a9d50ce9939b58b52fa66ef2feb2fd0f1cff38efb7ea11e4644e72821cb0408
+      projects/site/vite-ssr-server-mode.ts: aa42bec1901652ff00f32530bac3ccc78a6895668e3e57d74273d937f453f6d8
+      projects/site/vite.config.ts: c88d616b95b347452396fbf7048f5fe4d83a9a06384f7514c4cf4a1242b3a2a7
+      tests/docs-site/ssr-server-mode.test.ts: 28f99addaacc6078f0ee4cc8de3f217293b35402c14568d041c77e0c29c73f26
+archived:
+  at: 2026-11-29
+  sequence: 68
