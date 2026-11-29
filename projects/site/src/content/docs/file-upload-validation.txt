@@ -1,0 +1,1 @@
+Combine `accept` and `maxFileSize` to filter invalid files client-side and listen to `(rejected)` for rejected entries.

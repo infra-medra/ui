@@ -1,0 +1,1 @@
+The dropzone exposes `role="button"` with Enter/Space keyboard activation, while a persistent `role="status"` `aria-live="polite"` region announces accepted and rejected file counts.

@@ -1,0 +1,10 @@
+# Tasks: enhance-file-upload-parity
+
+- [x] T001 [TEST] [UTL-015] Add failing Jest unit tests in `projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts` covering `value = model<File[]>([])` and Signal Forms `[formField]` — verify: `npx jest projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts`
+  - evidence red 2026-11-29: `npx jest projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts` exit 1 — "✓ Enter/Space on the dropzone opens the native file picker (23 ms) | ✓ reflects invalid as aria-invalid on the dropzone (22 ms) | ✓ announces accepted/rejected counts via the sr-only live status region (39 ms)"
+- [x] T002 [TEST] [after T001] Add failing Playwright E2E spec `e2e/site/file-upload-docs.spec.ts` covering all 11 `EXAMPLES` sections (`Basic`, `Advanced`, `Auto`, `Custom Upload`, `Validation`, `Invalid`, `Disabled`, `Signal Forms`, `Template Driven`, `Reactive Forms`, `Accessibility`), TOC links, and interactive demos — verify: `npx playwright test --reporter=list --project=site e2e/site/file-upload-docs.spec.ts`
+  - evidence red 2026-11-29: `npx playwright test --reporter=list --project=site e2e/site/file-upload-docs.spec.ts` exit 1 — "Call log: | - Expect 'toBeVisible' locator('h2#example-basic') with timeout 5000ms | - waiting for locator('h2#example-basic')"
+- [x] T003 [after T001] Expose `value = model<File[]>([])` synchronized with `ControlValueAccessor` in `FileUploadComponent`, plus `.changeset/file-upload-parity.md` — verify: `npx jest projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts`
+  - evidence green 2026-11-29: `npx jest projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts` exit 0
+- [x] T004 [after T002, T003] Update `projects/site/src/app/pages/docs/components/file-upload.page.ts` with all 11 `EXAMPLES` sections, `.txt` prose files, and interactive demos, and build the site — verify: `npm run build:site && npx playwright test --reporter=list --project=site e2e/site/file-upload-docs.spec.ts`
+  - evidence green 2026-11-29: `npx playwright test --reporter=list --project=site e2e/site/file-upload-docs.spec.ts` exit 0

@@ -1,0 +1,144 @@
+change: enhance-file-upload-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: 5850f2f
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T11:27:53Z
+    hash: 17644e4b2cc230b0144cd54d26ccb3d7b6095f7fea4eff220396dbfe1b8fc198
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T11:27:54Z
+    hash: 5ee4ef9396f0abbbe1c9bfe8bbdfb757e95e1eb2fb56b579913db4e92197fa69
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T11:27:54Z
+    hash: 8a7f0dbb27da32a39d7872f0479099a302902e9c42b630af5d488163a618e8e8
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T12:55:00Z
+    hash: f6052e4182c57edcffc03bea31238295fe9e8d2b0c165c518aa405dc21ba27b3
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T11:40:00Z
+    recorded_at: 2026-11-29T11:40:00.429Z
+    hash: 764910fde3f6d236bbe410974cf8698f51459b6ca617ac3c9ff29b677be5b579
+    verdict: fail
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T11:44:16Z
+    recorded_at: 2026-11-29T11:44:16.955Z
+    hash: b0e6d1fca2a4183632804084767bdeebcc8c7ff0f05832c97003373bf2e871aa
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-29T11:43:35.537Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts: dd7746ae52d7d9a10f5942fc2919e8322a2aefee0cbb725e5e0cab147dc65598
+  T002:
+    e2e/site/file-upload-docs.spec.ts: 556e81a14f3c825dc36bfa2df0e9625a75803a2b39a278aa3fd282ee707cb47f
+test_snapshots:
+  dd7746ae52d7d9a10f5942fc2919e8322a2aefee0cbb725e5e0cab147dc65598: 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
+  556e81a14f3c825dc36bfa2df0e9625a75803a2b39a278aa3fd282ee707cb47f: H4sIAAAAAAAAA6VWUW/bNhB+9684eAUoA7KcFuiLAxdb0q7LS1Ks6V4Mo6Wks30oRXLkybHh+L8PpGJbSpys6wwYEo687z5+d8cTVdY4hi3g2mLBKTB6hh3MnalA/GqV3Nw5Wix5FBbEea9XGO0ZPn+4vL26uf569f4zTGDaAxC4lpVVOMylp0KkbZMsV1IXWD6y1my6lqL2bKphbZWRjzavpKJSMhndtZOOK11jSV7m6nE8Twst1XBuXOW7K4yVVZJxWDpa4aMIDmXBtMJTjrIo0HvKSRFvRNqbnfd6QaisRF84yjERv5PCL/FAUJrCg5ULFCkkA5i8g20PouKJcKhLdB6kUvDJUYXXH8FKR7wBj0U4t0/h9uYSFOnvPgXrjMcUClMi5MoUwSZ1CaQZXUMYSqyMFylIv9EFJNsYG3aHyABNMtE54/wYPDvSi+ksZHR2HjcEj8zoRISXuC9wR+ciSOOY2dovgy2r0Hu5wMHgkXMIY1Q8duUXrfgANI+2jDcWgyaTCYgmDtzfw+j649nbs+nZ8O3sfrkpXSyAEWVRs+iGa04Gg8EBDzqkWlvOHzbs4nM3OO/FF3kniRumC8MmEaOQpVFhKms0avajOSk8lCRsITh80UxqDEIj3xn3nUqFImIeIZuGShpk5IvNn0ZhIpYoS9KLiKRlhWNoVYhIQeEK1Rhew24wyNhc4F/kKVeY7Ak3KWNTXMsVTBrmyhSSjUuElqupdCSHSuaoJv0bDbykpuj6M/FAcG4cJA0OlWDm7W4+Kvn0GPsw35Zvfnm1pXL37SnHE74N16O3nC4dzl9N+g1If/YMzK73jJyH40prh7ERRET4Q67w0tSak9dvns3FKedsTs6HIjlF418gQgcOYwf+LIk2wrNMWrmPF+x7rMyT9Ae0Vrk2V/EwXAOiQ+WAcHQlbWuehi6c9ANEqJbMI18Fe6hQn+wL46FsHYbRkfGa450YfhVVeLuxYTV03cgqSfqwmtfzOboxXMRnFkZM6AelDNwZp0oxSA+9+US2A+WgzKXRLEnfhs5u8+jqdBwZPyTWcfsJxbpY/0e2XJYZrvGUZtJaRUVzx5mCkYeeHcrqZQW1sfiidF3uT/TbE+reiM9Wa1uyh+Eb9YKpMwon/bxmNjrosO+G35gd5TVjIuLddBjZINjVKH6sS9px9/P9PwY+fhb8dOTOwO+E9yy59i+FV7QKI1BYo4iPej/EbcZW8P3wdy1VMp1FdiGj4f8P1/dLiqkJAAA=
+last_task_done_at: 2026-11-29T11:36:50.011Z
+suite:
+  at: 2026-11-29T11:43:16Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 8cffab0f1c6f26c4ab39295c035151a7462fd8576bd7ad09df775d5c4f68ebf0
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/file-upload-parity.md: 329eb03b72f5500c9e94924a8977e46d449240a0087ab4eab4b582afd8e6d799
+      e2e/site/file-upload-docs.spec.ts: 3da18ea1f9e8378a6ffd1e7fe058b4be067b4be7318f65faaf0b5c9a4e19d0f3
+      projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts: dd7746ae52d7d9a10f5942fc2919e8322a2aefee0cbb725e5e0cab147dc65598
+      projects/medra/ui/src/lib/file-upload/file-upload.component.ts: 698af2866df0e3e6f177e9899078c3bca2b114281e0b8f3ba47499c96630b087
+      projects/site/src/app/pages/docs/components/demos/file-upload-accessibility.demo.html: 0598a0b277eef304cbd506ee3bfd639035cb40ad263563370fe5a39e2120177a
+      projects/site/src/app/pages/docs/components/demos/file-upload-accessibility.demo.ts: becd8265097fabbf18173bddf953c4a62c0dcdee56c74ff8b4341c2b0026fa21
+      projects/site/src/app/pages/docs/components/demos/file-upload-advanced.demo.html: 507c216420c3c292b1994fb55d25e7e14924f1f295deed4d4a3e994584093e29
+      projects/site/src/app/pages/docs/components/demos/file-upload-advanced.demo.ts: 2f09e5bfa3898ddd95623c71f307460b87cda8f1d622dc94d73389f60e19830a
+      projects/site/src/app/pages/docs/components/demos/file-upload-auto.demo.html: 27e77cfb4c979b4b73a677e76316308a9a451b6e0cb11e1115d4adbf242805f4
+      projects/site/src/app/pages/docs/components/demos/file-upload-auto.demo.ts: 05ad94318acfde7a1b36aabea2b932820732ebe6e6735e6ffd57dd639d844f09
+      projects/site/src/app/pages/docs/components/demos/file-upload-custom-upload.demo.html: 27b8fbe9957823cbe98e9de3580e462dd78d866d3fb28e59f6fdb8c14abb5061
+      projects/site/src/app/pages/docs/components/demos/file-upload-custom-upload.demo.ts: 3a594e4bd5b0a4b839f9c1795b8752eea3c172f82f685d5e854bc762ebf211e2
+      projects/site/src/app/pages/docs/components/demos/file-upload-disabled.demo.html: a033a20e2a8087a8729284ec8b8990e0843e5450ed0755381570d032d5e19ea0
+      projects/site/src/app/pages/docs/components/demos/file-upload-disabled.demo.ts: 6f492843cb4c160aa782c7865ab69385d4aab19bdc4b7cd5040ff773b9ac954a
+      projects/site/src/app/pages/docs/components/demos/file-upload-invalid.demo.html: 44cadeff2a72441941315a907de2d72dcf76cac8101944069b443d1d7c4ddb86
+      projects/site/src/app/pages/docs/components/demos/file-upload-invalid.demo.ts: 2158ebb42338641da825f8320a2e7a549eb814fd595f7be8fd4edd7076ddbf22
+      projects/site/src/app/pages/docs/components/demos/file-upload-reactive-forms.demo.html: bf507c302f4d09f1119fb0e684be3e4dff537aa62a798263ebc0564057bf8b6d
+      projects/site/src/app/pages/docs/components/demos/file-upload-reactive-forms.demo.ts: eab9858548200fa8cf2da3e2f4a9e92a7deb10262cbd858dd26b43b38cca19b7
+      projects/site/src/app/pages/docs/components/demos/file-upload-signal-forms.demo.html: c24185a63e3153a60d837159609472beee3c97f07ad0f11c985d7429d0763f5b
+      projects/site/src/app/pages/docs/components/demos/file-upload-signal-forms.demo.ts: 7967f86db807b5635f7954fc9d5ceea783c62552ae5ff33ca65c15a852acf5b4
+      projects/site/src/app/pages/docs/components/demos/file-upload-template-driven.demo.html: 47175ddff529d570e431875eeca82a8846e7d6d7390ab018485c3e7ba30156ec
+      projects/site/src/app/pages/docs/components/demos/file-upload-template-driven.demo.ts: 0aa6206feb78967c4cd971a03465c1eee50cdb8d082bcb25bcd8449decf7d390
+      projects/site/src/app/pages/docs/components/demos/file-upload-validation.demo.html: 203bf1fa126dddd124bde93620ed273075d6e5b65ed6678195fa4062218af6d0
+      projects/site/src/app/pages/docs/components/demos/file-upload-validation.demo.ts: 847b393e87cab7c881ff362952e1615bc6ecf8e9d2c6faa09f9096461f255d55
+      projects/site/src/app/pages/docs/components/file-upload.page.ts: cae248cf9a2059681569bebf05856a025249c9a9b663c41460caf58a59479873
+      projects/site/src/content/docs/file-upload-accessibility.txt: 86ad4afebc4d23e0385299c0cc4dac021eb9f9a1ab3beb213625c1104201ded6
+      projects/site/src/content/docs/file-upload-advanced.txt: 5a8c03fd21626101ca21e7f45dcf87d9d187a3edf905be3178c303e4d3da073a
+      projects/site/src/content/docs/file-upload-auto.txt: c5c0e566fc91d3c9e16c46471d053661110d2a9ede18bd48e01a52d226f73ee6
+      projects/site/src/content/docs/file-upload-basic.txt: b13f9d2df12627e7d54bc7c6d05f3fa79b66de45c01cd6d63b70cd28d991c0d6
+      projects/site/src/content/docs/file-upload-custom-upload.txt: 7e49e3921deee830a3156dacd99151d1c75e9c1e0add1926a87be32db9930e24
+      projects/site/src/content/docs/file-upload-disabled.txt: e96a4468b0c2d98544741966e517275686c97f007a17d93146b8da80636332f6
+      projects/site/src/content/docs/file-upload-invalid.txt: 8c67c193335ada519c5910849791378afba9a0cc0af07042f482cb4b16de71ea
+      projects/site/src/content/docs/file-upload-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/file-upload-signal-forms.txt: b68db00cc6d6be1f0edf2723ac44aee08d4ef8b1b0e252a2f9dcb51135a12f7b
+      projects/site/src/content/docs/file-upload-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+      projects/site/src/content/docs/file-upload-validation.txt: 6dec95a7e33ca3123d9e4915255b0ec9845cad7cd6bfb321a62d1e234af47717
+    "2":
+      .changeset/file-upload-parity.md: 329eb03b72f5500c9e94924a8977e46d449240a0087ab4eab4b582afd8e6d799
+      e2e/site/file-upload-docs.spec.ts: 3da18ea1f9e8378a6ffd1e7fe058b4be067b4be7318f65faaf0b5c9a4e19d0f3
+      projects/medra/ui/src/lib/file-upload/file-upload.component.spec.ts: 164105151cb058ed536ef34d2f052ef924d50e2d89f6f4dba2017dd788a69870
+      projects/medra/ui/src/lib/file-upload/file-upload.component.ts: 698af2866df0e3e6f177e9899078c3bca2b114281e0b8f3ba47499c96630b087
+      projects/site/src/app/pages/docs/components/demos/file-upload-accessibility.demo.html: 0598a0b277eef304cbd506ee3bfd639035cb40ad263563370fe5a39e2120177a
+      projects/site/src/app/pages/docs/components/demos/file-upload-accessibility.demo.ts: becd8265097fabbf18173bddf953c4a62c0dcdee56c74ff8b4341c2b0026fa21
+      projects/site/src/app/pages/docs/components/demos/file-upload-advanced.demo.html: 507c216420c3c292b1994fb55d25e7e14924f1f295deed4d4a3e994584093e29
+      projects/site/src/app/pages/docs/components/demos/file-upload-advanced.demo.ts: 2f09e5bfa3898ddd95623c71f307460b87cda8f1d622dc94d73389f60e19830a
+      projects/site/src/app/pages/docs/components/demos/file-upload-auto.demo.html: 27e77cfb4c979b4b73a677e76316308a9a451b6e0cb11e1115d4adbf242805f4
+      projects/site/src/app/pages/docs/components/demos/file-upload-auto.demo.ts: 05ad94318acfde7a1b36aabea2b932820732ebe6e6735e6ffd57dd639d844f09
+      projects/site/src/app/pages/docs/components/demos/file-upload-custom-upload.demo.html: 27b8fbe9957823cbe98e9de3580e462dd78d866d3fb28e59f6fdb8c14abb5061
+      projects/site/src/app/pages/docs/components/demos/file-upload-custom-upload.demo.ts: 3a594e4bd5b0a4b839f9c1795b8752eea3c172f82f685d5e854bc762ebf211e2
+      projects/site/src/app/pages/docs/components/demos/file-upload-disabled.demo.html: a033a20e2a8087a8729284ec8b8990e0843e5450ed0755381570d032d5e19ea0
+      projects/site/src/app/pages/docs/components/demos/file-upload-disabled.demo.ts: 6f492843cb4c160aa782c7865ab69385d4aab19bdc4b7cd5040ff773b9ac954a
+      projects/site/src/app/pages/docs/components/demos/file-upload-invalid.demo.html: 44cadeff2a72441941315a907de2d72dcf76cac8101944069b443d1d7c4ddb86
+      projects/site/src/app/pages/docs/components/demos/file-upload-invalid.demo.ts: 2158ebb42338641da825f8320a2e7a549eb814fd595f7be8fd4edd7076ddbf22
+      projects/site/src/app/pages/docs/components/demos/file-upload-reactive-forms.demo.html: bf507c302f4d09f1119fb0e684be3e4dff537aa62a798263ebc0564057bf8b6d
+      projects/site/src/app/pages/docs/components/demos/file-upload-reactive-forms.demo.ts: eab9858548200fa8cf2da3e2f4a9e92a7deb10262cbd858dd26b43b38cca19b7
+      projects/site/src/app/pages/docs/components/demos/file-upload-signal-forms.demo.html: c24185a63e3153a60d837159609472beee3c97f07ad0f11c985d7429d0763f5b
+      projects/site/src/app/pages/docs/components/demos/file-upload-signal-forms.demo.ts: 7967f86db807b5635f7954fc9d5ceea783c62552ae5ff33ca65c15a852acf5b4
+      projects/site/src/app/pages/docs/components/demos/file-upload-template-driven.demo.html: 47175ddff529d570e431875eeca82a8846e7d6d7390ab018485c3e7ba30156ec
+      projects/site/src/app/pages/docs/components/demos/file-upload-template-driven.demo.ts: 0aa6206feb78967c4cd971a03465c1eee50cdb8d082bcb25bcd8449decf7d390
+      projects/site/src/app/pages/docs/components/demos/file-upload-validation.demo.html: 203bf1fa126dddd124bde93620ed273075d6e5b65ed6678195fa4062218af6d0
+      projects/site/src/app/pages/docs/components/demos/file-upload-validation.demo.ts: 847b393e87cab7c881ff362952e1615bc6ecf8e9d2c6faa09f9096461f255d55
+      projects/site/src/app/pages/docs/components/file-upload.page.ts: cae248cf9a2059681569bebf05856a025249c9a9b663c41460caf58a59479873
+      projects/site/src/content/docs/file-upload-accessibility.txt: 86ad4afebc4d23e0385299c0cc4dac021eb9f9a1ab3beb213625c1104201ded6
+      projects/site/src/content/docs/file-upload-advanced.txt: 5a8c03fd21626101ca21e7f45dcf87d9d187a3edf905be3178c303e4d3da073a
+      projects/site/src/content/docs/file-upload-auto.txt: c5c0e566fc91d3c9e16c46471d053661110d2a9ede18bd48e01a52d226f73ee6
+      projects/site/src/content/docs/file-upload-basic.txt: b13f9d2df12627e7d54bc7c6d05f3fa79b66de45c01cd6d63b70cd28d991c0d6
+      projects/site/src/content/docs/file-upload-custom-upload.txt: 7e49e3921deee830a3156dacd99151d1c75e9c1e0add1926a87be32db9930e24
+      projects/site/src/content/docs/file-upload-disabled.txt: e96a4468b0c2d98544741966e517275686c97f007a17d93146b8da80636332f6
+      projects/site/src/content/docs/file-upload-invalid.txt: 8c67c193335ada519c5910849791378afba9a0cc0af07042f482cb4b16de71ea
+      projects/site/src/content/docs/file-upload-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/file-upload-signal-forms.txt: b68db00cc6d6be1f0edf2723ac44aee08d4ef8b1b0e252a2f9dcb51135a12f7b
+      projects/site/src/content/docs/file-upload-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+      projects/site/src/content/docs/file-upload-validation.txt: 6dec95a7e33ca3123d9e4915255b0ec9845cad7cd6bfb321a62d1e234af47717
+archived:
+  at: 2026-11-29
+  sequence: 59

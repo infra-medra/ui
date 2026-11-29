@@ -1,0 +1,1 @@
+Two-way bind a `File[]` array using `[(value)]` or `[(ngModel)]`. Users can click the dropzone or drag and drop files into it.

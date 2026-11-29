@@ -1,0 +1,1 @@
+Set `customUpload` to emit `(uploadHandler)` with the pending `File[]` so your application can handle the upload transport directly.

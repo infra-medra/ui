@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, forwardRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Subscription } from 'rxjs';
@@ -196,7 +196,8 @@ export class FileUploadComponent implements ControlValueAccessor, OnDestroy {
   /** Emits the selected files when `customUpload` is `true`, instead of the built-in HTTP upload. Enforce upload limits on the server. */
   readonly uploadHandler = output<{ readonly files: File[] }>();
 
-  private readonly files = signal<File[]>([]);
+  readonly value = model<File[]>([]);
+  private readonly files = this.value;
   private readonly isDragOver = signal(false);
   private readonly rejectedFiles = signal<readonly RejectedFile[]>([]);
   private readonly formsDisabled = signal(false);

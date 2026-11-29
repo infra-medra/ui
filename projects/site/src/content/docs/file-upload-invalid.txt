@@ -1,0 +1,1 @@
+Bind `invalid` to display error border styling and set `aria-invalid="true"` on the dropzone.
