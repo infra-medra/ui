@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, model, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
 import { ButtonSize, INVALID_RING_CLASS, buttonVariants } from '../button/button.styles';
@@ -72,7 +72,7 @@ export class ToggleButtonComponent implements ControlValueAccessor {
   readonly allowEmpty = input(true, { transform: booleanAttribute });
   readonly class = input('', { alias: 'class' });
 
-  protected readonly checked = signal(false);
+  readonly checked = model(false);
   private readonly formsDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.formsDisabled());
 

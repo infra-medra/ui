@@ -1,0 +1,10 @@
+# Tasks: enhance-toggle-button-parity
+
+- [x] T001 [TEST] [CHO-101] Add failing Jest unit tests in `projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts` covering `checked = model(false)` and Signal Forms `[formField]` — verify: `npx jest projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts`
+  - evidence red 2026-11-29: `npx jest projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts` exit 1 — "✓ supports custom onLabel/offLabel (13 ms) | ✓ shows onIcon/offIcon matching the current state (136 ms) | ✓ writeValue(false/null/undefined) all normalize to unpressed, never throwing (18 ms)"
+- [x] T002 [TEST] [after T001] Add failing Playwright E2E spec `e2e/site/toggle-button-docs.spec.ts` covering all 10 `EXAMPLES` sections (`Basic`, `Customized`, `Sizes`, `Invalid`, `Disabled`, `ReadOnly`, `Signal Forms`, `Template Driven`, `Reactive Forms`, `Accessibility`), TOC links, and interactive demos — verify: `npx playwright test --reporter=list --project=site e2e/site/toggle-button-docs.spec.ts`
+  - evidence red 2026-11-29: `npx playwright test --reporter=list --project=site e2e/site/toggle-button-docs.spec.ts` exit 1 — "Call log: | - Expect 'toBeVisible' locator('h2#example-basic') with timeout 5000ms | - waiting for locator('h2#example-basic')"
+- [x] T003 [after T001] Expose `checked = model(false)` synchronized with `ControlValueAccessor` in `ToggleButtonComponent`, plus `.changeset/toggle-button-parity.md` — verify: `npx jest projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts`
+  - evidence green 2026-11-29: `npx jest projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts` exit 0
+- [x] T004 [after T002, T003] Update `projects/site/src/app/pages/docs/components/toggle-button.page.ts` with all 10 `EXAMPLES` sections, `.txt` prose files, and interactive demos, and build the site — verify: `npm run build:site && npx playwright test --reporter=list --project=site e2e/site/toggle-button-docs.spec.ts`
+  - evidence green 2026-11-29: `npx playwright test --reporter=list --project=site e2e/site/toggle-button-docs.spec.ts` exit 0

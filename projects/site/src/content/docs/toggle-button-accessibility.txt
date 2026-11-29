@@ -1,0 +1,1 @@
+Associate an explicit `<label for>` using `inputId`. The underlying native `<button type="button">` exposes `aria-pressed`, `aria-invalid`, and `aria-readonly` with Enter and Space activation out of the box.

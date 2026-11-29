@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, form } from '@angular/forms/signals';
 import { IconComponent } from '../icon/icon.component';
 import { ToggleButtonComponent } from './toggle-button.component';
 
@@ -211,5 +212,57 @@ describe('ToggleButtonComponent', () => {
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  describe('parity enhancements (CHO-101)', () => {
+    it('[CHO-101.S1] supports two-way [(checked)] model and Signal Forms [formField]', () => {
+      @Component({
+        standalone: true,
+        imports: [ToggleButtonComponent, FormField],
+        template: `
+          <med-toggle-button [(checked)]="twoWay" onLabel="On" offLabel="Off" />
+          <med-toggle-button [formField]="toggleForm.active" onLabel="Enabled" offLabel="Disabled" />
+        `,
+      })
+      class HostComponent {
+        readonly twoWay = signal(true);
+        private readonly model = signal({ active: false });
+        readonly toggleForm = form(this.model);
+        readonly currentActive = () => this.model().active;
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
+      const initialCheckedClass = buttons[0].className;
+      expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+      expect(buttons[0].textContent?.trim()).toBe('On');
+      expect(buttons[0].className).toContain('bg-brand-');
+      expect(buttons[1].getAttribute('aria-pressed')).toBe('false');
+      expect(buttons[1].textContent?.trim()).toBe('Disabled');
+      expect(buttons[1].className).not.toContain('bg-brand-');
+
+      buttons[0].click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay()).toBe(false);
+      expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+      expect(buttons[0].textContent?.trim()).toBe('Off');
+      expect(buttons[0].className).not.toBe(initialCheckedClass);
+      expect(buttons[0].className).not.toContain('bg-brand-');
+
+      fixture.componentInstance.twoWay.set(true);
+      fixture.detectChanges();
+      expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+      expect(buttons[0].textContent?.trim()).toBe('On');
+      expect(buttons[0].className).toContain('bg-brand-');
+
+      buttons[1].click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.currentActive()).toBe(true);
+      expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+      expect(buttons[1].textContent?.trim()).toBe('Enabled');
+      expect(buttons[1].className).toContain('bg-brand-');
+    });
   });
 });
