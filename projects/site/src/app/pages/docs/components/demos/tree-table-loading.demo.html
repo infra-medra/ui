@@ -1,0 +1,14 @@
+<div class="mb-3">
+  <button
+    type="button"
+    class="rounded-md border border-surface-300 bg-surface-0 px-3 py-1.5 text-xs font-medium text-surface-700 hover:bg-surface-50 dark:border-surface-600 dark:bg-surface-900 dark:text-surface-200 dark:hover:bg-surface-800"
+    (click)="toggleLoading()"
+  >
+    {{ loading() ? 'Hide loading mask' : 'Show loading mask' }}
+  </button>
+</div>
+<med-tree-table [value]="locations" [loading]="loading()" loadingLabel="Loading locations" ariaLabel="Loading tree table">
+  <med-table-column field="name" header="Location" />
+  <med-table-column field="itemCount" header="Items" align="right" />
+  <med-table-column field="utilization" header="Utilization" />
+</med-tree-table>

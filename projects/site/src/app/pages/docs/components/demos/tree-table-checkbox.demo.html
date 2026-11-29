@@ -1,0 +1,6 @@
+<med-tree-table [value]="locations" selectionMode="checkbox" [(selection)]="selectedNodes" ariaLabel="Checkbox selection tree table">
+  <med-table-column field="name" header="Location" />
+  <med-table-column field="itemCount" header="Items" align="right" />
+  <med-table-column field="utilization" header="Utilization" />
+</med-tree-table>
+<p class="mt-2 text-sm text-surface-600 dark:text-surface-400">Selected count: {{ selectedNodes().length }}</p>

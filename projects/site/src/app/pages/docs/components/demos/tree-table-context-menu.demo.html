@@ -1,0 +1,8 @@
+<med-tree-table [value]="locations" (nodeContextMenu)="onContextMenu($event)" ariaLabel="Context menu tree table">
+  <med-table-column field="name" header="Location" />
+  <med-table-column field="itemCount" header="Items" align="right" />
+  <med-table-column field="utilization" header="Utilization" />
+</med-tree-table>
+@if (lastNode()) {
+  <p class="mt-2 text-sm text-surface-600 dark:text-surface-400">Context menu: {{ lastNode() }}</p>
+}

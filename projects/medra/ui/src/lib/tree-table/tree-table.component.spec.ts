@@ -483,6 +483,10 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
     template: `
       <med-tree-table
         [value]="nodes"
+        [size]="size"
+        [showGridlines]="showGridlines"
+        [filterable]="filterable"
+        [loading]="loading"
         [selectionMode]="selectionMode"
         [(selection)]="selection"
         [sortMode]="sortMode"
@@ -503,7 +507,11 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
       { data: { name: 'Alice', role: 'Dev', size: '5' } },
       { data: { name: 'Bob', role: 'QA', size: '8' } },
     ];
-    selectionMode: 'single' | 'multiple' | null = 'single';
+    size: 'sm' | 'default' | 'lg' = 'default';
+    showGridlines = false;
+    filterable = false;
+    loading = false;
+    selectionMode: 'single' | 'multiple' | 'checkbox' | null = 'single';
     selection: TreeTableNode<Employee> | readonly TreeTableNode<Employee>[] | null = null;
     sortMode: 'single' | 'multiple' = 'single';
     sortField: string | null = null;
@@ -550,5 +558,94 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelectorAll('tbody tr')).toHaveLength(3);
+  });
+
+  describe('parity enhancements (DAT-067, DAT-068, DAT-069)', () => {
+    it('[DAT-067.S1] supports size="sm", showGridlines, and selectionMode="checkbox" with propagation', () => {
+      const direct = TestBed.createComponent(Wave2TreeTableHostComponent);
+      direct.componentInstance.nodes = [
+        {
+          data: { name: 'Parent', size: 10 },
+          children: [{ data: { name: 'Child', size: 5 } }],
+        },
+      ];
+      direct.componentInstance.size = 'sm';
+      direct.componentInstance.showGridlines = true;
+      direct.componentInstance.selectionMode = 'checkbox';
+      direct.detectChanges();
+
+      const header = direct.nativeElement.querySelector('thead th') as HTMLElement;
+      expect(header.className).toContain('px-2');
+      expect(header.className).toContain('border-r');
+
+      const firstRow = direct.nativeElement.querySelector('tbody tr') as HTMLElement;
+      firstRow.click();
+      direct.detectChanges();
+
+      const rows = Array.from(direct.nativeElement.querySelectorAll('tbody tr')) as HTMLElement[];
+      expect(rows[0].getAttribute('aria-checked')).toBe('true');
+      expect(rows[1].getAttribute('aria-checked')).toBe('true');
+    });
+
+    it('[DAT-068.S1] supports filterable search and loading mask', () => {
+      const fixture = TestBed.createComponent(Wave2TreeTableHostComponent);
+      fixture.componentInstance.nodes = [
+        { data: { name: 'Parent A', size: 10 }, children: [{ data: { name: 'Match Leaf', size: 5 } }] },
+        { data: { name: 'Other B', size: 20 } },
+      ];
+      fixture.componentInstance.filterable = true;
+      fixture.detectChanges();
+
+      const hostEl = fixture.nativeElement as HTMLElement;
+      expect(hostEl.querySelector('[data-slot="loading-mask"]')).toBeNull();
+
+      const searchInput = hostEl.querySelector('input[type="search"]') as HTMLInputElement;
+      expect(searchInput).not.toBeNull();
+      searchInput.value = 'Match Leaf';
+      searchInput.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+
+      const visibleText = Array.from(hostEl.querySelectorAll('tbody tr')).map((r) => r.textContent?.trim());
+      expect(visibleText).toHaveLength(2);
+      expect(visibleText[0]).toContain('Parent A');
+      expect(visibleText[1]).toContain('Match Leaf');
+
+      fixture.componentInstance.loading = true;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      const mask = hostEl.querySelector('[data-slot="loading-mask"]');
+      expect(mask).not.toBeNull();
+      expect(mask?.getAttribute('role')).toBe('status');
+    });
+
+    it('[DAT-069.S1] emits nodeExpand, nodeCollapse, and nodeContextMenu', () => {
+      const fixture = TestBed.createComponent(Wave2TreeTableHostComponent);
+      fixture.componentInstance.nodes = [{ data: { name: 'Lazy Root', size: 0 }, leaf: false, expanded: false } as TreeTableNode<{ name: string; size: number }>];
+      fixture.detectChanges();
+
+      const ttCmp = fixture.debugElement.children[0].componentInstance as TreeTableComponent<{ name: string; size: number }>;
+      const expanded: unknown[] = [];
+      const collapsed: unknown[] = [];
+      const ctx: unknown[] = [];
+
+      ttCmp.nodeExpand.subscribe((n) => expanded.push(n));
+      ttCmp.nodeCollapse.subscribe((n) => collapsed.push(n));
+      ttCmp.nodeContextMenu.subscribe((e) => ctx.push(e));
+
+      const toggleBtn = fixture.nativeElement.querySelector('button[aria-label="Expand"]') as HTMLButtonElement;
+      expect(toggleBtn).not.toBeNull();
+      toggleBtn.click();
+      fixture.detectChanges();
+      expect(expanded).toHaveLength(1);
+
+      (fixture.nativeElement.querySelector('button[aria-label="Collapse"]') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(collapsed).toHaveLength(1);
+
+      const row = fixture.nativeElement.querySelector('tbody tr') as HTMLElement;
+      row.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+      expect(ctx).toHaveLength(1);
+    });
   });
 });

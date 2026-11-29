@@ -1,0 +1,1 @@
+Mark unloaded parent nodes with `leaf: false` and `expanded: false`, then handle `(nodeExpand)` to populate `children` on demand.

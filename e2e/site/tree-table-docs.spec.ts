@@ -4,14 +4,21 @@ const SECTION_IDS = [
   'example-basic',
   'example-dynamic-columns',
   'example-template',
+  'example-size',
+  'example-gridlines',
   'example-controlled',
   'example-paginator',
   'example-sort',
   'example-selection',
+  'example-checkbox',
+  'example-filter',
   'example-column-resize',
   'example-virtual-scroll',
   'example-cell-edit',
   'example-frozen-columns',
+  'example-loading',
+  'example-lazy',
+  'example-context-menu',
   'example-empty-state',
   'example-accessibility',
 ];
@@ -35,9 +42,9 @@ test.describe('TreeTable docs page', () => {
       await expect(tocNav.locator(`a[href$="#${id}"]`)).toBeVisible();
     }
 
-    await expect(page.locator('app-prose')).toHaveCount(14);
+    await expect(page.locator('app-prose')).toHaveCount(21);
     await expect(page.locator('app-prose').first()).toBeVisible();
-    await expect(page.locator('app-code-block')).toHaveCount(14);
+    await expect(page.locator('app-code-block')).toHaveCount(21);
     await expect(page.locator('app-code-block').first()).toBeVisible();
 
     await expect(page.locator('app-tree-table-basic-demo table')).toBeVisible();
@@ -77,6 +84,28 @@ test.describe('TreeTable docs page', () => {
     await a11yRow.focus();
     await a11yRow.press('ArrowDown');
     await expect(page.locator('app-tree-table-accessibility-demo tbody tr').nth(1)).toBeFocused();
+
+    await expect(page.locator('app-tree-table-size-demo th').first()).toHaveClass(/px-2/);
+    await expect(page.locator('app-tree-table-gridlines-demo th').first()).toHaveClass(/border-r/);
+
+    const checkboxDemo = page.locator('app-tree-table-checkbox-demo');
+    await checkboxDemo.locator('tbody tr').first().click();
+    await expect(checkboxDemo.locator('tbody tr').first()).toHaveAttribute('aria-checked', 'true');
+
+    const filterDemo = page.locator('app-tree-table-filter-demo');
+    await filterDemo.getByPlaceholder('Search locations').fill('Shelf A1');
+    await expect(filterDemo.getByText('Shelf A1')).toBeVisible();
+    await expect(filterDemo.getByText('Building B')).toBeHidden();
+
+    await expect(page.locator('app-tree-table-loading-demo [data-slot="loading-mask"]')).toBeVisible();
+
+    const lazyDemo = page.locator('app-tree-table-lazy-demo');
+    await lazyDemo.locator('button[aria-label="Expand"]').first().click();
+    await expect(lazyDemo.getByText('Lazy Room 1')).toBeVisible();
+
+    const ctxDemo = page.locator('app-tree-table-context-menu-demo');
+    await ctxDemo.locator('tbody tr').first().click({ button: 'right' });
+    await expect(ctxDemo).toContainText('Context menu: Building A');
 
     expect(errors).toEqual([]);
   });
