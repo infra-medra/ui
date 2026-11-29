@@ -66,3 +66,4 @@
 | 62 | 2026-11-29 | enhance-toggle-button-parity | form-choice-inputs | +CHO-101 | `/docs/components/toggle-button` currently renders only `Basic` without `EXAMPLES` or an "On this page" TOC. |
 | 63 | 2026-11-29 | document-input-group-parity |  |  | `/docs/components/input-group` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this pag... |
 | 64 | 2026-11-29 | document-float-label-parity |  |  | `/docs/components/float-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this pag... |
+| 65 | 2026-11-29 | document-ifta-label-parity |  |  | `/docs/components/ifta-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |

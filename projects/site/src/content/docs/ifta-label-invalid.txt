@@ -1,0 +1,1 @@
+Set `[invalid]="true"` on `medInputText` and apply danger border/label classes to indicate an invalid field.
