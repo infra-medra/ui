@@ -1,0 +1,1 @@
+`pageLinkCount` sets how many page-number buttons are visible at once. Set `showPageLinks` to `false` to hide them and keep only the navigation buttons, the summary and any other controls you enabled.

@@ -42,7 +42,8 @@ export const appConfig: ApplicationConfig = {
     // `arrowLeftCircle`/`arrowRightCircle` — Carousel `#previousicon`/`#nexticon`; solid
     // `checkCircle` — Toast headless). Onda 5 demo additions (mini `user` — Chip's broken-image
     // fallback icon; mini `envelope`/`bell` — Menu's link/badge demo item icons). Onda 6 batch 9
-    // demo addition (outline `creditCard` — Fieldset's rich-legend slot demo).
+    // demo addition (outline `creditCard` — Fieldset's rich-legend slot demo). Paginator icons
+    // demo (mini `backward`/`forward`/`arrowLongLeft`/`arrowLongRight`).
     provideIcons({
       outline: {
         xMark: heroOutlineIcons.xMark,
@@ -77,6 +78,10 @@ export const appConfig: ApplicationConfig = {
         arrowRightCircle: heroSolidIcons.arrowRightCircle,
       },
       mini: {
+        backward: heroMiniIcons.backward,
+        forward: heroMiniIcons.forward,
+        arrowLongLeft: heroMiniIcons.arrowLongLeft,
+        arrowLongRight: heroMiniIcons.arrowLongRight,
         check: heroMiniIcons.check,
         xMark: heroMiniIcons.xMark,
         chevronDown: heroMiniIcons.chevronDown,

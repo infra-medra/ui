@@ -4,6 +4,18 @@ import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
 import { TableSortMeta, TableSortOrder } from './data-table.types';
 
+/** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
+function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {
+  (fixture.nativeElement.querySelector('med-paginator med-select [role="combobox"]') as HTMLElement).click();
+  fixture.detectChanges();
+  const keys = ['Home', ...Array.from({ length: index }, () => 'ArrowDown'), 'Enter'];
+  for (const key of keys) {
+    document.querySelector('[role="listbox"]')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  }
+}
+
+
 interface Item {
   id: string;
   group: string;
@@ -50,10 +62,6 @@ function bodyDataRows(fixture: ComponentFixture<unknown>): HTMLTableRowElement[]
 
 function searchInput(fixture: ComponentFixture<unknown>): HTMLInputElement {
   return fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
-}
-
-function rowsPerPageSelect(fixture: ComponentFixture<unknown>): HTMLSelectElement {
-  return fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
 }
 
 function paginatorText(fixture: ComponentFixture<unknown>): string {
@@ -183,10 +191,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
       first.detectChanges();
 
       // 7. Choose 5 rows per page
-      const select = rowsPerPageSelect(first);
-      select.value = '5';
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-      first.detectChanges();
+      choosePageSize(first, 0);
 
       first.destroy();
 

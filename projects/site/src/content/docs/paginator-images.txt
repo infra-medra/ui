@@ -1,0 +1,1 @@
+With `rows` set to `1`, each page is a single record. Here that record is an illustration: `first` is the index of the image shown, the page-number buttons are hidden, and a jump-to-page dropdown lets the user pick an image directly.

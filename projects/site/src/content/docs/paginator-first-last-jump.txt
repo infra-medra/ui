@@ -1,6 +1,1 @@
-## First/last buttons and jump-to-page
-
-`showFirstLastIcon` (default `false` — kept off by default to
-avoid changing the keyboard layout of every existing roving-tabindex toolbar) adds buttons that jump
-straight to the first/last page. `showJumpToPageInput` adds a numeric field for typing a page number
-directly. There is no dropdown variant.
+`showFirstLastIcon` adds buttons that jump to the first and last page. To go straight to a page, `showJumpToPageInput` adds a numeric field that commits on Enter or blur and clamps out-of-range values, and `showJumpToPageDropdown` adds a dropdown that lists every page. Prefer the input when there are many pages.

@@ -8,6 +8,26 @@ import { SelectComponent } from '../select/select.component';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
 import { TableColumnFilter, TableColumnFilters, TableContextMenuSelectEvent, TableFilterMatchMode, TableLazyLoadEvent } from './data-table.types';
+import { SelectOption } from '../select/select.types';
+
+/** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
+function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {
+  (fixture.nativeElement.querySelector('med-paginator med-select [role="combobox"]') as HTMLElement).click();
+  fixture.detectChanges();
+  const keys = ['Home', ...Array.from({ length: index }, () => 'ArrowDown'), 'Enter'];
+  for (const key of keys) {
+    document.querySelector('[role="listbox"]')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  }
+}
+
+/** Values offered by the embedded paginator's page-size `med-select`. */
+function pageSizeOptionValues(fixture: ComponentFixture<unknown>): unknown[] {
+  const select = fixture.debugElement.query(By.css('med-paginator med-select'));
+  expect(select).not.toBeNull();
+  return (select.componentInstance as SelectComponent).options().map((option) => (option as SelectOption).value);
+}
+
 
 interface Product {
   name: string;
@@ -1033,10 +1053,7 @@ describe('DataTableComponent', () => {
         h.paginator = true;
         h.rowsPerPageOptions = [5, 10, 25];
       });
-      const select = fixture.nativeElement.querySelector('med-paginator select');
-      expect(select).not.toBeNull();
-      const optionValues = Array.from(select!.querySelectorAll('option')).map((o) => (o as HTMLOptionElement).value);
-      expect(optionValues).toEqual(['5', '10', '25']);
+      expect(pageSizeOptionValues(fixture)).toEqual([5, 10, 25]);
     });
 
     // DAT-005.S4
@@ -1052,10 +1069,7 @@ describe('DataTableComponent', () => {
       const before = fixture.nativeElement.querySelector('button[aria-current="page"]') as HTMLButtonElement;
       expect(before.getAttribute('aria-label')).toBe('Page 3');
 
-      const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-      select.value = '3';
-      select.dispatchEvent(new Event('change'));
-      fixture.detectChanges();
+      choosePageSize(fixture, 2);
 
       expect(bodyRows(fixture)).toHaveLength(Math.min(3, PRODUCTS.length));
       expect(fixture.componentInstance.first()).toBe(0);
@@ -1072,10 +1086,7 @@ describe('DataTableComponent', () => {
         h.totalRecords = 83;
       });
 
-      const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-      select.value = '10';
-      select.dispatchEvent(new Event('change'));
-      fixture.detectChanges();
+      choosePageSize(fixture, 1);
 
       expect(fixture.componentInstance.onLazyLoad).toHaveBeenLastCalledWith(expect.objectContaining({ first: 0, rows: 10 }));
     });

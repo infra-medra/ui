@@ -1,1 +1,2 @@
-<med-paginator [(first)]="first" [totalRecords]="97" [rows]="10" class="max-w-lg" />
+<med-paginator [(first)]="first" [rows]="10" [totalRecords]="120" (pageChange)="state.set($event)" />
+<p data-testid="paginator-basic-state" class="mt-3 text-sm text-surface-600 dark:text-surface-300">Page {{ state().page + 1 }} of {{ state().pageCount }}</p>

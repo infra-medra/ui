@@ -68,3 +68,4 @@
 | 64 | 2026-11-29 | document-float-label-parity |  |  | `/docs/components/float-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this pag... |
 | 65 | 2026-11-29 | document-ifta-label-parity |  |  | `/docs/components/ifta-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |
 | 66 | 2026-11-29 | document-icon-field-parity |  |  | `/docs/components/icon-field` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |
+| 67 | 2026-11-29 | enhance-paginator-parity | menus-and-navigation | +NAV-026 +NAV-027 +NAV-028 +NAV-029 +NAV-030 +NAV-031 +NAV-032 +NAV-033 | Developers reading `/docs/components/paginator` see three unindexed demos with no `EXAMPLES` list, no "On this page" ... |

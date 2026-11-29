@@ -1,0 +1,12 @@
+<figure class="flex max-w-md flex-col gap-3">
+  <img class="w-full rounded-md" [src]="current().src" [alt]="'Illustration ' + (first() + 1) + ' of ' + illustrations.length" />
+  <figcaption class="text-sm text-surface-600 dark:text-surface-300">{{ current().title }}</figcaption>
+  <med-paginator
+    [(first)]="first"
+    [rows]="1"
+    [totalRecords]="illustrations.length"
+    [showPageLinks]="false"
+    [showSummary]="false"
+    showJumpToPageDropdown
+  />
+</figure>

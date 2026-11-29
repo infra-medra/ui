@@ -4,6 +4,18 @@ import { TableColumnComponent } from '../data-table/table-column.component';
 import { TreeTableComponent } from './tree-table.component';
 import { TreeTableNode } from './tree-table.types';
 
+/** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
+function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {
+  (fixture.nativeElement.querySelector('med-paginator med-select [role="combobox"]') as HTMLElement).click();
+  fixture.detectChanges();
+  const keys = ['Home', ...Array.from({ length: index }, () => 'ArrowDown'), 'Enter'];
+  for (const key of keys) {
+    document.querySelector('[role="listbox"]')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  }
+}
+
+
 interface Employee {
   name: string;
   role: string;
@@ -552,10 +564,7 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('tbody tr')).toHaveLength(2);
 
-    const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-    select.value = '3';
-    select.dispatchEvent(new Event('change'));
-    fixture.detectChanges();
+    choosePageSize(fixture, 1);
 
     expect(fixture.nativeElement.querySelectorAll('tbody tr')).toHaveLength(3);
   });

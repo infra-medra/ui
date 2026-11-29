@@ -11,7 +11,8 @@ test.describe('DataTable pagination', () => {
     const demo = page.locator('app-data-table-lazy-demo');
     await expect(demo.locator('tbody tr')).toHaveCount(5);
 
-    await demo.getByLabel('Rows per page').selectOption('10');
+    await demo.getByRole('combobox', { name: 'Rows per page' }).click();
+    await page.getByRole('listbox').getByRole('option', { name: '10', exact: true }).click();
 
     await expect(demo.locator('tbody tr')).toHaveCount(10);
     // 83 records at 10 rows per page: nine pages, so five links remain in the window and the window now ends at page 5.

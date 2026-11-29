@@ -1,0 +1,1 @@
+Project `<ng-template #start let-state>` and `<ng-template #end let-state>` to place your own content before and after the controls. Each template receives the current `{ first, rows, page, pageCount }` state and updates on every page change. This demo shows the page position at the start and adds a reset action at the end.

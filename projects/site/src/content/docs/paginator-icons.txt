@@ -1,0 +1,1 @@
+`firstPageIcon`, `previousPageIcon`, `nextPageIcon` and `lastPageIcon` take any icon name from the icon set. `dropdownIcon` changes the icon of the page-size and jump-to-page dropdowns. The buttons keep their accessible names, so changing an icon never changes what assistive technology announces.

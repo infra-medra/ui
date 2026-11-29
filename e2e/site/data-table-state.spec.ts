@@ -75,9 +75,11 @@ test.describe('DataTable persisted state docs & round trip', () => {
     expect(await demo.locator('thead th[scope="col"] [data-col-resize-handle="true"]').count()).toBeGreaterThanOrEqual(1);
     expect(await demo.getByRole('checkbox').count()).toBeGreaterThanOrEqual(1);
     await expect(demo.getByRole('searchbox')).toBeVisible();
-    const rowsPerPage = demo.getByLabel('Rows per page');
+    const rowsPerPage = demo.getByRole('combobox', { name: 'Rows per page' });
     await expect(rowsPerPage).toBeVisible();
-    expect(await rowsPerPage.locator('option').count()).toBeGreaterThanOrEqual(2);
+    await rowsPerPage.click();
+    expect(await page.getByRole('listbox').getByRole('option').count()).toBeGreaterThanOrEqual(2);
+    await page.keyboard.press('Escape');
 
     const codeBlock = section.locator('app-code-block pre code');
     await expect(codeBlock).toBeVisible();
@@ -129,15 +131,15 @@ test.describe('DataTable persisted state docs & round trip', () => {
     await expect(demo.locator('tbody tr', { hasText: 'Multimeter' })).toHaveCount(0);
 
     // 5. Pick a different page size from rowsPerPageOptions.
-    const rowsSelect = demo.getByLabel('Rows per page');
-    const currentRows = await rowsSelect.inputValue();
-    const optionValues = await rowsSelect.locator('option').evaluateAll((opts) =>
-      opts.map((opt) => (opt as HTMLOptionElement).value),
-    );
+    const rowsSelect = demo.getByRole('combobox', { name: 'Rows per page' });
+    const currentRows = (await rowsSelect.innerText()).trim();
+    await rowsSelect.click();
+    const listbox = page.getByRole('listbox');
+    const optionValues = (await listbox.getByRole('option').allInnerTexts()).map((text) => text.trim());
     const nextRows = optionValues.find((value) => value !== currentRows);
     expect(nextRows, 'rowsPerPageOptions must offer at least two distinct sizes').toBeDefined();
-    await rowsSelect.selectOption(nextRows!);
-    await expect(rowsSelect).toHaveValue(nextRows!);
+    await listbox.getByRole('option', { name: nextRows!, exact: true }).click();
+    await expect(rowsSelect).toHaveText(nextRows!);
 
     // Reload the page and verify extended persisted state is restored from storage.
     await page.reload();
@@ -162,7 +164,7 @@ test.describe('DataTable persisted state docs & round trip', () => {
     expect(await restored.locator('tbody tr').count()).toBeGreaterThan(0);
 
     // Restored page size persists in the paginator select and slices the rendered rows.
-    await expect(restored.getByLabel('Rows per page')).toHaveValue(nextRows!);
+    await expect(restored.getByRole('combobox', { name: 'Rows per page' })).toHaveText(nextRows!);
     expect(await restored.locator('tbody tr').count()).toBeLessThanOrEqual(Number(nextRows));
   });
 });

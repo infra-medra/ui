@@ -1,0 +1,12 @@
+<med-paginator [(first)]="first" [totalRecords]="100" [rows]="10" [showSummary]="false">
+  <ng-template #start let-state>
+    <span data-testid="paginator-template-start" class="font-medium text-surface-700 dark:text-surface-200">
+      Page {{ state.page + 1 }} of {{ state.pageCount }}
+    </span>
+  </ng-template>
+  <ng-template #end let-state>
+    <button medButton type="button" size="sm" variant="outlined" severity="secondary" [disabled]="state.first === 0" (click)="first.set(0)">
+      Back to first page
+    </button>
+  </ng-template>
+</med-paginator>

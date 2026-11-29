@@ -1,0 +1,1 @@
+`currentPageReportTemplate` replaces the default summary with your own text. It accepts the placeholders `{first}`, `{last}`, `{totalRecords}`, `{currentPage}`, `{totalPages}` and `{rows}`. Combined with `showPageLinks` set to `false`, it gives a compact paginator. For full control, pass a function to `summaryLabelTemplate` instead.

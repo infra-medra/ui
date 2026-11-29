@@ -1,5 +1,1 @@
-## Rows-per-page options
-
-`rowsPerPageOptions` is opt-in and hidden by default — set it to render a page-size `<select>`
-alongside the navigation. Picking a new page size resets `first` back to `0`, the same way
-changing pages does when it would otherwise land past the end of the new, differently-sized set.
+`rowsPerPageOptions` adds a page-size dropdown, built on `med-select`. Bind `[(rows)]` to read the chosen size. A `{ showAll: 'All' }` entry sets `rows` to `totalRecords`, so every record fits on one page. Choosing any size returns to the first page and emits `pageChange`.

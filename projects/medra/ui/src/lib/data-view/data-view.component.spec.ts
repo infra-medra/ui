@@ -2,6 +2,27 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DataViewComponent } from './data-view.component';
+import { SelectComponent } from '../select/select.component';
+import { SelectOption } from '../select/select.types';
+
+/** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
+function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {
+  (fixture.nativeElement.querySelector('med-paginator med-select [role="combobox"]') as HTMLElement).click();
+  fixture.detectChanges();
+  const keys = ['Home', ...Array.from({ length: index }, () => 'ArrowDown'), 'Enter'];
+  for (const key of keys) {
+    document.querySelector('[role="listbox"]')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  }
+}
+
+/** Values offered by the embedded paginator's page-size `med-select`. */
+function pageSizeOptionValues(fixture: ComponentFixture<unknown>): unknown[] {
+  const select = fixture.debugElement.query(By.css('med-paginator med-select'));
+  expect(select).not.toBeNull();
+  return (select.componentInstance as SelectComponent).options().map((option) => (option as SelectOption).value);
+}
+
 
 interface Product {
   readonly id: number;
@@ -305,10 +326,7 @@ describe('DataViewComponent (header/footer/empty templates, filter, loading, laz
         h.paginator = true;
         h.rowsPerPageOptions = [5, 10, 25];
       });
-      const select = fixture.nativeElement.querySelector('med-paginator select');
-      expect(select).not.toBeNull();
-      const optionValues = Array.from(select!.querySelectorAll('option')).map((o) => (o as HTMLOptionElement).value);
-      expect(optionValues).toEqual(['5', '10', '25']);
+      expect(pageSizeOptionValues(fixture)).toEqual([5, 10, 25]);
     });
 
     it('picking a larger page size shows that many items', () => {
@@ -319,10 +337,7 @@ describe('DataViewComponent (header/footer/empty templates, filter, loading, laz
       });
       expect(itemTexts(fixture)).toHaveLength(1);
 
-      const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-      select.value = '3';
-      select.dispatchEvent(new Event('change'));
-      fixture.detectChanges();
+      choosePageSize(fixture, 2);
 
       expect(itemTexts(fixture)).toHaveLength(Math.min(3, PRODUCTS.length));
     });
@@ -336,10 +351,7 @@ describe('DataViewComponent (header/footer/empty templates, filter, loading, laz
         h.totalRecords = 83;
       });
 
-      const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-      select.value = '10';
-      select.dispatchEvent(new Event('change'));
-      fixture.detectChanges();
+      choosePageSize(fixture, 1);
 
       expect(fixture.componentInstance.onLazyLoad).toHaveBeenLastCalledWith({ first: 0, rows: 10 });
     });
