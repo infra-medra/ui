@@ -1,0 +1,55 @@
+change: fix-tree-table-spec-types
+created: 2026-11-29
+track: fast
+phase: archived
+diff_base: 2a1472c
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:12:43Z
+    hash: c2afc2cfb0cb352f10a779eac4f1690fe4f2d8cfd48482d2a9183ccd7a651067
+    note: Approved in conversation
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T23:03:11Z
+    hash: 1894c8c294578a5de32a636b90ae0d8796b3f44beafcc65f6f80b91c25b25ad5
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T22:41:42Z
+    recorded_at: 2026-11-29T22:41:42.290Z
+    hash: 516639dd23ea71c60ec4f33da209023094622bacc071e7ea88815c984235d13a
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+last_task_done_at: 2026-11-29T22:17:48.697Z
+suite:
+  at: 2026-11-29T22:53:17Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 3ba7d8628ceece06cee0fccae7628e6773050bcdcceac17f0fdf97850815627a
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/context-menu-ssr.md: 755b9591b2d17b30b06063cfd9dc05499f9f05e85e14bc3ebeb40ff05c1cfd9b
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.spec.ts: 7effc3b8b3a68c2b9771428519cd327c4d002ddfe6336a6983977920ce2def20
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.ts: 6469952011b2eb4cbcdcc9a1202dfd6cf538ec18fe0397549b9981d19b78ea26
+      projects/medra/ui/src/lib/tree-table/tree-table.component.spec.ts: 3a9d50ce9939b58b52fa66ef2feb2fd0f1cff38efb7ea11e4644e72821cb0408
+      projects/site/vite-ssr-server-mode.ts: aa42bec1901652ff00f32530bac3ccc78a6895668e3e57d74273d937f453f6d8
+      projects/site/vite.config.ts: c88d616b95b347452396fbf7048f5fe4d83a9a06384f7514c4cf4a1242b3a2a7
+      tests/docs-site/ssr-server-mode.test.ts: 28f99addaacc6078f0ee4cc8de3f217293b35402c14568d041c77e0c29c73f26
+archived:
+  at: 2026-11-29
+  sequence: 69

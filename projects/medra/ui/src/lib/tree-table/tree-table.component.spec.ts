@@ -574,8 +574,8 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
       const direct = TestBed.createComponent(Wave2TreeTableHostComponent);
       direct.componentInstance.nodes = [
         {
-          data: { name: 'Parent', size: 10 },
-          children: [{ data: { name: 'Child', size: 5 } }],
+          data: { name: 'Parent', role: 'Lead', size: '10' },
+          children: [{ data: { name: 'Child', role: 'Dev', size: '5' } }],
         },
       ];
       direct.componentInstance.size = 'sm';
@@ -599,8 +599,8 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
     it('[DAT-068.S1] supports filterable search and loading mask', () => {
       const fixture = TestBed.createComponent(Wave2TreeTableHostComponent);
       fixture.componentInstance.nodes = [
-        { data: { name: 'Parent A', size: 10 }, children: [{ data: { name: 'Match Leaf', size: 5 } }] },
-        { data: { name: 'Other B', size: 20 } },
+        { data: { name: 'Parent A', role: 'Lead', size: '10' }, children: [{ data: { name: 'Match Leaf', role: 'Dev', size: '5' } }] },
+        { data: { name: 'Other B', role: 'QA', size: '20' } },
       ];
       fixture.componentInstance.filterable = true;
       fixture.detectChanges();
@@ -629,10 +629,10 @@ describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () =>
 
     it('[DAT-069.S1] emits nodeExpand, nodeCollapse, and nodeContextMenu', () => {
       const fixture = TestBed.createComponent(Wave2TreeTableHostComponent);
-      fixture.componentInstance.nodes = [{ data: { name: 'Lazy Root', size: 0 }, leaf: false, expanded: false } as TreeTableNode<{ name: string; size: number }>];
+      fixture.componentInstance.nodes = [{ data: { name: 'Lazy Root', role: 'Lead', size: '0' }, leaf: false, expanded: false }];
       fixture.detectChanges();
 
-      const ttCmp = fixture.debugElement.children[0].componentInstance as TreeTableComponent<{ name: string; size: number }>;
+      const ttCmp = fixture.debugElement.children[0].componentInstance as TreeTableComponent<Employee>;
       const expanded: unknown[] = [];
       const collapsed: unknown[] = [];
       const ctx: unknown[] = [];
