@@ -1,0 +1,14 @@
+<div class="flex flex-wrap items-center gap-6">
+  <div class="flex items-center gap-2">
+    <med-color-picker [(value)]="hexColor" format="hex" ariaLabel="Hex color" />
+    <span class="font-mono text-xs text-surface-500 dark:text-surface-400">{{ hexColor() }}</span>
+  </div>
+  <div class="flex items-center gap-2">
+    <med-color-picker [(value)]="rgbColor" format="rgb" ariaLabel="RGB color" />
+    <span class="font-mono text-xs text-surface-500 dark:text-surface-400">{{ rgbColor() }}</span>
+  </div>
+  <div class="flex items-center gap-2">
+    <med-color-picker [(value)]="hsbColor" format="hsb" ariaLabel="HSB color" />
+    <span class="font-mono text-xs text-surface-500 dark:text-surface-400">{{ hsbColor() }}</span>
+  </div>
+</div>

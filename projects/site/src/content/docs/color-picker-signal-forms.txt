@@ -1,0 +1,1 @@
+Bind `ColorPickerComponent` to Angular Signal Forms via `[formField]` through its public `value` model.

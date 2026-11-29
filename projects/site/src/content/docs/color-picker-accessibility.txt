@@ -1,0 +1,1 @@
+Customize `ariaLabel` on the trigger button (which appends the active color value), while the overlay panel provides keyboard-accessible saturation/hue sliders (`role="slider"`) and Escape/outside-click dismissal.
