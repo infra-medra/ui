@@ -1,0 +1,1 @@
+The formatting toolbar follows the ARIA APG toolbar pattern (`role="toolbar"`) with roving tabindex across ArrowLeft, ArrowRight, Home, and End keys, while the editing surface exposes `role="textbox"`, `aria-multiline="true"`, and configurable i18n labels.

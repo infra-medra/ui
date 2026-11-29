@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, SecurityContext, afterRenderEffect, booleanAttribute, computed, forwardRef, inject, input, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, SecurityContext, afterRenderEffect, booleanAttribute, computed, forwardRef, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ButtonDirective } from '../button/button.directive';
@@ -159,7 +159,8 @@ type HeadingBlock = 'p' | 'h1' | 'h2' | 'h3';
       aria-multiline="true"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-disabled]="isDisabled() ? 'true' : null"
-      [attr.contenteditable]="isDisabled() ? 'false' : 'true'"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.contenteditable]="isNonEditable() ? 'false' : 'true'"
       [attr.data-placeholder]="placeholder()"
       class="min-h-32 p-3 text-sm text-surface-900 empty:before:pointer-events-none empty:before:text-surface-400 empty:before:content-[attr(data-placeholder)] focus-visible:outline-none dark:text-surface-50 dark:empty:before:text-surface-500"
       (input)="onInput()"
@@ -173,6 +174,8 @@ export class EditorComponent implements ControlValueAccessor {
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly disabled = input(false, { transform: booleanAttribute });
+  readonly readonly = input(false, { transform: booleanAttribute });
+  readonly value = model('');
   readonly placeholder = input('');
   /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly ariaLabel = input('Rich text editor');
@@ -191,7 +194,7 @@ export class EditorComponent implements ControlValueAccessor {
   readonly linkCancelLabel = input('Cancel');
   readonly class = input('', { alias: 'class' });
 
-  private readonly rawValue = signal('');
+  private readonly rawValue = this.value;
   private readonly formsDisabled = signal(false);
 
   protected readonly activeBold = signal(false);
@@ -215,6 +218,7 @@ export class EditorComponent implements ControlValueAccessor {
   private onChange: (value: string) => void = () => {};
   protected onTouched: () => void = () => {};
   protected readonly isDisabled = computed(() => this.disabled() || this.formsDisabled());
+  protected readonly isNonEditable = computed(() => this.isDisabled() || this.readonly());
   protected readonly hostClass = computed(() => mergeClasses('block overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700', this.class()));
 
   constructor() {
@@ -223,7 +227,7 @@ export class EditorComponent implements ControlValueAccessor {
     // live DOM content already match, so this is a no-op and never fights
     // an in-progress edit or resets the cursor mid-typing.
     afterRenderEffect(() => {
-      const html = this.rawValue();
+      const html = this.sanitizer.sanitize(SecurityContext.HTML, this.rawValue()) ?? '';
       const el = this.editorRef()?.nativeElement;
       if (el && el.innerHTML !== html) {
         el.innerHTML = html;
@@ -269,7 +273,7 @@ export class EditorComponent implements ControlValueAccessor {
   }
 
   protected exec(command: ToolbarCommand): void {
-    if (this.isDisabled()) {
+    if (this.isNonEditable()) {
       return;
     }
     this.editorRef()!.nativeElement.focus();
@@ -289,7 +293,7 @@ export class EditorComponent implements ControlValueAccessor {
     const select = event.target as HTMLSelectElement;
     const value = select.value as HeadingBlock | '';
     select.value = '';
-    if (!value || this.isDisabled()) {
+    if (!value || this.isNonEditable()) {
       return;
     }
     this.editorRef()!.nativeElement.focus();
@@ -299,7 +303,7 @@ export class EditorComponent implements ControlValueAccessor {
   }
 
   protected openLinkPanel(): void {
-    if (this.isDisabled() || this.linkHandle) {
+    if (this.isNonEditable() || this.linkHandle) {
       return;
     }
     const selection = document.getSelection();

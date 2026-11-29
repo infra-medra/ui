@@ -1,4 +1,6 @@
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormField, form } from '@angular/forms/signals';
 import { EditorComponent } from './editor.component';
 
 function editableRegion(fixture: { nativeElement: HTMLElement }): HTMLElement {
@@ -271,6 +273,60 @@ describe('EditorComponent', () => {
       fixture.detectChanges();
 
       expect(panelUrlInput()).toBeNull();
+    });
+  });
+
+  describe('parity enhancements (UTL-016, UTL-017)', () => {
+    it('[UTL-016.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
+      @Component({
+        standalone: true,
+        imports: [EditorComponent, FormField],
+        template: `
+          <med-editor [(value)]="twoWay" />
+          <med-editor [formField]="editorForm.content" />
+        `,
+      })
+      class HostComponent {
+        readonly twoWay = signal('<p>Initial</p>');
+        private readonly model = signal({ content: '<p>Signal</p>' });
+        readonly editorForm = form(this.model);
+        readonly currentContent = () => this.model().content;
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const regions = Array.from(fixture.nativeElement.querySelectorAll('[role="textbox"]')) as HTMLElement[];
+      expect(regions[0].innerHTML).toBe('<p>Initial</p>');
+      expect(regions[1].innerHTML).toBe('<p>Signal</p>');
+
+      regions[0].innerHTML = '<p>Edited</p>';
+      regions[0].dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay()).toBe('<p>Edited</p>');
+
+      fixture.componentInstance.twoWay.set('<p>Programmatic</p>');
+      fixture.detectChanges();
+      expect(regions[0].innerHTML).toBe('<p>Programmatic</p>');
+
+      regions[1].innerHTML = '<p>Signal Updated</p>';
+      regions[1].dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.currentContent()).toBe('<p>Signal Updated</p>');
+    });
+
+    it('[UTL-017.S1] supports readonly mode without disabled state', () => {
+      const fixture = TestBed.createComponent(EditorComponent);
+      fixture.componentRef.setInput('readonly', true);
+      fixture.detectChanges();
+
+      const region = editableRegion(fixture);
+      expect(region.getAttribute('contenteditable')).toBe('false');
+      expect(region.getAttribute('aria-readonly')).toBe('true');
+      expect(region.getAttribute('aria-disabled')).toBeNull();
+
+      toolbarButton(fixture, 'Bold').click();
+      expect(execCommandSpy).not.toHaveBeenCalled();
     });
   });
 });

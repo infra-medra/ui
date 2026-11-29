@@ -1,0 +1,88 @@
+change: enhance-editor-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: 501afab
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:14:54Z
+    hash: e3befba8078b73997e7bcbfb9cbf21eac310efcc7d44e50ba0c76bd28e023531
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:14:54Z
+    hash: c65cb9b424cc3f99f479412578199b6a5f3b6a352a00142acf03fe23754bfecc
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:14:54Z
+    hash: f0971c7fe2c7d7c4d13dccce634363dab01ab0a58f462696d7e71d1ac54ebfa5
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:42:04Z
+    hash: efde14e658f0ad8d7dcee8a75684f4db42c74fa7d7913689eac9f70c47b2b0e9
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T13:28:27Z
+    recorded_at: 2026-11-29T13:28:27.352Z
+    hash: 3dbf1b341f680805898204ac4531f1859a22db2462f9856bbaa84213c0f89a54
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/editor/editor.component.spec.ts: bfbdff45b290d290d2cbb3a369984bed9da0e3021798a0840bdb3674feafe680
+  T002:
+    e2e/site/editor-docs.spec.ts: 0ccad9d0429f7ffd25b01eedb0d20a366e146ef8dfe7f4b6e0d5b368efd14e46
+test_snapshots:
+  bfbdff45b290d290d2cbb3a369984bed9da0e3021798a0840bdb3674feafe680: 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: H4sIAAAAAAAAA71V32/aMBB+5684sUlOpADdpEpTEdO2ruv20k5ttxeENic54FTHzuyDFlH+98k2FGhBG3vYQ5TIufu+7374jqraWIY54H2NBWfA6BgWMLSmAvGuVnJ2Z2k05o7/IbqNRmG0Y7g+O735cnnx48vHa+hBvwEg8F5WtcJWLh0VIts8sihLo9Vs+7QkJ3OF5fapo5GWqjU0tnLbfxirWknGVmlpivoZRcE0xV2OsijQOcpJEXsNg26j4cNpl+gKSzkm4qwkNhZKUzio5QhFBkkKvbcwb0DISSIs6hKtA6kUfLVU4cU51NISz8BhwWS0y+Dm8hQU6VuXQW2NwwwKUyLkyhT+TOoSSDPaKBZKrIwTGUg30wUk88ANi0dmgJhutNZYdwKOLelRf+BzPugGA+/RNjoR/iPYee1obQCJju164sb+rF2hc3KEafrE2dMYFcKu3GiDH4CG4azNsxp9Tno9EJEHHh6gc3F+dHzUP2odDx7Gs9JKn4gOtUPOghvec5Km6SMebInaMOkuDRbhvUi7jfAh7yRxVDoybBLR8VXqFKaqjUbNroOheCKDOXjbb5pJnYDQyHfG3lKpUAS4NVrs9iSCIn+YXRmFiRijLEmPApKWFZ7AsjFEBgqnqE7gFSzStM3mA34nR7nCZKUzVopNcSGn0IuClSkkG5sILad9aUm2lMxR9ZqXGnhMsdeaA7EUNzQWkohDJZjh5jVbJ/B5CCuan+PXL17OqVz8fK5xh2/UuvaW/bHF4cteM4I0B3tgFo09qXwMV9Z1K/S/CAif5RRPzURz8mZvGXb5todknW+NXSr+AOHvXSvcu3/UsAmwV8jfAMX2jHOx5W889K1R2Gv6vs/Nva//SuF7Zkv5hDFcSUbN3tuPSZGBYDtB8Xfql6SryXsAb2jT9cT+T6w7oh1K5Q4kXq2UQ8Ndr6J1uAfQbu6sQB2ZTo1mSfrGjzdxHWzgU1hPBwX1ZO/tI7hZmh1cqo29uQ/7aml1GPbW3t0uiTEql3ZVkudXagkdN4U3Ofs1kSrpD4IAP8z98xs6M5DcvggAAA==
+last_task_done_at: 2026-11-29T13:24:18.564Z
+suite:
+  at: 2026-11-29T13:27:12Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: c05a14cd60630e29a5624d0b5565c8daef41920bb5aa6aae9212090e8941026d
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/editor-parity.md: aa6f6f2b35ef5061c564339b8bbc592d37c97812120700dfd33d9bbb5a2cb878
+      e2e/site/editor-docs.spec.ts: 0ccad9d0429f7ffd25b01eedb0d20a366e146ef8dfe7f4b6e0d5b368efd14e46
+      projects/medra/ui/src/lib/editor/editor.component.spec.ts: bfbdff45b290d290d2cbb3a369984bed9da0e3021798a0840bdb3674feafe680
+      projects/medra/ui/src/lib/editor/editor.component.ts: 9556493c1984b6b352d50c8653441769124767027c030c3c280dfbd8205429ff
+      projects/site/src/app/pages/docs/components/demos/editor-accessibility.demo.html: 2ed3090a236d3068c6f7a32357aaddea909e38c179bd4c4c1657df1440eefea6
+      projects/site/src/app/pages/docs/components/demos/editor-accessibility.demo.ts: bb827f8383a06a81022425a0862184d876683083700cdb2cb9511fd91d68b69d
+      projects/site/src/app/pages/docs/components/demos/editor-disabled.demo.html: 33416986058877c5bdaa16e67255aa78a42e778cbcd33722ea105b31b9fb8627
+      projects/site/src/app/pages/docs/components/demos/editor-disabled.demo.ts: 676c9f6c793d92c3797959ed5a62f61c85ac2a42ec65a826a18001cf69a7b8fc
+      projects/site/src/app/pages/docs/components/demos/editor-reactive-forms.demo.html: f9e1141a755f65055c75e2cd9303eec7f40ad90eb00dab2faa21f05c4e8a339e
+      projects/site/src/app/pages/docs/components/demos/editor-reactive-forms.demo.ts: 262830d15d40db84eb30b8be76cf3d7e1183ec57dd5e823b18f7b243e0435c9a
+      projects/site/src/app/pages/docs/components/demos/editor-readonly.demo.html: ce12ed1691415b226e2a04cbd65a1c42bdcd5071681ea1f17adfde4518f035f7
+      projects/site/src/app/pages/docs/components/demos/editor-readonly.demo.ts: 1e8faca5184f968d74f8b842cd0ef52996245c8320fe61323acfb1347e712f7d
+      projects/site/src/app/pages/docs/components/demos/editor-signal-forms.demo.html: fb8455fdeb4b119e130ba9a407c9ca39dee7075705f3a11663558d4d19df3d14
+      projects/site/src/app/pages/docs/components/demos/editor-signal-forms.demo.ts: b0b098c75ca71e7ee9f04a870c59b0fe7551964d8e529795d1cfa22fe7b83607
+      projects/site/src/app/pages/docs/components/demos/editor-template-driven.demo.html: 2a762f6855eebac37b598b3e45d4550590f22cc6dd00f73b991cf76c0ec6be0e
+      projects/site/src/app/pages/docs/components/demos/editor-template-driven.demo.ts: 9575b5a963ab9705009da57eacc7b17b5c86252c3331945dd3070e9ae5b10f83
+      projects/site/src/app/pages/docs/components/editor.page.ts: 35a00ba232164290a09c80bbd78e957564476ed637899f8a904738789f715b51
+      projects/site/src/content/docs/editor-accessibility.txt: 4ef47b04f41b79d964141601948f5f611ba187533234686e9e4bd1787536c416
+      projects/site/src/content/docs/editor-basic.txt: 28630534637bb83f726846658de070131afe31810c9e0f3ef5be3c455522b133
+      projects/site/src/content/docs/editor-disabled.txt: 165cb185c2d3600c560bbc95146e1ce0d63baeaf000cd80eaa6a680b0ebbbf55
+      projects/site/src/content/docs/editor-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/editor-readonly.txt: a149a2c08346a2e21594a30ac2f95084777e3a0bbc431870c2f75f7587432a46
+      projects/site/src/content/docs/editor-signal-forms.txt: 8f7d626487121d679a36dffd2b6daec4184043aae858e5bae806e92fc41d8baa
+      projects/site/src/content/docs/editor-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+archived:
+  at: 2026-11-29
+  sequence: 61

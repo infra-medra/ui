@@ -62,3 +62,4 @@
 | 58 | 2026-11-29 | enhance-color-picker-parity | form-choice-inputs | +CHO-100 | `/docs/components/color-picker` currently renders only `Basic` and an unindexed `Format & inline` block without `EXAM... |
 | 59 | 2026-11-29 | enhance-file-upload-parity | utilities-and-misc | +UTL-015 | `/docs/components/file-upload` currently renders only `Basic` and an unindexed `Real upload` block without `EXAMPLES`... |
 | 60 | 2026-11-29 | enhance-input-chips-parity | form-text-inputs | +TXT-022 | `/docs/components/input-chips` currently renders only `Basic` without `EXAMPLES` or an "On this page" TOC. |
+| 61 | 2026-11-29 | enhance-editor-parity | utilities-and-misc | +UTL-016 +UTL-017 | `/docs/components/editor` currently renders only `Basic` without `EXAMPLES` or an "On this page" TOC. |
