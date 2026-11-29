@@ -58,3 +58,4 @@
 | 53 | 2026-11-28 | document-tree-table-parity |  |  | TreeTable documentation (`projects/site/src/app/pages/docs/components/tree-table.page.ts`) currently has only Basic, ... |
 | 54 | 2026-11-28 | enhance-galleria-parity | content-containers | +CNT-100 +CNT-101 +CNT-102 | `GalleriaComponent` (`projects/medra/ui/src/lib/galleria/galleria.component.ts`) currently renders full-height `inset... |
 | 55 | 2026-11-28 | enhance-tree-table-parity | data-display | +DAT-067 +DAT-068 +DAT-069 | Change 1 (`document-tree-table-parity`) documented the 13 already-supported PrimeNG sections for `TreeTable`, leaving... |
+| 57 | 2026-11-29 | enhance-password-parity | form-text-inputs | +TXT-020 +TXT-021 | `/docs/components/password` currently shows only the intro, `Import`, a single unindexed `Basic` demo, and the API ta... |

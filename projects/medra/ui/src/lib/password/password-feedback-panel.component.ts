@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, TemplateRef, computed, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { PasswordStrength } from './password-strength';
 import { strengthSegmentVariants } from './password.styles';
 
@@ -14,15 +15,26 @@ const SEGMENT_THRESHOLD: Record<PasswordStrength, number> = { none: 0, weak: 1, 
 @Component({
   selector: 'med-password-feedback-panel',
   standalone: true,
+  imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block w-56 p-3', role: 'status', '[id]': 'panelId()' },
   template: `
+    @if (headerTemplate(); as header) {
+      <div class="mb-2">
+        <ng-container [ngTemplateOutlet]="header" />
+      </div>
+    }
     <div class="flex gap-1">
       @for (segment of [1, 2, 3]; track segment) {
         <span [class]="segmentClass(segment)"></span>
       }
     </div>
     <p class="mt-2 text-xs text-surface-600 dark:text-surface-300">{{ label() }}</p>
+    @if (footerTemplate(); as footer) {
+      <div class="mt-2">
+        <ng-container [ngTemplateOutlet]="footer" />
+      </div>
+    }
   `,
 })
 export class PasswordFeedbackPanelComponent {
@@ -32,6 +44,8 @@ export class PasswordFeedbackPanelComponent {
   readonly mediumLabel = input('Medium');
   readonly strongLabel = input('Strong');
   readonly panelId = input.required<string>();
+  readonly headerTemplate = input<TemplateRef<unknown> | null>(null);
+  readonly footerTemplate = input<TemplateRef<unknown> | null>(null);
 
   protected readonly label = computed(() => {
     switch (this.strength()) {
