@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, PLATFORM_ID, ViewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
@@ -347,7 +347,7 @@ describe('ContextMenuDirective', () => {
       expect(menuPanel()).not.toBeNull();
     });
 
-    it('touchend before pressDelay elapses cancels the long-press', () => {
+    it('NAV-010.S1: touchend before pressDelay elapses cancels the long-press', () => {
       const fixture = create();
       touchStart(target(fixture));
       jest.advanceTimersByTime(300);
@@ -476,6 +476,34 @@ describe('ContextMenuDirective', () => {
       fixture.detectChanges();
 
       expect(document.querySelectorAll('[role="menu"]').length).toBe(1);
+    });
+  });
+
+  describe('server rendering', () => {
+    @Component({
+      standalone: true,
+      imports: [ContextMenuDirective],
+      template: `<div class="target" [medContextMenu]="items" global>Right-click me</div>`,
+    })
+    class ServerGlobalHostComponent {
+      items: MenuItem[] = [{ label: 'Rename' }];
+    }
+
+    it('NAV-010.S2: a global context menu on the server renders without errors and adds no document listener', () => {
+      TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+      const addListener = jest.spyOn(document, 'addEventListener');
+      try {
+        let fixture: ReturnType<typeof TestBed.createComponent<ServerGlobalHostComponent>> | undefined;
+        expect(() => {
+          fixture = TestBed.createComponent(ServerGlobalHostComponent);
+          fixture.detectChanges();
+        }).not.toThrow();
+
+        expect(fixture!.nativeElement.querySelector('.target')).not.toBeNull();
+        expect(addListener.mock.calls.filter(([type]) => type === 'contextmenu')).toHaveLength(0);
+      } finally {
+        addListener.mockRestore();
+      }
     });
   });
 });

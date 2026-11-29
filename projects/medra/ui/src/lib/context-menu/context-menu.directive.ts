@@ -1,4 +1,5 @@
-import { Directive, ElementRef, OnDestroy, booleanAttribute, effect, inject, input, numberAttribute, output } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Directive, ElementRef, OnDestroy, PLATFORM_ID, booleanAttribute, effect, inject, input, numberAttribute, output } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
 import { MenuItem } from '../menu/menu.types';
@@ -106,6 +107,8 @@ const CONTEXT_MENU_POSITIONS: ConnectedPosition[] = [
 export class ContextMenuDirective implements OnDestroy {
   private readonly overlayService = inject(OverlayService);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly panelElementId = `med-context-menu-panel-${nextContextMenuId++}`;
 
   readonly medContextMenu = input<readonly TieredMenuItem[]>([]);
@@ -118,13 +121,16 @@ export class ContextMenuDirective implements OnDestroy {
   private pressTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
+    // Effects also run during server rendering, where there is no document to listen on, so the
+    // global listener is registered in the browser only, on the injected DOCUMENT.
     effect((onCleanup) => {
-      if (!this.global()) {
+      if (!this.global() || !isPlatformBrowser(this.platformId)) {
         return;
       }
+      const doc = this.document;
       const handler = (event: MouseEvent) => this.handleContextMenu(event);
-      document.addEventListener('contextmenu', handler);
-      onCleanup(() => document.removeEventListener('contextmenu', handler));
+      doc.addEventListener('contextmenu', handler);
+      onCleanup(() => doc.removeEventListener('contextmenu', handler));
     });
   }
 

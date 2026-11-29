@@ -69,3 +69,6 @@
 | 65 | 2026-11-29 | document-ifta-label-parity |  |  | `/docs/components/ifta-label` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |
 | 66 | 2026-11-29 | document-icon-field-parity |  |  | `/docs/components/icon-field` currently renders only an unindexed `Basic` demo without `EXAMPLES` or an "On this page... |
 | 67 | 2026-11-29 | enhance-paginator-parity | menus-and-navigation | +NAV-026 +NAV-027 +NAV-028 +NAV-029 +NAV-030 +NAV-031 +NAV-032 +NAV-033 | Developers reading `/docs/components/paginator` see three unindexed demos with no `EXAMPLES` list, no "On this page" ... |
+| 68 | 2026-11-29 | fix-site-ssr-server-mode |  |  | The docs site's prerender logs `ReferenceError: ResizeObserver is not defined` because its server bundle is built as ... |
+| 69 | 2026-11-29 | fix-tree-table-spec-types |  |  | Type-checking the library's specs (`npx tsc -p projects/medra/ui/tsconfig.spec.json --noEmit`) fails with six errors ... |
+| 70 | 2026-11-29 | fix-context-menu-ssr | menus-and-navigation | ~NAV-010 | Apps that server-render a page with a global context menu (`[medContextMenu]` with `global`) get `ReferenceError: doc... |
