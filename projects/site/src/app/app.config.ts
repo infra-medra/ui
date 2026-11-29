@@ -47,6 +47,8 @@ export const appConfig: ApplicationConfig = {
       outline: {
         xMark: heroOutlineIcons.xMark,
         chevronDown: heroOutlineIcons.chevronDown,
+        chevronLeft: heroOutlineIcons.chevronLeft,
+        chevronRight: heroOutlineIcons.chevronRight,
         envelope: heroOutlineIcons.envelope,
         calendar: heroOutlineIcons.calendar,
         photo: heroOutlineIcons.photo,

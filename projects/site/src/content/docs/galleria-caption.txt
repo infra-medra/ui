@@ -1,0 +1,1 @@
+Add a `title` property to `GalleriaItem` to display a dark gradient caption scrim at the bottom of the main image.

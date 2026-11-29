@@ -1,0 +1,1 @@
+Set `thumbnailsPosition` (`'bottom' | 'top' | 'left' | 'right'`) to place the thumbnail strip on any side of the main image.

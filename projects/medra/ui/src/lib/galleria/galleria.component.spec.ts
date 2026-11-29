@@ -344,4 +344,86 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
       expect(overlay.className).toContain('fixed');
     });
   });
+
+  describe('relayout & parity enhancements (CNT-100, CNT-101, CNT-102)', () => {
+    it('[CNT-100.S1] renders centered circular glassmorphic navigators with outline icons and showItemNavigatorsOnHover classes', () => {
+      const fixture = TestBed.createComponent(GalleriaComponent);
+      fixture.componentRef.setInput('items', ITEMS);
+      fixture.componentRef.setInput('activeIndex', 1);
+      fixture.componentRef.setInput('showItemNavigatorsOnHover', true);
+      fixture.detectChanges();
+
+      const prevBtn = fixture.nativeElement.querySelector('button[aria-label="Previous image"]') as HTMLButtonElement;
+      const nextBtn = fixture.nativeElement.querySelector('button[aria-label="Next image"]') as HTMLButtonElement;
+      expect(prevBtn).not.toBeNull();
+      expect(nextBtn).not.toBeNull();
+      expect(prevBtn.className).toContain('rounded-full');
+      expect(prevBtn.className).toContain('backdrop-blur-md');
+      expect(prevBtn.className).toContain('-translate-y-1/2');
+      expect(prevBtn.className).toContain('group-hover:opacity-100');
+      expect(prevBtn.className).toContain('group-focus-within:opacity-100');
+      expect(prevBtn.querySelector('med-icon')?.getAttribute('variant')).toBe('outline');
+      expect(nextBtn.querySelector('med-icon')?.getAttribute('variant')).toBe('outline');
+    });
+
+    it('[CNT-101.S1] supports changeItemOnIndicatorHover, title caption overlay, and itemClick', () => {
+      const titledItems: GalleriaItem[] = [
+        { src: '/a.jpg', alt: 'First', title: 'Mountain Sunrise' },
+        { src: '/b.jpg', alt: 'Second', title: 'Alpine Valley' },
+      ];
+      const fixture = TestBed.createComponent(GalleriaComponent);
+      fixture.componentRef.setInput('items', titledItems);
+      fixture.componentRef.setInput('showIndicators', true);
+      fixture.componentRef.setInput('changeItemOnIndicatorHover', true);
+      fixture.detectChanges();
+
+      const clicked: GalleriaItem[] = [];
+      fixture.componentInstance.itemClick.subscribe((item) => clicked.push(item));
+
+      expect(fixture.nativeElement.querySelector('[data-slot="galleria-caption"]')?.textContent).toContain('Mountain Sunrise');
+
+      const dots = Array.from(fixture.nativeElement.querySelectorAll('[aria-label^="Go to image"]')) as HTMLButtonElement[];
+      dots[1].dispatchEvent(new MouseEvent('mouseenter'));
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.activeIndex()).toBe(1);
+      expect(fixture.nativeElement.querySelector('[data-slot="galleria-caption"]')?.textContent).toContain('Alpine Valley');
+
+      const itemSlot = fixture.nativeElement.querySelector('[data-slot="galleria-item"]') as HTMLElement;
+      itemSlot.click();
+      fixture.detectChanges();
+      expect(clicked).toEqual([titledItems[1]]);
+    });
+
+    it('[CNT-102.S1] renders custom #item, #thumbnail, #caption, #header, and #footer templates', () => {
+      @Component({
+        standalone: true,
+        imports: [GalleriaComponent],
+        template: `
+          <med-galleria [items]="items">
+            <ng-template #header><div data-testid="custom-header">Header</div></ng-template>
+            <ng-template #item let-item><div data-testid="custom-item">{{ item.alt }}</div></ng-template>
+            <ng-template #thumbnail let-item><span data-testid="custom-thumb">{{ item.alt }}</span></ng-template>
+            <ng-template #caption let-item><div data-testid="custom-caption">{{ item.title }}</div></ng-template>
+            <ng-template #footer><div data-testid="custom-footer">Footer</div></ng-template>
+          </med-galleria>
+        `,
+      })
+      class TemplateHost {
+        readonly items: GalleriaItem[] = [
+          { src: '/a.jpg', alt: 'Slide 1', title: 'Caption 1' },
+          { src: '/b.jpg', alt: 'Slide 2', title: 'Caption 2' },
+        ];
+      }
+
+      const fixture = TestBed.createComponent(TemplateHost);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-header"]')?.textContent).toContain('Header');
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-item"]')?.textContent).toContain('Slide 1');
+      expect(fixture.nativeElement.querySelectorAll('[data-testid="custom-thumb"]')).toHaveLength(2);
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-caption"]')?.textContent).toContain('Caption 1');
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-footer"]')?.textContent).toContain('Footer');
+    });
+  });
 });

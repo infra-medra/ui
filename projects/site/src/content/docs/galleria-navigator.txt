@@ -1,0 +1,1 @@
+Set `showItemNavigatorsOnHover` to reveal the circular glassmorphic prev/next buttons only when hovering or focusing inside the gallery.

@@ -1,0 +1,105 @@
+change: enhance-galleria-parity
+created: 2026-11-28
+track: full
+phase: archived
+diff_base: 8c06db5
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T01:17:35Z
+    hash: 74aeedfdb93b7e73dc46f4f8b49a46a36b5b76b589df9d6e024fde4e3a44f904
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T01:17:35Z
+    hash: d0e09dc007794caec6c44b0a8e2acdd5ed907b0e6b94a10e6ba01c8d104eccf8
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T01:17:36Z
+    hash: c7c1c1642005effaadfe611d3048a13ff0b71c0c23abfc8d0e0b34630ff7b6d1
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T01:53:21Z
+    hash: 0d7cbb8347c9e099602f5261194428c4620503c3b0e244d20a874389fc40beb1
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T01:30:21Z
+    recorded_at: 2026-11-29T01:30:21.082Z
+    hash: 34bac9edb0ea7cfeff08cc3172e751770741ec749f43e56971f0ec58e53e7bd0
+    verdict: pass-with-findings
+    report: reviews/2026-11-28-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/galleria/galleria.component.spec.ts: 3219fd03cfe44fafd4db1d8dbbda23c2d0093b7e4803e84fcd62fa9a4d8ebfbb
+  T002:
+    e2e/site/galleria-docs.spec.ts: cda3f236a37013de3a14cc0b60453463f5ded8487245aad3658ec450d43cdbe7
+test_snapshots:
+  3219fd03cfe44fafd4db1d8dbbda23c2d0093b7e4803e84fcd62fa9a4d8ebfbb: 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
+  cda3f236a37013de3a14cc0b60453463f5ded8487245aad3658ec450d43cdbe7: H4sIAAAAAAAAA7VXTW/bOBC9+1cMvAUkA5Ydd9GLAy+2TYukl6RosnsxvFuKGttEKFJLjvyBxP99QcqRJUe2k+z2EMSgOI+Pb96QQ5Fm2hA8AK4y5NQFQkuwganRKQS/Z5Ktl0bM5tR3H4LzVotrZQluv1zcfb25/vvr51sYwbgFEOCKpZnEKGZW8KBbHeJakdFSYlIfFyoRnJE2tj6eaStIaFUfNWgzraxYYH18mksZWW4Q9wIUW4iZg68Pz/UCTYQLVLRHk2XPVyVMM8lob02Wk3bi7I1yjtaKWEhB7tPkvNVyuvUStNyIGMPgkkmJRjBINLeQsRkGXQg7MPoNHlrg5Q8DgypBY8GgZGudUxeYlDB4D9+MSPH6EjJmBK3BIneEbRfubi5ACnVvu5AZbbELXCcIsdTcjTGVgFCEhnESC4QEU22DLjC7VhzCB08ENiUNgCLNaIw2dgiWjFCz8cTlenLuJ7iInlZh4H74eW4jaIwHKQJ7WW7nbqyXorVshp3OXrBbRkuvQWpnlfUBxNSP9WidoRNoNIKgWAceH6F/fXn24Wx8Fn2YPM7XiWFOiL7oeQF9GK4o7HQ6JR7USFWmnG8nbPz/Tee85X+wJRNUMJ1p0mHQdynrc51mWqEi259tcxl04QHc7D8UCTmEQCEttbkXicTAA+7wijoLC1ikT+vvWmIYzJElQs08kmIpDqF0StAFiQuUQxjAptPpkf6EfworYonhE9ciW6T5NVvAqCAttS+tMFBsMWZGsEiyGOWofaOA5qIwX3sSbOlNtYGwwBEJ6Gm1xHciPt/E0zI/5u9/efcgks2P5xwbYguuu2g2nhucvhu1C5D25ADMpnVAzHK7LMsiXwOBR7hiC7zQuaJw8OvBTDQF96bCWOePJhonIFzxRb743kqiinCQSSX3/tS9xhU9S79De3JqcThHrvwhzom0qjnDx4u05osaz3KVclOSWRv2jc5Vgok/ivuvCYwZv0+MzqJY5iZKk3pwGdXjUvD7F4rftNmx0RJHbWKx21lP0TwclJn5SGREnBOGgVfDokRO7rKCgEyOQV3q3W322UEf1Xs31/Ooi1oHqh4HRW6qp4FTIegCrhinIThWsOkckWUPu2T3fwqxu75PC7Gb2yBEHahCdmfOv0btSw2kd/b03N8f0+C/wB6ShOfG+MZhT5GXevKptSlsmWJSfqqcFEVtTCWuIqOXjQV1ZIldn7TvfSksuT0eO0hcCd/6Zup0UiudV0NW60jH7X0718vX2HsPe5fahBGrEyz4jdoOtHHzBxmXqA1H5YXUtvDLTyR5JZIEVfhaj5V97wsP+j3fzYzOs6JLHuqMcUHraHB21q/7xH8/bZFKs91gkRLkNcU56PR8XKPmb0T8WeW+fVJsC9Hn3UpNo/b+jBPOPL3S0ztlq7LDutCKmFB3rs3dtpNruEKWoGm83Y+gP713DjrqG8ttc3lVPMMGg/Udi487pvaIary9t+1QdQdb5N5U89w2f8oMWhsGH43Ry+/uSftqDU4Se+Ntul26eJ646C//5EyG44kn6N4P7u9fNjVXHKsPAAA=
+last_task_done_at: 2026-11-29T01:27:00.209Z
+suite:
+  at: 2026-11-29T01:32:42Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 84c2b82b5ded311d06e57e3cf26bba2fff82fea8f4ad96f8b1ffd4cd78497b7d
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/galleria-parity.md: 663f0f312470cfd344863664f24063938ce21695ec236037827610b2f07825c2
+      e2e/site/component-toc.spec.ts: d9f5f2105a5e2b0b5dfcdc72af1037ff173c5a59016c578fbfd585756d3b290b
+      e2e/site/galleria-docs.spec.ts: cda3f236a37013de3a14cc0b60453463f5ded8487245aad3658ec450d43cdbe7
+      projects/medra/ui/src/lib/galleria/galleria.component.spec.ts: 3219fd03cfe44fafd4db1d8dbbda23c2d0093b7e4803e84fcd62fa9a4d8ebfbb
+      projects/medra/ui/src/lib/galleria/galleria.component.ts: 75f634389556cddad80bfe9856d10a8aa491c219ba2f786583ed9bf56b463fbe
+      projects/medra/ui/src/lib/galleria/galleria.types.ts: 5167ed006d1853dae5f2ff62cab3cbec5d2893a0d40f3e2f8874f82aae6bc8f8
+      projects/site/src/app/app.config.ts: c4d0dd442b0b951bbfff98bf48d4015e09c5831b94f2189f5bb2b90429890023
+      projects/site/src/app/pages/docs/components/demos/galleria-accessibility.demo.html: 7f3a1190e5f0545f7d9295d23b89acc8b47839eb734ff6b4a7edbfef22191e4e
+      projects/site/src/app/pages/docs/components/demos/galleria-accessibility.demo.ts: ebc27513802070fbc1987a3803df9942e3c5b6b038a034ea66084d2cc2231edc
+      projects/site/src/app/pages/docs/components/demos/galleria-caption.demo.html: ab61d40d1adcc0d65089b3bd17060a4641f94af04dfb6843605e404b3e20c270
+      projects/site/src/app/pages/docs/components/demos/galleria-caption.demo.ts: d895f02a3225df6e721d3ed874178e3bb188b17e0d8f4117ea032f7aa2c5eb3b
+      projects/site/src/app/pages/docs/components/demos/galleria-controlled.demo.html: 6bdb58a1f99c51f02e7dd6d3bf2e25ab706a438cac73608c812312062ef43280
+      projects/site/src/app/pages/docs/components/demos/galleria-controlled.demo.ts: 3abad2a768ad66b4256aa04dd8353522178b18355b4a07e4e6f9ec584d446194
+      projects/site/src/app/pages/docs/components/demos/galleria-demo-data.ts: 5cfd6299ad96972b050a5de5aeb3b8ca2c66482792a672a423e2ccf3413cfafa
+      projects/site/src/app/pages/docs/components/demos/galleria-full-screen.demo.html: fc7686f22b7edec1ed230f39ab66b43fe119c43cf3295f4f796d30a3ed61772d
+      projects/site/src/app/pages/docs/components/demos/galleria-full-screen.demo.ts: 131563947229a143bcff5e71e8403d8142cc06ecd65c9fa7015ae8ec05721468
+      projects/site/src/app/pages/docs/components/demos/galleria-hover-event.demo.html: 432719ff57b35f5b8ab700c211ddec33865526191ca1ce8dabdb0d8262b804e3
+      projects/site/src/app/pages/docs/components/demos/galleria-hover-event.demo.ts: 2f66e332ee2daba3b2922dc6abca4b76c4ed64a9951b4e4e1e44b0af9051416f
+      projects/site/src/app/pages/docs/components/demos/galleria-indicators.demo.html: c1672e801b8d0313e451881714f52c767c62d7daf2cde26a9bcfda8081c70597
+      projects/site/src/app/pages/docs/components/demos/galleria-indicators.demo.ts: f615761f8a9dbb5a0983859d7399936638491da717fe69e44ce545737f1c0544
+      projects/site/src/app/pages/docs/components/demos/galleria-navigator.demo.html: 86b8fe4233a2f2516eafa6cb9902a8496d5002b63f558ea98938143e93400ce1
+      projects/site/src/app/pages/docs/components/demos/galleria-navigator.demo.ts: 79381dbf1b7158c868c31799b5a1fb639b5704c95ba28b8d601a6745db3e7c8a
+      projects/site/src/app/pages/docs/components/demos/galleria-position.demo.html: 0cbd464be9cd78d0d63838c666b62a14290eaa4120901aaed15913d8c4db81e3
+      projects/site/src/app/pages/docs/components/demos/galleria-position.demo.ts: cfd8989167e805109c2136b98536dacf9ca1061482c1561e5d37dbc1229511cc
+      projects/site/src/app/pages/docs/components/demos/galleria-responsive.demo.html: e3eab3d675ca62be3a56d8a3d7ac77e52030cf8a1e1acb819b36f3a74f49f38a
+      projects/site/src/app/pages/docs/components/demos/galleria-responsive.demo.ts: ab3ce5b821ad9498dcadb24061c4afa350cbb7122aa3541a970b87bb496f2fad
+      projects/site/src/app/pages/docs/components/demos/galleria-template.demo.html: ab720da6b2efbe367b0739888e3fb127efb646f22cb966e7fc17c9e6f09dc653
+      projects/site/src/app/pages/docs/components/demos/galleria-template.demo.ts: e5815b78c7dfbe0b26f185645841f5361f2fa6ba2078a556eb6478d0c8c6d6b1
+      projects/site/src/app/pages/docs/components/galleria.page.ts: 190b55156f0e6aa3215965aef4d0c8ca7aa18bd9a3b55c202e2383290d49e03f
+      projects/site/src/content/docs/galleria-accessibility.txt: b97f1e9488d9e3d653a36a5e4eb42280e5b5e2522d8a028716ead247930cca1c
+      projects/site/src/content/docs/galleria-autoplay.txt: f2b42ff1cc8dc3125d5354589a7893468d05b82bbe858caa745bd684abdee0ab
+      projects/site/src/content/docs/galleria-basic.txt: 3cb8a9688eed84dc18cd2664d4f3e8b1b9d3e747d2f25bb04d2af68d22eb24fb
+      projects/site/src/content/docs/galleria-caption.txt: f7d8281621fad7135283fbe4fec17307df086d12af77c381900ef9fda41925d8
+      projects/site/src/content/docs/galleria-controlled.txt: 745549ee36aff7d8b243e40c95081f814d4eb771e123c8626a74aa4d810f44c0
+      projects/site/src/content/docs/galleria-full-screen.txt: a73b2074b732377db07d219b09bf9a0f94d3255ee23ab9bd1724f9ef3f921b60
+      projects/site/src/content/docs/galleria-hover-event.txt: 909cc4f5d0a9bf96a55ec64305cefce83a273e45519d8e7f100e50f507c84bc8
+      projects/site/src/content/docs/galleria-indicators.txt: 247b1bf0a142f81214fa92e36e74865731f71e4183c0e2303688ce151c7e718c
+      projects/site/src/content/docs/galleria-navigator.txt: c7543379baa54d8d587902d21428e628e22447759605c338ee3a5e182771aaf6
+      projects/site/src/content/docs/galleria-position.txt: ddb61077b5f40f7fd361c6ebc6fb7887d436cbce1631da6e4a5ea8d8edcdbacc
+      projects/site/src/content/docs/galleria-responsive.txt: 0fdc85cb35908d72ab47db5ca1fb0408b333c42c290131e3d59f4e1f3b1f99c1
+      projects/site/src/content/docs/galleria-template.txt: eb35ea2f1d8082963937568555d8dff5bc1fd495bfde17ba725c4e57fb0d8dec
+archived:
+  at: 2026-11-28
+  sequence: 54

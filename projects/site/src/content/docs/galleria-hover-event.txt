@@ -1,0 +1,1 @@
+Enable `changeItemOnIndicatorHover` to switch the active slide when hovering over indicator dots.

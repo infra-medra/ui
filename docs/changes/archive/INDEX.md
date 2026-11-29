@@ -55,3 +55,4 @@
 | 51 | 2026-11-27 | document-tree-parity |  |  | Tree documentation (`projects/site/src/app/pages/docs/components/tree.page.ts`) currently has only Basic, Filtering a... |
 | 52 | 2026-11-27 | enhance-tree-parity | data-display | +DAT-064 +DAT-065 +DAT-066 | Change 1 (`document-tree-parity`) documented the 12 already-supported PrimeNG sections for `Tree`, leaving four Prime... |
 | 53 | 2026-11-28 | document-tree-table-parity |  |  | TreeTable documentation (`projects/site/src/app/pages/docs/components/tree-table.page.ts`) currently has only Basic, ... |
+| 54 | 2026-11-28 | enhance-galleria-parity | content-containers | +CNT-100 +CNT-101 +CNT-102 | `GalleriaComponent` (`projects/medra/ui/src/lib/galleria/galleria.component.ts`) currently renders full-height `inset... |

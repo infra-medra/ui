@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const AUTOCOMPLETE_URL = '/docs/components/autocomplete';
 /** A component page that lists no examples, so its index holds only the four fixed parts. */
-const NO_EXAMPLES_URL = '/docs/components/galleria';
+const NO_EXAMPLES_URL = '/docs/components/carousel';
 const FIXED_PARTS = ['Examples', 'API reference', 'Accessibility', 'Theming'];
 /** The examples the AutoComplete page lists in "On this page", in page order, with their anchor ids. */
 const EXAMPLES: readonly { label: string; id: string }[] = [

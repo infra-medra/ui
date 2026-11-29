@@ -1,0 +1,1 @@
+Project `#header`, `#item`, `#thumbnail`, `#caption`, and `#footer` templates to customize every region of the gallery.
