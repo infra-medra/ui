@@ -1067,3 +1067,584 @@ describe('PickListComponent (PrimeNG parity)', () => {
     });
   });
 });
+
+describe('PickListComponent (checkbox, meta key and templates)', () => {
+  interface Named {
+    readonly name: string;
+  }
+
+  function selectAll(fixture: { nativeElement: HTMLElement }, header: string): HTMLElement {
+    return fixture.nativeElement.querySelector(`[role="checkbox"][aria-label="Select all — ${header}"]`) as HTMLElement;
+  }
+
+  function selectedLabels(list: HTMLElement): string[] {
+    return itemsIn(list)
+      .filter((el) => el.getAttribute('aria-selected') === 'true')
+      .map(labelOf);
+  }
+
+  function indicator(option: HTMLElement): HTMLElement {
+    return option.querySelector('[data-pick-list-indicator]') as HTMLElement;
+  }
+
+  function clickWith(el: HTMLElement, init: MouseEventInit = {}): void {
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
+  }
+
+  function headerOf(list: HTMLElement): HTMLElement {
+    return (list.parentElement as HTMLElement).firstElementChild as HTMLElement;
+  }
+
+  function builtInFilters(fixture: { nativeElement: HTMLElement }): HTMLInputElement[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('med-pick-list input'));
+  }
+
+  describe('SEL-033: checkbox selection', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" showCheckbox [itemDisabled]="itemDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class CheckboxHost {
+      source = ['Apple', 'Banana', 'Cherry'];
+      target: string[] = [];
+      itemDisabled = (item: string): boolean => item === 'Banana';
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" showCheckbox>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class PlainCheckboxHost {
+      source = ['Apple'];
+      target = ['Date', 'Fig'];
+    }
+
+    it('SEL-033.S1: the select-all checkbox selects the enabled options, then clears them', () => {
+      const fixture = TestBed.createComponent(CheckboxHost);
+      fixture.detectChanges();
+      const control = selectAll(fixture, 'Available');
+      expect(control).not.toBeNull();
+
+      control.click();
+      fixture.detectChanges();
+      const source = lists(fixture)[0];
+      expect(selectedLabels(source)).toEqual(['Apple', 'Cherry']);
+      const options = itemsIn(source);
+      expect(options.map((o) => indicator(o).getAttribute('aria-hidden'))).toEqual(['true', 'true', 'true']);
+      expect(options.map((o) => indicator(o).getAttribute('data-checked'))).toEqual(['true', 'false', 'true']);
+      expect(selectAll(fixture, 'Available').getAttribute('aria-checked')).toBe('true');
+
+      selectAll(fixture, 'Available').click();
+      fixture.detectChanges();
+      expect(selectedLabels(lists(fixture)[0])).toEqual([]);
+      expect(selectAll(fixture, 'Available').getAttribute('aria-checked')).toBe('false');
+    });
+
+    it('SEL-033.S2: a partial selection reads mixed, and Space selects the rest', () => {
+      const fixture = TestBed.createComponent(PlainCheckboxHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[1])[0].click(); // Date
+      fixture.detectChanges();
+      const control = selectAll(fixture, 'Selected');
+      expect(control.getAttribute('aria-checked')).toBe('mixed');
+
+      control.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+      expect(selectedLabels(lists(fixture)[1])).toEqual(['Date', 'Fig']);
+    });
+
+    it('SEL-033.S3: the select-all checkbox of an empty list is unavailable', () => {
+      const fixture = TestBed.createComponent(CheckboxHost);
+      fixture.detectChanges();
+      const control = selectAll(fixture, 'Selected');
+      control.click();
+      fixture.detectChanges();
+
+      expect(selectAll(fixture, 'Selected').getAttribute('aria-disabled')).toBe('true');
+      expect(selectAll(fixture, 'Selected').getAttribute('aria-checked')).toBe('false');
+    });
+  });
+
+  describe('SEL-034: meta key selection', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" metaKeySelection>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class MetaHost {
+      source = ['A', 'B', 'C', 'D'];
+      target: string[] = [];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class DefaultHost {
+      source = ['A', 'B'];
+      target: string[] = [];
+    }
+
+    it('SEL-034.S1: a plain click replaces the selection and a Ctrl click toggles', () => {
+      const fixture = TestBed.createComponent(MetaHost);
+      fixture.componentInstance.source = ['A', 'B', 'C'];
+      fixture.detectChanges();
+      const option = (i: number) => itemsIn(lists(fixture)[0])[i];
+
+      clickWith(option(0));
+      fixture.detectChanges();
+      clickWith(option(1));
+      fixture.detectChanges();
+      expect(selectedLabels(lists(fixture)[0])).toEqual(['B']);
+
+      clickWith(option(2), { ctrlKey: true });
+      fixture.detectChanges();
+      expect(selectedLabels(lists(fixture)[0])).toEqual(['B', 'C']);
+
+      clickWith(option(1), { ctrlKey: true });
+      fixture.detectChanges();
+      expect(selectedLabels(lists(fixture)[0])).toEqual(['C']);
+    });
+
+    it('SEL-034.S2: a Shift click adds the range from the last toggled option', () => {
+      const fixture = TestBed.createComponent(MetaHost);
+      fixture.detectChanges();
+      clickWith(itemsIn(lists(fixture)[0])[0]);
+      fixture.detectChanges();
+      clickWith(itemsIn(lists(fixture)[0])[2], { shiftKey: true });
+      fixture.detectChanges();
+
+      expect(selectedLabels(lists(fixture)[0])).toEqual(['A', 'B', 'C']);
+    });
+
+    it('SEL-034.S3: without metaKeySelection a click toggles, keeping earlier picks', () => {
+      const fixture = TestBed.createComponent(DefaultHost);
+      fixture.detectChanges();
+      clickWith(itemsIn(lists(fixture)[0])[0]);
+      fixture.detectChanges();
+      clickWith(itemsIn(lists(fixture)[0])[1]);
+      fixture.detectChanges();
+
+      expect(selectedLabels(lists(fixture)[0])).toEqual(['A', 'B']);
+    });
+  });
+
+  describe('SEL-035: item and header templates', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template #sourceItem let-item let-index="index" let-selected="selected">{{ index }} {{ item }} {{ selected ? 'selected' : '' }}</ng-template>
+          <ng-template #targetItem let-item><span class="target-row">{{ item }}</span></ng-template>
+        </med-pick-list>
+      `,
+    })
+    class PerListItemHost {
+      source = ['Apple'];
+      target = ['Date'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template #sourceHeader><span class="source-header">Fruits</span></ng-template>
+          <ng-template #item let-item><span class="shared-row">{{ item }}</span></ng-template>
+        </med-pick-list>
+      `,
+    })
+    class SharedItemHost {
+      source = ['Apple'];
+      target = ['Date'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `<med-pick-list [(source)]="source" [(target)]="target" />`,
+    })
+    class NoTemplateHost {
+      source = ['Apple'];
+      target: string[] = [];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template #targetHeader><span class="target-header">Chosen</span></ng-template>
+          <ng-template let-item><span class="unnamed-row">{{ item }}</span></ng-template>
+        </med-pick-list>
+      `,
+    })
+    class UnnamedAfterNamedHost {
+      source = ['Apple'];
+      target = ['Date'];
+    }
+
+    it('SEL-035.S1: #sourceItem receives index and selected, #targetItem renders the target', () => {
+      const fixture = TestBed.createComponent(PerListItemHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[0].click();
+      fixture.detectChanges();
+
+      expect(labelOf(itemsIn(lists(fixture)[0])[0]).replace(/\s+/g, ' ')).toBe('0 Apple selected');
+      expect(itemsIn(lists(fixture)[1])[0].querySelector('.target-row')?.textContent).toBe('Date');
+    });
+
+    it('SEL-035.S2: #item renders both lists and #sourceHeader replaces only the source header', () => {
+      const fixture = TestBed.createComponent(SharedItemHost);
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+
+      expect(itemsIn(source)[0].querySelector('.shared-row')?.textContent).toBe('Apple');
+      expect(itemsIn(target)[0].querySelector('.shared-row')?.textContent).toBe('Date');
+      expect(headerOf(source).querySelector('.source-header')?.textContent).toBe('Fruits');
+      expect(headerOf(target).textContent?.trim()).toBe('Selected');
+    });
+
+    it('SEL-035.S3: without a template the option shows the item as text', () => {
+      const fixture = TestBed.createComponent(NoTemplateHost);
+      fixture.detectChanges();
+
+      expect(labelOf(itemsIn(lists(fixture)[0])[0])).toBe('Apple');
+    });
+
+    it('SEL-035.S4: an unnamed template after a #targetHeader template still renders the options', () => {
+      const fixture = TestBed.createComponent(UnnamedAfterNamedHost);
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+
+      expect(itemsIn(source)[0].querySelector('.unnamed-row')?.textContent).toBe('Apple');
+      expect(itemsIn(target)[0].querySelector('.unnamed-row')?.textContent).toBe('Date');
+      expect(headerOf(target).querySelector('.target-header')?.textContent).toBe('Chosen');
+    });
+  });
+
+  describe('SEL-036: filter, empty and icon templates', () => {
+    const banana: Named = { name: 'Banana' };
+    const cherry: Named = { name: 'Cherry' };
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterBy]="['name']" (sourceFilter)="onSourceFilter($event)">
+          <ng-template #sourceFilter let-query let-options="options">
+            <button type="button" class="do-filter" (click)="options.filter('ban')">Filter</button>
+            <button type="button" class="do-reset" (click)="options.reset()">Reset</button>
+          </ng-template>
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class FilterTemplateHost {
+      source: Named[] = [banana, cherry];
+      target: Named[] = [];
+      onSourceFilter = jest.fn();
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterBy]="['name']">
+          <ng-template #emptySource><span class="empty-source">Nothing to pick</span></ng-template>
+          <ng-template #emptyFilterTarget><span class="empty-filter-target">No match here</span></ng-template>
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class EmptyTemplateHost {
+      source: Named[] = [];
+      target: Named[] = [{ name: 'Date' }];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template #moveToTargetIcon><span class="custom-icon">→</span></ng-template>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class IconTemplateHost {
+      source = ['Apple'];
+      target: string[] = [];
+    }
+
+    it('SEL-036.S1: a #sourceFilter template filters and resets through its options', () => {
+      const fixture = TestBed.createComponent(FilterTemplateHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+
+      (host.querySelector('.do-filter') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Banana']);
+      expect(fixture.componentInstance.onSourceFilter).toHaveBeenLastCalledWith({ query: 'ban', value: [banana] });
+
+      (host.querySelector('.do-reset') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Banana', 'Cherry']);
+
+      const inputs = builtInFilters(fixture);
+      expect(inputs).toHaveLength(1);
+      expect((lists(fixture)[1].parentElement as HTMLElement).contains(inputs[0])).toBe(true);
+    });
+
+    it('SEL-036.S2: empty and empty-filter templates replace the built-in labels', () => {
+      const fixture = TestBed.createComponent(EmptyTemplateHost);
+      fixture.detectChanges();
+      const input = builtInFilters(fixture)[1];
+      input.value = 'zzz';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+
+      expect(source.querySelector('.empty-source')?.textContent).toBe('Nothing to pick');
+      expect(source.textContent).not.toContain('No items');
+      expect(target.querySelector('.empty-filter-target')?.textContent).toBe('No match here');
+      expect(target.textContent).not.toContain('No results found');
+    });
+
+    it('SEL-036.S3: #moveToTargetIcon replaces only that button icon and keeps its name', () => {
+      const fixture = TestBed.createComponent(IconTemplateHost);
+      fixture.detectChanges();
+      const moveSelected = moveButton(fixture, 'Move selected to target');
+      const moveAll = moveButton(fixture, 'Move all to target');
+
+      expect(moveSelected).not.toBeNull();
+      expect(moveSelected.querySelector('.custom-icon')).not.toBeNull();
+      expect(moveSelected.querySelector('med-icon')).toBeNull();
+      expect(moveAll.querySelector('med-icon')).not.toBeNull();
+      expect(moveAll.querySelector('.custom-icon')).toBeNull();
+    });
+  });
+
+  describe('review follow-ups', () => {
+    const apple: Named = { name: 'Apple' };
+    const date: Named = { name: 'Date' };
+    const fig: Named = { name: 'Fig' };
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list
+          [(source)]="source"
+          [(target)]="target"
+          showCheckbox
+          [disabled]="disabled"
+          [itemDisabled]="itemDisabled"
+          [filterBy]="filterBy"
+        >
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class UnavailableHost {
+      source: Named[] = [{ name: 'Apple' }, { name: 'Banana' }];
+      target: Named[] = [];
+      disabled = false;
+      itemDisabled: (item: Named) => boolean = () => false;
+      filterBy: string[] | null = null;
+    }
+
+    function expectUnavailable(fixture: { nativeElement: HTMLElement; detectChanges(): void }): void {
+      const control = selectAll(fixture, 'Available');
+      expect(control.getAttribute('aria-disabled')).toBe('true');
+      expect(control.tabIndex).toBe(-1);
+      control.click();
+      control.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+      expect(selectedLabels(lists(fixture)[0])).toEqual([]);
+      expect(selectAll(fixture, 'Available').getAttribute('aria-checked')).toBe('false');
+    }
+
+    it('select-all is unavailable while the pick-list is disabled', () => {
+      const fixture = TestBed.createComponent(UnavailableHost);
+      fixture.componentInstance.disabled = true;
+      fixture.detectChanges();
+      expectUnavailable(fixture);
+    });
+
+    it('select-all is unavailable when every option is disabled', () => {
+      const fixture = TestBed.createComponent(UnavailableHost);
+      fixture.componentInstance.itemDisabled = () => true;
+      fixture.detectChanges();
+      expectUnavailable(fixture);
+    });
+
+    it('select-all is unavailable when the filter hides every option', () => {
+      const fixture = TestBed.createComponent(UnavailableHost);
+      fixture.detectChanges();
+      expect(selectAll(fixture, 'Available').getAttribute('aria-disabled')).toBeNull();
+      fixture.componentInstance.filterBy = ['name'];
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      const input = builtInFilters(fixture)[0];
+      input.value = 'zzz';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[0])).toHaveLength(0);
+      expectUnavailable(fixture);
+    });
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [itemDisabled]="itemDisabled">
+          <ng-template #item let-item let-disabled="disabled">{{ item }}:{{ disabled ? 'off' : 'on' }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class DisabledContextHost {
+      source = ['Apple', 'Banana'];
+      target = ['Date'];
+      itemDisabled = (item: string): boolean => item === 'Banana';
+    }
+
+    it('the item template context reports each option disabled state', () => {
+      const fixture = TestBed.createComponent(DisabledContextHost);
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+      expect(itemsIn(source).map(labelOf)).toEqual(['Apple:on', 'Banana:off']);
+      expect(itemsIn(target).map(labelOf)).toEqual(['Date:on']);
+    });
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterBy]="filterBy" (targetFilter)="onTargetFilter($event)">
+          <ng-template #targetFilter let-query let-options="options">
+            <span class="target-query">{{ query }}</span>
+            <button type="button" class="do-filter" (click)="options.filter('fi')">Filter</button>
+            <button type="button" class="do-reset" (click)="options.reset()">Reset</button>
+          </ng-template>
+          <ng-template #emptyTarget><span class="empty-target">Nothing chosen</span></ng-template>
+          <ng-template #emptyFilterSource><span class="empty-filter-source">No source match</span></ng-template>
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class TargetTemplatesHost {
+      source: Named[] = [apple];
+      target: Named[] = [date, fig];
+      filterBy = ['name'];
+      onTargetFilter = jest.fn();
+    }
+
+    it('a #targetFilter template filters and resets the target list only', () => {
+      const fixture = TestBed.createComponent(TargetTemplatesHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const inputs = builtInFilters(fixture);
+      expect(inputs).toHaveLength(1);
+      expect((lists(fixture)[0].parentElement as HTMLElement).contains(inputs[0])).toBe(true);
+
+      (host.querySelector('.do-filter') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[1]).map(labelOf)).toEqual(['Fig']);
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Apple']);
+      expect(host.querySelector('.target-query')?.textContent).toBe('fi');
+      expect(fixture.componentInstance.onTargetFilter).toHaveBeenLastCalledWith({ query: 'fi', value: [fig] });
+
+      (host.querySelector('.do-reset') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[1]).map(labelOf)).toEqual(['Date', 'Fig']);
+      expect(host.querySelector('.target-query')?.textContent).toBe('');
+    });
+
+    it('#emptyTarget and #emptyFilterSource replace the built-in labels', () => {
+      const fixture = TestBed.createComponent(TargetTemplatesHost);
+      fixture.componentInstance.target = [];
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+      expect(target.querySelector('.empty-target')?.textContent).toBe('Nothing chosen');
+      expect(target.textContent).not.toContain('No items');
+
+      const input = builtInFilters(fixture)[0];
+      input.value = 'zzz';
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(source.querySelector('.empty-filter-source')?.textContent).toBe('No source match');
+      expect(source.textContent).not.toContain('No results found');
+    });
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template #moveUpIcon><span class="icon-up"></span></ng-template>
+          <ng-template #moveTopIcon><span class="icon-top"></span></ng-template>
+          <ng-template #moveDownIcon><span class="icon-down"></span></ng-template>
+          <ng-template #moveBottomIcon><span class="icon-bottom"></span></ng-template>
+          <ng-template #moveToTargetIcon><span class="icon-to-target"></span></ng-template>
+          <ng-template #moveAllToTargetIcon><span class="icon-all-to-target"></span></ng-template>
+          <ng-template #moveToSourceIcon><span class="icon-to-source"></span></ng-template>
+          <ng-template #moveAllToSourceIcon><span class="icon-all-to-source"></span></ng-template>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class AllIconsHost {
+      source = ['Apple'];
+      target = ['Date'];
+    }
+
+    it('each icon template replaces the icon of its own buttons and keeps their names', () => {
+      const fixture = TestBed.createComponent(AllIconsHost);
+      fixture.detectChanges();
+      const expected: ReadonlyArray<readonly [string, string]> = [
+        ['Move up — Available', 'icon-up'],
+        ['Move to top — Available', 'icon-top'],
+        ['Move down — Available', 'icon-down'],
+        ['Move to bottom — Available', 'icon-bottom'],
+        ['Move up — Selected', 'icon-up'],
+        ['Move to top — Selected', 'icon-top'],
+        ['Move down — Selected', 'icon-down'],
+        ['Move to bottom — Selected', 'icon-bottom'],
+        ['Move selected to target', 'icon-to-target'],
+        ['Move all to target', 'icon-all-to-target'],
+        ['Move selected to source', 'icon-to-source'],
+        ['Move all to source', 'icon-all-to-source'],
+      ];
+      const buttons = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('med-pick-list button'));
+      expect(buttons).toHaveLength(expected.length);
+      for (const [label, iconClass] of expected) {
+        const button = moveButton(fixture, label);
+        expect(button).not.toBeNull();
+        expect(button.querySelector('med-icon')).toBeNull();
+        const spans = Array.from(button.querySelectorAll('span[class^="icon-"]')).map((el) => el.className);
+        expect(spans).toEqual([iconClass]);
+      }
+    });
+  });
+});

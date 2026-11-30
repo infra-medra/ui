@@ -1,0 +1,28 @@
+<med-pick-list [(source)]="available" [(target)]="assigned">
+  <ng-template #sourceHeader>
+    <span data-testid="pick-list-template-source-header">Available reviewers · {{ available().length }}</span>
+  </ng-template>
+  <ng-template #targetHeader>
+    <span>Assigned reviewers · {{ assigned().length }}</span>
+  </ng-template>
+  <ng-template #item let-reviewer let-selected="selected">
+    <div class="flex items-center gap-3" data-testid="pick-list-template-item">
+      <span
+        class="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-medium"
+        [class]="selected ? 'bg-brand-500 text-white dark:bg-brand-400 dark:text-surface-900' : 'bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-100'"
+        aria-hidden="true"
+        >{{ initials(reviewer.name) }}</span
+      >
+      <div class="flex flex-col">
+        <span>{{ reviewer.name }}</span>
+        <span class="text-xs text-surface-500 dark:text-surface-400">{{ reviewer.expertise }}</span>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #emptySource>
+    <span data-testid="pick-list-template-empty-source">Everyone is assigned.</span>
+  </ng-template>
+  <ng-template #emptyTarget>
+    <span data-testid="pick-list-template-empty-target">Pick at least one reviewer.</span>
+  </ng-template>
+</med-pick-list>

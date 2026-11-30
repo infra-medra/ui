@@ -1,6 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-const SECTION_IDS = ['example-basic', 'example-drag-drop', 'example-filter', 'example-reorder', 'example-disabled', 'example-accessibility'];
+const SECTION_IDS = [
+  'example-basic',
+  'example-drag-drop',
+  'example-checkbox',
+  'example-meta-key',
+  'example-filter',
+  'example-reorder',
+  'example-disabled',
+  'example-template',
+  'example-accessibility',
+];
 
 test.describe('PickList docs page', () => {
   test('SEL-032.S1: every example section is reachable with prose, a working demo and a code block', async ({ page }) => {
@@ -48,6 +58,44 @@ test.describe('PickList docs page', () => {
     await expect(backlog.getByRole('option').first()).not.toHaveText('Write release notes');
     await expect(backlog.getByRole('option', { name: 'Write release notes' })).toBeVisible();
 
+    // Checkbox: the select-all checkbox selects every reviewer of its list, clears them, and reads mixed for a partial selection.
+    const checkbox = page.locator('app-pick-list-checkbox-demo');
+    const checkAll = checkbox.getByRole('checkbox', { name: 'Select all — Available reviewers' });
+    await expect(checkAll).toHaveAttribute('aria-checked', 'false');
+    await checkAll.click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'true');
+    const checkboxOptions = checkbox.getByRole('listbox', { name: 'Available reviewers' }).getByRole('option');
+    for (let i = 0; i < (await checkboxOptions.count()); i++) {
+      await expect(checkboxOptions.nth(i)).toHaveAttribute('aria-selected', 'true');
+    }
+    await checkAll.click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'false');
+    for (let i = 0; i < (await checkboxOptions.count()); i++) {
+      await expect(checkboxOptions.nth(i)).toHaveAttribute('aria-selected', 'false');
+    }
+    await checkboxOptions.nth(0).click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'mixed');
+    await checkAll.click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'true');
+
+    // Meta key: a plain click replaces the selection, a Ctrl or Cmd click adds to it, a Shift click adds a range.
+    const metaKey = page.locator('app-pick-list-meta-key-demo');
+    const metaOptions = metaKey.getByRole('listbox', { name: 'Backlog' }).getByRole('option');
+    await metaOptions.nth(0).click();
+    await metaOptions.nth(1).click();
+    await expect(metaOptions.nth(0)).toHaveAttribute('aria-selected', 'false');
+    await expect(metaOptions.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await metaOptions.nth(0).click({ modifiers: ['ControlOrMeta'] });
+    await expect(metaOptions.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(metaOptions.nth(1)).toHaveAttribute('aria-selected', 'true');
+    // A Shift click adds the range from the last clicked option.
+    await metaOptions.nth(1).click();
+    await metaOptions.nth(3).click({ modifiers: ['Shift'] });
+    await expect(metaOptions.nth(0)).toHaveAttribute('aria-selected', 'false');
+    for (const i of [1, 2, 3]) {
+      await expect(metaOptions.nth(i)).toHaveAttribute('aria-selected', 'true');
+    }
+
     // Filter: the field filter narrows the list and reports no results.
     const filter = page.locator('app-pick-list-filter-demo');
     const filterBox = filter.getByRole('textbox', { name: 'Search available reviewers' });
@@ -78,6 +126,15 @@ test.describe('PickList docs page', () => {
     await expect(disabled.getByRole('button', { name: 'Move all to target' })).toBeDisabled();
     await lock.click();
     await expect(disabled.getByRole('button', { name: 'Move all to target' })).toBeEnabled();
+
+    // Template: custom header, item and empty templates.
+    const template = page.locator('app-pick-list-template-demo');
+    await expect(template.getByTestId('pick-list-template-source-header')).toContainText('Available reviewers');
+    await expect(template.getByTestId('pick-list-template-item').first()).toBeVisible();
+    await expect(template.getByTestId('pick-list-template-empty-target')).toBeVisible();
+    await template.getByRole('button', { name: 'Move all to target' }).click();
+    await expect(template.getByTestId('pick-list-template-empty-target')).toHaveCount(0);
+    await expect(template.getByTestId('pick-list-template-empty-source')).toBeVisible();
 
     // Accessibility: named listboxes and filter boxes, and Ctrl+A selects every option.
     const a11y = page.locator('app-pick-list-accessibility-demo');

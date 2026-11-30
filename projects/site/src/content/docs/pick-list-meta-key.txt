@@ -1,0 +1,1 @@
+By default a click toggles a row, so picking several rows takes one click each. With `metaKeySelection`, clicks follow the usual desktop pattern instead: a plain click selects only that row, Ctrl+click (Cmd+click on macOS) adds or removes a row, and Shift+click selects the range from the last row you toggled. The keyboard behaves the same in both modes.

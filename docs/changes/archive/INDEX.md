@@ -75,3 +75,4 @@
 | 71 | 2026-11-29 | fix-ssr-browser-globals | content-containers, feedback-and-status, utilities-and-misc | ~CNT-015 ~CNT-016 ~FBK-002 +UTL-018 | Effects run on the server too. |
 | 72 | 2026-11-29 | enhance-data-view-parity | data-display | +DAT-070 +DAT-071 +DAT-072 +DAT-073 +DAT-074 ~DAT-011 ~DAT-012 | Developers reading `/docs/components/data-view` see three unindexed demos with no `EXAMPLES` list, no "On this page" ... |
 | 73 | 2026-11-29 | enhance-pick-list-parity | form-selection-lists | +SEL-028 +SEL-029 +SEL-030 +SEL-031 +SEL-032 ~SEL-024 | Developers reading `/docs/components/pick-list` see two unindexed demos with no `EXAMPLES` list, no "On this page" in... |
+| 74 | 2026-11-30 | enhance-pick-list-templates | form-selection-lists | +SEL-033 +SEL-034 +SEL-035 +SEL-036 ~SEL-032 | After `enhance-pick-list-parity`, PickList still lacks the PrimeNG Checkbox and Template scenarios. |
