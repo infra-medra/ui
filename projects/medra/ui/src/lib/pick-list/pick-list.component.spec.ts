@@ -326,29 +326,9 @@ describe('PickListComponent (filter, itemDisabled, keepSelection, granular event
       expect(itemsIn(lists(fixture)[1]).map(labelOf)).toEqual(['Durian']); // target list untouched
     });
 
-    it('"Move All" only moves the currently-filtered-visible items, not the whole list', () => {
-      const fixture = createExtended((h) => (h.filterPredicate = startsWith));
-      const filterInput = fixture.nativeElement.querySelectorAll('input[type="text"]')[0] as HTMLInputElement;
-      filterInput.value = 'Ba';
-      filterInput.dispatchEvent(new Event('input'));
-      fixture.detectChanges();
-
-      moveButton(fixture, 'Move all to target').click();
-      fixture.detectChanges();
-
-      expect(fixture.componentInstance.source).toEqual(['Apple', 'Cherry']);
-      expect(fixture.componentInstance.target).toEqual(['Durian', 'Banana']);
-    });
   });
 
   describe('itemDisabled', () => {
-    it('a disabled item cannot be clicked to select', () => {
-      const fixture = createExtended((h) => (h.itemDisabled = (item) => item === 'Banana'));
-      itemsIn(lists(fixture)[0])[1].click(); // Banana
-      fixture.detectChanges();
-      expect(itemsIn(lists(fixture)[0])[1].getAttribute('aria-selected')).toBe('false');
-    });
-
     it('a disabled item has aria-disabled and is not draggable', () => {
       const fixture = createExtended((h) => (h.itemDisabled = (item) => item === 'Banana'));
       const bananaEl = itemsIn(lists(fixture)[0])[1];
@@ -468,6 +448,622 @@ describe('PickListComponent (filter, itemDisabled, keepSelection, granular event
       expect(fixture.nativeElement.querySelector('button[aria-label*="Move up"]')).toBeNull();
       const sourceItems = Array.from(lists(fixture)[0].querySelectorAll('[role="option"]')) as HTMLElement[];
       expect(sourceItems[1].className).toContain('bg-surface-50');
+    });
+  });
+});
+
+describe('PickListComponent (PrimeNG parity)', () => {
+  interface Veg {
+    readonly name: string;
+    readonly group?: string;
+  }
+
+  interface Fruit {
+    readonly id: number;
+    readonly name: string;
+  }
+
+  function key(el: Element, keyName: string, init: KeyboardEventInit = {}): void {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: keyName, bubbles: true, cancelable: true, ...init }));
+  }
+
+  function typeInto(input: HTMLInputElement, text: string): void {
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  function filterInputs(fixture: { nativeElement: HTMLElement }): HTMLInputElement[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('med-pick-list input'));
+  }
+
+  function selected(list: HTMLElement): string[] {
+    return itemsIn(list)
+      .filter((el) => el.getAttribute('aria-selected') === 'true')
+      .map(labelOf);
+  }
+
+  function dragEvent(type: string): DragEvent {
+    const event = new Event(type, { bubbles: true, cancelable: true }) as DragEvent;
+    Object.defineProperty(event, 'dataTransfer', { value: { effectAllowed: '', setData: jest.fn() }, configurable: true });
+    return event;
+  }
+
+  const avocado: Veg = { name: 'Avocado', group: 'Fruit' };
+  const carrot: Veg = { name: 'Carrot', group: 'Root' };
+  const cabbage: Veg = { name: 'Cabbage', group: 'Leaf' };
+
+  describe('SEL-024: filtering and disabled items', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterPredicate]="filterPredicate" [itemDisabled]="itemDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class FilterDisabledHost {
+      source: string[] = ['Apple', 'Banana', 'Blueberry', 'Cherry', 'Date'];
+      target: string[] = [];
+      filterPredicate = (item: string, query: string): boolean => item.toLowerCase().startsWith(query.toLowerCase());
+      itemDisabled = (item: string): boolean => item === 'Cherry';
+    }
+
+    it('SEL-024.S1: Move all moves only the two items a filter shows out of five', () => {
+      const fixture = TestBed.createComponent(FilterDisabledHost);
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[0], 'b');
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Banana', 'Blueberry']);
+
+      moveButton(fixture, 'Move all to target').click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.target).toEqual(['Banana', 'Blueberry']);
+      expect(fixture.componentInstance.source).toEqual(['Apple', 'Cherry', 'Date']);
+    });
+
+    it('SEL-024.S2: clicking a disabled item leaves it unselected with aria-disabled', () => {
+      const fixture = TestBed.createComponent(FilterDisabledHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[3].click(); // Cherry
+      fixture.detectChanges();
+
+      const cherry = itemsIn(lists(fixture)[0])[3];
+      expect(cherry.getAttribute('aria-selected')).toBe('false');
+      expect(cherry.getAttribute('aria-disabled')).toBe('true');
+    });
+  });
+
+  describe('SEL-028: field filter and filter events', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" filterBy="name,group" filterMatchMode="startsWith" (sourceFilter)="onSourceFilter($event)">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class StartsWithHost {
+      source: Veg[] = [avocado, carrot, cabbage];
+      target: Veg[] = [];
+      onSourceFilter = jest.fn();
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterBy]="['name']" filterLocale="tr" (targetFilter)="onTargetFilter($event)">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class LocaleHost {
+      source: Veg[] = [];
+      target: Veg[] = [{ name: 'İzmir' }];
+      onTargetFilter = jest.fn();
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterBy]="['name']">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class PlainFieldHost {
+      source: Veg[] = [avocado, carrot];
+      target: Veg[] = [];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [filterBy]="['name']" [filterPredicate]="byGroup">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class PriorityHost {
+      source: Veg[] = [avocado, carrot, cabbage];
+      target: Veg[] = [];
+      byGroup = (item: Veg, query: string): boolean => item.group === query;
+    }
+
+    it('SEL-028.S1: startsWith on any listed field narrows the source list and emits sourceFilter', () => {
+      const fixture = TestBed.createComponent(StartsWithHost);
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[0], 'CA');
+      fixture.detectChanges();
+
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Carrot', 'Cabbage']);
+      expect(fixture.componentInstance.onSourceFilter).toHaveBeenLastCalledWith({ query: 'CA', value: [carrot, cabbage] });
+    });
+
+    it('SEL-028.S2: filterLocale folds case with the given locale and emits targetFilter', () => {
+      const fixture = TestBed.createComponent(LocaleHost);
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[1], 'İZMİR');
+      fixture.detectChanges();
+
+      expect(itemsIn(lists(fixture)[1]).map(labelOf)).toEqual(['İzmir']);
+      expect(fixture.componentInstance.onTargetFilter).toHaveBeenLastCalledWith({ query: 'İZMİR', value: [fixture.componentInstance.target[0]] });
+    });
+
+    it('SEL-028.S3: a query that matches nothing shows the empty-filter label, not the empty label', () => {
+      const fixture = TestBed.createComponent(PlainFieldHost);
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[0], 'zzz');
+      fixture.detectChanges();
+
+      const source = lists(fixture)[0];
+      expect(source.textContent).toContain('No results found');
+      expect(source.textContent).not.toContain('No items');
+    });
+
+    it('SEL-028.S4: filterPredicate takes priority over filterBy', () => {
+      const fixture = TestBed.createComponent(PriorityHost);
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[0], 'Root');
+      fixture.detectChanges();
+
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Carrot']);
+    });
+
+    it('keeps an item that matches only on its second listed field', () => {
+      const kale: Veg = { name: 'Kale', group: 'Cabbage family' };
+      const fixture = TestBed.createComponent(StartsWithHost);
+      fixture.componentInstance.source = [avocado, kale];
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[0], 'cab');
+      fixture.detectChanges();
+
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Kale']);
+    });
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" filterBy="name,group" filterMatchMode="notContains">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class NotContainsHost {
+      source: Veg[] = [avocado, carrot];
+      target: Veg[] = [];
+    }
+
+    it('a negative match mode keeps an item only when every listed field satisfies it', () => {
+      const fixture = TestBed.createComponent(NotContainsHost);
+      fixture.detectChanges();
+      typeInto(filterInputs(fixture)[0], 'root');
+      fixture.detectChanges();
+
+      // "Carrot" does not contain "root" in its name, but its group "Root" does, so it is filtered out.
+      expect(itemsIn(lists(fixture)[0]).map(labelOf)).toEqual(['Avocado']);
+    });
+  });
+
+  describe('SEL-029: disabled state, per-list disabling, data key and sizing', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" disabled [filterBy]="['name']">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class DisabledHost {
+      source: Veg[] = [avocado, carrot];
+      target: Veg[] = [cabbage];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [itemDisabled]="itemDisabled" [sourceItemDisabled]="sourceItemDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class PerListHost {
+      source = ['Apple', 'Banana'];
+      target = ['Cherry', 'Date'];
+      itemDisabled = (item: string): boolean => item === 'Banana' || item === 'Date';
+      sourceItemDisabled = (item: string): boolean => item === 'Apple';
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" dataKey="id">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class DataKeyHost {
+      source: Fruit[] = [
+        { id: 1, name: 'Apple' },
+        { id: 2, name: 'Banana' },
+      ];
+      target: Fruit[] = [];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" scrollHeight="10rem" sourceListClass="w-60">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class SizingHost {
+      source = ['Apple'];
+      target = ['Banana'];
+    }
+
+    it('SEL-029.S1: a disabled pick-list disables every control and ignores item interaction', () => {
+      const fixture = TestBed.createComponent(DisabledHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+
+      const buttons = Array.from(host.querySelectorAll('button')) as HTMLButtonElement[];
+      expect(buttons.length).toBeGreaterThan(0);
+      expect(buttons.every((b) => b.disabled)).toBe(true);
+      const inputs = filterInputs(fixture);
+      expect(inputs).toHaveLength(2);
+      expect(inputs.every((i) => i.disabled)).toBe(true);
+      expect(lists(fixture).map((l) => l.getAttribute('aria-disabled'))).toEqual(['true', 'true']);
+      expect(lists(fixture).flatMap(itemsIn).some((el) => el.draggable)).toBe(false);
+
+      const first = () => itemsIn(lists(fixture)[0])[0];
+      first().click();
+      fixture.detectChanges();
+      expect(first().getAttribute('aria-selected')).toBe('false');
+      first().dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+      fixture.detectChanges();
+      key(first(), 'Enter');
+      fixture.detectChanges();
+      expect(first().getAttribute('aria-selected')).toBe('false');
+      expect(fixture.componentInstance.source).toEqual([avocado, carrot]);
+      expect(fixture.componentInstance.target).toEqual([cabbage]);
+    });
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [disabled]="disabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class ToggleDisabledHost {
+      source = ['Apple', 'Banana', 'Cherry'];
+      target = ['Date', 'Elderberry', 'Fig'];
+      disabled = false;
+    }
+
+    it('disabled turns off buttons that a selection had enabled', () => {
+      const fixture = TestBed.createComponent(ToggleDisabledHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[1].click(); // Banana: every source button enabled
+      itemsIn(lists(fixture)[1])[1].click(); // Elderberry: every target button enabled
+      fixture.detectChanges();
+      const buttons = () => Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button')) as HTMLButtonElement[];
+      expect(buttons()).toHaveLength(12);
+      expect(buttons().every((b) => !b.disabled)).toBe(true);
+
+      fixture.componentInstance.disabled = true;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      expect(buttons().every((b) => b.disabled)).toBe(true);
+    });
+
+    it('SEL-029.S2: sourceItemDisabled overrides itemDisabled in the source list, which still applies to the target', () => {
+      const fixture = TestBed.createComponent(PerListHost);
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+
+      expect(itemsIn(source).map((el) => el.getAttribute('aria-disabled'))).toEqual(['true', null]);
+      expect(itemsIn(target).map((el) => el.getAttribute('aria-disabled'))).toEqual([null, 'true']);
+    });
+
+    it('SEL-029.S3: with dataKey, a selected item stays selected after the consumer replaces the objects', () => {
+      const fixture = TestBed.createComponent(DataKeyHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[0].click(); // Apple
+      fixture.detectChanges();
+
+      const freshApple: Fruit = { id: 1, name: 'Apple' };
+      const freshBanana: Fruit = { id: 2, name: 'Banana' };
+      fixture.componentInstance.source = [freshApple, freshBanana];
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      expect(itemsIn(lists(fixture)[0])[0].getAttribute('aria-selected')).toBe('true');
+
+      moveButton(fixture, 'Move selected to target').click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.target).toHaveLength(1);
+      expect(fixture.componentInstance.target[0]).toBe(freshApple);
+      expect(fixture.componentInstance.source).toEqual([freshBanana]);
+      expect(fixture.componentInstance.source[0]).toBe(freshBanana);
+    });
+
+    it('SEL-029.S4: scrollHeight sets both list heights and sourceListClass styles only the source container', () => {
+      const fixture = TestBed.createComponent(SizingHost);
+      fixture.detectChanges();
+      const [source, target] = lists(fixture);
+
+      expect(source.style.maxHeight).toBe('10rem');
+      expect(target.style.maxHeight).toBe('10rem');
+      expect((source.parentElement as HTMLElement).classList).toContain('w-60');
+      expect((target.parentElement as HTMLElement).classList).not.toContain('w-60');
+    });
+  });
+
+  describe('SEL-030: accessible names and range keys', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list
+          [(source)]="source"
+          [(target)]="target"
+          sourceAriaLabel="Available fruits"
+          targetAriaLabel="Chosen fruits"
+          sourceFilterAriaLabel="Search available fruits"
+          [filterBy]="['name']"
+        >
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class NamesHost {
+      source: Fruit[] = [{ id: 1, name: 'Apple' }];
+      target: Fruit[] = [];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class KeysHost {
+      source = ['A', 'B', 'C', 'D'];
+      target = ['E', 'F', 'G', 'H'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <med-pick-list [(source)]="source" [(target)]="target" [itemDisabled]="itemDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class DisabledKeysHost {
+      source = ['A', 'B', 'C', 'D'];
+      target: string[] = [];
+      itemDisabled = (item: string): boolean => item === 'B';
+    }
+
+    it('SEL-030.S1: names the listboxes and filter boxes, falling back to the placeholder', () => {
+      const fixture = TestBed.createComponent(NamesHost);
+      fixture.detectChanges();
+
+      expect(lists(fixture).map((l) => l.getAttribute('aria-label'))).toEqual(['Available fruits', 'Chosen fruits']);
+      expect(filterInputs(fixture).map((i) => i.getAttribute('aria-label'))).toEqual(['Search available fruits', 'Search']);
+    });
+
+    it('SEL-030.S2: Shift+ArrowDown moves focus and toggles the newly focused option', () => {
+      const fixture = TestBed.createComponent(KeysHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[0].focus();
+
+      key(document.activeElement as Element, 'ArrowDown', { shiftKey: true });
+      fixture.detectChanges();
+      key(document.activeElement as Element, 'ArrowDown', { shiftKey: true });
+      fixture.detectChanges();
+
+      expect(document.activeElement).toBe(itemsIn(lists(fixture)[0])[2]);
+      expect(selected(lists(fixture)[0])).toEqual(['B', 'C']);
+    });
+
+    it('SEL-030.S3: Shift+Space selects the range from the last toggled option to the focused one', () => {
+      const fixture = TestBed.createComponent(KeysHost);
+      fixture.detectChanges();
+      const first = itemsIn(lists(fixture)[0])[0];
+      first.click();
+      fixture.detectChanges();
+      first.focus();
+
+      key(document.activeElement as Element, 'ArrowDown');
+      fixture.detectChanges();
+      key(document.activeElement as Element, 'ArrowDown');
+      fixture.detectChanges();
+      key(document.activeElement as Element, ' ', { shiftKey: true });
+      fixture.detectChanges();
+
+      expect(selected(lists(fixture)[0])).toEqual(['A', 'B', 'C']);
+    });
+
+    it('SEL-030.S4: Ctrl+Shift+End selects from the focused option to the last and focuses it', () => {
+      const fixture = TestBed.createComponent(KeysHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[1].focus();
+
+      key(document.activeElement as Element, 'End', { ctrlKey: true, shiftKey: true });
+      fixture.detectChanges();
+
+      expect(selected(lists(fixture)[0])).toEqual(['B', 'C', 'D']);
+      expect(document.activeElement).toBe(itemsIn(lists(fixture)[0])[3]);
+    });
+
+    it('SEL-030.S5: Ctrl+Shift+Home in the target selects from the first option to the focused one and focuses the first', () => {
+      const fixture = TestBed.createComponent(KeysHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[1])[2].focus();
+
+      key(document.activeElement as Element, 'Home', { ctrlKey: true, shiftKey: true });
+      fixture.detectChanges();
+
+      expect(selected(lists(fixture)[1])).toEqual(['E', 'F', 'G']);
+      expect(document.activeElement).toBe(itemsIn(lists(fixture)[1])[0]);
+    });
+
+    it('SEL-030.S6: Ctrl+A selects every enabled option, and again clears the selection', () => {
+      const fixture = TestBed.createComponent(DisabledKeysHost);
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[0].focus();
+
+      key(document.activeElement as Element, 'a', { ctrlKey: true });
+      fixture.detectChanges();
+      expect(selected(lists(fixture)[0])).toEqual(['A', 'C', 'D']);
+
+      key(document.activeElement as Element, 'a', { ctrlKey: true });
+      fixture.detectChanges();
+      expect(selected(lists(fixture)[0])).toEqual([]);
+    });
+  });
+
+  describe('SEL-031: reorder, selection and focus events', () => {
+    @Component({
+      standalone: true,
+      imports: [PickListComponent],
+      template: `
+        <button type="button" class="outside">Outside</button>
+        <med-pick-list
+          [(source)]="source"
+          [(target)]="target"
+          (sourceReorder)="onSourceReorder($event)"
+          (targetReorder)="onTargetReorder($event)"
+          (sourceSelect)="onSourceSelect($event)"
+          (listFocus)="onListFocus($event)"
+          (listBlur)="onListBlur($event)"
+          (moveToTarget)="onTransfer($event)"
+          (moveAllToTarget)="onTransfer($event)"
+          (moveToSource)="onTransfer($event)"
+          (moveAllToSource)="onTransfer($event)"
+        >
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-pick-list>
+      `,
+    })
+    class EventsHost {
+      source: string[] = ['A', 'B', 'C'];
+      target: string[] = [];
+      onSourceReorder = jest.fn();
+      onTargetReorder = jest.fn();
+      onSourceSelect = jest.fn();
+      onListFocus = jest.fn();
+      onListBlur = jest.fn();
+      onTransfer = jest.fn();
+    }
+
+    function createEvents(configure?: (h: EventsHost) => void) {
+      const fixture = TestBed.createComponent(EventsHost);
+      configure?.(fixture.componentInstance);
+      fixture.detectChanges();
+      return fixture;
+    }
+
+    it('SEL-031.S1: the target Move up button reorders and emits targetReorder with the moved items', () => {
+      const fixture = createEvents((h) => {
+        h.source = [];
+        h.target = ['A', 'B', 'C'];
+      });
+      itemsIn(lists(fixture)[1])[2].click(); // C
+      fixture.detectChanges();
+      moveButton(fixture, 'Move up — Selected').click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.target).toEqual(['A', 'C', 'B']);
+      expect(fixture.componentInstance.onTargetReorder).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onTargetReorder).toHaveBeenCalledWith(['C']);
+    });
+
+    it('SEL-031.S2: a drag within the source emits sourceReorder and no transfer event', () => {
+      const fixture = createEvents();
+      const source = () => itemsIn(lists(fixture)[0]);
+      source()[0].dispatchEvent(dragEvent('dragstart')); // A
+      source()[2].dispatchEvent(dragEvent('dragover')); // onto C
+      source()[2].dispatchEvent(dragEvent('drop'));
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.onSourceReorder).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onSourceReorder).toHaveBeenCalledWith(['A']);
+      expect(fixture.componentInstance.onTransfer).not.toHaveBeenCalled();
+    });
+
+    it('SEL-031.S3: sourceSelect emits the whole selection on each change, including when a transfer clears it', () => {
+      const fixture = createEvents((h) => (h.source = ['Apple', 'Banana']));
+      itemsIn(lists(fixture)[0])[0].click();
+      fixture.detectChanges();
+      itemsIn(lists(fixture)[0])[1].click();
+      fixture.detectChanges();
+      moveButton(fixture, 'Move selected to target').click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.onSourceSelect.mock.calls).toEqual([[['Apple']], [['Apple', 'Banana']], [[]]]);
+    });
+
+    it('SEL-031.S4: listFocus and listBlur emit once when focus enters and leaves a list, not between its options', () => {
+      const fixture = createEvents();
+      const outside = (fixture.nativeElement as HTMLElement).querySelector('button.outside') as HTMLButtonElement;
+      const [first, second] = itemsIn(lists(fixture)[0]);
+      const focusEvent = (target: Element, type: 'focusin' | 'focusout', relatedTarget: Element) =>
+        target.dispatchEvent(new FocusEvent(type, { bubbles: true, relatedTarget }));
+
+      outside.focus();
+      focusEvent(first, 'focusin', outside);
+      focusEvent(first, 'focusout', second);
+      focusEvent(second, 'focusin', first);
+      focusEvent(second, 'focusout', outside);
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.onListFocus).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onListFocus.mock.calls[0][0]).toBeInstanceOf(FocusEvent);
+      expect(fixture.componentInstance.onListBlur).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onListBlur.mock.calls[0][0]).toBeInstanceOf(FocusEvent);
     });
   });
 });

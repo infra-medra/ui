@@ -258,6 +258,7 @@ export * from './lib/tree-select/tree-select-panel.component';
 export * from './lib/tab-menu/tab-menu.component';
 
 export * from './lib/pick-list/pick-list.component';
+export * from './lib/pick-list/pick-list.types';
 export * from './lib/order-list/order-list.component';
 export * from './lib/color-picker/color-picker.component';
 export * from './lib/color-picker/color-picker-panel.component';

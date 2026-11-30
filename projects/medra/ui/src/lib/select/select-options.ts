@@ -1,4 +1,4 @@
-import { SelectOption } from './select.types';
+import { SelectFilterMatchMode, SelectOption } from './select.types';
 
 /** Field names (or a predicate) that tell the Select how to read the consumer's own option objects. */
 export interface SelectOptionMapping {
@@ -72,4 +72,22 @@ export function isSameOptionValue(a: unknown, b: unknown, dataKey: string | null
   }
   const keyA = (a as Record<string, unknown>)[dataKey];
   return keyA !== undefined && keyA === (b as Record<string, unknown>)[dataKey];
+}
+
+/** Whether `candidate` satisfies the text `mode` against `text`; both are expected already case-folded. Internal: shared by Select, Listbox and PickList. */
+export function matchesFilter(candidate: string, text: string, mode: SelectFilterMatchMode): boolean {
+  switch (mode) {
+    case 'notContains':
+      return !candidate.includes(text);
+    case 'startsWith':
+      return candidate.startsWith(text);
+    case 'endsWith':
+      return candidate.endsWith(text);
+    case 'equals':
+      return candidate === text;
+    case 'notEquals':
+      return candidate !== text;
+    default:
+      return candidate.includes(text);
+  }
 }

@@ -1,0 +1,11 @@
+<med-pick-list
+  [(source)]="topics"
+  [(target)]="agenda"
+  sourceHeader="Topics"
+  targetHeader="Agenda"
+  (sourceReorder)="onReorder('Topics', $event)"
+  (targetReorder)="onReorder('Agenda', $event)"
+>
+  <ng-template let-topic>{{ topic }}</ng-template>
+</med-pick-list>
+<p class="mt-2 text-sm text-surface-500 dark:text-surface-400" data-testid="pick-list-reorder-log">{{ lastReorder() }}</p>

@@ -2,7 +2,12 @@ import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, WritableSi
 import { NgTemplateOutlet } from '@angular/common';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
+import { isSameOptionValue, matchesFilter } from '../select/select-options';
+import { SelectFilterMatchMode } from '../select/select.types';
 import { mergeClasses } from '../utils/merge-classes';
+import { PickListFilterEvent } from './pick-list.types';
+
+type ListKey = 'source' | 'target';
 
 /**
  * PickList primitive (Tier 4): two lists (`source`/`target`, both
@@ -13,54 +18,57 @@ import { mergeClasses } from '../utils/merge-classes';
  * regardless of the current selection, a common real-world PickList
  * shortcut.
  *
- * **Reordering within a list + drag-and-drop, reopening a documented cut**
- *. Each list gets its own Move Up/Down/Top/Bottom button column —
- * identical mechanics to `OrderListComponent`'s (same selected-block
- * reposition, same `canMoveUp`/`canMoveDown` edge-disabling), just
- * parameterized over whichever list/selection pair the click came from
- * instead of hardcoded to one. Native HTML5 drag-and-drop is layered on
- * top, **never replacing** the buttons, same reasoning as OrderList: no
- * keyboard equivalent, inconsistent screen-reader support. It does two
- * different things depending on where a drag lands: dropped inside its
- * *own* list, it reorders (like OrderList); dropped in the *other* list,
- * it transfers — inserted at the drop position rather than always
- * appended at the end, a strictly more precise placement than the
- * Move/Move All buttons offer. Single `dragdrop` input toggles both
- * behaviors together (they share one gesture and one set of drag/drop
- * handlers; splitting them into two flags would let a consumer end up
- * with cross-list drag but no same-list drag, a combination nothing here
- * is actually structured to support cleanly).
+ * **Reordering within a list + drag-and-drop.** Each list gets its own
+ * Move Up/Down/Top/Bottom button column — identical mechanics to
+ * `OrderListComponent`'s (same selected-block reposition, same edge-disabling),
+ * parameterized over whichever list the click came from. Native HTML5
+ * drag-and-drop is layered on top, **never replacing** the buttons, same
+ * reasoning as OrderList: no keyboard equivalent, inconsistent screen-reader
+ * support. Dropped inside its *own* list, a drag reorders; dropped in the
+ * *other* list, it transfers, inserted at the drop position. A single
+ * `dragdrop` input toggles both behaviors together. Reordering, by button or
+ * by drag, emits `sourceReorder`/`targetReorder` with the moved items.
  *
- * **Per-list filter, `itemDisabled`, `keepSelection`, granular transfer
- * events**.
- * **Filter**: `filterPredicate` is a plain `(item, query) => boolean` function (`T` is a
- * generic here, so there's no field to name), the same function-over-field-name
- * convention this library already uses for `DataViewComponent.sortComparator`.
- * `filterPredicate` unset (`null`, default) is the master off switch: no search box
- * renders at all regardless of `showSourceFilter`/`showTargetFilter`. **Move All only
- * ever moves the currently-*visible* (filtered) items**, not the whole underlying list.
+ * **Filtering.** A filter box shows per list (`showSourceFilter`/`showTargetFilter`)
+ * once `filterBy` or `filterPredicate` is set. `filterBy` lists property names
+ * (an array or a comma-separated string); an item stays when one of them,
+ * lowered with `toLocaleLowerCase(filterLocale)`, satisfies `filterMatchMode`
+ * against the query — or, for `notContains`/`notEquals`, when every one does,
+ * the same rule Select and Listbox use. `filterPredicate`, a plain
+ * `(item, query) => boolean`, takes priority. **Move All only ever moves the
+ * currently-*visible* (filtered) items.** Each edit of a filter box emits
+ * `sourceFilter`/`targetFilter` with `{ query, value }`; while a query hides
+ * every item, the list shows `emptyFilterLabel` instead of `emptyLabel`.
  *
- * **`itemDisabled`**: one shared `(item: T) => boolean` predicate applies to both
- * lists, since an item's identity (and so whatever real-world condition makes it
- * "disabled") doesn't change just because it crossed from source to target. A
- * disabled item stays in the roving-tabindex sequence (keyboard users can still
- * navigate past it) but rejects click/Enter/Space/dblclick/drag and is excluded from
- * Move All: the same "enforced at the value layer, not the focus layer" split
- * `ListboxComponent`'s own `disabled` already documents.
+ * **Disabled items.** `sourceItemDisabled`/`targetItemDisabled` decide which
+ * items are disabled in their list, each falling back to the shared
+ * `itemDisabled`; `disabled` turns the whole pick-list off (every button and
+ * filter box disabled, both listboxes `aria-disabled`). A disabled item stays
+ * in the roving-tabindex sequence but rejects click/Enter/Space/dblclick/drag
+ * and is excluded from Move All and from the range keys.
  *
- * **`keepSelection`** (default `false`): when `true`, a transfer's moved items land
- * *selected* in their new list instead of unselected. The source side's own selection
- * is always cleared either way, since those items no longer live there.
+ * **Identity.** Items are compared by reference, or by the `dataKey`
+ * property when set, so a selection survives the consumer replacing its
+ * items with fresh objects carrying the same key; the lists track items the
+ * same way.
  *
- * **Granular transfer events**: four distinct outputs
- * (`moveToTarget`/`moveAllToTarget`/`moveToSource`/`moveAllToSource`) rather than one
- * generic "moved" event, since a consumer reacting to a bulk "move all" often needs
- * different handling than a few selected items. Each emits the moved `readonly T[]`
- * directly (this library's bare-payload convention). The internal transfer methods are
- * `transferToTarget`/`transferToSource`. A double-click transfer emits the same
- * `moveToTarget`/`moveToSource` event as a button-driven "move selected" (both move a
- * specific, non-"all" set of items); only the actual "Move All" button emits the "All"
- * variant.
+ * **Keyboard.** Per list, with a roving tabindex: ArrowUp/Down, Home/End move
+ * focus; Enter/Space toggle; Shift+ArrowUp/Down move and toggle;
+ * Shift+Space selects the range from the last toggled option;
+ * Ctrl/Meta+Shift+Home/End select to the first/last option and move focus
+ * there; Ctrl/Meta+A selects every visible enabled option, or clears them when
+ * all are selected.
+ *
+ * **Events.** Four transfer outputs
+ * (`moveToTarget`/`moveAllToTarget`/`moveToSource`/`moveAllToSource`) carry
+ * the moved `readonly T[]` directly (a double-click emits the non-"all"
+ * event). `sourceSelect`/`targetSelect` emit a list's whole selection
+ * whenever it changes, including when a transfer clears it.
+ * `listFocus`/`listBlur` emit when focus enters or leaves a listbox from
+ * outside it. With `keepSelection`, moved items land selected in their new
+ * list; the origin selection is always cleared.
+ *
+ * Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support".
  */
 @Component({
   selector: 'med-pick-list',
@@ -71,53 +79,59 @@ import { mergeClasses } from '../utils/merge-classes';
   template: `
     @if (showSourceControls()) {
     <div class="flex flex-row items-center justify-center gap-2 py-2 md:flex-col md:py-0">
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveTopLabel(), sourceHeader())" [disabled]="!canMoveUp(source(), sourceSelection())" (click)="moveTopIn(source, sourceSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveTopLabel(), sourceHeader())" [disabled]="!canMoveUp('source')" (click)="moveTopIn('source')">
         <med-icon name="chevron-double-up" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveUpLabel(), sourceHeader())" [disabled]="!canMoveUp(source(), sourceSelection())" (click)="moveUpIn(source, sourceSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveUpLabel(), sourceHeader())" [disabled]="!canMoveUp('source')" (click)="moveUpIn('source')">
         <med-icon name="chevron-up" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveDownLabel(), sourceHeader())" [disabled]="!canMoveDown(source(), sourceSelection())" (click)="moveDownIn(source, sourceSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveDownLabel(), sourceHeader())" [disabled]="!canMoveDown('source')" (click)="moveDownIn('source')">
         <med-icon name="chevron-down" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveBottomLabel(), sourceHeader())" [disabled]="!canMoveDown(source(), sourceSelection())" (click)="moveBottomIn(source, sourceSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveBottomLabel(), sourceHeader())" [disabled]="!canMoveDown('source')" (click)="moveBottomIn('source')">
         <med-icon name="chevron-double-down" variant="mini" class="size-4" />
       </button>
     </div>
     }
 
-    <div [class]="listClass">
+    <div [class]="sourceContainerClass()">
       <div class="border-b border-surface-200 px-3 py-2 text-sm font-medium text-surface-900 dark:border-surface-700 dark:text-surface-50">{{ sourceHeader() }}</div>
-      @if (filterPredicate() && showSourceFilter()) {
+      @if (showFilter() && showSourceFilter()) {
         <input
           type="text"
-          class="sticky top-0 z-10 w-full border-b border-surface-200 bg-surface-0 px-2 py-1.5 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:-ring-inset focus:ring-brand-500 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50 dark:placeholder:text-surface-500"
+          [class]="filterInputClass"
           [placeholder]="sourceFilterPlaceholder()"
-          [attr.aria-label]="sourceFilterPlaceholder()"
+          [attr.aria-label]="sourceFilterAriaLabel() ?? sourceFilterPlaceholder()"
+          [disabled]="disabled()"
           [value]="sourceFilterText()"
-          (input)="sourceFilterText.set($any($event.target).value)"
+          (input)="onFilterInput('source', $any($event.target).value)"
         />
       }
       <ul
-        class="max-h-72 overflow-y-auto p-1"
+        #sourceListEl
+        class="overflow-y-auto p-1"
         role="listbox"
-        [attr.aria-label]="sourceHeader()"
+        [style.max-height]="scrollHeight()"
+        [attr.aria-label]="sourceAriaLabel() ?? sourceHeader()"
+        [attr.aria-disabled]="disabled() ? 'true' : null"
         aria-multiselectable="true"
+        (focusin)="onListFocusIn($event, sourceListEl)"
+        (focusout)="onListFocusOut($event, sourceListEl)"
         (dragover)="onListDragOver($event, 'source', source().length)"
         (drop)="onDrop($event, 'source', source().length)"
       >
-        @for (item of filteredSource(); track item; let i = $index) {
+        @for (item of filteredSource(); track keyOf(item); let i = $index) {
           <li
             #sourceOptionEl
             role="option"
-            [attr.aria-selected]="isSelected(sourceSelection(), item)"
-            [attr.aria-disabled]="itemDisabled()(item) ? 'true' : null"
+            [attr.aria-selected]="isSelected('source', item)"
+            [attr.aria-disabled]="isItemDisabled('source', item) ? 'true' : null"
             [tabIndex]="tabIndexFor(sourceActiveIndex(), i)"
-            [class]="itemClass(isSelected(sourceSelection(), item), itemDisabled()(item), 'source', i)"
-            [draggable]="dragdrop() && !itemDisabled()(item)"
-            (click)="onOptionClick(sourceActiveIndex, sourceSelectionSignal, i, item)"
-            (dblclick)="onItemDblClick(item, 'target')"
-            (keydown)="onKeydown($event, sourceOptionRefs(), sourceActiveIndex, sourceSelectionSignal, filteredSource(), i, item)"
+            [class]="itemClass(isSelected('source', item), isItemDisabled('source', item), 'source', i)"
+            [draggable]="dragdrop() && !isItemDisabled('source', item)"
+            (click)="onOptionClick('source', i, item)"
+            (dblclick)="onItemDblClick('source', item)"
+            (keydown)="onKeydown($event, 'source', i)"
             (dragstart)="onDragStart($event, 'source', i)"
             (dragover)="onDragOver($event, 'source', i)"
             (dragleave)="onDragLeave('source', i)"
@@ -127,84 +141,90 @@ import { mergeClasses } from '../utils/merge-classes';
             <ng-container [ngTemplateOutlet]="itemTemplate()" [ngTemplateOutletContext]="{ $implicit: item }" />
           </li>
         } @empty {
-          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyLabel() }}</li>
+          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyText('source') }}</li>
         }
       </ul>
     </div>
 
     <div class="flex flex-row items-center justify-center gap-2 py-2 md:flex-col md:py-0">
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveAllToTargetLabel()" [disabled]="filteredSource().length === 0" (click)="transferToTarget(filteredSource(), true)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveAllToTargetLabel()" [disabled]="disabled() || filteredSource().length === 0" (click)="transferToTarget(filteredSource(), true)">
         <med-icon name="chevron-double-right" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveToTargetLabel()" [disabled]="sourceSelection().length === 0" (click)="transferToTarget(sourceSelection(), false)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveToTargetLabel()" [disabled]="disabled() || sourceSelection().length === 0" (click)="transferToTarget(sourceSelection(), false)">
         <med-icon name="chevron-right" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveToSourceLabel()" [disabled]="targetSelection().length === 0" (click)="transferToSource(targetSelection(), false)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveToSourceLabel()" [disabled]="disabled() || targetSelection().length === 0" (click)="transferToSource(targetSelection(), false)">
         <med-icon name="chevron-left" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveAllToSourceLabel()" [disabled]="filteredTarget().length === 0" (click)="transferToSource(filteredTarget(), true)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveAllToSourceLabel()" [disabled]="disabled() || filteredTarget().length === 0" (click)="transferToSource(filteredTarget(), true)">
         <med-icon name="chevron-double-left" variant="mini" class="size-4" />
       </button>
     </div>
 
-    <div [class]="listClass">
+    <div [class]="targetContainerClass()">
       <div class="border-b border-surface-200 px-3 py-2 text-sm font-medium text-surface-900 dark:border-surface-700 dark:text-surface-50">{{ targetHeader() }}</div>
-      @if (filterPredicate() && showTargetFilter()) {
+      @if (showFilter() && showTargetFilter()) {
         <input
           type="text"
-          class="sticky top-0 z-10 w-full border-b border-surface-200 bg-surface-0 px-2 py-1.5 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:-ring-inset focus:ring-brand-500 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50 dark:placeholder:text-surface-500"
+          [class]="filterInputClass"
           [placeholder]="targetFilterPlaceholder()"
-          [attr.aria-label]="targetFilterPlaceholder()"
+          [attr.aria-label]="targetFilterAriaLabel() ?? targetFilterPlaceholder()"
+          [disabled]="disabled()"
           [value]="targetFilterText()"
-          (input)="targetFilterText.set($any($event.target).value)"
+          (input)="onFilterInput('target', $any($event.target).value)"
         />
       }
       <ul
-        class="max-h-72 overflow-y-auto p-1"
+        #targetListEl
+        class="overflow-y-auto p-1"
         role="listbox"
-        [attr.aria-label]="targetHeader()"
+        [style.max-height]="scrollHeight()"
+        [attr.aria-label]="targetAriaLabel() ?? targetHeader()"
+        [attr.aria-disabled]="disabled() ? 'true' : null"
         aria-multiselectable="true"
+        (focusin)="onListFocusIn($event, targetListEl)"
+        (focusout)="onListFocusOut($event, targetListEl)"
         (dragover)="onListDragOver($event, 'target', target().length)"
         (drop)="onDrop($event, 'target', target().length)"
       >
-        @for (item of filteredTarget(); track item; let i = $index) {
+        @for (item of filteredTarget(); track keyOf(item); let i = $index) {
           <li
             #targetOptionEl
             role="option"
-            [attr.aria-selected]="isSelected(targetSelection(), item)"
-            [attr.aria-disabled]="itemDisabled()(item) ? 'true' : null"
+            [attr.aria-selected]="isSelected('target', item)"
+            [attr.aria-disabled]="isItemDisabled('target', item) ? 'true' : null"
             [tabIndex]="tabIndexFor(targetActiveIndex(), i)"
-            [class]="itemClass(isSelected(targetSelection(), item), itemDisabled()(item), 'target', i)"
-            [draggable]="dragdrop() && !itemDisabled()(item)"
+            [class]="itemClass(isSelected('target', item), isItemDisabled('target', item), 'target', i)"
+            [draggable]="dragdrop() && !isItemDisabled('target', item)"
             (dragstart)="onDragStart($event, 'target', i)"
             (dragover)="onDragOver($event, 'target', i)"
             (dragleave)="onDragLeave('target', i)"
             (drop)="onDrop($event, 'target', i)"
             (dragend)="onDragEnd()"
-            (click)="onOptionClick(targetActiveIndex, targetSelectionSignal, i, item)"
-            (dblclick)="onItemDblClick(item, 'source')"
-            (keydown)="onKeydown($event, targetOptionRefs(), targetActiveIndex, targetSelectionSignal, filteredTarget(), i, item)"
+            (click)="onOptionClick('target', i, item)"
+            (dblclick)="onItemDblClick('target', item)"
+            (keydown)="onKeydown($event, 'target', i)"
           >
             <ng-container [ngTemplateOutlet]="itemTemplate()" [ngTemplateOutletContext]="{ $implicit: item }" />
           </li>
         } @empty {
-          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyLabel() }}</li>
+          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyText('target') }}</li>
         }
       </ul>
     </div>
 
     @if (showTargetControls()) {
     <div class="flex flex-row items-center justify-center gap-2 py-2 md:flex-col md:py-0">
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveTopLabel(), targetHeader())" [disabled]="!canMoveUp(target(), targetSelection())" (click)="moveTopIn(target, targetSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveTopLabel(), targetHeader())" [disabled]="!canMoveUp('target')" (click)="moveTopIn('target')">
         <med-icon name="chevron-double-up" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveUpLabel(), targetHeader())" [disabled]="!canMoveUp(target(), targetSelection())" (click)="moveUpIn(target, targetSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveUpLabel(), targetHeader())" [disabled]="!canMoveUp('target')" (click)="moveUpIn('target')">
         <med-icon name="chevron-up" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveDownLabel(), targetHeader())" [disabled]="!canMoveDown(target(), targetSelection())" (click)="moveDownIn(target, targetSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveDownLabel(), targetHeader())" [disabled]="!canMoveDown('target')" (click)="moveDownIn('target')">
         <med-icon name="chevron-down" variant="mini" class="size-4" />
       </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveBottomLabel(), targetHeader())" [disabled]="!canMoveDown(target(), targetSelection())" (click)="moveBottomIn(target, targetSelectionSignal)">
+      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveBottomLabel(), targetHeader())" [disabled]="!canMoveDown('target')" (click)="moveBottomIn('target')">
         <med-icon name="chevron-double-down" variant="mini" class="size-4" />
       </button>
     </div>
@@ -217,7 +237,8 @@ export class PickListComponent<T> {
   readonly sourceHeader = input('Available');
   readonly targetHeader = input('Selected');
   readonly emptyLabel = input('No items');
-  /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
+  /** Shown instead of `emptyLabel` while a filter query hides every item of a list. */
+  readonly emptyFilterLabel = input('No results found');
   readonly moveToTargetLabel = input('Move selected to target');
   readonly moveAllToTargetLabel = input('Move all to target');
   readonly moveToSourceLabel = input('Move selected to source');
@@ -227,45 +248,164 @@ export class PickListComponent<T> {
   readonly moveDownLabel = input('Move down');
   readonly moveTopLabel = input('Move to top');
   readonly moveBottomLabel = input('Move to bottom');
+  /** Accessible name of the source listbox; `null` uses `sourceHeader`. */
+  readonly sourceAriaLabel = input<string | null>(null);
+  /** Accessible name of the target listbox; `null` uses `targetHeader`. */
+  readonly targetAriaLabel = input<string | null>(null);
   /** Mouse/touch-only reordering-within-a-list and cross-list transfer, layered on top of the always-available button controls — see class doc. */
   readonly dragdrop = input(true, { transform: booleanAttribute });
-  /** Master filter switch, `null` (default) = off — see class doc for why this is a predicate, not a field-name `filterBy`. */
+  /** Custom filter rule; takes priority over `filterBy`. Setting it shows the filter boxes. */
   readonly filterPredicate = input<((item: T, query: string) => boolean) | null>(null);
+  /** Property names to filter by (an array or a comma-separated string). Setting it shows the filter boxes. */
+  readonly filterBy = input<readonly string[] | string | null>(null);
+  /** How `filterBy` compares each property with the query. */
+  readonly filterMatchMode = input<SelectFilterMatchMode>('contains');
+  /** BCP 47 locale for the case-insensitive `filterBy` comparison; `null` uses the runtime default. */
+  readonly filterLocale = input<string | null>(null);
   readonly showSourceFilter = input(true, { transform: booleanAttribute });
   readonly showTargetFilter = input(true, { transform: booleanAttribute });
   readonly sourceFilterPlaceholder = input('Search');
   readonly targetFilterPlaceholder = input('Search');
-  /** Shared across both lists — see class doc. */
+  /** Accessible name of the source filter box; `null` uses `sourceFilterPlaceholder`. */
+  readonly sourceFilterAriaLabel = input<string | null>(null);
+  /** Accessible name of the target filter box; `null` uses `targetFilterPlaceholder`. */
+  readonly targetFilterAriaLabel = input<string | null>(null);
+  /** Whether an item is disabled, in either list unless `sourceItemDisabled`/`targetItemDisabled` is set — see class doc. */
   readonly itemDisabled = input<(item: T) => boolean>(() => false);
+  /** Whether an item is disabled in the source list; `null` uses `itemDisabled`. */
+  readonly sourceItemDisabled = input<((item: T) => boolean) | null>(null);
+  /** Whether an item is disabled in the target list; `null` uses `itemDisabled`. */
+  readonly targetItemDisabled = input<((item: T) => boolean) | null>(null);
+  /** Turns the whole pick-list off: buttons, filter boxes, selection and drag. */
+  readonly disabled = input(false, { transform: booleanAttribute });
+  /** Property that identifies an item, for selection and tracking; `null` compares by reference. */
+  readonly dataKey = input<string | null>(null);
+  /** Maximum height of each listbox (any CSS length). */
+  readonly scrollHeight = input('18rem');
   /** When `true`, a transfer's moved items land selected in their new list instead of unselected — see class doc. */
   readonly keepSelection = input(false, { transform: booleanAttribute });
   readonly stripedRows = input(false, { transform: booleanAttribute });
   readonly showSourceControls = input(true, { transform: booleanAttribute });
   readonly showTargetControls = input(true, { transform: booleanAttribute });
+  /** Classes merged into the source list container. */
+  readonly sourceListClass = input('');
+  /** Classes merged into the target list container. */
+  readonly targetListClass = input('');
   readonly class = input('', { alias: 'class' });
 
   readonly moveToTarget = output<readonly T[]>();
   readonly moveAllToTarget = output<readonly T[]>();
   readonly moveToSource = output<readonly T[]>();
   readonly moveAllToSource = output<readonly T[]>();
+  /** Emits the moved items after the source reorder buttons or a drag within the source list. */
+  readonly sourceReorder = output<readonly T[]>();
+  /** Emits the moved items after the target reorder buttons or a drag within the target list. */
+  readonly targetReorder = output<readonly T[]>();
+  /** Emits the whole source selection whenever it changes. */
+  readonly sourceSelect = output<readonly T[]>();
+  /** Emits the whole target selection whenever it changes. */
+  readonly targetSelect = output<readonly T[]>();
+  /** Emits on each edit of the source filter box. */
+  readonly sourceFilter = output<PickListFilterEvent<T>>();
+  /** Emits on each edit of the target filter box. */
+  readonly targetFilter = output<PickListFilterEvent<T>>();
+  /** Emits when focus enters a listbox from outside it. */
+  readonly listFocus = output<FocusEvent>();
+  /** Emits when focus leaves a listbox for outside it. */
+  readonly listBlur = output<FocusEvent>();
 
   protected readonly itemTemplate = contentChild.required(TemplateRef);
 
   protected readonly sourceFilterText = signal('');
   protected readonly targetFilterText = signal('');
+
+  private readonly filterFields = computed(() => {
+    const fields = this.filterBy();
+    const list = typeof fields === 'string' ? fields.split(',') : (fields ?? []);
+    return list.map((field) => field.trim()).filter((field) => field.length > 0);
+  });
+
+  protected readonly showFilter = computed(() => !!this.filterPredicate() || this.filterFields().length > 0);
   protected readonly filteredSource = computed(() => this.applyFilter(this.source(), this.sourceFilterText()));
   protected readonly filteredTarget = computed(() => this.applyFilter(this.target(), this.targetFilterText()));
 
-  private applyFilter(list: readonly T[], query: string): readonly T[] {
-    const predicate = this.filterPredicate();
-    const trimmed = query.trim();
-    return predicate && trimmed ? list.filter((item) => predicate(item, trimmed)) : list;
+  protected readonly sourceSelectionSignal = signal<readonly T[]>([]);
+  protected readonly targetSelectionSignal = signal<readonly T[]>([]);
+  protected readonly sourceSelection = this.sourceSelectionSignal.asReadonly();
+  protected readonly targetSelection = this.targetSelectionSignal.asReadonly();
+
+  protected readonly sourceOptionRefs = viewChildren<ElementRef<HTMLLIElement>>('sourceOptionEl');
+  protected readonly targetOptionRefs = viewChildren<ElementRef<HTMLLIElement>>('targetOptionEl');
+  /** Roving tabindex position per list. */
+  protected readonly sourceActiveIndex = signal(0);
+  protected readonly targetActiveIndex = signal(0);
+  /** The most recently toggled option per list, the start of a Shift+Space range. */
+  private sourceAnchor: T | undefined;
+  private targetAnchor: T | undefined;
+
+  protected readonly hostClass = computed(() => mergeClasses('grid grid-cols-1 gap-2 md:grid-cols-[auto_1fr_auto_1fr_auto] md:items-stretch', this.class()));
+  private readonly listClass = 'overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700';
+  protected readonly sourceContainerClass = computed(() => mergeClasses(this.listClass, this.sourceListClass()));
+  protected readonly targetContainerClass = computed(() => mergeClasses(this.listClass, this.targetListClass()));
+  protected readonly filterInputClass =
+    'sticky top-0 z-10 w-full border-b border-surface-200 bg-surface-0 px-2 py-1.5 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:-ring-inset focus:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-(--opacity-disabled) dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50 dark:placeholder:text-surface-500';
+
+  private readonly draggedList = signal<ListKey | null>(null);
+  private readonly draggedIndex = signal<number | null>(null);
+  private readonly dragOverList = signal<ListKey | null>(null);
+  private readonly dragOverIndex = signal<number | null>(null);
+
+  private listSignal(listKey: ListKey): WritableSignal<readonly T[]> {
+    return listKey === 'source' ? this.source : this.target;
   }
 
-  /** Translates a position in the currently-*displayed* (possibly filtered) list to its real position in the underlying `source()`/`target()` array — a no-op passthrough when no filter is active, since `applyFilter` returns the same array reference in that case. Out-of-range (the "end of list" drop sentinel) maps to the real list's own length. */
-  private realIndexFromFiltered(listKey: 'source' | 'target', filteredIndex: number): number {
-    const filtered = listKey === 'source' ? this.filteredSource() : this.filteredTarget();
-    const real = listKey === 'source' ? this.source() : this.target();
+  private selectionOf(listKey: ListKey): readonly T[] {
+    return listKey === 'source' ? this.sourceSelectionSignal() : this.targetSelectionSignal();
+  }
+
+  private visibleOf(listKey: ListKey): readonly T[] {
+    return listKey === 'source' ? this.filteredSource() : this.filteredTarget();
+  }
+
+  private applyFilter(list: readonly T[], query: string): readonly T[] {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      return list;
+    }
+    const predicate = this.filterPredicate();
+    if (predicate) {
+      return list.filter((item) => predicate(item, trimmed));
+    }
+    const fields = this.filterFields();
+    if (!fields.length) {
+      return list;
+    }
+    const locale = this.filterLocale() ?? undefined;
+    const needle = trimmed.toLocaleLowerCase(locale);
+    const mode = this.filterMatchMode();
+    const negative = mode === 'notContains' || mode === 'notEquals';
+    return list.filter((item) => {
+      const candidates = fields.map((field) => String(readField(item, field) ?? '').toLocaleLowerCase(locale));
+      // A negative mode must hold for every field, a positive one for any of them (same rule as Select).
+      return negative ? candidates.every((c) => matchesFilter(c, needle, mode)) : candidates.some((c) => matchesFilter(c, needle, mode));
+    });
+  }
+
+  protected onFilterInput(listKey: ListKey, value: string): void {
+    (listKey === 'source' ? this.sourceFilterText : this.targetFilterText).set(value);
+    const event: PickListFilterEvent<T> = { query: value.trim(), value: this.visibleOf(listKey) };
+    (listKey === 'source' ? this.sourceFilter : this.targetFilter).emit(event);
+  }
+
+  protected emptyText(listKey: ListKey): string {
+    const query = (listKey === 'source' ? this.sourceFilterText() : this.targetFilterText()).trim();
+    return query && this.listSignal(listKey)().length > 0 ? this.emptyFilterLabel() : this.emptyLabel();
+  }
+
+  /** Translates a position in the currently-*displayed* (possibly filtered) list to its real position in the underlying array. Out-of-range (the "end of list" drop sentinel) maps to the real list's own length. */
+  private realIndexFromFiltered(listKey: ListKey, filteredIndex: number): number {
+    const filtered = this.visibleOf(listKey);
+    const real = this.listSignal(listKey)();
     if (filtered === real) {
       return filteredIndex;
     }
@@ -275,30 +415,66 @@ export class PickListComponent<T> {
     return real.indexOf(filtered[filteredIndex]);
   }
 
-  protected readonly sourceSelectionSignal = signal<readonly T[]>([]);
-  protected readonly targetSelectionSignal = signal<readonly T[]>([]);
-  protected readonly sourceSelection = this.sourceSelectionSignal.asReadonly();
-  protected readonly targetSelection = this.targetSelectionSignal.asReadonly();
-
-  protected readonly sourceOptionRefs = viewChildren<ElementRef<HTMLLIElement>>('sourceOptionEl');
-  protected readonly targetOptionRefs = viewChildren<ElementRef<HTMLLIElement>>('targetOptionEl');
-  /** Roving tabindex position per list (Wave 2 fix — role="listbox"/"option" previously had no keyboard path at all, selection/transfer were click-only). */
-  protected readonly sourceActiveIndex = signal(0);
-  protected readonly targetActiveIndex = signal(0);
-
-  protected readonly hostClass = computed(() => mergeClasses('grid grid-cols-1 gap-2 md:grid-cols-[auto_1fr_auto_1fr_auto] md:items-stretch', this.class()));
-  protected readonly listClass = 'overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700';
-
-  private readonly draggedList = signal<'source' | 'target' | null>(null);
-  private readonly draggedIndex = signal<number | null>(null);
-  private readonly dragOverList = signal<'source' | 'target' | null>(null);
-  private readonly dragOverIndex = signal<number | null>(null);
-
-  protected isSelected(selection: readonly T[], item: T): boolean {
-    return selection.includes(item);
+  /** The identity `@for` tracks and selection compares: the `dataKey` property when set, else the item. */
+  protected keyOf(item: T): unknown {
+    const key = this.dataKey();
+    if (key && item !== null && typeof item === 'object') {
+      const value = (item as Record<string, unknown>)[key];
+      return value === undefined ? item : value;
+    }
+    return item;
   }
 
-  protected itemClass(selected: boolean, disabled: boolean, listKey: 'source' | 'target', index: number): string {
+  private same(a: T, b: T): boolean {
+    return isSameOptionValue(a, b, this.dataKey());
+  }
+
+  protected isSelected(listKey: ListKey, item: T): boolean {
+    return this.selectionOf(listKey).some((selectedItem) => this.same(selectedItem, item));
+  }
+
+  /** `disabled`, then the list's own predicate, then `itemDisabled` — see class doc. */
+  protected isItemDisabled(listKey: ListKey, item: T): boolean {
+    if (this.disabled()) {
+      return true;
+    }
+    const own = listKey === 'source' ? this.sourceItemDisabled() : this.targetItemDisabled();
+    return (own ?? this.itemDisabled())(item);
+  }
+
+  /** The single writer of both selections: skips no-op writes and emits `sourceSelect`/`targetSelect`. */
+  private setSelection(listKey: ListKey, next: readonly T[]): void {
+    const current = this.selectionOf(listKey);
+    if (current.length === next.length && current.every((item, index) => item === next[index])) {
+      return;
+    }
+    (listKey === 'source' ? this.sourceSelectionSignal : this.targetSelectionSignal).set(next);
+    (listKey === 'source' ? this.sourceSelect : this.targetSelect).emit(next);
+  }
+
+  private setAnchor(listKey: ListKey, item: T): void {
+    if (listKey === 'source') {
+      this.sourceAnchor = item;
+    } else {
+      this.targetAnchor = item;
+    }
+  }
+
+  private toggleSelection(listKey: ListKey, item: T): void {
+    const current = this.selectionOf(listKey);
+    this.setSelection(listKey, this.isSelected(listKey, item) ? current.filter((i) => !this.same(i, item)) : [...current, item]);
+    this.setAnchor(listKey, item);
+  }
+
+  /** Adds every enabled item of `items` that is not selected yet. */
+  private addToSelection(listKey: ListKey, items: readonly T[]): void {
+    const additions = items.filter((item) => !this.isItemDisabled(listKey, item) && !this.isSelected(listKey, item));
+    if (additions.length) {
+      this.setSelection(listKey, [...this.selectionOf(listKey), ...additions]);
+    }
+  }
+
+  protected itemClass(selected: boolean, disabled: boolean, listKey: ListKey, index: number): string {
     return mergeClasses(
       'select-none rounded-sm px-3 py-2 text-sm text-surface-900 transition-colors duration-(--transition-duration-base) dark:text-surface-50',
       disabled ? 'cursor-not-allowed opacity-(--opacity-disabled)' : 'cursor-pointer',
@@ -316,174 +492,212 @@ export class PickListComponent<T> {
     return `${action} — ${header}`;
   }
 
-  protected toggleSelection(selectionSignal: WritableSignal<readonly T[]>, item: T): void {
-    selectionSignal.update((current) => (current.includes(item) ? current.filter((i) => i !== item) : [...current, item]));
-  }
-
   protected tabIndexFor(activeIndex: number, index: number): number {
     return index === activeIndex ? 0 : -1;
   }
 
-  protected onOptionClick(activeIndexSignal: WritableSignal<number>, selectionSignal: WritableSignal<readonly T[]>, index: number, item: T): void {
-    if (this.itemDisabled()(item)) {
+  protected onOptionClick(listKey: ListKey, index: number, item: T): void {
+    if (this.isItemDisabled(listKey, item)) {
       return;
     }
-    activeIndexSignal.set(index);
-    this.toggleSelection(selectionSignal, item);
+    (listKey === 'source' ? this.sourceActiveIndex : this.targetActiveIndex).set(index);
+    this.toggleSelection(listKey, item);
   }
 
-  /** A double-click transfer is equivalent to a button-driven "move selected" — same non-"all" `moveToTarget`/`moveToSource` event, see class doc. */
-  protected onItemDblClick(item: T, destination: 'source' | 'target'): void {
-    if (this.itemDisabled()(item)) {
+  /** A double-click transfer is equivalent to a button-driven "move selected" — same non-"all" event, see class doc. */
+  protected onItemDblClick(listKey: ListKey, item: T): void {
+    if (this.isItemDisabled(listKey, item)) {
       return;
     }
-    if (destination === 'target') {
+    if (listKey === 'source') {
       this.transferToTarget([item], false);
     } else {
       this.transferToSource([item], false);
     }
   }
 
-  /** Same roving-tabindex arrow-key/Home/End/Enter-Space model as `OrderListComponent`, applied independently to whichever list (source or target) the event came from. */
-  protected onKeydown(
-    event: KeyboardEvent,
-    optionRefs: readonly ElementRef<HTMLLIElement>[],
-    activeIndexSignal: WritableSignal<number>,
-    selectionSignal: WritableSignal<readonly T[]>,
-    list: readonly T[],
-    index: number,
-    item: T,
-  ): void {
+  /** Roving-tabindex keyboard model of one list — see class doc for the key map. */
+  protected onKeydown(event: KeyboardEvent, listKey: ListKey, index: number): void {
+    const list = this.visibleOf(listKey);
     const count = list.length;
     if (count === 0) {
       return;
     }
-    const moveTo = (target: number) => {
-      activeIndexSignal.set(target);
-      optionRefs[target]?.nativeElement.focus();
+    const activeIndexSignal = listKey === 'source' ? this.sourceActiveIndex : this.targetActiveIndex;
+    const optionRefs = listKey === 'source' ? this.sourceOptionRefs() : this.targetOptionRefs();
+    const moveTo = (next: number) => {
+      activeIndexSignal.set(next);
+      optionRefs[next]?.nativeElement.focus();
     };
+    const item = list[index];
+    const ctrl = event.ctrlKey || event.metaKey;
+
+    if (ctrl && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'a') {
+      event.preventDefault();
+      if (this.disabled()) {
+        return;
+      }
+      const enabled = list.filter((candidate) => !this.isItemDisabled(listKey, candidate));
+      if (enabled.length && enabled.every((candidate) => this.isSelected(listKey, candidate))) {
+        this.setSelection(listKey, this.selectionOf(listKey).filter((selectedItem) => !enabled.some((candidate) => this.same(candidate, selectedItem))));
+      } else {
+        this.addToSelection(listKey, enabled);
+      }
+      return;
+    }
+
     switch (event.key) {
       case 'ArrowDown':
+      case 'ArrowUp': {
         event.preventDefault();
-        moveTo((index + 1) % count);
+        const next = event.key === 'ArrowDown' ? (index + 1) % count : (index - 1 + count) % count;
+        moveTo(next);
+        if (event.shiftKey && !this.isItemDisabled(listKey, list[next])) {
+          this.toggleSelection(listKey, list[next]);
+        }
         break;
-      case 'ArrowUp':
-        event.preventDefault();
-        moveTo((index - 1 + count) % count);
-        break;
+      }
       case 'Home':
+      case 'End': {
         event.preventDefault();
-        moveTo(0);
+        const edge = event.key === 'Home' ? 0 : count - 1;
+        if (ctrl && event.shiftKey) {
+          this.addToSelection(listKey, event.key === 'Home' ? list.slice(0, index + 1) : list.slice(index));
+        }
+        moveTo(edge);
         break;
-      case 'End':
-        event.preventDefault();
-        moveTo(count - 1);
-        break;
+      }
       case 'Enter':
-      case ' ':
+      case ' ': {
         event.preventDefault();
-        if (this.itemDisabled()(item)) {
+        if (this.isItemDisabled(listKey, item)) {
           break;
         }
         activeIndexSignal.set(index);
-        this.toggleSelection(selectionSignal, item);
+        if (event.key === ' ' && event.shiftKey) {
+          const anchor = listKey === 'source' ? this.sourceAnchor : this.targetAnchor;
+          const anchorIndex = anchor === undefined ? -1 : list.findIndex((candidate) => this.same(candidate, anchor));
+          const start = anchorIndex < 0 ? index : Math.min(anchorIndex, index);
+          const end = anchorIndex < 0 ? index : Math.max(anchorIndex, index);
+          this.addToSelection(listKey, list.slice(start, end + 1));
+        } else {
+          this.toggleSelection(listKey, item);
+        }
         break;
+      }
     }
   }
 
-  /** `isAll` selects which of the two granular events fires (`moveAllToTarget` vs `moveToTarget`) — see class doc. Disabled items are always excluded from the moved set. */
-  protected transferToTarget(items: readonly T[], isAll: boolean): void {
-    const moving = items.filter((item) => !this.itemDisabled()(item));
+  protected onListFocusIn(event: FocusEvent, listEl: HTMLElement): void {
+    if (!listEl.contains(event.relatedTarget as Node | null)) {
+      this.listFocus.emit(event);
+    }
+  }
+
+  protected onListFocusOut(event: FocusEvent, listEl: HTMLElement): void {
+    if (!listEl.contains(event.relatedTarget as Node | null)) {
+      this.listBlur.emit(event);
+    }
+  }
+
+  /** Moves `items` from `from` to the other list; `isAll` picks the "all" event. Items are resolved to the objects now in `from`, and disabled ones are skipped. */
+  private transfer(from: ListKey, items: readonly T[], isAll: boolean): void {
+    if (this.disabled()) {
+      return;
+    }
+    const to: ListKey = from === 'source' ? 'target' : 'source';
+    const origin = this.listSignal(from)();
+    const moving = items
+      .map((item) => origin.find((candidate) => this.same(candidate, item)))
+      .filter((item): item is T => item !== undefined && !this.isItemDisabled(from, item));
     if (moving.length === 0) {
       return;
     }
     const movingSet = new Set(moving);
-    this.target.update((t) => [...t, ...moving]);
-    this.source.update((s) => s.filter((item) => !movingSet.has(item)));
-    this.sourceSelectionSignal.set([]);
-    this.sourceActiveIndex.set(0);
+    this.listSignal(to).update((list) => [...list, ...moving]);
+    this.listSignal(from).update((list) => list.filter((item) => !movingSet.has(item)));
+    this.setSelection(from, []);
+    (from === 'source' ? this.sourceActiveIndex : this.targetActiveIndex).set(0);
     if (this.keepSelection()) {
-      this.targetSelectionSignal.update((current) => [...current, ...moving]);
+      this.setSelection(to, [...this.selectionOf(to), ...moving]);
     }
-    (isAll ? this.moveAllToTarget : this.moveToTarget).emit(moving);
+    if (to === 'target') {
+      (isAll ? this.moveAllToTarget : this.moveToTarget).emit(moving);
+    } else {
+      (isAll ? this.moveAllToSource : this.moveToSource).emit(moving);
+    }
+  }
+
+  protected transferToTarget(items: readonly T[], isAll: boolean): void {
+    this.transfer('source', items, isAll);
   }
 
   protected transferToSource(items: readonly T[], isAll: boolean): void {
-    const moving = items.filter((item) => !this.itemDisabled()(item));
-    if (moving.length === 0) {
+    this.transfer('target', items, isAll);
+  }
+
+  protected canMoveUp(listKey: ListKey): boolean {
+    const indices = this.selectedIndices(listKey);
+    return !this.disabled() && indices.length > 0 && indices[0] > 0;
+  }
+
+  protected canMoveDown(listKey: ListKey): boolean {
+    const indices = this.selectedIndices(listKey);
+    return !this.disabled() && indices.length > 0 && indices[indices.length - 1] < this.listSignal(listKey)().length - 1;
+  }
+
+  /** Writes a reordered list and emits the reorder event with the selected (moved) items, when the order changed. */
+  private applyReorder(listKey: ListKey, items: readonly T[]): void {
+    const listSignal = this.listSignal(listKey);
+    const before = listSignal();
+    if (before.every((item, index) => item === items[index])) {
       return;
     }
-    const movingSet = new Set(moving);
-    this.source.update((s) => [...s, ...moving]);
-    this.target.update((t) => t.filter((item) => !movingSet.has(item)));
-    this.targetSelectionSignal.set([]);
-    this.targetActiveIndex.set(0);
-    if (this.keepSelection()) {
-      this.sourceSelectionSignal.update((current) => [...current, ...moving]);
-    }
-    (isAll ? this.moveAllToSource : this.moveToSource).emit(moving);
+    listSignal.set(items);
+    const moved = items.filter((item) => this.isSelected(listKey, item));
+    (listKey === 'source' ? this.sourceReorder : this.targetReorder).emit(moved);
   }
 
-  /** Same edge-disabling logic as `OrderListComponent.canMoveUp`, parameterized over whichever list/selection pair called it. */
-  protected canMoveUp(list: readonly T[], selection: readonly T[]): boolean {
-    if (selection.length === 0) {
-      return false;
-    }
-    return this.selectedIndices(list, selection)[0] > 0;
-  }
-
-  protected canMoveDown(list: readonly T[], selection: readonly T[]): boolean {
-    if (selection.length === 0) {
-      return false;
-    }
-    const indices = this.selectedIndices(list, selection);
-    return indices[indices.length - 1] < list.length - 1;
-  }
-
-  /** Moves the current selection up as one contiguous block — identical mechanics to `OrderListComponent.moveUp`, generalized over source/target. */
-  protected moveUpIn(listSignal: WritableSignal<readonly T[]>, selectionSignal: WritableSignal<readonly T[]>): void {
-    const items = [...listSignal()];
-    const selected = selectionSignal();
+  /** Moves the current selection up as one contiguous block — identical mechanics to `OrderListComponent.moveUp`. */
+  protected moveUpIn(listKey: ListKey): void {
+    const items = [...this.listSignal(listKey)()];
     for (let i = 1; i < items.length; i++) {
-      if (selected.includes(items[i]) && !selected.includes(items[i - 1])) {
+      if (this.isSelected(listKey, items[i]) && !this.isSelected(listKey, items[i - 1])) {
         [items[i - 1], items[i]] = [items[i], items[i - 1]];
       }
     }
-    listSignal.set(items);
+    this.applyReorder(listKey, items);
   }
 
-  protected moveDownIn(listSignal: WritableSignal<readonly T[]>, selectionSignal: WritableSignal<readonly T[]>): void {
-    const items = [...listSignal()];
-    const selected = selectionSignal();
+  protected moveDownIn(listKey: ListKey): void {
+    const items = [...this.listSignal(listKey)()];
     for (let i = items.length - 2; i >= 0; i--) {
-      if (selected.includes(items[i]) && !selected.includes(items[i + 1])) {
+      if (this.isSelected(listKey, items[i]) && !this.isSelected(listKey, items[i + 1])) {
         [items[i], items[i + 1]] = [items[i + 1], items[i]];
       }
     }
-    listSignal.set(items);
+    this.applyReorder(listKey, items);
   }
 
-  protected moveTopIn(listSignal: WritableSignal<readonly T[]>, selectionSignal: WritableSignal<readonly T[]>): void {
-    const selected = selectionSignal();
-    const moving = listSignal().filter((item) => selected.includes(item));
-    const rest = listSignal().filter((item) => !selected.includes(item));
-    listSignal.set([...moving, ...rest]);
+  protected moveTopIn(listKey: ListKey): void {
+    const list = this.listSignal(listKey)();
+    this.applyReorder(listKey, [...list.filter((item) => this.isSelected(listKey, item)), ...list.filter((item) => !this.isSelected(listKey, item))]);
   }
 
-  protected moveBottomIn(listSignal: WritableSignal<readonly T[]>, selectionSignal: WritableSignal<readonly T[]>): void {
-    const selected = selectionSignal();
-    const moving = listSignal().filter((item) => selected.includes(item));
-    const rest = listSignal().filter((item) => !selected.includes(item));
-    listSignal.set([...rest, ...moving]);
+  protected moveBottomIn(listKey: ListKey): void {
+    const list = this.listSignal(listKey)();
+    this.applyReorder(listKey, [...list.filter((item) => !this.isSelected(listKey, item)), ...list.filter((item) => this.isSelected(listKey, item))]);
   }
 
-  private selectedIndices(list: readonly T[], selection: readonly T[]): number[] {
-    return list.map((item, index) => (selection.includes(item) ? index : -1)).filter((index) => index >= 0);
+  private selectedIndices(listKey: ListKey): number[] {
+    return this.listSignal(listKey)()
+      .map((item, index) => (this.isSelected(listKey, item) ? index : -1))
+      .filter((index) => index >= 0);
   }
 
-  protected onDragStart(event: DragEvent, listKey: 'source' | 'target', index: number): void {
-    const list = listKey === 'source' ? this.filteredSource() : this.filteredTarget();
-    if (!this.dragdrop() || this.itemDisabled()(list[index])) {
+  protected onDragStart(event: DragEvent, listKey: ListKey, index: number): void {
+    const list = this.visibleOf(listKey);
+    if (!this.dragdrop() || this.isItemDisabled(listKey, list[index])) {
       event.preventDefault();
       return;
     }
@@ -498,7 +712,7 @@ export class PickListComponent<T> {
     }
   }
 
-  protected onDragOver(event: DragEvent, listKey: 'source' | 'target', index: number): void {
+  protected onDragOver(event: DragEvent, listKey: ListKey, index: number): void {
     if (this.draggedList() === null) {
       return;
     }
@@ -508,19 +722,19 @@ export class PickListComponent<T> {
     this.dragOverIndex.set(index);
   }
 
-  /** Fallback for dropping below the last row (or into an empty list) — same `[end of list]` index the "move all" transfer would append at. Only fires when no specific row's own `dragover` already claimed the event (see `stopPropagation()` above). */
-  protected onListDragOver(event: DragEvent, listKey: 'source' | 'target', endIndex: number): void {
+  /** Fallback for dropping below the last row (or into an empty list). Only fires when no specific row's own `dragover` already claimed the event. */
+  protected onListDragOver(event: DragEvent, listKey: ListKey, endIndex: number): void {
     this.onDragOver(event, listKey, endIndex);
   }
 
-  protected onDragLeave(listKey: 'source' | 'target', index: number): void {
+  protected onDragLeave(listKey: ListKey, index: number): void {
     if (this.dragOverList() === listKey && this.dragOverIndex() === index) {
       this.dragOverList.set(null);
       this.dragOverIndex.set(null);
     }
   }
 
-  protected onDrop(event: DragEvent, listKey: 'source' | 'target', filteredIndex: number): void {
+  protected onDrop(event: DragEvent, listKey: ListKey, filteredIndex: number): void {
     event.preventDefault();
     event.stopPropagation();
     const fromList = this.draggedList();
@@ -529,37 +743,30 @@ export class PickListComponent<T> {
     if (fromList === null || fromFilteredIndex === null) {
       return;
     }
-    // `filteredIndex`/`fromFilteredIndex` are positions in the currently
-    // *displayed* (possibly filtered) list — translated to real positions
-    // in the underlying `source()`/`target()` array before any splicing,
-    // since a filter can make those two index spaces disagree. A no-op
-    // passthrough when no filter is active (`realIndexFromFiltered` returns
-    // the same index unchanged), so this is exactly the pre-filter
-    // behavior in the common case.
+    // Displayed (possibly filtered) positions are translated to real positions before splicing.
     const fromIndex = this.realIndexFromFiltered(fromList, fromFilteredIndex);
     const index = this.realIndexFromFiltered(listKey, filteredIndex);
-    const dragged = (fromList === 'source' ? this.source() : this.target())[fromIndex];
-    if (dragged === undefined || this.itemDisabled()(dragged)) {
+    const dragged = this.listSignal(fromList)()[fromIndex];
+    if (dragged === undefined || this.isItemDisabled(fromList, dragged)) {
       return;
     }
 
-    const listSignal = listKey === 'source' ? this.source : this.target;
+    const listSignal = this.listSignal(listKey);
     if (fromList === listKey) {
       if (fromIndex === index) {
         return;
       }
       // Same convention as OrderListComponent.onDrop: insertion happens at
-      // `index` *after* removal, not before — so a drop dispatched at the
-      // dragged item's own pre-removal index lands right after whatever
-      // shifted into that slot, not literally at (or before) it.
+      // `index` *after* removal, not before.
       const items = [...listSignal()];
       const [moved] = items.splice(fromIndex, 1);
       items.splice(index, 0, moved);
       listSignal.set(items);
+      (listKey === 'source' ? this.sourceReorder : this.targetReorder).emit([moved]);
       return;
     }
 
-    const originSignal = fromList === 'source' ? this.source : this.target;
+    const originSignal = this.listSignal(fromList);
     const originItems = [...originSignal()];
     const [moved] = originItems.splice(fromIndex, 1);
     originSignal.set(originItems);
@@ -568,11 +775,12 @@ export class PickListComponent<T> {
     destItems.splice(index, 0, moved);
     listSignal.set(destItems);
 
-    const originSelectionSignal = fromList === 'source' ? this.sourceSelectionSignal : this.targetSelectionSignal;
-    originSelectionSignal.update((selection) => selection.filter((item) => item !== moved));
+    this.setSelection(
+      fromList,
+      this.selectionOf(fromList).filter((item) => !this.same(item, moved)),
+    );
     if (this.keepSelection()) {
-      const destSelectionSignal = listKey === 'source' ? this.sourceSelectionSignal : this.targetSelectionSignal;
-      destSelectionSignal.update((selection) => [...selection, moved]);
+      this.setSelection(listKey, [...this.selectionOf(listKey), moved]);
     }
     (listKey === 'target' ? this.moveToTarget : this.moveToSource).emit([moved]);
   }
@@ -587,4 +795,8 @@ export class PickListComponent<T> {
     this.dragOverList.set(null);
     this.dragOverIndex.set(null);
   }
+}
+
+function readField(item: unknown, field: string): unknown {
+  return item !== null && typeof item === 'object' ? (item as Record<string, unknown>)[field] : undefined;
 }

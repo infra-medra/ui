@@ -3,26 +3,9 @@ import { AfterViewInit, OnInit, ChangeDetectionStrategy, Component, ElementRef, 
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { IconComponent } from '../icon/icon.component';
 import { selectCheckboxIndicatorVariants, selectOptionVariants } from './select.styles';
-import { isSameOptionValue } from './select-options';
+import { isSameOptionValue, matchesFilter } from './select-options';
 import { SelectFilterMatchMode, SelectOption, SelectOptionContext } from './select.types';
 import { mergeClasses } from '../utils/merge-classes';
-
-function matchesFilter(candidate: string, text: string, mode: SelectFilterMatchMode): boolean {
-  switch (mode) {
-    case 'notContains':
-      return !candidate.includes(text);
-    case 'startsWith':
-      return candidate.startsWith(text);
-    case 'endsWith':
-      return candidate.endsWith(text);
-    case 'equals':
-      return candidate === text;
-    case 'notEquals':
-      return candidate !== text;
-    default:
-      return candidate.includes(text);
-  }
-}
 
 /** Row height in px — must match the `px-3 py-2 text-sm` row classes below; kept in sync manually since `CdkFixedSizeVirtualScroll` needs a fixed number, not a CSS value. */
 const OPTION_ROW_HEIGHT = 36;

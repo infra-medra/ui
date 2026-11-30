@@ -74,3 +74,4 @@
 | 70 | 2026-11-29 | fix-context-menu-ssr | menus-and-navigation | ~NAV-010 | Apps that server-render a page with a global context menu (`[medContextMenu]` with `global`) get `ReferenceError: doc... |
 | 71 | 2026-11-29 | fix-ssr-browser-globals | content-containers, feedback-and-status, utilities-and-misc | ~CNT-015 ~CNT-016 ~FBK-002 +UTL-018 | Effects run on the server too. |
 | 72 | 2026-11-29 | enhance-data-view-parity | data-display | +DAT-070 +DAT-071 +DAT-072 +DAT-073 +DAT-074 ~DAT-011 ~DAT-012 | Developers reading `/docs/components/data-view` see three unindexed demos with no `EXAMPLES` list, no "On this page" ... |
+| 73 | 2026-11-29 | enhance-pick-list-parity | form-selection-lists | +SEL-028 +SEL-029 +SEL-030 +SEL-031 +SEL-032 ~SEL-024 | Developers reading `/docs/components/pick-list` see two unindexed demos with no `EXAMPLES` list, no "On this page" in... |
