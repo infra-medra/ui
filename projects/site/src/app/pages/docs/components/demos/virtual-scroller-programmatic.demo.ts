@@ -7,11 +7,11 @@ interface LogEntry {
 }
 
 @Component({
-  selector: 'app-virtual-scroller-scroll-to-index-demo',
+  selector: 'app-virtual-scroller-programmatic-demo',
   imports: [VirtualScrollerComponent, ButtonDirective],
-  templateUrl: './virtual-scroller-scroll-to-index.demo.html',
+  templateUrl: './virtual-scroller-programmatic.demo.html',
 })
-export class VirtualScrollerScrollToIndexDemo {
+export class VirtualScrollerProgrammaticDemo {
   protected readonly entries: LogEntry[] = Array.from({ length: 1000 }, (_, i) => ({
     id: i,
     message: `job-${i.toString().padStart(4, '0')} finished in ${((i % 47) + 3)}ms`,

@@ -17,11 +17,11 @@ function buildPage(first: number, count: number): LogEntry[] {
 }
 
 @Component({
-  selector: 'app-virtual-scroller-lazy-load-demo',
+  selector: 'app-virtual-scroller-infinite-scroll-demo',
   imports: [VirtualScrollerComponent],
-  templateUrl: './virtual-scroller-lazy-load.demo.html',
+  templateUrl: './virtual-scroller-infinite-scroll.demo.html',
 })
-export class VirtualScrollerLazyLoadDemo {
+export class VirtualScrollerInfiniteScrollDemo {
   protected readonly entries = signal<LogEntry[]>(buildPage(0, PAGE_SIZE));
   protected readonly loading = signal(false);
 

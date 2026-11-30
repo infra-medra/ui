@@ -1,0 +1,1 @@
+Declare the row template as `#item` (or leave it unnamed). Besides the item, it receives `index`, `count`, `first`, `last`, `even` and `odd`, all relative to the full list rather than the rendered window, so striping, numbering and first/last markers stay correct while rows are recycled.

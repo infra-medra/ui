@@ -243,6 +243,7 @@ export * from './lib/galleria/galleria.component';
 export * from './lib/galleria/galleria.types';
 
 export * from './lib/virtual-scroller/virtual-scroller.component';
+export * from './lib/virtual-scroller/virtual-scroller.types';
 
 export * from './lib/tree/tree.component';
 export * from './lib/tree/tree-node.component';
