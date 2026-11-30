@@ -1,0 +1,1 @@
+`align` names where the line sits relative to the content. In the vertical layout `left` is the default and `right` moves the line to the end; `alternate` puts the line in the middle and switches side on every other event, rendering an empty opposite column when there is no `#opposite` template so both halves stay equal. Text aligns toward the line on either side.

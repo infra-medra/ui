@@ -1,0 +1,11 @@
+<h3
+  id="timeline-onboarding-heading"
+  class="mb-3 text-sm font-medium text-surface-900 dark:text-surface-50"
+>
+  Onboarding checklist
+</h3>
+<med-timeline [value]="tasks" ariaLabelledBy="timeline-onboarding-heading" class="max-w-md">
+  <ng-template #content let-task>
+    <p class="text-sm text-surface-700 dark:text-surface-200">{{ task }}</p>
+  </ng-template>
+</med-timeline>

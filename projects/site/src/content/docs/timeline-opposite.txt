@@ -1,0 +1,1 @@
+An `#opposite` template adds a column on the other side of the marker — a good place for dates or status labels that would crowd the content. Without it, `left` and `right` timelines keep a compact two-column layout.

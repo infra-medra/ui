@@ -1,0 +1,44 @@
+<div class="grid gap-8 md:grid-cols-3">
+  <div>
+    <p
+      class="mb-3 text-xs font-medium uppercase tracking-wide text-surface-500 dark:text-surface-400"
+    >
+      Left
+    </p>
+    <med-timeline [value]="releases" data-testid="timeline-align-left">
+      <ng-template #content let-release>
+        <p class="text-sm font-medium text-surface-900 dark:text-surface-50">
+          {{ release.version }}
+        </p>
+      </ng-template>
+    </med-timeline>
+  </div>
+  <div>
+    <p
+      class="mb-3 text-xs font-medium uppercase tracking-wide text-surface-500 dark:text-surface-400"
+    >
+      Right
+    </p>
+    <med-timeline [value]="releases" align="right" data-testid="timeline-align-right">
+      <ng-template #content let-release>
+        <p class="text-sm font-medium text-surface-900 dark:text-surface-50">
+          {{ release.version }}
+        </p>
+      </ng-template>
+    </med-timeline>
+  </div>
+  <div>
+    <p
+      class="mb-3 text-xs font-medium uppercase tracking-wide text-surface-500 dark:text-surface-400"
+    >
+      Alternate
+    </p>
+    <med-timeline [value]="releases" align="alternate" data-testid="timeline-align-alternate">
+      <ng-template #content let-release>
+        <p class="text-sm font-medium text-surface-900 dark:text-surface-50">
+          {{ release.version }}
+        </p>
+      </ng-template>
+    </med-timeline>
+  </div>
+</div>
