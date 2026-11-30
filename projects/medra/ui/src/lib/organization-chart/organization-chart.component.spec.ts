@@ -906,3 +906,393 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     });
   });
 });
+
+describe('OrganizationChartComponent (templates and toggle keys)', () => {
+  function boxes(root: HTMLElement): HTMLElement[] {
+    return Array.from(root.querySelectorAll('med-org-chart-node > div > div'));
+  }
+
+  function boxWith(root: HTMLElement, text: string): HTMLElement {
+    return boxes(root).find((el) => el.textContent?.includes(text)) as HTMLElement;
+  }
+
+  function normalized(el: Element | null | undefined): string {
+    return (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  }
+
+  function key(el: HTMLElement, keyName: string): void {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: keyName, bubbles: true, cancelable: true }));
+  }
+
+  describe('DAT-080: node template', () => {
+    const cto: OrgChartNode<{ title: string }> = { label: 'CTO', data: { title: 'Chief Technology' } };
+    const ceo: OrgChartNode<{ title: string }> = { label: 'CEO', data: { title: 'Chief Executive' }, children: [cto] };
+
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `
+        <med-organization-chart [value]="value" [selectionMode]="selectionMode" [(selection)]="selection">
+          <ng-template #node let-node let-level="level" let-expanded="expanded" let-selected="selected">
+            <span class="custom">{{ node.data.title }} {{ level }} {{ expanded ? 'open' : 'closed' }} {{ selected ? 'yes' : 'no' }}</span>
+          </ng-template>
+        </med-organization-chart>
+      `,
+    })
+    class NodeTemplateHost {
+      value = ceo;
+      selectionMode: OrgChartSelectionMode = 'single';
+      selection: OrgChartNode | readonly OrgChartNode[] | null = null;
+    }
+
+    function createNode(mode: OrgChartSelectionMode) {
+      const fixture = TestBed.createComponent(NodeTemplateHost);
+      fixture.componentInstance.selectionMode = mode;
+      fixture.detectChanges();
+      return fixture;
+    }
+
+    it('DAT-080.S1: #node renders the content with level, expanded and selected instead of the label', () => {
+      const fixture = createNode('single');
+      const host = fixture.nativeElement as HTMLElement;
+      boxWith(host, 'Chief Technology').click();
+      fixture.detectChanges();
+
+      expect(normalized(boxWith(host, 'Chief Executive').querySelector('.custom'))).toBe('Chief Executive 1 open no');
+      expect(normalized(boxWith(host, 'Chief Technology').querySelector('.custom'))).toBe('Chief Technology 2 open yes');
+      expect(boxWith(host, 'Chief Executive').textContent).not.toContain('CEO');
+      expect(boxWith(host, 'Chief Technology').textContent).not.toContain('CTO');
+    });
+
+    it('DAT-080.S2: the toggle and checkbox stay, and the treeitem is labelled by the template content', () => {
+      const fixture = createNode('checkbox');
+      const host = fixture.nativeElement as HTMLElement;
+      const root = boxWith(host, 'Chief Executive');
+      const child = boxWith(host, 'Chief Technology');
+
+      expect(root.querySelector('button')).not.toBeNull();
+      expect(root.querySelector('[data-org-chart-checkbox]')).not.toBeNull();
+      expect(child.querySelector('[data-org-chart-checkbox]')).not.toBeNull();
+      for (const [boxEl, title] of [
+        [root, 'Chief Executive'],
+        [child, 'Chief Technology'],
+      ] as const) {
+        const labelEl = document.getElementById(boxEl.getAttribute('aria-labelledby') ?? '');
+        expect(boxEl.contains(labelEl)).toBe(true);
+        expect(labelEl?.querySelector('.custom')?.textContent).toContain(title);
+      }
+    });
+
+    it('without selectionMode the template receives selected false', () => {
+      const fixture = createNode(null);
+      const host = fixture.nativeElement as HTMLElement;
+      expect(normalized(boxWith(host, 'Chief Executive').querySelector('.custom'))).toBe('Chief Executive 1 open no');
+    });
+  });
+
+  describe('DAT-081: toggle templates and keys', () => {
+    const leaf: OrgChartNode = { label: 'Leaf' };
+    const keyedRoot: OrgChartNode = { key: 'root', label: 'Root', children: [leaf] };
+
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `
+        <med-organization-chart [value]="value">
+          <ng-template #togglerIcon let-expanded><span class="ti">{{ expanded ? 'minus' : 'plus' }}</span></ng-template>
+        </med-organization-chart>
+      `,
+    })
+    class TogglerHost {
+      value: OrgChartNode = { label: 'Root', children: [leaf] };
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `
+        <med-organization-chart
+          [value]="value"
+          selectionMode="single"
+          [(selection)]="selection"
+          [(collapsedKeys)]="collapsedKeys"
+          (nodeCollapse)="onCollapse($event)"
+          (nodeExpand)="onExpand($event)"
+        >
+          <ng-template #collapseButton let-node let-expanded="expanded" let-toggle="toggle">
+            <span class="cb-area"><button type="button" class="cb" (click)="toggle()">{{ expanded }}</button></span>
+          </ng-template>
+        </med-organization-chart>
+      `,
+    })
+    class CollapseButtonHost {
+      value = keyedRoot;
+      selection: OrgChartNode | readonly OrgChartNode[] | null = null;
+      collapsedKeys: OrgChartCollapsedKeys | null = {};
+      onCollapse = jest.fn();
+      onExpand = jest.fn();
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `
+        <med-organization-chart [value]="value" [collapsible]="false">
+          <ng-template #togglerIcon let-expanded><span class="ti">icon</span></ng-template>
+          <ng-template #collapseButton let-toggle="toggle"><button type="button" class="cb" (click)="toggle()">toggle</button></ng-template>
+        </med-organization-chart>
+      `,
+    })
+    class NotCollapsibleTemplatesHost {
+      value: OrgChartNode = { label: 'Root', children: [leaf] };
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `<med-organization-chart [value]="value" [selectionMode]="selectionMode" [(selection)]="selection" />`,
+    })
+    class KeysHost {
+      value: OrgChartNode = { label: 'Root', children: [leaf] };
+      selectionMode: OrgChartSelectionMode = 'single';
+      selection: OrgChartNode | readonly OrgChartNode[] | null = null;
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `
+        <med-organization-chart [value]="value">
+          <div>
+            <ng-template #togglerIcon let-expanded><span class="ti">wrapped</span></ng-template>
+          </div>
+        </med-organization-chart>
+      `,
+    })
+    class WrappedTemplateHost {
+      value: OrgChartNode = { label: 'Root', children: [leaf] };
+    }
+
+    it('DAT-081.S1: #togglerIcon replaces the chevron and the toggle keeps its name and state', () => {
+      const fixture = TestBed.createComponent(TogglerHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const button = boxWith(host, 'Root').querySelector('button') as HTMLButtonElement;
+
+      expect(button.querySelector('.ti')?.textContent).toBe('minus');
+      expect(button.querySelector('med-icon')).toBeNull();
+      expect(button.getAttribute('aria-label')).toBe('Collapse');
+
+      button.click();
+      fixture.detectChanges();
+      expect(button.querySelector('.ti')?.textContent).toBe('plus');
+      expect(button.getAttribute('aria-label')).toBe('Expand');
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('DAT-081.S2: #collapseButton replaces the toggle and its toggle() collapses like the built-in one', () => {
+      const fixture = TestBed.createComponent(CollapseButtonHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const root = boxWith(host, 'Root');
+      expect(root.querySelector('button:not(.cb)')).toBeNull();
+
+      (root.querySelector('.cb') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(boxes(host)).toHaveLength(1);
+      expect(root.querySelector('.cb')?.textContent?.trim()).toBe('false');
+      expect(fixture.componentInstance.collapsedKeys).toEqual({ root: true });
+      expect(fixture.componentInstance.onCollapse).toHaveBeenCalledWith(keyedRoot);
+      expect(fixture.componentInstance.selection).toBeNull();
+    });
+
+    it('toggle() expands again, removes the key and emits nodeExpand', () => {
+      const fixture = TestBed.createComponent(CollapseButtonHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      (boxWith(host, 'Root').querySelector('.cb') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      (boxWith(host, 'Root').querySelector('.cb') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(boxes(host)).toHaveLength(2);
+      expect(fixture.componentInstance.collapsedKeys).toEqual({});
+      expect(fixture.componentInstance.onExpand).toHaveBeenCalledWith(keyedRoot);
+    });
+
+    it('a click in the #collapseButton area outside its button does not select the node', () => {
+      const fixture = TestBed.createComponent(CollapseButtonHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      (boxWith(host, 'Root').querySelector('.cb-area') as HTMLElement).click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.selection).toBeNull();
+    });
+
+    it('ArrowDown still expands a collapsed node when #collapseButton is projected', () => {
+      const fixture = TestBed.createComponent(CollapseButtonHost);
+      fixture.componentInstance.collapsedKeys = { root: true };
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const root = boxWith(host, 'Root');
+      root.focus();
+      key(root, 'ArrowDown');
+      fixture.detectChanges();
+
+      expect(boxes(host)).toHaveLength(2);
+      expect(fixture.componentInstance.collapsedKeys).toEqual({});
+    });
+
+    it('DAT-081.S3: with collapsible false neither toggle template renders', () => {
+      const fixture = TestBed.createComponent(NotCollapsibleTemplatesHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+
+      expect(host.querySelector('.ti')).toBeNull();
+      expect(host.querySelector('.cb')).toBeNull();
+    });
+
+    it('DAT-081.S4: Enter and Space on the built-in toggle collapse and expand without selecting', () => {
+      const fixture = TestBed.createComponent(KeysHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const button = boxWith(host, 'Root').querySelector('button') as HTMLButtonElement;
+
+      key(button, 'Enter');
+      fixture.detectChanges();
+      expect(boxes(host)).toHaveLength(1);
+
+      key(button, ' ');
+      fixture.detectChanges();
+      expect(boxes(host)).toHaveLength(2);
+      expect(fixture.componentInstance.selection).toBeNull();
+    });
+
+    it('Space on the built-in toggle in checkbox mode toggles without checking', () => {
+      const fixture = TestBed.createComponent(KeysHost);
+      fixture.componentInstance.selectionMode = 'checkbox';
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const button = boxWith(host, 'Root').querySelector('button') as HTMLButtonElement;
+
+      key(button, ' ');
+      fixture.detectChanges();
+
+      expect(boxes(host)).toHaveLength(1);
+      expect(boxWith(host, 'Root').getAttribute('aria-checked')).toBe('false');
+    });
+
+    it('a template nested in a wrapper element is still used', () => {
+      const fixture = TestBed.createComponent(WrappedTemplateHost);
+      fixture.detectChanges();
+      expect((fixture.nativeElement as HTMLElement).querySelector('med-org-chart-node button .ti')?.textContent).toBe('wrapped');
+    });
+  });
+
+  describe('DAT-082: checkbox icon template', () => {
+    @Component({
+      standalone: true,
+      imports: [OrganizationChartComponent],
+      template: `
+        <med-organization-chart [value]="value" [selectionMode]="selectionMode">
+          <ng-template #checkboxIcon let-checked let-partial="partial"><span class="ci">{{ checked ? 'on' : partial ? 'part' : 'off' }}</span></ng-template>
+        </med-organization-chart>
+      `,
+    })
+    class CheckboxIconHost {
+      value: OrgChartNode = { label: 'Root', children: [{ label: 'A' }, { label: 'B' }] };
+      selectionMode: OrgChartSelectionMode = 'checkbox';
+    }
+
+    function boxByLabel(root: HTMLElement, label: string): HTMLElement {
+      return boxes(root).find((el) => el.querySelector('span.truncate')?.textContent?.trim() === label) as HTMLElement;
+    }
+
+    it('DAT-082.S1: #checkboxIcon shows the checked, partial and unchecked states', () => {
+      const fixture = TestBed.createComponent(CheckboxIconHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      boxByLabel(host, 'A').click();
+      fixture.detectChanges();
+
+      expect(['A', 'B', 'Root'].map((label) => boxByLabel(host, label).querySelector('.ci')?.textContent)).toEqual(['on', 'off', 'part']);
+      expect(host.querySelector('[data-org-chart-checkbox] med-icon')).toBeNull();
+      expect(boxByLabel(host, 'Root').getAttribute('aria-checked')).toBe('mixed');
+    });
+
+    it('DAT-082.S2: #checkboxIcon does not render outside checkbox mode', () => {
+      const fixture = TestBed.createComponent(CheckboxIconHost);
+      fixture.componentInstance.selectionMode = 'multiple';
+      fixture.detectChanges();
+      expect((fixture.nativeElement as HTMLElement).querySelector('.ci')).toBeNull();
+    });
+  });
+});
+
+describe('OrganizationChartComponent (toggle follow-ups)', () => {
+  const leaf: OrgChartNode = { label: 'Leaf' };
+  const root: OrgChartNode = { label: 'Root', children: [leaf] };
+
+  function boxWith(host: HTMLElement, text: string): HTMLElement {
+    return Array.from(host.querySelectorAll<HTMLElement>('med-org-chart-node > div > div')).find((el) => el.textContent?.includes(text)) as HTMLElement;
+  }
+
+  @Component({
+    standalone: true,
+    imports: [OrganizationChartComponent],
+    template: `<med-organization-chart [value]="value" selectionMode="single" />`,
+  })
+  class KeysHost {
+    value = root;
+  }
+
+  @Component({
+    standalone: true,
+    imports: [OrganizationChartComponent],
+    template: `
+      <med-organization-chart class="toggler" [value]="value">
+        <ng-template #togglerIcon let-expanded><span class="ti">{{ expanded }}</span></ng-template>
+      </med-organization-chart>
+      <med-organization-chart class="collapse" [value]="value">
+        <ng-template #collapseButton let-toggle="toggle"><button type="button" class="cb" (click)="toggle()">toggle</button></ng-template>
+      </med-organization-chart>
+    `,
+  })
+  class LeafTemplatesHost {
+    value = root;
+  }
+
+  it('the built-in toggle cancels the native default of Enter and Space keydown and of Space keyup', () => {
+    const fixture = TestBed.createComponent(KeysHost);
+    fixture.detectChanges();
+    const button = boxWith(fixture.nativeElement as HTMLElement, 'Root').querySelector('button') as HTMLButtonElement;
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    const spaceDown = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+    const spaceUp = new KeyboardEvent('keyup', { key: ' ', bubbles: true, cancelable: true });
+
+    button.dispatchEvent(enter);
+    fixture.detectChanges();
+    button.dispatchEvent(spaceDown);
+    button.dispatchEvent(spaceUp);
+    fixture.detectChanges();
+
+    expect(enter.defaultPrevented).toBe(true);
+    expect(spaceDown.defaultPrevented).toBe(true);
+    expect(spaceUp.defaultPrevented).toBe(true);
+  });
+
+  it('with collapsible on, the toggle templates render on the parent and not on a leaf', () => {
+    const fixture = TestBed.createComponent(LeafTemplatesHost);
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const toggler = host.querySelector('med-organization-chart.toggler') as HTMLElement;
+    const collapse = host.querySelector('med-organization-chart.collapse') as HTMLElement;
+
+    expect(boxWith(toggler, 'Root').querySelector('.ti')).not.toBeNull();
+    expect(boxWith(toggler, 'Leaf').querySelector('.ti')).toBeNull();
+    expect(boxWith(collapse, 'Root').querySelector('.cb')).not.toBeNull();
+    expect(boxWith(collapse, 'Leaf').querySelector('.cb')).toBeNull();
+  });
+});

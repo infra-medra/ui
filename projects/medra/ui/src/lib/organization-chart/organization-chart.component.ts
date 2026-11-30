@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, input, model, output } from '@angular/core';
 import { mergeClasses } from '../utils/merge-classes';
 import { OrgChartNodeComponent } from './org-chart-node.component';
 import { OrgChartHost } from './organization-chart.tokens';
-import { OrgChartCollapsedKeys, OrgChartNode, OrgChartSelectionMode } from './organization-chart.types';
+import {
+  OrgChartCheckboxIconContext,
+  OrgChartCollapseButtonContext,
+  OrgChartCollapsedKeys,
+  OrgChartNode,
+  OrgChartNodeTemplateContext,
+  OrgChartSelectionMode,
+  OrgChartTogglerIconContext,
+} from './organization-chart.types';
 
 /** Selectable (i.e. not explicitly opted out) direct children of `node`. */
 function selectableChildren(node: OrgChartNode): readonly OrgChartNode[] {
@@ -94,6 +102,14 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
  * checkbox modes); each node box is a `treeitem` with `aria-level`, `aria-expanded` and `aria-owns`
  * on parents (pointing at the children `group`), and `aria-selected` or `aria-checked` while
  * selection is on — see `OrgChartNodeComponent`.
+ *
+ * **Templates**: `#node` renders each box's content in place of the label
+ * (`OrgChartNodeTemplateContext`: the node, `level`, `expanded`, `selected`) and names the treeitem;
+ * `#togglerIcon` replaces the chevron inside the built-in toggle (`$implicit` = `expanded`);
+ * `#collapseButton` replaces the whole toggle (`OrgChartCollapseButtonContext`, whose `toggle()`
+ * behaves like the built-in button); `#checkboxIcon` replaces the checkbox icons in checkbox mode
+ * (`$implicit` = checked, `partial`). Clicks and keys inside the toggle area never select the node,
+ * and Enter or Space on the built-in toggle collapse or expand it.
  */
 @Component({
   selector: 'med-organization-chart',
@@ -138,6 +154,15 @@ export class OrganizationChartComponent implements OrgChartHost {
   readonly nodeSelect = output<OrgChartNode>();
   /** Emits the activated node when a click, Enter or Space unselects it. */
   readonly nodeUnselect = output<OrgChartNode>();
+
+  /** Content of every node box, in place of the label. */
+  readonly nodeTemplate = contentChild<TemplateRef<OrgChartNodeTemplateContext>>('node');
+  /** Icon inside the built-in collapse toggle. */
+  readonly togglerIconTemplate = contentChild<TemplateRef<OrgChartTogglerIconContext>>('togglerIcon');
+  /** Replaces the whole collapse toggle of every parent. */
+  readonly collapseButtonTemplate = contentChild<TemplateRef<OrgChartCollapseButtonContext>>('collapseButton');
+  /** Icon inside the built-in checkbox in checkbox mode. */
+  readonly checkboxIconTemplate = contentChild<TemplateRef<OrgChartCheckboxIconContext>>('checkboxIcon');
 
   protected readonly roots = computed<readonly OrgChartNode[]>(() => {
     const value = this.value();

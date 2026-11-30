@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
 import { OrgChartHost } from './organization-chart.tokens';
-import { OrgChartNode } from './organization-chart.types';
+import { OrgChartCheckboxIconContext, OrgChartCollapseButtonContext, OrgChartNode, OrgChartNodeTemplateContext } from './organization-chart.types';
 
 let nextGroupId = 0;
 
@@ -39,6 +40,10 @@ function connectorClass(first: boolean, last: boolean): string {
  * `<button>` (the collapse toggle), and its children row is a DOM sibling inside this node's column,
  * so the box points at that row's `role="group"` with `aria-owns` (plan D-01). Only selectable nodes
  * get `tabindex="0"`; `aria-level` comes from the `level` input, incremented per recursion.
+ * The toggle area is wrapped in a span that stops `click` and `keydown` from reaching the box, so the
+ * built-in or `#collapseButton` toggle never selects the node, and the built-in button handles
+ * Enter and Space itself. The `#node`, `#togglerIcon`, `#collapseButton` and `#checkboxIcon`
+ * templates come from `OrgChartHost`, so no recursive input threads them down.
  *
  * **Arrow-key navigation (Wave 2 fix — 2026-08-19)**: unlike `TreeNodeComponent`
  * (a vertical list, where Up/Down/Home/End walk the whole flattened visible
@@ -70,7 +75,7 @@ function connectorClass(first: boolean, last: boolean): string {
 @Component({
   selector: 'med-org-chart-node',
   standalone: true,
-  imports: [IconComponent, OrgChartNodeComponent],
+  imports: [NgTemplateOutlet, IconComponent, OrgChartNodeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -90,25 +95,44 @@ function connectorClass(first: boolean, last: boolean): string {
         (keydown)="onKeydown($event)"
       >
         @if (mode() === 'checkbox' && isSelectable()) {
-          <span [class]="checkboxBoxClass()" aria-hidden="true">
-            @if (isSelected()) {
+          <span data-org-chart-checkbox [class]="checkboxBoxClass()" aria-hidden="true">
+            @if (checkboxIconTemplate(); as checkboxIconTpl) {
+              <ng-container [ngTemplateOutlet]="checkboxIconTpl" [ngTemplateOutletContext]="checkboxIconContext()" />
+            } @else if (isSelected()) {
               <med-icon name="check" variant="solid" class="size-3" />
             } @else if (isIndeterminate()) {
               <med-icon name="minus" variant="solid" class="size-3" />
             }
           </span>
         }
-        <span class="truncate" [id]="labelId">{{ node().label }}</span>
+        @if (nodeTemplate(); as nodeTpl) {
+          <span class="min-w-0" [id]="labelId"><ng-container [ngTemplateOutlet]="nodeTpl" [ngTemplateOutletContext]="nodeContext()" /></span>
+        } @else {
+          <span class="truncate" [id]="labelId">{{ node().label }}</span>
+        }
         @if (hasToggle()) {
-          <button
-            type="button"
-            class="ml-1 shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
-            [attr.aria-expanded]="expanded()"
-            [attr.aria-label]="expanded() ? collapseLabel() : expandLabel()"
-            (click)="toggleExpanded($event)"
-          >
-            <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="expanded() ? '' : '-rotate-90'" />
-          </button>
+          <!-- The toggle area keeps its clicks and keys from reaching the box, which would select the node (plan D-01). -->
+          <span class="ml-1 inline-flex shrink-0" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+            @if (collapseButtonTemplate(); as collapseTpl) {
+              <ng-container [ngTemplateOutlet]="collapseTpl" [ngTemplateOutletContext]="collapseButtonContext()" />
+            } @else {
+              <button
+                type="button"
+                class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
+                [attr.aria-expanded]="expanded()"
+                [attr.aria-label]="expanded() ? collapseLabel() : expandLabel()"
+                (click)="toggleExpanded($event)"
+                (keydown)="onToggleKeydown($event)"
+                (keyup)="onToggleKeyup($event)"
+              >
+                @if (togglerIconTemplate(); as togglerTpl) {
+                  <ng-container [ngTemplateOutlet]="togglerTpl" [ngTemplateOutletContext]="{ $implicit: expanded() }" />
+                } @else {
+                  <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="expanded() ? '' : '-rotate-90'" />
+                }
+              </button>
+            }
+          </span>
         }
       </div>
 
@@ -152,6 +176,27 @@ export class OrgChartNodeComponent {
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
   protected readonly mode = computed(() => this.host.mode());
   protected readonly isIndeterminate = computed(() => this.host.isIndeterminate(this.node()));
+
+  protected readonly nodeTemplate = computed(() => this.host.nodeTemplate());
+  protected readonly togglerIconTemplate = computed(() => this.host.togglerIconTemplate());
+  protected readonly collapseButtonTemplate = computed(() => this.host.collapseButtonTemplate());
+  protected readonly checkboxIconTemplate = computed(() => this.host.checkboxIconTemplate());
+  private readonly toggleFn = (): void => this.setExpanded(!this.expanded());
+  protected readonly nodeContext = computed<OrgChartNodeTemplateContext>(() => ({
+    $implicit: this.node(),
+    level: this.level(),
+    expanded: this.expanded(),
+    selected: this.isSelected(),
+  }));
+  protected readonly collapseButtonContext = computed<OrgChartCollapseButtonContext>(() => ({
+    $implicit: this.node(),
+    expanded: this.expanded(),
+    toggle: this.toggleFn,
+  }));
+  protected readonly checkboxIconContext = computed<OrgChartCheckboxIconContext>(() => ({
+    $implicit: this.isSelected(),
+    partial: this.isIndeterminate(),
+  }));
 
   protected readonly nodeBoxClass = computed(() =>
     mergeClasses(
@@ -234,6 +279,20 @@ export class OrgChartNodeComponent {
         event.preventDefault();
         this.focusSiblingEdge('last');
         return;
+    }
+  }
+
+  /** Enter and Space toggle from the keyboard; the native click they would fire is cancelled so it does not toggle twice. */
+  protected onToggleKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.setExpanded(!this.expanded());
+    }
+  }
+
+  protected onToggleKeyup(event: KeyboardEvent): void {
+    if (event.key === ' ') {
+      event.preventDefault();
     }
   }
 

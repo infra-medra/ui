@@ -1,4 +1,12 @@
-import { OrgChartNode, OrgChartSelectionMode } from './organization-chart.types';
+import { TemplateRef } from '@angular/core';
+import {
+  OrgChartCheckboxIconContext,
+  OrgChartCollapseButtonContext,
+  OrgChartNode,
+  OrgChartNodeTemplateContext,
+  OrgChartSelectionMode,
+  OrgChartTogglerIconContext,
+} from './organization-chart.types';
 
 /**
  * Coordinator `OrgChartNodeComponent` reaches up to via DI
@@ -29,4 +37,12 @@ export abstract class OrgChartHost {
   abstract canSelect(node: OrgChartNode): boolean;
   /** Resolved `gap` in pixels: `[horizontal, vertical]`. */
   abstract gapPx(): readonly [number, number];
+  /** Projected `#node` template, if any. */
+  abstract nodeTemplate(): TemplateRef<OrgChartNodeTemplateContext> | undefined;
+  /** Projected `#togglerIcon` template, if any. */
+  abstract togglerIconTemplate(): TemplateRef<OrgChartTogglerIconContext> | undefined;
+  /** Projected `#collapseButton` template, if any. */
+  abstract collapseButtonTemplate(): TemplateRef<OrgChartCollapseButtonContext> | undefined;
+  /** Projected `#checkboxIcon` template, if any. */
+  abstract checkboxIconTemplate(): TemplateRef<OrgChartCheckboxIconContext> | undefined;
 }

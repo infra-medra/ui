@@ -4,6 +4,7 @@ const SECTION_IDS = [
   'example-basic',
   'example-collapsible',
   'example-controlled',
+  'example-content',
   'example-single-selection',
   'example-multiple-selection',
   'example-checkbox-selection',
@@ -55,6 +56,15 @@ test.describe('OrganizationChart docs page', () => {
     await collapsible.getByRole('treeitem', { name: /Tier 1 Support/ }).getByRole('button', { name: 'Collapse' }).click();
     await expect(collapsible.getByRole('treeitem', { name: /Chat Agent/ })).toHaveCount(0);
     await expect(collapsible.getByTestId('organization-chart-collapsible-log')).toHaveText('Collapsed: Tier 1 Support');
+    // The toggle also works from the keyboard: Space and Enter each toggle exactly once.
+    const tier1Toggle = collapsible.getByRole('treeitem', { name: /Tier 1 Support/ }).getByRole('button');
+    await tier1Toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(collapsible.getByRole('treeitem', { name: /Chat Agent/ })).toBeVisible();
+    await expect(collapsible.getByTestId('organization-chart-collapsible-log')).toHaveText('Expanded: Tier 1 Support');
+    await page.keyboard.press('Enter');
+    await expect(collapsible.getByRole('treeitem', { name: /Chat Agent/ })).toHaveCount(0);
+    await expect(collapsible.getByTestId('organization-chart-collapsible-log')).toHaveText('Collapsed: Tier 1 Support');
 
     // Controlled: the collapse-all and expand-all buttons drive collapsedKeys.
     const controlled = page.locator('app-organization-chart-controlled-demo');
@@ -66,6 +76,18 @@ test.describe('OrganizationChart docs page', () => {
     await expect(controlled.getByTestId('organization-chart-controlled-keys')).toContainText('true');
     await controlled.getByRole('button', { name: 'Expand all' }).click();
     await expect(controlledItems).toHaveCount(fullCount);
+
+    // Content: node and toggle templates render custom content, and the treeitem is named by it.
+    const content = page.locator('app-organization-chart-content-demo');
+    await expect(content.getByTestId('organization-chart-content-node')).toHaveCount(5);
+    const amara = content.getByRole('treeitem', { name: /Amara Osei.*Head of Design/ });
+    await expect(amara).toHaveAttribute('aria-level', '1');
+    await expect(amara.getByTestId('organization-chart-content-toggler')).toHaveText('−');
+    await expect(content.getByRole('treeitem', { name: /Kenji Mori/ })).toBeVisible();
+    await amara.getByRole('button', { name: 'Collapse' }).click();
+    await expect(amara.getByTestId('organization-chart-content-toggler')).toHaveText('+');
+    await expect(content.getByRole('treeitem', { name: /Kenji Mori/ })).toHaveCount(0);
+    await expect(content.getByTestId('organization-chart-content-node')).toHaveCount(1);
 
     // Single selection: one node at a time, reported by nodeSelect.
     const single = page.locator('app-organization-chart-single-selection-demo');

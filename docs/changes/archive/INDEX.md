@@ -80,3 +80,4 @@
 | 76 | 2026-11-30 | enhance-order-list-templates | form-selection-lists | +SEL-042 +SEL-043 +SEL-044 +SEL-045 ~SEL-041 | After `enhance-order-list-parity`, OrderList still lacks the PrimeNG Checkbox and Template scenarios. |
 | 77 | 2026-11-30 | fix-pick-list-nested-item-template |  |  | Since `enhance-pick-list-templates`, PickList finds its unnamed item template with `contentChildren(TemplateRef)`, wh... |
 | 78 | 2026-11-30 | enhance-organization-chart-parity | data-display | +DAT-075 +DAT-076 +DAT-077 +DAT-078 +DAT-079 ~DAT-020 | Developers reading `/docs/components/organization-chart` see two unindexed demos with no `EXAMPLES` list, no "On this... |
+| 79 | 2026-11-30 | enhance-organization-chart-templates | data-display | +DAT-080 +DAT-081 +DAT-082 ~DAT-079 | After `enhance-organization-chart-parity`, OrganizationChart still lacks PrimeNG's Content scenario: a node box can o... |
