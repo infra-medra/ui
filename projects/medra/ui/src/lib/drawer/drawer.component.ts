@@ -187,7 +187,7 @@ export class DrawerComponent implements OnDestroy {
   private readonly panelTemplate = viewChild.required('panelTemplate', { read: TemplateRef });
   protected readonly headerTemplate = contentChild('header', { read: TemplateRef });
   protected readonly footerTemplate = contentChild('footer', { read: TemplateRef });
-  protected readonly headlessTemplate = contentChild<TemplateRef<DrawerHeadlessContext>>('headless');
+  protected readonly headlessTemplate = contentChild<string, TemplateRef<DrawerHeadlessContext>>('headless', { read: TemplateRef });
   protected readonly closeIconTemplate = contentChild('closeIcon', { read: TemplateRef });
 
   readonly position = input<DrawerPosition>('left');

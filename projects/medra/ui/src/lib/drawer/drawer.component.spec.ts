@@ -671,3 +671,37 @@ describe('DrawerComponent (dismissible, close icon, headless close, mask and lab
     expect(panel()!.getAttribute('aria-labelledby')).toMatch(/^med-drawer-header-/);
   });
 });
+
+describe('DrawerComponent (element named #headless)', () => {
+  @Component({
+    standalone: true,
+    imports: [DrawerComponent],
+    template: `
+      <button type="button" (click)="open = true">Open</button>
+      <med-drawer [(visible)]="open" header="Filters">
+        <div #headless class="named-headless">Named element</div>
+      </med-drawer>
+    `,
+  })
+  class NamedHeadlessHostComponent {
+    open = false;
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [OverlayModule] });
+  });
+
+  afterEach(() => {
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+  });
+
+  it('projects an element named #headless as plain content and keeps the header', () => {
+    const fixture = TestBed.createComponent(NamedHeadlessHostComponent);
+    fixture.detectChanges();
+    openDrawer(fixture);
+
+    expect(panel()!.querySelector('.named-headless')?.textContent).toBe('Named element');
+    expect(panel()!.querySelector('h2')?.textContent).toBe('Filters');
+    expect(panel()!.querySelector('button[aria-label="Close"]')).not.toBeNull();
+  });
+});
