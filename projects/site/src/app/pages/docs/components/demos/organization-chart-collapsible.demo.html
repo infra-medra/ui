@@ -1,0 +1,2 @@
+<med-organization-chart [value]="chart" (nodeExpand)="log.set('Expanded: ' + $event.label)" (nodeCollapse)="log.set('Collapsed: ' + $event.label)" />
+<p class="mt-3 text-sm text-surface-500 dark:text-surface-400" data-testid="organization-chart-collapsible-log">{{ log() }}</p>

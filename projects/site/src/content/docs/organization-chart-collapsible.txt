@@ -1,0 +1,1 @@
+Parent boxes show a toggle that hides or shows their children. A node starts collapsed when its `expanded` is `false`, and every toggle emits `nodeExpand` or `nodeCollapse` with the node, which this example logs. Set `collapsible` to `false` to drop the toggles and always show the whole chart.

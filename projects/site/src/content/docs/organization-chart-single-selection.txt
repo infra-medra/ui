@@ -1,0 +1,1 @@
+`selectionMode="single"` makes each selectable box focusable and selects it on click, Enter or Space; `[(selection)]` holds the selected node. `nodeSelect` emits the node each time a new one is selected. A node with `selectable: false`, like the vacant position, stays visible but cannot be selected, and `selectable` on the chart switches selection off for every node.

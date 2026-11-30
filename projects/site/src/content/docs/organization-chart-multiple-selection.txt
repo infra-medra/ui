@@ -1,0 +1,1 @@
+`selectionMode="multiple"` toggles each box in and out of the `selection` array. `nodeSelect` and `nodeUnselect` report which node the user added or removed, which this example logs below the chart.

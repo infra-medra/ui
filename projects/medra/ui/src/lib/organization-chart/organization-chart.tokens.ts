@@ -19,6 +19,14 @@ export abstract class OrgChartHost {
   /** Only meaningful in `'checkbox'` mode — some but not all of `node`'s selectable descendants are checked. Always `false` in every other mode. */
   abstract isIndeterminate(node: OrgChartNode): boolean;
   abstract toggleSelect(node: OrgChartNode): void;
-  /** Reports a node's expand/collapse state actually changing (click on the toggle, or ArrowDown expanding a collapsed node) — see `OrganizationChartComponent`'s own `nodeExpand`/`nodeCollapse` outputs. */
+  /** Reports a node's expand/collapse state actually changing (click on the toggle, or ArrowDown expanding a collapsed node) — see `OrganizationChartComponent`'s own `nodeExpand`/`nodeCollapse` outputs; keyed nodes are also written back into `collapsedKeys` while it is set. */
   abstract reportExpandedChange(node: OrgChartNode, expanded: boolean): void;
+  /** Whether a node's children show: always when not `collapsible`; from `collapsedKeys` for keyed nodes while it is set; else from `node.expanded`. Nodes re-seed their local state from this answer. */
+  abstract isExpanded(node: OrgChartNode): boolean;
+  /** Whether nodes render a collapse toggle. */
+  abstract isCollapsible(): boolean;
+  /** Whether a node can be selected: selection on (`selectionMode` set and `selectable`) and the node not opted out. */
+  abstract canSelect(node: OrgChartNode): boolean;
+  /** Resolved `gap` in pixels: `[horizontal, vertical]`. */
+  abstract gapPx(): readonly [number, number];
 }

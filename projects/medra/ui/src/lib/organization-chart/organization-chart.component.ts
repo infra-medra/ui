@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input, model, output } from '@angular/core';
 import { mergeClasses } from '../utils/merge-classes';
 import { OrgChartNodeComponent } from './org-chart-node.component';
 import { OrgChartHost } from './organization-chart.tokens';
-import { OrgChartNode, OrgChartSelectionMode } from './organization-chart.types';
+import { OrgChartCollapsedKeys, OrgChartNode, OrgChartSelectionMode } from './organization-chart.types';
 
 /** Selectable (i.e. not explicitly opted out) direct children of `node`. */
 function selectableChildren(node: OrgChartNode): readonly OrgChartNode[] {
@@ -16,6 +16,17 @@ function selectableDescendants(node: OrgChartNode): OrgChartNode[] {
     result.push(child, ...selectableDescendants(child));
   }
   return result;
+}
+
+/** Path from a root down to (but excluding) `target`, or `[]` if `target` is a root itself or isn't in the chart. */
+function findAncestorsIn(roots: readonly OrgChartNode[], target: OrgChartNode): OrgChartNode[] {
+  for (const root of roots) {
+    const path = findAncestors(root, target);
+    if (path.length > 0) {
+      return path;
+    }
+  }
+  return [];
 }
 
 /** Path from `root` down to (but excluding) `target`, or `[]` if `target` is `root` itself or isn't in the tree. */
@@ -36,9 +47,9 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
 }
 
 /**
- * OrganizationChart primitive (Tier 4, first item): a single-root
- * hierarchy (`value`, one `OrgChartNode`, not an array — an org chart only
- * ever has one top box) rendered with connector lines between a node and
+ * OrganizationChart primitive (Tier 4, first item): a hierarchy (`value`,
+ * one root `OrgChartNode` or an array of roots, each in a `<li role="none">`
+ * of the chart's `role="tree"` list) rendered with connector lines between a node and
  * its children, via the classic pure-CSS technique (each child `<li>` draws
  * its own half of the horizontal line above it, so the line only ever spans
  * between siblings, never past the outermost ones) rather than SVG or a
@@ -66,15 +77,23 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
  * (`readonly OrgChartNode[]`): a consumer reading it back sees exactly the
  * nodes whose checkbox is fully (not partially) checked, parents included.
  *
- * **Partly real**: it asked for `value` to become an array (multiple roots), persistable
- * `collapsedKeys`/`selectionKeys`, and `onNodeExpand`/`onNodeCollapse` events. The single-root
- * shape this component already has is kept, and `collapsedKeys`/`selectionKeys` are not added — no
- * code change for either of those three. **`onNodeExpand`/`onNodeCollapse` are real** (confirmed
- * `@Output() onNodeExpand`/`onNodeCollapse`, firing from the per-node toggle), so those two are the
- * only part actually implemented here — as `nodeExpand`/`nodeCollapse`, emitting the bare
- * `OrgChartNode` (this library's own single-primitive-payload convention, not the reference
- * library's `{ originalEvent, node }` object) whenever a node's expand state actually changes, from
- * either the toggle button or ArrowDown expanding a collapsed node.
+ * **Roots, spacing and collapsing**: `value` is one root node or an array of roots rendered side
+ * by side (roots are siblings for ArrowLeft/ArrowRight/Home/End). `gap` sets, in pixels, the space
+ * between sibling subtrees and between a node and its children (`32` by default, one number or
+ * `[horizontal, vertical]`). `collapsible` (default `true`) shows the collapse toggles; when `false`
+ * every node shows its children. `[(collapsedKeys)]` controls keyed nodes (`node.key`, `true` =
+ * collapsed): while it is set, those nodes follow it and every toggle writes a new object back;
+ * nodes without a key, and every node while it is `null`, keep their own state seeded from
+ * `expanded`. `nodeExpand`/`nodeCollapse` emit the bare node on every toggle.
+ *
+ * **Selection events and switch**: `selectable` (default `true`) switches selection off for the whole
+ * chart. `nodeSelect`/`nodeUnselect` emit the activated node when a click, Enter or Space adds it to or
+ * removes it from the selection; nodes changed only by a checkbox cascade emit nothing.
+ *
+ * **Tree semantics**: the roots sit in a `role="tree"` list (`aria-multiselectable` in multiple and
+ * checkbox modes); each node box is a `treeitem` with `aria-level`, `aria-expanded` and `aria-owns`
+ * on parents (pointing at the children `group`), and `aria-selected` or `aria-checked` while
+ * selection is on — see `OrgChartNodeComponent`.
  */
 @Component({
   selector: 'med-organization-chart',
@@ -84,14 +103,29 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
   host: { '[class]': 'hostClass()' },
   providers: [{ provide: OrgChartHost, useExisting: OrganizationChartComponent }],
   template: `
-    @if (value(); as root) {
-      <med-org-chart-node [node]="root" [expandLabel]="expandLabel()" [collapseLabel]="collapseLabel()" />
+    @if (roots().length) {
+      <ul role="tree" class="flex" [attr.aria-multiselectable]="multiselectable() ? 'true' : null">
+        @for (root of roots(); track root) {
+          <li role="none" class="flex flex-col items-center" [style.padding-left.px]="gapPx()[0] / 2" [style.padding-right.px]="gapPx()[0] / 2">
+            <med-org-chart-node [node]="root" [level]="1" [expandLabel]="expandLabel()" [collapseLabel]="collapseLabel()" />
+          </li>
+        }
+      </ul>
     }
   `,
 })
 export class OrganizationChartComponent implements OrgChartHost {
-  readonly value = input<OrgChartNode | null>(null);
+  /** One root node, or several roots rendered side by side. */
+  readonly value = input<OrgChartNode | readonly OrgChartNode[] | null>(null);
   readonly selectionMode = input<OrgChartSelectionMode>(null);
+  /** Switches selection off for the whole chart while `selectionMode` is set. */
+  readonly selectable = input(true, { transform: booleanAttribute });
+  /** Whether parents render a collapse toggle; when `false`, every node shows its children. */
+  readonly collapsible = input(true, { transform: booleanAttribute });
+  /** Collapsed state of keyed nodes (`true` = collapsed), two-way bindable; `null` leaves every node its own state. */
+  readonly collapsedKeys = model<OrgChartCollapsedKeys | null>(null);
+  /** Space in pixels between sibling subtrees and between a node and its children: one number for both, or `[horizontal, vertical]`. */
+  readonly gap = input<number | readonly [number, number]>(32);
   readonly selection = model<OrgChartNode | readonly OrgChartNode[] | null>(null);
   /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly expandLabel = input('Expand');
@@ -100,6 +134,25 @@ export class OrganizationChartComponent implements OrgChartHost {
 
   readonly nodeExpand = output<OrgChartNode>();
   readonly nodeCollapse = output<OrgChartNode>();
+  /** Emits the activated node when a click, Enter or Space selects it. */
+  readonly nodeSelect = output<OrgChartNode>();
+  /** Emits the activated node when a click, Enter or Space unselects it. */
+  readonly nodeUnselect = output<OrgChartNode>();
+
+  protected readonly roots = computed<readonly OrgChartNode[]>(() => {
+    const value = this.value();
+    if (!value) {
+      return [];
+    }
+    return Array.isArray(value) ? (value as readonly OrgChartNode[]) : [value as OrgChartNode];
+  });
+
+  protected readonly multiselectable = computed(() => this.selectionMode() === 'multiple' || this.selectionMode() === 'checkbox');
+
+  readonly gapPx = computed<readonly [number, number]>(() => {
+    const gap = this.gap();
+    return typeof gap === 'number' ? [gap, gap] : [gap[0], gap[1]];
+  });
 
   protected readonly hostClass = computed(() => mergeClasses('inline-flex overflow-x-auto p-4', this.class()));
 
@@ -107,7 +160,39 @@ export class OrganizationChartComponent implements OrgChartHost {
     return this.selectionMode();
   }
 
+  isCollapsible(): boolean {
+    return this.collapsible();
+  }
+
+  canSelect(node: OrgChartNode): boolean {
+    return this.selectionMode() !== null && this.selectable() && node.selectable !== false;
+  }
+
+  /** Reads `collapsedKeys` only for keyed nodes, so a key change never re-seeds unkeyed nodes. */
+  isExpanded(node: OrgChartNode): boolean {
+    if (!this.collapsible()) {
+      return true;
+    }
+    if (node.key !== undefined) {
+      const keys = this.collapsedKeys();
+      if (keys) {
+        return !keys[node.key];
+      }
+    }
+    return node.expanded !== false;
+  }
+
   reportExpandedChange(node: OrgChartNode, expanded: boolean): void {
+    const keys = this.collapsedKeys();
+    if (keys && node.key !== undefined) {
+      const next: Record<string, boolean> = { ...keys };
+      if (expanded) {
+        delete next[node.key];
+      } else {
+        next[node.key] = true;
+      }
+      this.collapsedKeys.set(next);
+    }
     (expanded ? this.nodeExpand : this.nodeCollapse).emit(node);
   }
 
@@ -124,7 +209,22 @@ export class OrganizationChartComponent implements OrgChartHost {
     return selectableDescendants(node).some((descendant) => this.isSelected(descendant));
   }
 
+  /** Applies the activation, then emits `nodeSelect`/`nodeUnselect` when the activated node's own membership changed. */
   toggleSelect(node: OrgChartNode): void {
+    if (!this.canSelect(node)) {
+      return;
+    }
+    const before = this.isSelected(node);
+    this.applySelect(node);
+    const after = this.isSelected(node);
+    if (!before && after) {
+      this.nodeSelect.emit(node);
+    } else if (before && !after) {
+      this.nodeUnselect.emit(node);
+    }
+  }
+
+  private applySelect(node: OrgChartNode): void {
     if (this.selectionMode() === 'checkbox') {
       this.toggleCheckbox(node);
       return;
@@ -141,10 +241,6 @@ export class OrganizationChartComponent implements OrgChartHost {
   }
 
   private toggleCheckbox(node: OrgChartNode): void {
-    const root = this.value();
-    if (!root) {
-      return;
-    }
     const current = new Set((this.selection() as readonly OrgChartNode[] | null) ?? []);
     const nowChecking = !current.has(node);
     const descendants = selectableDescendants(node);
@@ -164,7 +260,7 @@ export class OrganizationChartComponent implements OrgChartHost {
     // Recompute each ancestor's own full-checked membership, from the
     // closest parent up to the root: an ancestor belongs in `selection`
     // only once every one of its own selectable children does.
-    const ancestors = findAncestors(root, node);
+    const ancestors = findAncestorsIn(this.roots(), node);
     for (let i = ancestors.length - 1; i >= 0; i--) {
       const ancestor = ancestors[i];
       const kids = selectableChildren(ancestor);

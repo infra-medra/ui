@@ -1,0 +1,1 @@
+Give nodes a `key` and bind `[(collapsedKeys)]` to control their collapsed state from outside. The object maps keys to `true` for collapsed nodes; every toggle writes a new object back, and replacing it collapses or expands the chart, as the buttons here do. Nodes without a `key`, and every node while `collapsedKeys` is `null`, keep their own state.
