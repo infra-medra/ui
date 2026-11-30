@@ -1,0 +1,152 @@
+change: enhance-drawer-parity
+created: 2026-11-30
+track: full
+phase: archived
+diff_base: e697e56
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T22:09:29Z
+    hash: 738343fbef568f9b00b1b7d5bb78427d92ab45a7e536a2264e27bd8d88c96c70
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T22:29:56Z
+    hash: 7fa862b0f3371de57f1da7dd4c660be22d26b80b16d12dbe9ca36375fe8ea6d1
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T22:29:56Z
+    hash: c1d8f46f1bff480c39da960dd7ee4925c421105e206ba919b66b496fdc277db0
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T22:42:01Z
+    hash: c669f10d81cce6bc8622e04146b58d33bbe23813d06565628e3e6278b3246eeb
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T22:27:09Z
+    recorded_at: 2026-11-30T22:27:09.612Z
+    hash: 911d8a659d66bcdef68eb10b4d89bd64ae02477c6cc1446b1a26afef34780559
+    verdict: fail
+    report: reviews/2026-11-30-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T22:39:39Z
+    recorded_at: 2026-11-30T22:39:39.431Z
+    hash: c8d738a25800e3532ab2e92a4b8acfb1db9a0cb03b6565c9564a10a449fdc014
+    verdict: pass
+    report: reviews/2026-11-30-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/drawer/drawer.component.spec.ts: 8e85e2966a3b996c65b881442c62fd3743fde5e90887bd7c09544a4f88123eda
+  T002:
+    e2e/site/drawer-docs.spec.ts: 59d526296ad52e1c98d6831fcfde0b02c7839ab485c4e157cb87857a984267e4
+test_snapshots:
+  8e85e2966a3b996c65b881442c62fd3743fde5e90887bd7c09544a4f88123eda: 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
+  59d526296ad52e1c98d6831fcfde0b02c7839ab485c4e157cb87857a984267e4: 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
+last_task_done_at: 2026-11-30T22:33:05.463Z
+suite:
+  at: 2026-11-30T22:39:09Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 40971d39057f1aaf79788ffb6895a562352b1e494e5869944dd68f2cb7180639
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/drawer-parity.md: b3309b4f136f9f9c58e65787cb71176239f0b655002da046006ba8ebb9062654
+      e2e/site/drawer-docs.spec.ts: ba90f05c260138c5cef7014e7c1b365abbff4a801ada43f229eb54dfa7be922d
+      projects/medra/ui/src/lib/drawer/drawer.component.spec.ts: 8e85e2966a3b996c65b881442c62fd3743fde5e90887bd7c09544a4f88123eda
+      projects/medra/ui/src/lib/drawer/drawer.component.ts: b218ffd5720d4f6f7d0142e809cb0888a1f4911a7d2d8d43208f5dd44257d15d
+      projects/medra/ui/src/lib/overlay/overlay-defaults.ts: 5c7495ac67ce1c934dab089f616e01f00c3cf93e23ab53f299466eb5b26d4c19
+      projects/medra/ui/src/lib/overlay/overlay.service.ts: d0451a254ccbb60118d0db73483fd0d99162006edd1a6db10b6a1191c3e4718a
+      projects/site/src/app/pages/docs/components/demos/drawer-accessibility.demo.html: a89f8dbf46179492aa1282b1defe0468a9a4fa2bc28411ebf9b39296aa7ab0ad
+      projects/site/src/app/pages/docs/components/demos/drawer-accessibility.demo.ts: 34bd0a48f1536d0d8336b561578fe8ad0bab752395d8bb49d28736ef9ae47319
+      projects/site/src/app/pages/docs/components/demos/drawer-basic.demo.html: 484fa9c4f5459fd2af0ce62ecaa593a0e672bfaa1aaa8632d4e119c05713418b
+      projects/site/src/app/pages/docs/components/demos/drawer-behavior.demo.html: 9d02926a1da5e5385aafa58fa071ef16f3654214eb725abbffbac48dee3a123f
+      projects/site/src/app/pages/docs/components/demos/drawer-behavior.demo.ts: 5492c03686044717075c617ac7a86891f1139df4672658499167178bceab3e30
+      projects/site/src/app/pages/docs/components/demos/drawer-full-screen.demo.html: aad865d9c334f0d6f90e8a2e14368c330493ff8800c0cffd69b11b39c7f5beb6
+      projects/site/src/app/pages/docs/components/demos/drawer-full-screen.demo.ts: b93356c4fcd2ebefa5d8a7f8bca63700edb57821c30bb39104cdb6e82e8514d6
+      projects/site/src/app/pages/docs/components/demos/drawer-headless.demo.html: 399eb1eb340be006942a607d3c20b1565e95fe81c3da38793b60c23122243524
+      projects/site/src/app/pages/docs/components/demos/drawer-headless.demo.ts: 8428f059865232d2d442b819aa08e1d2196e630790906dbfff260d578e643370
+      projects/site/src/app/pages/docs/components/demos/drawer-modal.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/drawer-modal.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/drawer-non-modal.demo.html: f716b829732acd40d48fec16ebd159372a8943d15d414818ca082a63cac3d6c0
+      projects/site/src/app/pages/docs/components/demos/drawer-non-modal.demo.ts: a59cfff11de92a45267e34b5cc5e10f8fadc848b58b9edacbd9f67888c63acd9
+      projects/site/src/app/pages/docs/components/demos/drawer-position.demo.html: c6e18b4cedba4baeef1ee2b7822afd1212d1c56808617cd984c444b03c2423e7
+      projects/site/src/app/pages/docs/components/demos/drawer-position.demo.ts: dd3c523a4e4e8c766e15520d0ef80e4e5effa8954458fa9faf6ea6db4dd9694e
+      projects/site/src/app/pages/docs/components/demos/drawer-responsive.demo.html: ec21c405417632067e08511ecd7d19035c6385dbd8083533a5384b960d92945e
+      projects/site/src/app/pages/docs/components/demos/drawer-responsive.demo.ts: a7aab87b7e51f563ab42a7b8cebb3d1a86a8561826454b582273b3cad4ef5b64
+      projects/site/src/app/pages/docs/components/demos/drawer-template.demo.html: b50aa3559bff1ce1d8958832bc0efabffb75ceeafca5b81f4f613bbd4278b9e8
+      projects/site/src/app/pages/docs/components/demos/drawer-template.demo.ts: 507728da505a95247a0bf41b7ec4fc8925aef0f12066426e7108f204ab873dd5
+      projects/site/src/app/pages/docs/components/demos/drawer-templates.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/drawer-templates.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/drawer.page.ts: f4e4f035c0114521673a9e12fe798b45b50a1fa79cabed81c9d112bf91602117
+      projects/site/src/content/docs/drawer-accessibility.txt: 96d67b32731a471f2f917fdb8638a9c167dab34292a54e1994d6fe6d13c40f3a
+      projects/site/src/content/docs/drawer-basic.txt: c3f3a12d7823fe66d7d5ee2178fd81bbc75ff1991e413006ff9a436257fa9275
+      projects/site/src/content/docs/drawer-behavior.txt: 6321d1b8d4383554324c782705f8130abb0ca496b1a13d27d9a01f77c6eeed20
+      projects/site/src/content/docs/drawer-full-screen.txt: 1e9cb5ea71e16b6bee09ba6ff9a54544bf932b25a1e54268b0bdfb0f25bd70d1
+      projects/site/src/content/docs/drawer-headless.txt: f3b87600c71731b8326b6aed9b29222c8ef3c60b8ace2d85be4a63b98d1e84ca
+      projects/site/src/content/docs/drawer-intro.txt: 0983b34e890b83484c9405848ac82236275791829c95644c8a2f917afd1cfd33
+      projects/site/src/content/docs/drawer-modal.txt: deleted
+      projects/site/src/content/docs/drawer-non-modal.txt: 002db9c09959cbadf1c1d8b68191dbfc39311d0caa69aeb07031423e22f70f02
+      projects/site/src/content/docs/drawer-position.txt: aeb829cb51a5d203c671ee04083f81e9f3a82acda031bd8dcbfe6be462915ce9
+      projects/site/src/content/docs/drawer-responsive.txt: 2d2e1b8e59a366ea8e0904a1bd84a3184626be2111e9998419940c6eefffeeab
+      projects/site/src/content/docs/drawer-template.txt: 267452ed0e8a64312b1beceb890241a98b592ca597456ec77fcf82263365bdc9
+      projects/site/src/content/docs/drawer-templates.txt: deleted
+    "2":
+      .changeset/drawer-parity.md: b3309b4f136f9f9c58e65787cb71176239f0b655002da046006ba8ebb9062654
+      e2e/site/drawer-docs.spec.ts: 59d526296ad52e1c98d6831fcfde0b02c7839ab485c4e157cb87857a984267e4
+      projects/medra/ui/src/lib/drawer/drawer.component.spec.ts: 8e85e2966a3b996c65b881442c62fd3743fde5e90887bd7c09544a4f88123eda
+      projects/medra/ui/src/lib/drawer/drawer.component.ts: b218ffd5720d4f6f7d0142e809cb0888a1f4911a7d2d8d43208f5dd44257d15d
+      projects/medra/ui/src/lib/overlay/overlay-defaults.ts: 5c7495ac67ce1c934dab089f616e01f00c3cf93e23ab53f299466eb5b26d4c19
+      projects/medra/ui/src/lib/overlay/overlay.service.ts: d0451a254ccbb60118d0db73483fd0d99162006edd1a6db10b6a1191c3e4718a
+      projects/site/src/app/pages/docs/components/demos/drawer-accessibility.demo.html: a89f8dbf46179492aa1282b1defe0468a9a4fa2bc28411ebf9b39296aa7ab0ad
+      projects/site/src/app/pages/docs/components/demos/drawer-accessibility.demo.ts: 34bd0a48f1536d0d8336b561578fe8ad0bab752395d8bb49d28736ef9ae47319
+      projects/site/src/app/pages/docs/components/demos/drawer-basic.demo.html: 484fa9c4f5459fd2af0ce62ecaa593a0e672bfaa1aaa8632d4e119c05713418b
+      projects/site/src/app/pages/docs/components/demos/drawer-behavior.demo.html: 9d02926a1da5e5385aafa58fa071ef16f3654214eb725abbffbac48dee3a123f
+      projects/site/src/app/pages/docs/components/demos/drawer-behavior.demo.ts: 5492c03686044717075c617ac7a86891f1139df4672658499167178bceab3e30
+      projects/site/src/app/pages/docs/components/demos/drawer-full-screen.demo.html: aad865d9c334f0d6f90e8a2e14368c330493ff8800c0cffd69b11b39c7f5beb6
+      projects/site/src/app/pages/docs/components/demos/drawer-full-screen.demo.ts: b93356c4fcd2ebefa5d8a7f8bca63700edb57821c30bb39104cdb6e82e8514d6
+      projects/site/src/app/pages/docs/components/demos/drawer-headless.demo.html: 399eb1eb340be006942a607d3c20b1565e95fe81c3da38793b60c23122243524
+      projects/site/src/app/pages/docs/components/demos/drawer-headless.demo.ts: 8428f059865232d2d442b819aa08e1d2196e630790906dbfff260d578e643370
+      projects/site/src/app/pages/docs/components/demos/drawer-modal.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/drawer-modal.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/drawer-non-modal.demo.html: f716b829732acd40d48fec16ebd159372a8943d15d414818ca082a63cac3d6c0
+      projects/site/src/app/pages/docs/components/demos/drawer-non-modal.demo.ts: a59cfff11de92a45267e34b5cc5e10f8fadc848b58b9edacbd9f67888c63acd9
+      projects/site/src/app/pages/docs/components/demos/drawer-position.demo.html: c6e18b4cedba4baeef1ee2b7822afd1212d1c56808617cd984c444b03c2423e7
+      projects/site/src/app/pages/docs/components/demos/drawer-position.demo.ts: dd3c523a4e4e8c766e15520d0ef80e4e5effa8954458fa9faf6ea6db4dd9694e
+      projects/site/src/app/pages/docs/components/demos/drawer-responsive.demo.html: ec21c405417632067e08511ecd7d19035c6385dbd8083533a5384b960d92945e
+      projects/site/src/app/pages/docs/components/demos/drawer-responsive.demo.ts: a7aab87b7e51f563ab42a7b8cebb3d1a86a8561826454b582273b3cad4ef5b64
+      projects/site/src/app/pages/docs/components/demos/drawer-template.demo.html: b50aa3559bff1ce1d8958832bc0efabffb75ceeafca5b81f4f613bbd4278b9e8
+      projects/site/src/app/pages/docs/components/demos/drawer-template.demo.ts: 507728da505a95247a0bf41b7ec4fc8925aef0f12066426e7108f204ab873dd5
+      projects/site/src/app/pages/docs/components/demos/drawer-templates.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/drawer-templates.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/drawer.page.ts: f4e4f035c0114521673a9e12fe798b45b50a1fa79cabed81c9d112bf91602117
+      projects/site/src/content/docs/drawer-accessibility.txt: 8f76abff21148b5af994ed01680438019c516747bcd0ec2197358cd2fc9332b5
+      projects/site/src/content/docs/drawer-basic.txt: c3f3a12d7823fe66d7d5ee2178fd81bbc75ff1991e413006ff9a436257fa9275
+      projects/site/src/content/docs/drawer-behavior.txt: 6321d1b8d4383554324c782705f8130abb0ca496b1a13d27d9a01f77c6eeed20
+      projects/site/src/content/docs/drawer-full-screen.txt: 1e9cb5ea71e16b6bee09ba6ff9a54544bf932b25a1e54268b0bdfb0f25bd70d1
+      projects/site/src/content/docs/drawer-headless.txt: f3b87600c71731b8326b6aed9b29222c8ef3c60b8ace2d85be4a63b98d1e84ca
+      projects/site/src/content/docs/drawer-intro.txt: 0983b34e890b83484c9405848ac82236275791829c95644c8a2f917afd1cfd33
+      projects/site/src/content/docs/drawer-modal.txt: deleted
+      projects/site/src/content/docs/drawer-non-modal.txt: 002db9c09959cbadf1c1d8b68191dbfc39311d0caa69aeb07031423e22f70f02
+      projects/site/src/content/docs/drawer-position.txt: aeb829cb51a5d203c671ee04083f81e9f3a82acda031bd8dcbfe6be462915ce9
+      projects/site/src/content/docs/drawer-responsive.txt: 2d2e1b8e59a366ea8e0904a1bd84a3184626be2111e9998419940c6eefffeeab
+      projects/site/src/content/docs/drawer-template.txt: 267452ed0e8a64312b1beceb890241a98b592ca597456ec77fcf82263365bdc9
+      projects/site/src/content/docs/drawer-templates.txt: deleted
+archived:
+  at: 2026-11-30
+  sequence: 83

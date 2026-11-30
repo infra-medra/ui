@@ -1,0 +1,1 @@
+`position` picks the edge the drawer slides in from: `left` (default), `right`, `top` or `bottom`. Side drawers fill the height of the screen with a fixed width; top and bottom drawers fill the width and grow with their content up to 85% of the height.

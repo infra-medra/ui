@@ -1,0 +1,1 @@
+Set `modal` to `false` for a drawer without a backdrop. The page behind stays usable and focus is not trapped; a click outside the panel or Escape closes it.

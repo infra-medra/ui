@@ -1,0 +1,19 @@
+<button
+  medButton
+  type="button"
+  variant="outlined"
+  aria-controls="drawer-accessibility-panel"
+  [attr.aria-expanded]="visible()"
+  (click)="visible.set(true)"
+>
+  Open filters
+</button>
+
+<med-drawer [(visible)]="visible" position="right" ariaLabel="Filters" [closable]="false">
+  <div id="drawer-accessibility-panel" class="flex flex-col gap-3">
+    <p class="text-sm text-surface-600 dark:text-surface-300">
+      This drawer has no header, so <code>ariaLabel</code> gives it its name.
+    </p>
+    <button medButton type="button" (click)="visible.set(false)">Apply filters</button>
+  </div>
+</med-drawer>

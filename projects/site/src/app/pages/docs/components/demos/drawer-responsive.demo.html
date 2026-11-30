@@ -1,0 +1,29 @@
+<button medButton type="button" variant="outlined" (click)="visible.set(true)">Sign in</button>
+
+<med-drawer
+  [(visible)]="visible"
+  position="right"
+  header="Sign in"
+  class="w-full sm:w-96 md:w-[28rem] lg:w-[32rem]"
+>
+  <form class="flex flex-col gap-4" (submit)="$event.preventDefault(); visible.set(false)">
+    <div class="flex flex-col gap-2">
+      <label for="drawer-responsive-email" class="text-sm font-medium">Email</label>
+      <input medInputText id="drawer-responsive-email" type="email" autocomplete="email" />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="drawer-responsive-password" class="text-sm font-medium">Password</label>
+      <input
+        medInputText
+        id="drawer-responsive-password"
+        type="password"
+        autocomplete="current-password"
+      />
+    </div>
+    <div class="flex items-center gap-2">
+      <med-checkbox inputId="drawer-responsive-remember" />
+      <label for="drawer-responsive-remember" class="text-sm">Remember me</label>
+    </div>
+    <button medButton type="submit">Continue</button>
+  </form>
+</med-drawer>

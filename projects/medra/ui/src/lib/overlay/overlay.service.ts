@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { DEFAULT_BACKDROP_CLASS } from './overlay-defaults';
 import { ComponentRef, Injectable, Injector, TemplateRef, ViewContainerRef, inject } from '@angular/core';
 import {
   ConnectedPosition,
@@ -115,7 +116,6 @@ export interface OverlayTemplateHandle<TResult = unknown> {
 }
 
 const DEFAULT_PANEL_CLASS = ['rounded-lg', 'bg-surface-0', 'dark:bg-surface-800', 'shadow-overlay-lg'];
-const DEFAULT_BACKDROP_CLASS = ['bg-surface-950/50', 'backdrop-blur-sm'];
 
 /** Default positions for connected overlays: below the trigger, with a fallback above it. */
 const DEFAULT_CONNECTED_POSITIONS: ConnectedPosition[] = [
@@ -328,7 +328,7 @@ export class OverlayService {
       positionStrategy,
       scrollStrategy,
       hasBackdrop,
-      backdropClass: hasBackdrop ? (options.backdropClass ?? DEFAULT_BACKDROP_CLASS) : undefined,
+      backdropClass: hasBackdrop ? (options.backdropClass ?? [...DEFAULT_BACKDROP_CLASS]) : undefined,
       panelClass: options.panelClass ?? DEFAULT_PANEL_CLASS,
     });
 

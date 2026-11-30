@@ -1,0 +1,10 @@
+<button medButton type="button" variant="outlined" (click)="visible.set(true)">
+  Open full screen
+</button>
+
+<med-drawer [(visible)]="visible" fullScreen header="Release notes">
+  <div class="mx-auto flex max-w-2xl flex-col gap-3 text-sm text-surface-600 dark:text-surface-300">
+    <p>Version 4.2 brings faster search, saved filters and a new keyboard shortcut sheet.</p>
+    <p>Saved filters live in the sidebar and can be shared with your team.</p>
+  </div>
+</med-drawer>

@@ -1,0 +1,14 @@
+<div class="flex flex-wrap gap-3">
+  @for (option of positions; track option.value) {
+    <button medButton type="button" variant="outlined" (click)="open(option.value)">
+      {{ option.label }}
+    </button>
+  }
+</div>
+
+<med-drawer [(visible)]="visible" [position]="position()" header="Shortcuts">
+  <p class="text-sm text-surface-600 dark:text-surface-300">
+    This panel slides in from the {{ position() }} edge. Side panels fill the height; top and bottom
+    panels fill the width and grow with their content.
+  </p>
+</med-drawer>
