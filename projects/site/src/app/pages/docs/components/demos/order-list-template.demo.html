@@ -1,0 +1,26 @@
+<div class="flex flex-col gap-3">
+  <med-order-list [(value)]="plan" [(selection)]="selection">
+    <ng-template #header>
+      <span data-testid="order-list-template-header" class="flex items-center gap-2">
+        <med-icon name="document-text" variant="mini" class="size-4 text-brand-500" />
+        Onboarding plan
+      </span>
+    </ng-template>
+    <ng-template #item let-task let-index="index" let-selected="selected">
+      <div data-testid="order-list-template-item" class="flex items-center gap-3">
+        <span class="w-6 text-xs text-surface-400 dark:text-surface-500">{{ index + 1 }}.</span>
+        <div class="flex flex-col">
+          <span [class.font-medium]="selected">{{ task.title }}</span>
+          <span class="text-xs text-surface-500 dark:text-surface-400">{{ task.owner }}</span>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template #empty>
+      <span data-testid="order-list-template-empty">The plan is empty. Restore it to start again.</span>
+    </ng-template>
+  </med-order-list>
+  <div class="flex gap-2">
+    <button medButton type="button" variant="outlined" severity="secondary" (click)="clear()">Clear plan</button>
+    <button medButton type="button" variant="outlined" severity="secondary" (click)="restore()">Restore plan</button>
+  </div>
+</div>

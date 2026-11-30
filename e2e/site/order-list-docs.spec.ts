@@ -1,6 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-const SECTION_IDS = ['example-basic', 'example-drag-drop', 'example-filter', 'example-disabled', 'example-accessibility'];
+const SECTION_IDS = [
+  'example-basic',
+  'example-drag-drop',
+  'example-checkbox',
+  'example-meta-key',
+  'example-filter',
+  'example-disabled',
+  'example-template',
+  'example-accessibility',
+];
 
 test.describe('OrderList docs page', () => {
   test('SEL-041.S1: every example section is reachable with prose, a working demo and a code block', async ({ page }) => {
@@ -49,6 +58,45 @@ test.describe('OrderList docs page', () => {
     await expect(checklist.getByRole('option').nth(2)).toHaveText('Freeze the release branch');
     await expect(dragDrop.getByTestId('order-list-drag-drop-log')).toHaveText('Moved: Freeze the release branch');
 
+    // Checkbox: the select-all checkbox selects every task, clears them, and reads mixed for a partial selection.
+    const checkbox = page.locator('app-order-list-checkbox-demo');
+    const checkAll = checkbox.getByRole('checkbox', { name: 'Select all — Sprint backlog' });
+    const backlogOptions = checkbox.getByRole('listbox', { name: 'Sprint backlog' }).getByRole('option');
+    const backlogCount = await backlogOptions.count();
+    expect(backlogCount).toBeGreaterThan(1);
+    await expect(checkAll).toHaveAttribute('aria-checked', 'false');
+    await checkAll.click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'true');
+    for (let i = 0; i < backlogCount; i++) {
+      await expect(backlogOptions.nth(i)).toHaveAttribute('aria-selected', 'true');
+    }
+    await checkAll.click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'false');
+    for (let i = 0; i < backlogCount; i++) {
+      await expect(backlogOptions.nth(i)).toHaveAttribute('aria-selected', 'false');
+    }
+    await backlogOptions.nth(0).click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'mixed');
+    await checkAll.click();
+    await expect(checkAll).toHaveAttribute('aria-checked', 'true');
+
+    // Meta key: a plain click replaces the selection, a Ctrl or Cmd click adds to it, a Shift click adds a range.
+    const metaKey = page.locator('app-order-list-meta-key-demo');
+    const tracks = metaKey.getByRole('listbox', { name: 'Playlist' }).getByRole('option');
+    await tracks.nth(0).click();
+    await tracks.nth(1).click();
+    await expect(tracks.nth(0)).toHaveAttribute('aria-selected', 'false');
+    await expect(tracks.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await tracks.nth(0).click({ modifiers: ['ControlOrMeta'] });
+    await expect(tracks.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(tracks.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await tracks.nth(1).click();
+    await tracks.nth(3).click({ modifiers: ['Shift'] });
+    await expect(tracks.nth(0)).toHaveAttribute('aria-selected', 'false');
+    for (const i of [1, 2, 3]) {
+      await expect(tracks.nth(i)).toHaveAttribute('aria-selected', 'true');
+    }
+
     // Filter: the field filter narrows the list, reports no results, and the reset button restores it.
     const filter = page.locator('app-order-list-filter-demo');
     const filterBox = filter.getByRole('searchbox', { name: 'Search by city or country' });
@@ -79,6 +127,16 @@ test.describe('OrderList docs page', () => {
     await lock.click();
     await expect(lock).toHaveAttribute('aria-pressed', 'false');
     await expect(disabled.getByRole('button', { name: 'Move up' })).toBeEnabled();
+
+    // Template: custom header, item rows with their position, and an empty template once the list is cleared.
+    const template = page.locator('app-order-list-template-demo');
+    await expect(template.getByTestId('order-list-template-header')).toContainText('Onboarding plan');
+    await expect(template.getByTestId('order-list-template-item').first()).toContainText('1.');
+    await expect(template.getByTestId('order-list-template-item').nth(1)).toContainText('2.');
+    await expect(template.getByTestId('order-list-template-empty')).toHaveCount(0);
+    await template.getByRole('button', { name: 'Clear plan' }).click();
+    await expect(template.getByTestId('order-list-template-item')).toHaveCount(0);
+    await expect(template.getByTestId('order-list-template-empty')).toBeVisible();
 
     // Accessibility: the list is labelled by its visible title, the filter box has its own name, Ctrl+A selects every option and Ctrl+Shift+End selects a range.
     const a11y = page.locator('app-order-list-accessibility-demo');

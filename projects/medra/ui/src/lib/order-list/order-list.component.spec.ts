@@ -1,4 +1,5 @@
 import { Component, viewChild } from '@angular/core';
+import { NgIf } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { OrderListComponent } from './order-list.component';
 
@@ -1222,6 +1223,656 @@ describe('OrderListComponent (PrimeNG parity)', () => {
       expect(fixture.componentInstance.onListFocus.mock.calls[0][0]).toBeInstanceOf(FocusEvent);
       expect(fixture.componentInstance.onListBlur).toHaveBeenCalledTimes(1);
       expect(fixture.componentInstance.onListBlur.mock.calls[0][0]).toBeInstanceOf(FocusEvent);
+    });
+  });
+});
+
+describe('OrderListComponent (checkbox, meta key and templates)', () => {
+  function selectAllControls(fixture: { nativeElement: HTMLElement }): HTMLElement[] {
+    return Array.from(fixture.nativeElement.querySelectorAll('med-order-list [role="checkbox"]'));
+  }
+
+  function selectAllNamed(fixture: { nativeElement: HTMLElement }, name: string): HTMLElement {
+    return fixture.nativeElement.querySelector(`med-order-list [role="checkbox"][aria-label="${name}"]`) as HTMLElement;
+  }
+
+  function selectedLabels(listEl: HTMLElement): string[] {
+    return itemsIn(listEl)
+      .filter((el) => el.getAttribute('aria-selected') === 'true')
+      .map(labelOf);
+  }
+
+  function indicator(option: HTMLElement): HTMLElement | null {
+    return option.querySelector('[data-order-list-indicator]');
+  }
+
+  function clickWith(el: HTMLElement, init: MouseEventInit = {}): void {
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...init }));
+  }
+
+  function press(el: HTMLElement, keyName: string): void {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: keyName, bubbles: true, cancelable: true }));
+  }
+
+  function typeInto(input: HTMLInputElement, text: string): void {
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  function filterBox(fixture: { nativeElement: HTMLElement }): HTMLInputElement | null {
+    return fixture.nativeElement.querySelector('med-order-list input');
+  }
+
+  describe('SEL-042: checkbox selection', () => {
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" showCheckbox header="Fruits" [itemDisabled]="itemDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class HeaderHost {
+      value = ['Apple', 'Banana', 'Cherry'];
+      itemDisabled = (item: string): boolean => item === 'Banana';
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" showCheckbox>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class NoHeaderHost {
+      value = ['Date', 'Fig', 'Kiwi'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list class="empty" [(value)]="empty" showCheckbox>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+        <med-order-list class="locked" [(value)]="locked" showCheckbox disabled>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class UnavailableHost {
+      empty: string[] = [];
+      locked = ['Apple'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" showCheckbox [itemDisabled]="allDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class AllDisabledHost {
+      value = ['Apple', 'Banana'];
+      allDisabled = (): boolean => true;
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" showCheckbox [filterBy]="['name']">
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class FilterHost {
+      value = [{ name: 'Apple' }, { name: 'Banana' }];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" showCheckbox header="Fruits" selectAllLabel="Choose every">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class CustomLabelHost {
+      value = ['Apple'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class PlainHost {
+      value = ['A', 'B', 'C'];
+    }
+
+    it('SEL-042.S1: the select-all checkbox selects the enabled options, then clears them', () => {
+      const fixture = TestBed.createComponent(HeaderHost);
+      fixture.detectChanges();
+      const control = selectAllNamed(fixture, 'Select all — Fruits');
+      expect(control).not.toBeNull();
+
+      control.click();
+      fixture.detectChanges();
+      const options = itemsIn(list(fixture));
+      expect(selectedLabels(list(fixture))).toEqual(['Apple', 'Cherry']);
+      expect(options.map((o) => indicator(o)?.getAttribute('aria-hidden'))).toEqual(['true', 'true', 'true']);
+      expect(options.map((o) => indicator(o)?.getAttribute('data-checked'))).toEqual(['true', 'false', 'true']);
+      expect(selectAllNamed(fixture, 'Select all — Fruits').getAttribute('aria-checked')).toBe('true');
+
+      selectAllNamed(fixture, 'Select all — Fruits').click();
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual([]);
+      expect(selectAllNamed(fixture, 'Select all — Fruits').getAttribute('aria-checked')).toBe('false');
+    });
+
+    it('SEL-042.S2: a partial selection reads mixed, Space selects the rest and Enter clears them', () => {
+      const fixture = TestBed.createComponent(NoHeaderHost);
+      fixture.detectChanges();
+      itemsIn(list(fixture))[0].click();
+      fixture.detectChanges();
+      const control = selectAllNamed(fixture, 'Select all');
+      expect(control.getAttribute('aria-checked')).toBe('mixed');
+
+      press(control, ' ');
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual(['Date', 'Fig', 'Kiwi']);
+
+      press(selectAllNamed(fixture, 'Select all'), 'Enter');
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual([]);
+    });
+
+    it('SEL-042.S3: the select-all checkbox is unavailable for an empty or disabled order-list', () => {
+      const fixture = TestBed.createComponent(UnavailableHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      const controls = [host.querySelector('.empty [role="checkbox"]'), host.querySelector('.locked [role="checkbox"]')] as HTMLElement[];
+      expect(controls.map((c) => c?.getAttribute('aria-label'))).toEqual(['Select all', 'Select all']);
+
+      for (const control of controls) {
+        control.click();
+        press(control, ' ');
+        fixture.detectChanges();
+        expect(control.getAttribute('aria-disabled')).toBe('true');
+        expect(control.getAttribute('aria-checked')).toBe('false');
+        expect(control.getAttribute('tabindex')).toBe('-1');
+      }
+      const locked = host.querySelector('.locked [role="listbox"]') as HTMLElement;
+      expect(selectedLabels(locked)).toEqual([]);
+    });
+
+    it('SEL-042.S4: the select-all checkbox is unavailable when every option is disabled', () => {
+      const fixture = TestBed.createComponent(AllDisabledHost);
+      fixture.detectChanges();
+      const control = selectAllNamed(fixture, 'Select all');
+      control.click();
+      fixture.detectChanges();
+
+      expect(control.getAttribute('aria-disabled')).toBe('true');
+      expect(control.getAttribute('aria-checked')).toBe('false');
+      expect(selectedLabels(list(fixture))).toEqual([]);
+    });
+
+    it('SEL-042.S5: the select-all checkbox is unavailable when the filter hides every option', () => {
+      const fixture = TestBed.createComponent(FilterHost);
+      fixture.detectChanges();
+      expect(selectAllNamed(fixture, 'Select all').getAttribute('aria-disabled')).toBeNull();
+
+      typeInto(filterBox(fixture) as HTMLInputElement, 'zzz');
+      fixture.detectChanges();
+      const control = selectAllNamed(fixture, 'Select all');
+      control.click();
+      fixture.detectChanges();
+      expect(control.getAttribute('aria-disabled')).toBe('true');
+      expect(control.getAttribute('aria-checked')).toBe('false');
+
+      typeInto(filterBox(fixture) as HTMLInputElement, '');
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual([]);
+    });
+
+    it('a custom selectAllLabel names the control, which is in the tab order while available', () => {
+      const fixture = TestBed.createComponent(CustomLabelHost);
+      fixture.detectChanges();
+      const control = selectAllNamed(fixture, 'Choose every — Fruits');
+
+      expect(control).not.toBeNull();
+      expect(control.getAttribute('tabindex')).toBe('0');
+      expect(control.getAttribute('aria-disabled')).toBeNull();
+    });
+
+    it('without showCheckbox there is no select-all control and no indicator', () => {
+      const fixture = TestBed.createComponent(PlainHost);
+      fixture.detectChanges();
+
+      expect(selectAllControls(fixture)).toHaveLength(0);
+      expect(itemsIn(list(fixture)).every((o) => indicator(o) === null)).toBe(true);
+    });
+
+    it('the move buttons act on a selection made with the select-all checkbox', () => {
+      @Component({
+        standalone: true,
+        imports: [OrderListComponent],
+        template: `
+          <med-order-list [(value)]="value" showCheckbox>
+            <ng-template let-item>{{ item }}</ng-template>
+          </med-order-list>
+        `,
+      })
+      class MoveHost {
+        value = ['A', 'B', 'C'];
+      }
+      const fixture = TestBed.createComponent(MoveHost);
+      fixture.detectChanges();
+      selectAllNamed(fixture, 'Select all').click();
+      fixture.detectChanges();
+      itemsIn(list(fixture))[0].click(); // deselect A
+      fixture.detectChanges();
+      moveButton(fixture, 'Move to top').click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.value).toEqual(['B', 'C', 'A']);
+    });
+  });
+
+  describe('SEL-043: meta key selection', () => {
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" metaKeySelection [itemDisabled]="itemDisabled">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class MetaHost {
+      value = ['A', 'B', 'C'];
+      itemDisabled: (item: string) => boolean = () => false;
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class DefaultHost {
+      value = ['A', 'B'];
+    }
+
+    function option(fixture: { nativeElement: HTMLElement }, index: number): HTMLElement {
+      return itemsIn(list(fixture))[index];
+    }
+
+    it('SEL-043.S1: a plain click replaces the selection, Ctrl and Meta clicks toggle', () => {
+      const fixture = TestBed.createComponent(MetaHost);
+      fixture.detectChanges();
+
+      clickWith(option(fixture, 0));
+      fixture.detectChanges();
+      clickWith(option(fixture, 1));
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual(['B']);
+
+      clickWith(option(fixture, 2), { ctrlKey: true });
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual(['B', 'C']);
+
+      clickWith(option(fixture, 1), { metaKey: true });
+      fixture.detectChanges();
+      expect(selectedLabels(list(fixture))).toEqual(['C']);
+    });
+
+    it('SEL-043.S2: a Shift click adds the enabled range from the last toggled option', () => {
+      const fixture = TestBed.createComponent(MetaHost);
+      fixture.componentInstance.value = ['A', 'B', 'C', 'D', 'E'];
+      fixture.componentInstance.itemDisabled = (item) => item === 'C';
+      fixture.detectChanges();
+
+      clickWith(option(fixture, 0));
+      fixture.detectChanges();
+      clickWith(option(fixture, 3), { shiftKey: true });
+      fixture.detectChanges();
+
+      expect(selectedLabels(list(fixture))).toEqual(['A', 'B', 'D']);
+    });
+
+    it('SEL-043.S3: without metaKeySelection a click toggles, keeping earlier picks', () => {
+      const fixture = TestBed.createComponent(DefaultHost);
+      fixture.detectChanges();
+      clickWith(option(fixture, 0));
+      fixture.detectChanges();
+      clickWith(option(fixture, 1));
+      fixture.detectChanges();
+
+      expect(selectedLabels(list(fixture))).toEqual(['A', 'B']);
+    });
+
+    it('a Shift click before any toggle selects only the clicked option', () => {
+      const fixture = TestBed.createComponent(MetaHost);
+      fixture.detectChanges();
+      clickWith(option(fixture, 1), { shiftKey: true });
+      fixture.detectChanges();
+
+      expect(selectedLabels(list(fixture))).toEqual(['B']);
+    });
+
+    it('a plain click on a disabled option leaves the selection unchanged', () => {
+      const fixture = TestBed.createComponent(MetaHost);
+      fixture.componentInstance.itemDisabled = (item) => item === 'B';
+      fixture.detectChanges();
+      clickWith(option(fixture, 0));
+      fixture.detectChanges();
+      clickWith(option(fixture, 1));
+      fixture.detectChanges();
+
+      expect(selectedLabels(list(fixture))).toEqual(['A']);
+    });
+  });
+
+  describe('SEL-044: item and header templates', () => {
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" [itemDisabled]="itemDisabled">
+          <ng-template #item let-item let-index="index" let-selected="selected" let-disabled="disabled"
+            >{{ index }} {{ item }} {{ selected ? 'selected' : 'unselected' }} {{ disabled ? 'disabled' : 'enabled' }}</ng-template
+          >
+        </med-order-list>
+      `,
+    })
+    class ContextHost {
+      value = ['Apple', 'Banana'];
+      itemDisabled = (item: string): boolean => item === 'Banana';
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template #header><span class="custom-header">Pantry</span></ng-template>
+          <ng-template #item let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class HeaderTemplateHost {
+      value = ['Apple'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `<med-order-list [(value)]="value" />`,
+    })
+    class NoTemplateHost {
+      value = ['Apple'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template #header><span class="custom-header">Pantry</span></ng-template>
+          <ng-template let-item><span class="unnamed-row">{{ item }}</span></ng-template>
+        </med-order-list>
+      `,
+    })
+    class UnnamedAfterHeaderHost {
+      value = ['Apple', 'Banana'];
+    }
+
+    it('SEL-044.S1: #item receives the item, index, selected and disabled', () => {
+      const fixture = TestBed.createComponent(ContextHost);
+      fixture.detectChanges();
+      itemsIn(list(fixture))[0].click();
+      fixture.detectChanges();
+      const labels = itemsIn(list(fixture)).map((o) => labelOf(o).replace(/\s+/g, ' '));
+
+      expect(labels).toEqual(['0 Apple selected enabled', '1 Banana unselected disabled']);
+    });
+
+    it('SEL-044.S2: a #header template renders even without the header input', () => {
+      const fixture = TestBed.createComponent(HeaderTemplateHost);
+      fixture.detectChanges();
+      const header = (fixture.nativeElement as HTMLElement).querySelector('med-order-list .custom-header');
+
+      expect(header?.textContent).toBe('Pantry');
+      expect(list(fixture).contains(header)).toBe(false);
+    });
+
+    it('SEL-044.S3: without a template the option shows the item as text', () => {
+      const fixture = TestBed.createComponent(NoTemplateHost);
+      fixture.detectChanges();
+
+      expect(itemsIn(list(fixture)).map(labelOf)).toEqual(['Apple']);
+    });
+
+    it('SEL-044.S4: an unnamed template after a #header template still renders the options', () => {
+      const fixture = TestBed.createComponent(UnnamedAfterHeaderHost);
+      fixture.detectChanges();
+      const options = itemsIn(list(fixture));
+
+      expect(options.map((o) => o.querySelector('.unnamed-row')?.textContent)).toEqual(['Apple', 'Banana']);
+      expect((fixture.nativeElement as HTMLElement).querySelector('med-order-list .custom-header')?.textContent).toBe('Pantry');
+      expect(list(fixture).querySelector('.custom-header')).toBeNull();
+    });
+  });
+
+  describe('item template lookup', () => {
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <div>
+            <ng-template let-item><span class="wrapped-row">{{ item }}</span></ng-template>
+          </div>
+        </med-order-list>
+      `,
+    })
+    class WrappedUnnamedHost {
+      value = ['Apple', 'Banana'];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template let-item><span class="unnamed-row">{{ item }}</span></ng-template>
+          <ng-template #item let-item><span class="named-row">{{ item }}</span></ng-template>
+        </med-order-list>
+      `,
+    })
+    class NamedAndUnnamedHost {
+      value = ['Apple'];
+    }
+
+    it('an unnamed template nested in a wrapper element still renders the options', () => {
+      const fixture = TestBed.createComponent(WrappedUnnamedHost);
+      fixture.detectChanges();
+
+      expect(itemsIn(list(fixture)).map((o) => o.querySelector('.wrapped-row')?.textContent)).toEqual(['Apple', 'Banana']);
+    });
+
+    it('a template rendered inside a #header template is not taken for the unnamed item template', () => {
+      @Component({
+        standalone: true,
+        imports: [OrderListComponent, NgIf],
+        template: `
+          <med-order-list [(value)]="value">
+            <ng-template #header><span *ngIf="true" class="conditional-header">Pantry</span></ng-template>
+            <div>
+              <ng-template let-item><span class="unnamed-row">{{ item }}</span></ng-template>
+            </div>
+          </med-order-list>
+        `,
+      })
+      class ConditionalHeaderHost {
+        value = ['Apple', 'Banana'];
+      }
+      const fixture = TestBed.createComponent(ConditionalHeaderHost);
+      fixture.detectChanges();
+      fixture.detectChanges();
+
+      expect((fixture.nativeElement as HTMLElement).querySelector('med-order-list .conditional-header')?.textContent).toBe('Pantry');
+      expect(itemsIn(list(fixture)).map((o) => o.querySelector('.unnamed-row')?.textContent)).toEqual(['Apple', 'Banana']);
+      expect(list(fixture).querySelector('.conditional-header')).toBeNull();
+    });
+
+    it('#item takes precedence over an unnamed template projected before it', () => {
+      const fixture = TestBed.createComponent(NamedAndUnnamedHost);
+      fixture.detectChanges();
+      const option = itemsIn(list(fixture))[0];
+
+      expect(option.querySelector('.named-row')?.textContent).toBe('Apple');
+      expect(option.querySelector('.unnamed-row')).toBeNull();
+    });
+  });
+
+  describe('SEL-045: filter, empty and icon templates', () => {
+    const banana = { name: 'Banana' };
+    const cherry = { name: 'Cherry' };
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" [filterBy]="['name']" (filter)="onFilter($event)">
+          <ng-template #filter let-query let-options="options">
+            <span class="query">{{ query }}</span>
+            <button type="button" class="do-filter" (click)="options.filter('ban')">Filter</button>
+            <button type="button" class="do-reset" (click)="options.reset()">Reset</button>
+          </ng-template>
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class FilterTemplateHost {
+      value = [banana, cherry];
+      onFilter = jest.fn();
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template #empty><span class="custom-empty">Nothing to order</span></ng-template>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class EmptyTemplateHost {
+      value: string[] = [];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value" [filterBy]="['name']">
+          <ng-template #emptyFilter><span class="custom-empty-filter">No match here</span></ng-template>
+          <ng-template let-item>{{ item.name }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class EmptyFilterTemplateHost {
+      value = [{ name: 'Apple' }];
+    }
+
+    @Component({
+      standalone: true,
+      imports: [OrderListComponent],
+      template: `
+        <med-order-list [(value)]="value">
+          <ng-template #moveUpIcon><span class="icon-up"></span></ng-template>
+          <ng-template #moveTopIcon><span class="icon-top"></span></ng-template>
+          <ng-template #moveDownIcon><span class="icon-down"></span></ng-template>
+          <ng-template #moveBottomIcon><span class="icon-bottom"></span></ng-template>
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-order-list>
+      `,
+    })
+    class IconsHost {
+      value = ['Apple'];
+    }
+
+    it('SEL-045.S1: a #filter template shows the query, filters and resets through its options', () => {
+      const fixture = TestBed.createComponent(FilterTemplateHost);
+      fixture.detectChanges();
+      const host = fixture.nativeElement as HTMLElement;
+      expect(filterBox(fixture)).toBeNull();
+
+      (host.querySelector('.do-filter') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(itemsIn(list(fixture)).map(labelOf)).toEqual(['Banana']);
+      expect(host.querySelector('.query')?.textContent).toBe('ban');
+      expect(fixture.componentInstance.onFilter).toHaveBeenLastCalledWith({ query: 'ban', value: [banana] });
+
+      (host.querySelector('.do-reset') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(itemsIn(list(fixture)).map(labelOf)).toEqual(['Banana', 'Cherry']);
+      expect(host.querySelector('.query')?.textContent).toBe('');
+      expect(filterBox(fixture)).toBeNull();
+    });
+
+    it('SEL-045.S2: an #empty template replaces the empty label', () => {
+      const fixture = TestBed.createComponent(EmptyTemplateHost);
+      fixture.detectChanges();
+
+      expect(list(fixture).querySelector('.custom-empty')?.textContent).toBe('Nothing to order');
+      expect(list(fixture).textContent).not.toContain('No items');
+    });
+
+    it('SEL-045.S3: an #emptyFilter template replaces the empty-filter label', () => {
+      const fixture = TestBed.createComponent(EmptyFilterTemplateHost);
+      fixture.detectChanges();
+      typeInto(filterBox(fixture) as HTMLInputElement, 'zzz');
+      fixture.detectChanges();
+
+      expect(list(fixture).querySelector('.custom-empty-filter')?.textContent).toBe('No match here');
+      expect(list(fixture).textContent).not.toContain('No results found');
+    });
+
+    it('SEL-045.S4: each icon template replaces only its own button icon, and the buttons keep their names', () => {
+      const fixture = TestBed.createComponent(IconsHost);
+      fixture.detectChanges();
+      const expected: ReadonlyArray<readonly [string, string]> = [
+        ['Move up', 'icon-up'],
+        ['Move to top', 'icon-top'],
+        ['Move down', 'icon-down'],
+        ['Move to bottom', 'icon-bottom'],
+      ];
+      for (const [label, iconClass] of expected) {
+        const button = moveButton(fixture, label);
+        expect(button).not.toBeNull();
+        expect(button.getAttribute('aria-label')).toBe(label);
+        expect(button.querySelector('med-icon')).toBeNull();
+        expect(Array.from(button.querySelectorAll('span[class^="icon-"]')).map((el) => el.className)).toEqual([iconClass]);
+      }
     });
   });
 });

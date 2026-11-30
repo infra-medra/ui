@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, input, model, output, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, inject, input, model, output, signal, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
 import { isSameOptionValue, matchesFilter } from '../select/select-options';
+import { selectCheckboxIndicatorVariants } from '../select/select.styles';
 import { SelectFilterMatchMode } from '../select/select.types';
 import { mergeClasses } from '../utils/merge-classes';
-import { OrderListFilterEvent } from './order-list.types';
+import { OrderListFilterEvent, OrderListFilterOptions, OrderListFilterTemplateContext, OrderListItemTemplateContext } from './order-list.types';
 
 /**
  * OrderList primitive (Tier 4): a single reorderable list — click to select
@@ -49,6 +50,20 @@ import { OrderListFilterEvent } from './order-list.types';
  * styles the list container. The listbox is named by `ariaLabel`, falling back to `header`, or
  * labelled by `ariaLabelledBy`; the filter box by `filterAriaLabel`, falling back to
  * `filterPlaceholder`. `listFocus`/`listBlur` emit when focus enters or leaves the listbox.
+ *
+ * **Checkbox and meta key**: `showCheckbox` adds a decorative checkbox per option and a select-all
+ * `role="checkbox"` control above the list, named `selectAllLabel` (followed by ` — <header>` when
+ * `header` is set), reading `true`/`mixed`/`false` and acting on the visible enabled options; it is
+ * `aria-disabled` and out of the tab order when the list is disabled or has no such option.
+ * `metaKeySelection` switches clicks to desktop semantics: a plain click replaces the selection, a
+ * Ctrl/Meta click toggles and a Shift click adds the range from the most recently toggled option.
+ *
+ * **Templates**: rows render through `#item`, else the first unnamed `<ng-template let-item>`, else
+ * the item as text; the context is `OrderListItemTemplateContext` (`$implicit`, `index`, `selected`,
+ * `disabled`). `#header` replaces the header text, `#filter` the filter box (context
+ * `OrderListFilterTemplateContext`, with `options.filter(value)` and `options.reset()`), `#empty` and
+ * `#emptyFilter` the empty labels, and `#moveUpIcon`, `#moveTopIcon`, `#moveDownIcon` and
+ * `#moveBottomIcon` the button icons, which keep their accessible names.
  */
 @Component({
   selector: 'med-order-list',
@@ -60,16 +75,16 @@ import { OrderListFilterEvent } from './order-list.types';
     <ng-template #controls>
       <div class="flex flex-row items-center justify-center gap-2 md:flex-col md:justify-start">
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveTopLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveTop()">
-          <med-icon name="chevron-double-up" variant="mini" class="size-4" />
+          @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-up" variant="mini" class="size-4" /> }
         </button>
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveUpLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveUp()">
-          <med-icon name="chevron-up" variant="mini" class="size-4" />
+          @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-up" variant="mini" class="size-4" /> }
         </button>
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveDownLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveDown()">
-          <med-icon name="chevron-down" variant="mini" class="size-4" />
+          @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-down" variant="mini" class="size-4" /> }
         </button>
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveBottomLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveBottom()">
-          <med-icon name="chevron-double-down" variant="mini" class="size-4" />
+          @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-down" variant="mini" class="size-4" /> }
         </button>
       </div>
     </ng-template>
@@ -79,10 +94,40 @@ import { OrderListFilterEvent } from './order-list.types';
     }
 
     <div [class]="listWrapperClass()">
-      @if (header()) {
-        <div class="border-b border-surface-200 px-3 py-2 text-sm font-medium text-surface-900 dark:border-surface-700 dark:text-surface-50">{{ header() }}</div>
+      @if (header() || headerTemplate() || showCheckbox()) {
+        <div class="flex items-center gap-2 border-b border-surface-200 px-3 py-2 text-sm font-medium text-surface-900 dark:border-surface-700 dark:text-surface-50">
+          @if (showCheckbox()) {
+            <span
+              role="checkbox"
+              class="inline-flex rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              [class.cursor-pointer]="!selectAllUnavailable()"
+              [class.cursor-not-allowed]="selectAllUnavailable()"
+              [attr.aria-label]="selectAllAriaLabel()"
+              [attr.aria-checked]="selectAllState()"
+              [attr.aria-disabled]="selectAllUnavailable() ? 'true' : null"
+              [tabIndex]="selectAllUnavailable() ? -1 : 0"
+              (click)="onSelectAll()"
+              (keydown)="onSelectAllKeydown($event)"
+            >
+              <span [class]="checkboxClass(selectAllState() !== 'false')" aria-hidden="true">
+                @if (selectAllState() === 'true') {
+                  <med-icon name="check" variant="mini" class="size-2.5" />
+                } @else if (selectAllState() === 'mixed') {
+                  <med-icon name="minus" variant="mini" class="size-2.5" />
+                }
+              </span>
+            </span>
+          }
+          @if (headerTemplate(); as headerTpl) {
+            <ng-container [ngTemplateOutlet]="headerTpl" />
+          } @else {
+            {{ header() }}
+          }
+        </div>
       }
-      @if (showFilter()) {
+      @if (showFilter() && filterTemplate(); as filterTpl) {
+        <ng-container [ngTemplateOutlet]="filterTpl" [ngTemplateOutletContext]="filterContext()" />
+      } @else if (showFilter()) {
         <div class="border-b border-surface-200 p-2 dark:border-surface-700">
           <input
             type="search"
@@ -116,7 +161,7 @@ import { OrderListFilterEvent } from './order-list.types';
             [tabIndex]="disabled() ? -1 : tabIndexFor(i)"
             [class]="itemClass(isSelected(item), isItemDisabled(item), i)"
             [draggable]="dragdrop() && !isItemDisabled(item)"
-            (click)="onOptionClick(i, item)"
+            (click)="onOptionClick(i, item, $event)"
             (keydown)="onKeydown($event, i)"
             (dragstart)="onDragStart($event, i)"
             (dragover)="onDragOver($event, i)"
@@ -124,10 +169,27 @@ import { OrderListFilterEvent } from './order-list.types';
             (drop)="onDrop($event, i)"
             (dragend)="onDragEnd()"
           >
-            <ng-container [ngTemplateOutlet]="itemTemplate()" [ngTemplateOutletContext]="{ $implicit: item }" />
+            @if (showCheckbox()) {
+              <span data-order-list-indicator aria-hidden="true" [attr.data-checked]="isSelected(item)" [class]="checkboxClass(isSelected(item))">
+                @if (isSelected(item)) {
+                  <med-icon name="check" variant="mini" class="size-2.5" />
+                }
+              </span>
+            }
+            @if (itemTemplate(); as itemTpl) {
+              <ng-container [ngTemplateOutlet]="itemTpl" [ngTemplateOutletContext]="itemContext(item, i)" />
+            } @else {
+              {{ item }}
+            }
           </li>
         } @empty {
-          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyText() }}</li>
+          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">
+            @if (emptyTemplate(); as emptyTpl) {
+              <ng-container [ngTemplateOutlet]="emptyTpl" />
+            } @else {
+              {{ emptyText() }}
+            }
+          </li>
         }
       </ul>
     </div>
@@ -176,6 +238,12 @@ export class OrderListComponent<T> {
   /** Side of the list the move buttons render on. */
   readonly controlsPosition = input<'left' | 'right'>('left');
   readonly stripedRows = input(false, { transform: booleanAttribute });
+  /** Shows a checkbox indicator per option and a select-all checkbox above the list — see class doc. */
+  readonly showCheckbox = input(false, { transform: booleanAttribute });
+  /** Name of the select-all checkbox, followed by ` — <header>` when `header` is set. */
+  readonly selectAllLabel = input('Select all');
+  /** Plain click replaces the selection, Ctrl/Meta click toggles and Shift click adds a range — see class doc. */
+  readonly metaKeySelection = input(false, { transform: booleanAttribute });
   readonly class = input('', { alias: 'class' });
 
   /** Public, `[(selection)]`-bindable — see class doc. */
@@ -190,7 +258,52 @@ export class OrderListComponent<T> {
   /** Emits when focus leaves the listbox for outside it. */
   readonly listBlur = output<FocusEvent>();
 
-  protected readonly itemTemplate = contentChild.required(TemplateRef);
+  private readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly namedItemTemplate = contentChild<TemplateRef<OrderListItemTemplateContext<T>>>('item');
+  protected readonly headerTemplate = contentChild<TemplateRef<void>>('header');
+  protected readonly filterTemplate = contentChild<TemplateRef<OrderListFilterTemplateContext>>('filter');
+  private readonly emptyListTemplate = contentChild<TemplateRef<void>>('empty');
+  private readonly emptyFilterTemplate = contentChild<TemplateRef<void>>('emptyFilter');
+  protected readonly moveUpIconTemplate = contentChild<TemplateRef<void>>('moveUpIcon');
+  protected readonly moveTopIconTemplate = contentChild<TemplateRef<void>>('moveTopIcon');
+  protected readonly moveDownIconTemplate = contentChild<TemplateRef<void>>('moveDownIcon');
+  protected readonly moveBottomIconTemplate = contentChild<TemplateRef<void>>('moveBottomIcon');
+  /** Includes templates nested in wrapper elements, as the single `contentChild(TemplateRef)` query this replaced did. */
+  private readonly projectedTemplates = contentChildren(TemplateRef, { descendants: true });
+
+  /**
+   * The first projected template that is none of the named ones above — the unnamed `<ng-template let-item>` item template.
+   * Each query builds its own `TemplateRef` wrapper, so templates are compared by their anchor node, not by reference (plan D-01).
+   * The descendant query also sees templates declared inside views this component renders (an `*ngIf` in a `#header`, say);
+   * their anchors live inside the host element, unlike projected content, so they are skipped.
+   */
+  private readonly unnamedItemTemplate = computed(() => {
+    const named = new Set<unknown>(
+      [
+        this.namedItemTemplate(),
+        this.headerTemplate(),
+        this.filterTemplate(),
+        this.emptyListTemplate(),
+        this.emptyFilterTemplate(),
+        this.moveUpIconTemplate(),
+        this.moveTopIconTemplate(),
+        this.moveDownIconTemplate(),
+        this.moveBottomIconTemplate(),
+      ].map((template) => template?.elementRef.nativeElement),
+    );
+    const host = this.hostRef.nativeElement;
+    const unnamed = this.projectedTemplates().find((template) => {
+      const anchor = template.elementRef.nativeElement as Node;
+      return !named.has(anchor) && !host.contains(anchor);
+    });
+    return (unnamed ?? null) as TemplateRef<OrderListItemTemplateContext<T>> | null;
+  });
+  protected readonly itemTemplate = computed(() => this.namedItemTemplate() ?? this.unnamedItemTemplate());
+
+  private readonly filterOptions: OrderListFilterOptions = {
+    filter: (value) => this.onFilterInput(value),
+    reset: () => this.onFilterInput(''),
+  };
 
   protected readonly filterText = signal('');
 
@@ -201,6 +314,8 @@ export class OrderListComponent<T> {
   });
 
   protected readonly showFilter = computed(() => this.filterFields().length > 0);
+  protected readonly filterContext = computed<OrderListFilterTemplateContext>(() => ({ $implicit: this.filterText(), options: this.filterOptions }));
+  protected readonly selectAllAriaLabel = computed(() => (this.header() ? `${this.selectAllLabel()} — ${this.header()}` : this.selectAllLabel()));
 
   /** Visible items with their position in `value`, so drag moves the exact row even with duplicate values. */
   private readonly visibleEntries = computed(() => this.applyFilter(this.value(), this.filterText()));
@@ -251,8 +366,61 @@ export class OrderListComponent<T> {
     this.filter.emit({ query: text.trim(), value: this.filteredValue() });
   }
 
+  private isFilterEmpty(): boolean {
+    return !!this.filterText().trim() && this.value().length > 0;
+  }
+
   protected emptyText(): string {
-    return this.filterText().trim() && this.value().length > 0 ? this.emptyFilterLabel() : this.emptyLabel();
+    return this.isFilterEmpty() ? this.emptyFilterLabel() : this.emptyLabel();
+  }
+
+  protected emptyTemplate(): TemplateRef<void> | undefined {
+    return this.isFilterEmpty() ? this.emptyFilterTemplate() : this.emptyListTemplate();
+  }
+
+  protected itemContext(item: T, index: number): OrderListItemTemplateContext<T> {
+    return { $implicit: item, index, selected: this.isSelected(item), disabled: this.isItemDisabled(item) };
+  }
+
+  protected checkboxClass(checked: boolean): string {
+    return selectCheckboxIndicatorVariants({ checked });
+  }
+
+  private enabledVisible(): readonly T[] {
+    return this.filteredValue().filter((item) => !this.isItemDisabled(item));
+  }
+
+  protected selectAllState(): 'true' | 'mixed' | 'false' {
+    const enabled = this.enabledVisible();
+    const count = enabled.filter((item) => this.isSelected(item)).length;
+    if (enabled.length === 0 || count === 0) {
+      return 'false';
+    }
+    return count === enabled.length ? 'true' : 'mixed';
+  }
+
+  protected selectAllUnavailable(): boolean {
+    return this.enabledVisible().length === 0;
+  }
+
+  /** Clears the visible enabled options when all are selected, else selects them — see plan D-02. */
+  protected onSelectAll(): void {
+    if (this.selectAllUnavailable()) {
+      return;
+    }
+    const enabled = this.enabledVisible();
+    if (this.selectAllState() === 'true') {
+      this.selection.set(this.selection().filter((selectedItem) => !enabled.some((item) => this.same(item, selectedItem))));
+    } else {
+      this.addToSelection(enabled);
+    }
+  }
+
+  protected onSelectAllKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.onSelectAll();
+    }
   }
 
   protected keyOf(item: T): unknown {
@@ -309,11 +477,22 @@ export class OrderListComponent<T> {
     this.addToSelection(list.slice(start, end + 1));
   }
 
-  protected onOptionClick(index: number, item: T): void {
+  protected onOptionClick(index: number, item: T, event?: MouseEvent): void {
     if (this.isItemDisabled(item)) {
       return;
     }
     this.activeIndex.set(index);
+    if (this.metaKeySelection() && event) {
+      if (event.shiftKey) {
+        this.selectRangeTo(index);
+      } else if (event.ctrlKey || event.metaKey) {
+        this.toggleSelection(item);
+      } else {
+        this.anchor = item;
+        this.selection.set([item]);
+      }
+      return;
+    }
     this.toggleSelection(item);
   }
 
