@@ -1,0 +1,10 @@
+<h3 id="order-list-review-queue-title" class="mb-2 text-sm font-medium text-surface-900 dark:text-surface-50">Review queue</h3>
+<med-order-list
+  [(value)]="pullRequests"
+  ariaLabelledBy="order-list-review-queue-title"
+  filterBy="title"
+  filterPlaceholder="Search"
+  filterAriaLabel="Search the review queue"
+>
+  <ng-template let-pullRequest>#{{ pullRequest.number }} {{ pullRequest.title }}</ng-template>
+</med-order-list>

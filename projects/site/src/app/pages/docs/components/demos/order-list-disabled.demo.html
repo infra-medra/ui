@@ -1,0 +1,4 @@
+<button medButton type="button" variant="outlined" severity="secondary" class="mb-3" [attr.aria-pressed]="locked()" (click)="locked.set(!locked())">Lock list</button>
+<med-order-list [(value)]="agenda" [disabled]="locked()" [itemDisabled]="isPinned" header="Meeting agenda">
+  <ng-template let-topic>{{ topic.title }}{{ topic.pinned ? ' (pinned)' : '' }}</ng-template>
+</med-order-list>

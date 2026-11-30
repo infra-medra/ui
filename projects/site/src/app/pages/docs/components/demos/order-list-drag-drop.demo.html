@@ -1,0 +1,6 @@
+<div class="flex flex-col gap-3">
+  <med-order-list [(value)]="tasks" header="Release checklist" (reorder)="onReorder($event)">
+    <ng-template let-task>{{ task }}</ng-template>
+  </med-order-list>
+  <p class="text-sm text-surface-500 dark:text-surface-400" data-testid="order-list-drag-drop-log">{{ log() }}</p>
+</div>

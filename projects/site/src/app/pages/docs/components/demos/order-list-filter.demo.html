@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-3">
+  <med-order-list #stops [(value)]="cities" header="Tour stops" filterBy="name,country" filterPlaceholder="Search by city or country">
+    <ng-template let-city>
+      <div class="flex items-center justify-between gap-3">
+        <span>{{ city.name }}</span>
+        <span class="text-xs text-surface-400 dark:text-surface-500">{{ city.country }}</span>
+      </div>
+    </ng-template>
+  </med-order-list>
+  <div>
+    <button medButton type="button" variant="outlined" severity="secondary" (click)="stops.resetFilter()">Clear search</button>
+  </div>
+</div>

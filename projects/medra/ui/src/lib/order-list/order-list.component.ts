@@ -1,37 +1,54 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, input, model, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, input, model, output, signal, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
+import { isSameOptionValue, matchesFilter } from '../select/select-options';
+import { SelectFilterMatchMode } from '../select/select.types';
 import { mergeClasses } from '../utils/merge-classes';
+import { OrderListFilterEvent } from './order-list.types';
 
 /**
  * OrderList primitive (Tier 4): a single reorderable list — click to select
- * (multi-select, same toggle-in-array convention `PickList`'s lists already
- * use), then Move Up/Down/Top/Bottom to reposition the selection as one
+ * (multi-select, same toggle-in-array convention `PickList`'s lists use),
+ * then Move Up/Down/Top/Bottom to reposition the selection as one
  * contiguous block, preserving the selected items' relative order among
- * themselves.
+ * themselves. Every order change is reported by `reorder` with the moved
+ * items, and only when the order really changed.
  *
  * **`dragdrop` (default `true`)**: native HTML5 drag-and-drop reorders a single row at a time,
- * dropped at another row's position — a genuinely different gesture from
- * the button controls above (which move the *whole current selection* as
- * one contiguous block). **Deliberately layered on top of, never
- * replacing, the button/keyboard path**: native drag-and-drop has no
- * built-in keyboard equivalent and inconsistent screen-reader support
- * (the reason this was cut originally), so it stays a mouse/touch-only
- * enhancement — every reorder drag-and-drop can do was already fully
- * reachable via Move Up/Down/Top/Bottom before this, and still is with
- * `dragdrop="false"`. No `aria-grabbed`/`aria-dropeffect` (both dropped
- * from ARIA 1.1, no current AT support to speak of); no live-region
- * announcement of drag progress either, for the same reason Sortable-style
- * libraries generally skip it — a screen-reader user's accessible path
- * here is the buttons, not the drag gesture.
+ * dropped at another row's position — a different gesture from the button controls (which move
+ * the *whole current selection* as one block). It is layered on top of, never replacing, the
+ * button and keyboard path: native drag-and-drop has no keyboard equivalent and inconsistent
+ * screen-reader support, so it stays a mouse/touch-only enhancement, and every reorder it can do
+ * stays reachable through the buttons, also with `dragdrop="false"`. No `aria-grabbed`/
+ * `aria-dropeffect` (both dropped from ARIA 1.1). While a filter query is active, the dragged item
+ * lands at the drop target's position in the full `value`.
  *
- * **`selection`/`disabled`**: selection used to be an internal-only signal (`protected readonly
- * selection`, no way for a consumer to read or drive it) — now a real `model<readonly T[]>([])`,
- * `[(selection)]`-bindable. `disabled` (default `false`) turns off every interaction at once — the
- * four move buttons, click-to-select, the roving-tabindex keyboard path, and drag-and-drop — with
- * the standard `pointer-events-none opacity-(--opacity-disabled)` visual this library already uses
- * for a disabled interactive surface elsewhere (e.g. `ListboxComponent`).
+ * **Filtering**: `filterBy` names one or more properties (an array, or a comma-separated
+ * string) and shows a filter box. Items match when any listed property satisfies
+ * `filterMatchMode` (`'contains'` default), or, for `'notContains'`/`'notEquals'`, when every
+ * listed property does — the same rules as Select and PickList, case-folded with `filterLocale`.
+ * `filter` emits `{ query, value }` on every edit, `emptyFilterLabel` replaces `emptyLabel` while a
+ * query hides every item, and `resetFilter()` clears the query from code.
+ *
+ * **Selection**: `selection` is a `model<readonly T[]>([])`, `[(selection)]`-bindable, so it
+ * reports every change through `selectionChange`. With `dataKey`, membership, the move buttons
+ * and row tracking compare items by that property, so the selection survives the consumer
+ * replacing items with fresh objects. Keyboard: ArrowUp/ArrowDown (wrapping), Home/End across the
+ * visible options; Enter/Space toggle; Shift+ArrowUp/Down move and toggle; Shift+Space selects
+ * from the most recently toggled option; Ctrl/Meta+Shift+Home/End select to the edge; Ctrl/Meta+A
+ * selects every visible enabled option, or clears them.
+ *
+ * **`disabled`/`itemDisabled`**: `disabled` (default `false`) turns off every interaction at
+ * once — the four move buttons, the filter box, click-to-select, the keyboard path and
+ * drag-and-drop. `itemDisabled` disables single items: they get `aria-disabled`, cannot be
+ * selected or dragged, are skipped by range and select-all keys, and stay focusable.
+ *
+ * **Layout and names**: `controlsPosition` puts the move buttons on the `'left'` (default) or
+ * `'right'` of the list, `scrollHeight` (default `'18rem'`) caps the list height and `listClass`
+ * styles the list container. The listbox is named by `ariaLabel`, falling back to `header`, or
+ * labelled by `ariaLabelledBy`; the filter box by `filterAriaLabel`, falling back to
+ * `filterPlaceholder`. `listFocus`/`listBlur` emit when focus enters or leaves the listbox.
  */
 @Component({
   selector: 'med-order-list',
@@ -40,48 +57,67 @@ import { mergeClasses } from '../utils/merge-classes';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },
   template: `
-    <div class="flex flex-row items-center justify-center gap-2 md:flex-col md:justify-start">
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveTopLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveTop()">
-        <med-icon name="chevron-double-up" variant="mini" class="size-4" />
-      </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveUpLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveUp()">
-        <med-icon name="chevron-up" variant="mini" class="size-4" />
-      </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveDownLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveDown()">
-        <med-icon name="chevron-down" variant="mini" class="size-4" />
-      </button>
-      <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveBottomLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveBottom()">
-        <med-icon name="chevron-double-down" variant="mini" class="size-4" />
-      </button>
-    </div>
+    <ng-template #controls>
+      <div class="flex flex-row items-center justify-center gap-2 md:flex-col md:justify-start">
+        <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveTopLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveTop()">
+          <med-icon name="chevron-double-up" variant="mini" class="size-4" />
+        </button>
+        <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveUpLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveUp()">
+          <med-icon name="chevron-up" variant="mini" class="size-4" />
+        </button>
+        <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveDownLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveDown()">
+          <med-icon name="chevron-down" variant="mini" class="size-4" />
+        </button>
+        <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveBottomLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveBottom()">
+          <med-icon name="chevron-double-down" variant="mini" class="size-4" />
+        </button>
+      </div>
+    </ng-template>
+
+    @if (controlsPosition() === 'left') {
+      <ng-container [ngTemplateOutlet]="controls" />
+    }
 
     <div [class]="listWrapperClass()">
       @if (header()) {
         <div class="border-b border-surface-200 px-3 py-2 text-sm font-medium text-surface-900 dark:border-surface-700 dark:text-surface-50">{{ header() }}</div>
       }
-      @if (filterBy()) {
+      @if (showFilter()) {
         <div class="border-b border-surface-200 p-2 dark:border-surface-700">
           <input
             type="search"
-            class="w-full rounded-md border border-surface-300 bg-surface-0 px-2.5 py-1.5 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50"
+            class="w-full rounded-md border border-surface-300 bg-surface-0 px-2.5 py-1.5 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-(--opacity-disabled) dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50"
             [placeholder]="filterPlaceholder()"
-            [attr.aria-label]="filterPlaceholder()"
+            [attr.aria-label]="filterAriaLabel() ?? filterPlaceholder()"
+            [disabled]="disabled()"
             [value]="filterText()"
-            (input)="filterText.set($any($event.target).value)"
+            (input)="onFilterInput($any($event.target).value)"
           />
         </div>
       }
-      <ul class="max-h-72 overflow-y-auto p-1" role="listbox" [attr.aria-label]="header()" aria-multiselectable="true" [attr.aria-disabled]="disabled() ? 'true' : null">
-        @for (item of filteredValue(); track item; let i = $index) {
+      <ul
+        #listEl
+        class="overflow-y-auto p-1"
+        role="listbox"
+        [style.max-height]="scrollHeight()"
+        [attr.aria-label]="listAriaLabel()"
+        [attr.aria-labelledby]="ariaLabelledBy()"
+        aria-multiselectable="true"
+        [attr.aria-disabled]="disabled() ? 'true' : null"
+        (focusin)="onListFocusIn($event, listEl)"
+        (focusout)="onListFocusOut($event, listEl)"
+      >
+        @for (item of filteredValue(); track keyOf(item); let i = $index) {
           <li
             #optionEl
             role="option"
             [attr.aria-selected]="isSelected(item)"
+            [attr.aria-disabled]="isItemDisabled(item) && !disabled() ? 'true' : null"
             [tabIndex]="disabled() ? -1 : tabIndexFor(i)"
-            [class]="itemClass(isSelected(item), i)"
-            [draggable]="dragdrop() && !disabled()"
+            [class]="itemClass(isSelected(item), isItemDisabled(item), i)"
+            [draggable]="dragdrop() && !isItemDisabled(item)"
             (click)="onOptionClick(i, item)"
-            (keydown)="onKeydown($event, i, item)"
+            (keydown)="onKeydown($event, i)"
             (dragstart)="onDragStart($event, i)"
             (dragover)="onDragOver($event, i)"
             (dragleave)="onDragLeave(i)"
@@ -91,16 +127,22 @@ import { mergeClasses } from '../utils/merge-classes';
             <ng-container [ngTemplateOutlet]="itemTemplate()" [ngTemplateOutletContext]="{ $implicit: item }" />
           </li>
         } @empty {
-          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyLabel() }}</li>
+          <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">{{ emptyText() }}</li>
         }
       </ul>
     </div>
+
+    @if (controlsPosition() === 'right') {
+      <ng-container [ngTemplateOutlet]="controls" />
+    }
   `,
 })
 export class OrderListComponent<T> {
   readonly value = model<readonly T[]>([]);
   readonly header = input('');
   readonly emptyLabel = input('No items');
+  /** Shown instead of `emptyLabel` while a filter query hides every item. */
+  readonly emptyFilterLabel = input('No results found');
   /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly moveTopLabel = input('Move to top');
   readonly moveUpLabel = input('Move up');
@@ -108,35 +150,74 @@ export class OrderListComponent<T> {
   readonly moveBottomLabel = input('Move to bottom');
   /** Mouse/touch-only reordering, layered on top of the always-available button controls — see class doc. */
   readonly dragdrop = input(true, { transform: booleanAttribute });
+  /** Turns off every interaction, the filter box included — see class doc. */
   readonly disabled = input(false, { transform: booleanAttribute });
-  readonly filterBy = input<string | null>(null);
+  /** Decides which single items are disabled — see class doc. */
+  readonly itemDisabled = input<(item: T) => boolean>(() => false);
+  /** Property names to filter by: an array, or a comma-separated string. Shows the filter box when set. */
+  readonly filterBy = input<readonly string[] | string | null>(null);
+  /** How the query matches each listed property. */
+  readonly filterMatchMode = input<SelectFilterMatchMode>('contains');
+  /** Locale used to case-fold the query and the properties; the runtime default when unset. */
+  readonly filterLocale = input<string | undefined>(undefined);
   readonly filterPlaceholder = input('Search');
+  /** Accessible name of the filter box; falls back to `filterPlaceholder`. */
+  readonly filterAriaLabel = input<string | null>(null);
+  /** Accessible name of the listbox; falls back to `header`. */
+  readonly ariaLabel = input<string | null>(null);
+  /** Id of the element that labels the listbox; replaces the `header` fallback. */
+  readonly ariaLabelledBy = input<string | null>(null);
+  /** Property that identifies an item, for selection membership, moves and row tracking. */
+  readonly dataKey = input<string | null>(null);
+  /** Maximum height of the listbox. */
+  readonly scrollHeight = input('18rem');
+  /** Classes merged into the list container. */
+  readonly listClass = input('');
+  /** Side of the list the move buttons render on. */
+  readonly controlsPosition = input<'left' | 'right'>('left');
   readonly stripedRows = input(false, { transform: booleanAttribute });
   readonly class = input('', { alias: 'class' });
-
-  protected readonly filterText = signal('');
-
-  protected readonly filteredValue = computed(() => {
-    const field = this.filterBy();
-    const query = this.filterText().trim().toLowerCase();
-    const items = this.value();
-    if (!field || !query) {
-      return items;
-    }
-    return items.filter((item) => {
-      const raw = item && typeof item === 'object' ? (item as Record<string, unknown>)[field] : item;
-      return String(raw ?? '').toLowerCase().includes(query);
-    });
-  });
 
   /** Public, `[(selection)]`-bindable — see class doc. */
   readonly selection = model<readonly T[]>([]);
 
+  /** Emits on every edit of the filter box. */
+  readonly filter = output<OrderListFilterEvent<T>>();
+  /** Emits the moved items, in list order, whenever a move button or a drag changes the order. */
+  readonly reorder = output<readonly T[]>();
+  /** Emits when focus enters the listbox from outside it. */
+  readonly listFocus = output<FocusEvent>();
+  /** Emits when focus leaves the listbox for outside it. */
+  readonly listBlur = output<FocusEvent>();
+
   protected readonly itemTemplate = contentChild.required(TemplateRef);
 
+  protected readonly filterText = signal('');
+
+  private readonly filterFields = computed(() => {
+    const fields = this.filterBy();
+    const list = typeof fields === 'string' ? fields.split(',') : (fields ?? []);
+    return list.map((field) => field.trim()).filter((field) => field.length > 0);
+  });
+
+  protected readonly showFilter = computed(() => this.filterFields().length > 0);
+
+  /** Visible items with their position in `value`, so drag moves the exact row even with duplicate values. */
+  private readonly visibleEntries = computed(() => this.applyFilter(this.value(), this.filterText()));
+  protected readonly filteredValue = computed(() => this.visibleEntries().map((entry) => entry.item));
+
+  protected readonly listAriaLabel = computed(() => {
+    if (this.ariaLabelledBy()) {
+      return this.ariaLabel();
+    }
+    return this.ariaLabel() ?? (this.header() || null);
+  });
+
   private readonly optionRefs = viewChildren<ElementRef<HTMLLIElement>>('optionEl');
-  /** Roving tabindex position (Wave 2 fix — role="listbox"/"option" previously had no keyboard path at all, selection was click-only). */
+  /** Roving tabindex position among the visible options. */
   private readonly activeIndex = signal(0);
+  /** Most recently toggled item, the start of Shift+Space ranges. */
+  private anchor: T | undefined;
 
   private readonly draggedIndex = signal<number | null>(null);
   private readonly dragOverIndex = signal<number | null>(null);
@@ -146,47 +227,90 @@ export class OrderListComponent<T> {
     mergeClasses(
       'overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700',
       this.disabled() ? 'pointer-events-none opacity-(--opacity-disabled)' : '',
+      this.listClass(),
     ),
   );
 
   protected readonly canMoveUp = computed(() => {
-    const selection = this.selection();
-    if (selection.length === 0) {
-      return false;
-    }
     const indices = this.selectedIndices();
-    return indices[0] > 0;
+    return indices.length > 0 && indices[0] > 0;
   });
 
   protected readonly canMoveDown = computed(() => {
-    const selection = this.selection();
-    if (selection.length === 0) {
-      return false;
-    }
     const indices = this.selectedIndices();
-    return indices[indices.length - 1] < this.value().length - 1;
+    return indices.length > 0 && indices[indices.length - 1] < this.value().length - 1;
   });
 
-  protected isSelected(item: T): boolean {
-    return this.selection().includes(item);
+  /** Clears the filter query and shows every item again. */
+  resetFilter(): void {
+    this.filterText.set('');
   }
 
-  protected itemClass(selected: boolean, index: number): string {
+  protected onFilterInput(text: string): void {
+    this.filterText.set(text);
+    this.filter.emit({ query: text.trim(), value: this.filteredValue() });
+  }
+
+  protected emptyText(): string {
+    return this.filterText().trim() && this.value().length > 0 ? this.emptyFilterLabel() : this.emptyLabel();
+  }
+
+  protected keyOf(item: T): unknown {
+    const key = this.dataKey();
+    if (key && item !== null && typeof item === 'object') {
+      const value = (item as Record<string, unknown>)[key];
+      return value === undefined ? item : value;
+    }
+    return item;
+  }
+
+  private same(a: T, b: T): boolean {
+    return isSameOptionValue(a, b, this.dataKey());
+  }
+
+  protected isSelected(item: T): boolean {
+    return this.selection().some((selectedItem) => this.same(selectedItem, item));
+  }
+
+  /** `disabled`, then `itemDisabled` — see class doc. */
+  protected isItemDisabled(item: T): boolean {
+    return this.disabled() || this.itemDisabled()(item);
+  }
+
+  protected itemClass(selected: boolean, disabled: boolean, index: number): string {
     return mergeClasses(
-      'cursor-pointer select-none rounded-sm px-3 py-2 text-sm text-surface-900 transition-colors duration-(--transition-duration-base) dark:text-surface-50',
+      'select-none rounded-sm px-3 py-2 text-sm text-surface-900 transition-colors duration-(--transition-duration-base) dark:text-surface-50',
+      disabled && !this.disabled() ? 'cursor-not-allowed opacity-(--opacity-disabled)' : 'cursor-pointer',
       this.stripedRows() && index % 2 === 1 && !selected ? 'bg-surface-50 dark:bg-surface-800/40' : '',
-      selected ? 'bg-brand-50 dark:bg-brand-500/10' : 'hover:bg-surface-50 dark:hover:bg-surface-800/50',
+      selected ? 'bg-brand-50 dark:bg-brand-500/10' : disabled ? '' : 'hover:bg-surface-50 dark:hover:bg-surface-800/50',
       this.draggedIndex() === index ? 'opacity-50' : '',
       this.dragOverIndex() === index && this.draggedIndex() !== index ? 'outline outline-2 outline-brand-500 -outline-offset-2' : '',
     );
   }
 
-  protected toggleSelection(item: T): void {
-    this.selection.update((current) => (current.includes(item) ? current.filter((i) => i !== item) : [...current, item]));
+  private toggleSelection(item: T): void {
+    this.anchor = item;
+    this.selection.update((current) => (current.some((selectedItem) => this.same(selectedItem, item)) ? current.filter((selectedItem) => !this.same(selectedItem, item)) : [...current, item]));
+  }
+
+  private addToSelection(items: readonly T[]): void {
+    const additions = items.filter((item) => !this.isItemDisabled(item) && !this.isSelected(item));
+    if (additions.length) {
+      this.selection.set([...this.selection(), ...additions]);
+    }
+  }
+
+  private selectRangeTo(index: number): void {
+    const list = this.filteredValue();
+    const anchor = this.anchor;
+    const anchorIndex = anchor === undefined ? -1 : list.findIndex((candidate) => this.same(candidate, anchor));
+    const start = anchorIndex < 0 ? index : Math.min(anchorIndex, index);
+    const end = anchorIndex < 0 ? index : Math.max(anchorIndex, index);
+    this.addToSelection(list.slice(start, end + 1));
   }
 
   protected onOptionClick(index: number, item: T): void {
-    if (this.disabled()) {
+    if (this.isItemDisabled(item)) {
       return;
     }
     this.activeIndex.set(index);
@@ -194,38 +318,66 @@ export class OrderListComponent<T> {
   }
 
   protected tabIndexFor(index: number): number {
-    return index === this.activeIndex() ? 0 : -1;
+    const count = this.filteredValue().length;
+    const active = this.activeIndex() < count ? this.activeIndex() : 0;
+    return index === active ? 0 : -1;
   }
 
-  /** ArrowUp/ArrowDown move the roving-tabindex focus (wrapping, same model as `TabsComponent`/`SelectButtonComponent`); Home/End jump to the ends; Enter/Space toggles selection. */
-  protected onKeydown(event: KeyboardEvent, index: number, item: T): void {
-    const count = this.value().length;
+  /** Roving keys move across the visible options; see the class doc for the full key map. */
+  protected onKeydown(event: KeyboardEvent, index: number): void {
+    const list = this.filteredValue();
+    const count = list.length;
     if (count === 0 || this.disabled()) {
       return;
     }
+    const item = list[index];
+    const ctrl = event.ctrlKey || event.metaKey;
+
+    if (ctrl && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'a') {
+      event.preventDefault();
+      const enabled = list.filter((candidate) => !this.isItemDisabled(candidate));
+      if (enabled.length && enabled.every((candidate) => this.isSelected(candidate))) {
+        this.selection.set(this.selection().filter((selectedItem) => !enabled.some((candidate) => this.same(candidate, selectedItem))));
+      } else {
+        this.addToSelection(enabled);
+      }
+      return;
+    }
+
     switch (event.key) {
       case 'ArrowDown':
+      case 'ArrowUp': {
         event.preventDefault();
-        this.moveActive((index + 1) % count);
+        const next = event.key === 'ArrowDown' ? (index + 1) % count : (index - 1 + count) % count;
+        this.moveActive(next);
+        if (event.shiftKey && !this.isItemDisabled(list[next])) {
+          this.toggleSelection(list[next]);
+        }
         break;
-      case 'ArrowUp':
-        event.preventDefault();
-        this.moveActive((index - 1 + count) % count);
-        break;
+      }
       case 'Home':
+      case 'End': {
         event.preventDefault();
-        this.moveActive(0);
+        if (ctrl && event.shiftKey) {
+          this.addToSelection(event.key === 'Home' ? list.slice(0, index + 1) : list.slice(index));
+        }
+        this.moveActive(event.key === 'Home' ? 0 : count - 1);
         break;
-      case 'End':
-        event.preventDefault();
-        this.moveActive(count - 1);
-        break;
+      }
       case 'Enter':
-      case ' ':
+      case ' ': {
         event.preventDefault();
+        if (this.isItemDisabled(item)) {
+          break;
+        }
         this.activeIndex.set(index);
-        this.toggleSelection(item);
+        if (event.key === ' ' && event.shiftKey) {
+          this.selectRangeTo(index);
+        } else {
+          this.toggleSelection(item);
+        }
         break;
+      }
     }
   }
 
@@ -234,18 +386,30 @@ export class OrderListComponent<T> {
     this.optionRefs()[index]?.nativeElement.focus();
   }
 
+  protected onListFocusIn(event: FocusEvent, listEl: HTMLElement): void {
+    if (!listEl.contains(event.relatedTarget as Node | null)) {
+      this.listFocus.emit(event);
+    }
+  }
+
+  protected onListFocusOut(event: FocusEvent, listEl: HTMLElement): void {
+    if (!listEl.contains(event.relatedTarget as Node | null)) {
+      this.listBlur.emit(event);
+    }
+  }
+
   protected onDragStart(event: DragEvent, index: number): void {
-    if (!this.dragdrop() || this.disabled()) {
+    const item = this.filteredValue()[index];
+    if (!this.dragdrop() || item === undefined || this.isItemDisabled(item)) {
       event.preventDefault();
       return;
     }
     this.draggedIndex.set(index);
     if (event.dataTransfer) {
       event.dataTransfer.effectAllowed = 'move';
-      // Required by some browsers (notably Firefox) for a drag to actually
-      // start at all — the value itself is never read back: reordering
-      // uses `draggedIndex()` directly, since source and target are always
-      // the same document, not a cross-window/cross-app drag.
+      // Required by some browsers (notably Firefox) for a drag to start at all — the value is
+      // never read back: reordering uses `draggedIndex()`, since source and target are always
+      // the same document.
       event.dataTransfer.setData('text/plain', String(index));
     }
   }
@@ -254,8 +418,7 @@ export class OrderListComponent<T> {
     if (this.draggedIndex() === null) {
       return;
     }
-    // Dropping is disallowed by default — preventDefault() here is what
-    // opts this element in as a valid drop target at all.
+    // Dropping is disallowed by default — preventDefault() opts this element in as a drop target.
     event.preventDefault();
     this.dragOverIndex.set(index);
   }
@@ -266,6 +429,7 @@ export class OrderListComponent<T> {
     }
   }
 
+  /** Indices are positions among the visible options; each maps to its own position in `value`, so the exact row moves even under a query or with duplicate values (see D-01). */
   protected onDrop(event: DragEvent, index: number): void {
     event.preventDefault();
     const from = this.draggedIndex();
@@ -274,10 +438,15 @@ export class OrderListComponent<T> {
     if (from === null || from === index) {
       return;
     }
+    const visible = this.visibleEntries();
+    if (visible[from] === undefined || visible[index] === undefined) {
+      return;
+    }
     const items = [...this.value()];
-    const [moved] = items.splice(from, 1);
-    items.splice(index, 0, moved);
-    this.value.set(items);
+    const [moved] = items.splice(visible[from].index, 1);
+    const toPos = visible[index].index;
+    items.splice(toPos, 0, moved);
+    this.applyReorder(items, [moved]);
   }
 
   protected onDragEnd(): void {
@@ -287,44 +456,73 @@ export class OrderListComponent<T> {
 
   protected moveUp(): void {
     const items = [...this.value()];
-    const selected = this.selection();
     for (let i = 1; i < items.length; i++) {
-      if (selected.includes(items[i]) && !selected.includes(items[i - 1])) {
+      if (this.isSelected(items[i]) && !this.isSelected(items[i - 1])) {
         [items[i - 1], items[i]] = [items[i], items[i - 1]];
       }
     }
-    this.value.set(items);
+    this.applyReorder(items, this.selectedInOrder(items));
   }
 
   protected moveDown(): void {
     const items = [...this.value()];
-    const selected = this.selection();
     for (let i = items.length - 2; i >= 0; i--) {
-      if (selected.includes(items[i]) && !selected.includes(items[i + 1])) {
+      if (this.isSelected(items[i]) && !this.isSelected(items[i + 1])) {
         [items[i], items[i + 1]] = [items[i + 1], items[i]];
       }
     }
-    this.value.set(items);
+    this.applyReorder(items, this.selectedInOrder(items));
   }
 
   protected moveTop(): void {
-    const selected = this.selection();
-    const moving = this.value().filter((item) => selected.includes(item));
-    const rest = this.value().filter((item) => !selected.includes(item));
-    this.value.set([...moving, ...rest]);
+    const moving = this.selectedInOrder(this.value());
+    const rest = this.value().filter((item) => !this.isSelected(item));
+    this.applyReorder([...moving, ...rest], moving);
   }
 
   protected moveBottom(): void {
-    const selected = this.selection();
-    const moving = this.value().filter((item) => selected.includes(item));
-    const rest = this.value().filter((item) => !selected.includes(item));
-    this.value.set([...rest, ...moving]);
+    const moving = this.selectedInOrder(this.value());
+    const rest = this.value().filter((item) => !this.isSelected(item));
+    this.applyReorder([...rest, ...moving], moving);
+  }
+
+  /** Sets `value` and emits `reorder` only when the order changed. */
+  private applyReorder(next: readonly T[], moved: readonly T[]): void {
+    const current = this.value();
+    if (current.length === next.length && current.every((item, index) => item === next[index])) {
+      return;
+    }
+    this.value.set(next);
+    this.reorder.emit(moved);
+  }
+
+  private selectedInOrder(items: readonly T[]): T[] {
+    return items.filter((item) => this.isSelected(item));
   }
 
   private selectedIndices(): number[] {
-    const selected = this.selection();
     return this.value()
-      .map((item, index) => (selected.includes(item) ? index : -1))
+      .map((item, index) => (this.isSelected(item) ? index : -1))
       .filter((index) => index >= 0);
+  }
+
+  private applyFilter(items: readonly T[], query: string): readonly { readonly item: T; readonly index: number }[] {
+    const entries = items.map((item, index) => ({ item, index }));
+    const trimmed = query.trim();
+    const fields = this.filterFields();
+    if (!trimmed || !fields.length) {
+      return entries;
+    }
+    const locale = this.filterLocale();
+    const needle = trimmed.toLocaleLowerCase(locale);
+    const mode = this.filterMatchMode();
+    const negative = mode === 'notContains' || mode === 'notEquals';
+    return entries.filter(({ item }) => {
+      const texts = fields.map((field) => {
+        const raw = item !== null && typeof item === 'object' ? (item as Record<string, unknown>)[field] : item;
+        return String(raw ?? '').toLocaleLowerCase(locale);
+      });
+      return negative ? texts.every((text) => matchesFilter(text, needle, mode)) : texts.some((text) => matchesFilter(text, needle, mode));
+    });
   }
 }
