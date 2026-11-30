@@ -1,0 +1,1 @@
+`delay` waits until the rendered range has stayed the same for that many milliseconds before asking for data, so a fast fling through a lazy list sends one request for where the user stops instead of one per range it passes. With `showLoader`, the `#loader` template fills the rows while the scroller waits; `scrollIndexChange` still reports every range at once.

@@ -83,3 +83,4 @@
 | 79 | 2026-11-30 | enhance-organization-chart-templates | data-display | +DAT-080 +DAT-081 +DAT-082 ~DAT-079 | After `enhance-organization-chart-parity`, OrganizationChart still lacks PrimeNG's Content scenario: a node box can o... |
 | 80 | 2026-11-30 | enhance-timeline-parity | data-display | +DAT-083 +DAT-084 +DAT-085 +DAT-086 ~DAT-019 | Developers reading `/docs/components/timeline` see two unindexed demos with no `EXAMPLES` list, no "On this page" ind... |
 | 81 | 2026-11-30 | enhance-virtual-scroller-parity | data-display | +DAT-087 +DAT-088 +DAT-089 +DAT-090 ~DAT-018 | Developers reading `/docs/components/virtual-scroller` see three unindexed demos with no `EXAMPLES` list, no "On this... |
+| 82 | 2026-11-30 | enhance-virtual-scroller-loader | data-display | +DAT-091 +DAT-092 +DAT-093 ~DAT-090 | After `enhance-virtual-scroller-parity`, three common VirtualScroller scenarios still cannot be built. |

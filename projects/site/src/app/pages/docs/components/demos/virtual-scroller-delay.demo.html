@@ -1,0 +1,33 @@
+<med-virtual-scroller
+  [items]="readings()"
+  [itemSize]="40"
+  [lazy]="true"
+  [step]="20"
+  [delay]="300"
+  [showLoader]="true"
+  ariaLabel="Sensor readings"
+  (lazyLoad)="onLazyLoad($event)"
+  class="h-72 rounded-lg border border-surface-200 dark:border-surface-700"
+>
+  <ng-template #item let-reading>
+    <div class="flex h-full items-center justify-between px-3 text-sm">
+      <span class="text-surface-900 dark:text-surface-50">{{ reading.label }}</span>
+      <span class="text-surface-500 dark:text-surface-400">{{ reading.value }}</span>
+    </div>
+  </ng-template>
+  <ng-template #loadingItem let-index="index">
+    <div class="flex h-full items-center px-3 text-sm text-surface-400 dark:text-surface-500">
+      Fetching reading {{ index + 1 }}…
+    </div>
+  </ng-template>
+  <ng-template #loader>
+    <div
+      data-testid="virtual-scroller-delay-loader"
+      class="flex h-full items-center justify-between px-3"
+    >
+      <med-skeleton width="7rem" />
+      <med-skeleton width="3rem" />
+    </div>
+  </ng-template>
+</med-virtual-scroller>
+<p class="mt-2 text-sm text-surface-500 dark:text-surface-400">{{ requests() }} requests so far.</p>

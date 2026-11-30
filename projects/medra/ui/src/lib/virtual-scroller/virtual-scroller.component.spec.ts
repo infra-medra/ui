@@ -47,7 +47,10 @@ function create(configure?: (h: HostComponent) => void) {
 describe('VirtualScrollerComponent', () => {
   it('renders a cdk-virtual-scroll-viewport sized by the consumer class, not by content', () => {
     const fixture = create();
-    expect(viewport(fixture).className).toContain('h-48');
+    const host: HTMLElement = fixture.nativeElement.querySelector('med-virtual-scroller');
+    expect(host.className).toContain('h-48');
+    expect(viewport(fixture).className).toContain('h-full');
+    expect(viewport(fixture).className).not.toContain('h-48');
   });
 
   it('does not render one real DOM row per item — jsdom has no layout, but even so, thousands of items never crash or block on creation', () => {
@@ -611,6 +614,392 @@ describe('VirtualScrollerComponent (parity)', () => {
       await settle(fixture);
       await setRange(fixture, 30, 35);
       expect(fixture.componentInstance.onScrollIndexChange).toHaveBeenLastCalledWith({ first: 30, last: 35 });
+    });
+  });
+});
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function loaderOverlay(root: Element): HTMLElement | null {
+  return root.querySelector('[data-virtual-scroller-loader]');
+}
+
+function trailingRow(root: Element): HTMLElement | null {
+  return root.querySelector('[data-virtual-scroller-loading]');
+}
+
+describe('VirtualScrollerComponent (loader, delay and grid)', () => {
+  describe('loader', () => {
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller [items]="items" [loading]="loading" [showLoader]="showLoader" class="h-48">
+          <ng-template #item let-item>item {{ item }}</ng-template>
+          @if (withLoader) {
+            <ng-template #loader let-i="index">Skeleton {{ i }}</ng-template>
+          }
+          @if (withLoadingItem) {
+            <ng-template #loadingItem let-i="index">Placeholder {{ i }}</ng-template>
+          }
+          @if (withLoaderIcon) {
+            <ng-template #loaderIcon><span class="busy">Busy</span></ng-template>
+          }
+        </med-virtual-scroller>
+      `,
+    })
+    class LoaderHostComponent {
+      items: unknown[] = Array.from({ length: 100 }, (_, i) => `Row ${i}`);
+      loading = true;
+      showLoader = true;
+      withLoader = false;
+      withLoadingItem = false;
+      withLoaderIcon = false;
+    }
+
+    function render(configure: (h: LoaderHostComponent) => void) {
+      const fixture = TestBed.createComponent(LoaderHostComponent);
+      configure(fixture.componentInstance);
+      return fixture;
+    }
+
+    // @scenario DAT-091.S1
+    it('DAT-091.S1: showLoader covers the viewport with a labelled spinner while loading', async () => {
+      const fixture = render(() => undefined);
+      await settle(fixture);
+      const overlay = loaderOverlay(fixture.nativeElement);
+      expect(overlay).not.toBeNull();
+      expect(overlay!.classList.contains('absolute')).toBe(true);
+      expect(overlay!.classList.contains('inset-0')).toBe(true);
+      const spinner = overlay!.querySelector('med-progress-spinner [role="status"]') as HTMLElement;
+      expect(spinner.getAttribute('aria-label')).toBe('Loading');
+      expect(viewport(fixture).getAttribute('aria-busy')).toBe('true');
+      expect(trailingRow(fixture.nativeElement)).toBeNull();
+
+      fixture.componentInstance.loading = false;
+      await settle(fixture);
+      expect(loaderOverlay(fixture.nativeElement)).toBeNull();
+      expect(viewport(fixture).hasAttribute('aria-busy')).toBe(false);
+      expect(rowTexts(fixture.nativeElement)[0]).toBe('item Row 0');
+    });
+
+    // @scenario DAT-091.S2
+    it('DAT-091.S2: a #loader template renders in every row while loading, without overlay or trailing row', async () => {
+      const fixture = render((h) => {
+        h.items = ['A', 'B', 'C'];
+        h.withLoader = true;
+      });
+      await settle(fixture);
+      expect(rowTexts(fixture.nativeElement)).toEqual(['Skeleton 0', 'Skeleton 1', 'Skeleton 2']);
+      expect(loaderOverlay(fixture.nativeElement)).toBeNull();
+      expect(trailingRow(fixture.nativeElement)).toBeNull();
+    });
+
+    // @scenario DAT-091.S3
+    it('DAT-091.S3: a #loaderIcon template replaces the overlay spinner', async () => {
+      const fixture = render((h) => (h.withLoaderIcon = true));
+      await settle(fixture);
+      const overlay = loaderOverlay(fixture.nativeElement);
+      expect(overlay?.textContent?.trim()).toBe('Busy');
+      expect(fixture.nativeElement.querySelector('med-progress-spinner')).toBeNull();
+    });
+
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller [items]="items" [loading]="true" class="h-48">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-virtual-scroller>
+      `,
+    })
+    class DefaultLoadingHostComponent {
+      items = ['a', 'b'];
+    }
+
+    // @scenario DAT-091.S4
+    it('DAT-091.S4: without showLoader, loading keeps the trailing row and sets aria-busy', async () => {
+      const fixture = TestBed.createComponent(DefaultLoadingHostComponent);
+      await settle(fixture);
+      expect(trailingRow(fixture.nativeElement)).not.toBeNull();
+      expect(loaderOverlay(fixture.nativeElement)).toBeNull();
+      expect(viewport(fixture).getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('#loader takes precedence over #loadingItem while active', async () => {
+      const fixture = render((h) => {
+        h.items = [null, 'B'];
+        h.withLoader = true;
+        h.withLoadingItem = true;
+      });
+      await settle(fixture);
+      expect(rowTexts(fixture.nativeElement)).toEqual(['Skeleton 0', 'Skeleton 1']);
+      fixture.componentInstance.loading = false;
+      await settle(fixture);
+      expect(rowTexts(fixture.nativeElement)).toEqual(['Placeholder 0', 'item B']);
+    });
+
+    it('showLoader without loading renders no loader and no aria-busy', async () => {
+      const fixture = render((h) => {
+        h.loading = false;
+        h.withLoader = true;
+        h.items = ['A'];
+      });
+      await settle(fixture);
+      expect(loaderOverlay(fixture.nativeElement)).toBeNull();
+      expect(rowTexts(fixture.nativeElement)).toEqual(['item A']);
+      expect(viewport(fixture).hasAttribute('aria-busy')).toBe(false);
+    });
+  });
+
+  describe('delay', () => {
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller
+          [items]="items"
+          [lazy]="lazy"
+          [step]="20"
+          [delay]="delay"
+          [showLoader]="showLoader"
+          class="h-48"
+          (lazyLoad)="onLazyLoad($event)"
+          (scrollIndexChange)="onScrollIndexChange($event)"
+        >
+          <ng-template #item let-item>item {{ item }}</ng-template>
+          <ng-template #loader let-i="index">Skeleton {{ i }}</ng-template>
+        </med-virtual-scroller>
+      `,
+    })
+    class DelayHostComponent {
+      items: unknown[] = Array.from({ length: 200 }, () => null);
+      lazy = true;
+      delay = 150;
+      showLoader = true;
+      onLazyLoad = jest.fn();
+      onScrollIndexChange = jest.fn();
+    }
+
+    function calls(mock: jest.Mock): unknown[] {
+      return mock.mock.calls.map((call) => call[0]);
+    }
+
+    // @scenario DAT-092.S1
+    it('DAT-092.S1: the lazy check waits for the range to settle and shows the loader meanwhile', async () => {
+      const fixture = TestBed.createComponent(DelayHostComponent);
+      await settle(fixture);
+      await wait(250);
+      await settle(fixture);
+      expect(calls(fixture.componentInstance.onLazyLoad)).toEqual([{ first: 0, last: 20 }]);
+      fixture.componentInstance.onLazyLoad.mockClear();
+
+      await setRange(fixture, 40, 45);
+      expect(fixture.componentInstance.onScrollIndexChange).toHaveBeenLastCalledWith({ first: 40, last: 45 });
+      expect(rowTexts(fixture.nativeElement).every((text) => text.startsWith('Skeleton'))).toBe(true);
+      expect(rowTexts(fixture.nativeElement).length).toBeGreaterThan(0);
+
+      await wait(100);
+      await setRange(fixture, 80, 85);
+      expect(fixture.componentInstance.onScrollIndexChange).toHaveBeenLastCalledWith({ first: 80, last: 85 });
+      expect(fixture.componentInstance.onLazyLoad).not.toHaveBeenCalled();
+      expect(rowTexts(fixture.nativeElement).every((text) => text.startsWith('Skeleton'))).toBe(true);
+
+      await wait(250);
+      await settle(fixture);
+      expect(calls(fixture.componentInstance.onLazyLoad)).toEqual([{ first: 80, last: 100 }]);
+      expect(rowTexts(fixture.nativeElement)).toEqual(['item', 'item', 'item', 'item', 'item']);
+    });
+
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller [items]="items" [lazy]="true" [step]="20" class="h-48" (lazyLoad)="onLazyLoad($event)">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-virtual-scroller>
+      `,
+    })
+    class NoDelayHostComponent {
+      items: unknown[] = Array.from({ length: 200 }, () => null);
+      onLazyLoad = jest.fn();
+    }
+
+    // @scenario DAT-092.S2
+    it('DAT-092.S2: without delay the lazy check runs at once', async () => {
+      const fixture = TestBed.createComponent(NoDelayHostComponent);
+      await settle(fixture);
+      await setRange(fixture, 40, 45);
+      expect(calls(fixture.componentInstance.onLazyLoad)).toContainEqual({ first: 40, last: 60 });
+    });
+
+    it('delays the append-style check too, emitting once after the wait', async () => {
+      const fixture = TestBed.createComponent(DelayHostComponent);
+      fixture.componentInstance.lazy = false;
+      fixture.componentInstance.items = ['a', 'b', 'c'];
+      fixture.componentInstance.delay = 100;
+      await settle(fixture);
+      expect(fixture.componentInstance.onLazyLoad).not.toHaveBeenCalled();
+      await wait(200);
+      await settle(fixture);
+      expect(calls(fixture.componentInstance.onLazyLoad)).toEqual([{ first: 3, last: expect.any(Number) }]);
+    });
+
+    it('does not delay scrollIndexChange', async () => {
+      const fixture = TestBed.createComponent(DelayHostComponent);
+      fixture.componentInstance.delay = 500;
+      await settle(fixture);
+      await setRange(fixture, 10, 15);
+      expect(fixture.componentInstance.onScrollIndexChange).toHaveBeenLastCalledWith({ first: 10, last: 15 });
+    });
+
+    it('cancels a pending check when destroyed', async () => {
+      const fixture = TestBed.createComponent(DelayHostComponent);
+      fixture.componentInstance.delay = 100;
+      await settle(fixture);
+      fixture.destroy();
+      await wait(200);
+      expect(fixture.componentInstance.onLazyLoad).not.toHaveBeenCalled();
+    });
+
+    it('restarts the wait when the range changes again', async () => {
+      const fixture = TestBed.createComponent(DelayHostComponent);
+      await settle(fixture);
+      await wait(250);
+      await settle(fixture);
+      fixture.componentInstance.onLazyLoad.mockClear();
+
+      await setRange(fixture, 40, 45);
+      await wait(100);
+      await setRange(fixture, 80, 85);
+      // The first wait would have ended 150 ms after the first range.
+      await wait(100);
+      expect(fixture.componentInstance.onLazyLoad).not.toHaveBeenCalled();
+
+      await wait(150);
+      await settle(fixture);
+      expect(calls(fixture.componentInstance.onLazyLoad)).toEqual([{ first: 80, last: 100 }]);
+    });
+
+    it('clears the pending timer when destroyed', async () => {
+      const setSpy = jest.spyOn(globalThis, 'setTimeout');
+      const clearSpy = jest.spyOn(globalThis, 'clearTimeout');
+      try {
+        const fixture = TestBed.createComponent(DelayHostComponent);
+        fixture.componentInstance.delay = 5000;
+        await settle(fixture);
+        const timer = setSpy.mock.results.find((_, i) => setSpy.mock.calls[i][1] === 5000)?.value;
+        expect(timer).toBeDefined();
+        clearSpy.mockClear();
+        fixture.destroy();
+        expect(clearSpy).toHaveBeenCalledWith(timer);
+      } finally {
+        setSpy.mockRestore();
+        clearSpy.mockRestore();
+      }
+    });
+
+    it('a pending check without showLoader shows no loader', async () => {
+      const fixture = TestBed.createComponent(DelayHostComponent);
+      fixture.componentInstance.showLoader = false;
+      fixture.componentInstance.items = ['a', 'b', 'c'];
+      await settle(fixture);
+      expect(rowTexts(fixture.nativeElement)).toEqual(['item a', 'item b', 'item c']);
+      expect(loaderOverlay(fixture.nativeElement)).toBeNull();
+    });
+  });
+
+  describe('grid', () => {
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller [items]="rows" orientation="both" [itemSize]="[50, 120]" class="h-48 w-96">
+          <ng-template let-row let-cellWidth="cellWidth">
+            <span class="cw">{{ cellWidth }}</span>
+            @for (cell of row; track $index) {
+              <span class="cell" [style.width.px]="cellWidth">{{ cell }}</span>
+            }
+          </ng-template>
+        </med-virtual-scroller>
+      `,
+    })
+    class GridHostComponent {
+      rows = Array.from({ length: 1000 }, (_, r) => Array.from({ length: 30 }, (_, c) => `${r}:${c}`));
+    }
+
+    // @scenario DAT-093.S1
+    it('DAT-093.S1: grid rows use the row height, pass cellWidth and may grow wider than the viewport', async () => {
+      const fixture = TestBed.createComponent(GridHostComponent);
+      await settle(fixture);
+      await setRange(fixture, 0, 3);
+      const rows = itemRows(fixture.nativeElement);
+      expect(rows).toHaveLength(3);
+      for (const row of rows) {
+        expect(row.style.height).toBe('50px');
+        expect(row.querySelector('.cw')?.textContent?.trim()).toBe('120');
+        expect(row.classList.contains('w-max')).toBe(true);
+        expect(row.classList.contains('min-w-full')).toBe(true);
+        expect((row.querySelector('.cell') as HTMLElement).style.width).toBe('120px');
+      }
+      expect(viewport(fixture).className).toContain('cdk-virtual-scroll-orientation-vertical');
+    });
+
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller id="both" [items]="items" orientation="both" [itemSize]="60" class="h-48">
+          <ng-template let-cellWidth="cellWidth">{{ cellWidth === null ? 'null' : cellWidth }}</ng-template>
+        </med-virtual-scroller>
+        <med-virtual-scroller id="vertical" [items]="items" [itemSize]="[50, 120]" class="h-48">
+          <ng-template let-cellWidth="cellWidth">{{ cellWidth === null ? 'null' : cellWidth }}</ng-template>
+        </med-virtual-scroller>
+      `,
+    })
+    class SizesHostComponent {
+      items = ['a', 'b'];
+    }
+
+    // @scenario DAT-093.S2
+    it('DAT-093.S2: a number itemSize sets both sizes in grid mode, and other orientations get a null cellWidth', async () => {
+      const fixture = TestBed.createComponent(SizesHostComponent);
+      await settle(fixture);
+      const both = itemRows(fixture.nativeElement.querySelector('#both'));
+      const vertical = itemRows(fixture.nativeElement.querySelector('#vertical'));
+      expect(both.length).toBeGreaterThan(0);
+      expect(vertical.length).toBeGreaterThan(0);
+      for (const row of both) {
+        expect(row.textContent?.trim()).toBe('60');
+        expect(row.style.height).toBe('60px');
+      }
+      for (const row of vertical) {
+        expect(row.textContent?.trim()).toBe('null');
+        expect(row.style.height).toBe('50px');
+      }
+    });
+
+    @Component({
+      standalone: true,
+      imports: [VirtualScrollerComponent],
+      template: `
+        <med-virtual-scroller [items]="items" itemSize="60" class="h-48">
+          <ng-template let-item>{{ item }}</ng-template>
+        </med-virtual-scroller>
+      `,
+    })
+    class StringSizeHostComponent {
+      items = ['a', 'b'];
+    }
+
+    it('still accepts itemSize as a numeric string', async () => {
+      const fixture = TestBed.createComponent(StringSizeHostComponent);
+      await settle(fixture);
+      const rows = itemRows(fixture.nativeElement);
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows[0].style.height).toBe('60px');
     });
   });
 });

@@ -3,6 +3,9 @@ import { expect, test, type Locator } from '@playwright/test';
 const SECTION_IDS = [
   'example-basic',
   'example-horizontal',
+  'example-grid',
+  'example-delay',
+  'example-loading',
   'example-lazy',
   'example-infinite-scroll',
   'example-programmatic',
@@ -46,7 +49,7 @@ test.describe('VirtualScroller docs page', () => {
     await expect(page.locator('app-code-block')).toHaveCount(SECTION_IDS.length + 1);
     for (const id of SECTION_IDS) {
       const slug = id.replace('example-', '');
-      await expect(page.locator(`app-virtual-scroller-${slug}-demo med-virtual-scroller`)).toBeVisible();
+      await expect(page.locator(`app-virtual-scroller-${slug}-demo med-virtual-scroller`).first()).toBeVisible();
     }
 
     // Basic: only a window of rows exists, and scrolling brings later rows in.
@@ -67,6 +70,39 @@ test.describe('VirtualScroller docs page', () => {
     await expect(swatch).toBeVisible();
     const first = horizontal.locator('[role="listitem"]').first();
     expect((await swatch.boundingBox())!.y).toBeCloseTo((await first.boundingBox())!.y, 0);
+
+    // Grid: rows scroll down and wide rows scroll sideways.
+    const grid = page.locator('app-virtual-scroller-grid-demo');
+    await grid.scrollIntoViewIfNeeded();
+    await scrollViewport(grid, { top: 40 * 500, left: 80 * 30 });
+    const cell = grid.locator('[role="listitem"][aria-posinset="501"]').getByText('501-31', { exact: true });
+    await expect(cell).toBeInViewport();
+    await expect(grid.locator('[role="listitem"][aria-posinset="1"]')).toHaveCount(0);
+
+    // Delay: loader rows show while scrolling settles, then the data arrives.
+    const delay = page.locator('app-virtual-scroller-delay-demo');
+    await delay.scrollIntoViewIfNeeded();
+    await scrollViewport(delay, { top: 40 * 300 });
+    await expect(delay.getByTestId('virtual-scroller-delay-loader').first()).toBeVisible();
+    await expect(delay.locator('[role="listitem"][aria-posinset="301"]')).toContainText('Reading 0301');
+    await expect(delay.getByTestId('virtual-scroller-delay-loader')).toHaveCount(0);
+
+    // Loading: reloading shows the overlay on one list and skeleton rows on the other.
+    const loading = page.locator('app-virtual-scroller-loading-demo');
+    await loading.scrollIntoViewIfNeeded();
+    await loading.getByRole('button', { name: 'Reload' }).click();
+    await expect(loading.locator('[data-virtual-scroller-loader]')).toBeVisible();
+    const overlayBox = await loading.locator('[data-virtual-scroller-loader]').boundingBox();
+    const viewportBox = await loading.locator('cdk-virtual-scroll-viewport').first().boundingBox();
+    expect(overlayBox).not.toBeNull();
+    expect(viewportBox).not.toBeNull();
+    for (const key of ['x', 'y', 'width', 'height'] as const) {
+      expect(Math.abs(overlayBox![key] - viewportBox![key])).toBeLessThanOrEqual(1);
+    }
+    await expect(loading.locator('cdk-virtual-scroll-viewport').first()).toHaveAttribute('aria-busy', 'true');
+    await expect(loading.getByTestId('virtual-scroller-loading-skeleton').first()).toBeVisible();
+    await expect(loading.locator('[data-virtual-scroller-loader]')).toHaveCount(0);
+    await expect(loading.getByTestId('virtual-scroller-loading-skeleton')).toHaveCount(0);
 
     // Lazy: placeholders show for rows not fetched yet, then fill in.
     const lazy = page.locator('app-virtual-scroller-lazy-demo');
