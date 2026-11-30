@@ -1,0 +1,1 @@
+Bind `value` and project an `<ng-template #item let-recipe>`. DataView renders the template once per entry, in order, inside a list container. Nothing about the row is fixed, so the template decides what each recipe shows.

@@ -138,7 +138,7 @@ describe('DataViewComponent', () => {
     expect(fixture.nativeElement.querySelector('med-paginator')).toBeNull();
   });
 
-  it('sorts before paginating (page 2 reflects sorted order, not source order)', () => {
+  it('DAT-011.S1: sorts before paginating (page 2 reflects sorted order, not source order)', () => {
     const fixture = create((host) => {
       host.paginator = true;
       host.rows = 2;
@@ -290,10 +290,10 @@ describe('DataViewComponent (header/footer/empty templates, filter, loading, laz
 
     it('emits lazyLoad on init by default (lazyLoadOnInit)', () => {
       const fixture = createExt((h) => (h.lazy = true));
-      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledWith({ first: 0, rows: 10 });
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledWith({ first: 0, rows: 10, sortField: null, sortOrder: 1, filter: '' });
     });
 
-    it('lazyLoadOnInit=false skips the initial emit', () => {
+    it('DAT-012.S1: lazyLoadOnInit=false skips the initial emit', () => {
       const fixture = createExt((h) => {
         h.lazy = true;
         h.lazyLoadOnInit = false;
@@ -311,7 +311,7 @@ describe('DataViewComponent (header/footer/empty templates, filter, loading, laz
       const dataView = fixture.debugElement.query(By.directive(DataViewComponent)).componentInstance as DataViewComponent<Product>;
       dataView.first.set(10);
       fixture.detectChanges();
-      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledWith({ first: 10, rows: 10 });
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledWith(expect.objectContaining({ first: 10, rows: 10 }));
     });
 
     it('does not emit lazyLoad at all when lazy is false', () => {
@@ -353,7 +353,397 @@ describe('DataViewComponent (header/footer/empty templates, filter, loading, laz
 
       choosePageSize(fixture, 1);
 
-      expect(fixture.componentInstance.onLazyLoad).toHaveBeenLastCalledWith({ first: 0, rows: 10 });
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenLastCalledWith(expect.objectContaining({ first: 0, rows: 10 }));
+    });
+  });
+});
+
+describe('DataViewComponent (PrimeNG parity: sort field, field filter, layout, templates, paginator options, lazy event)', () => {
+  interface Recipe {
+    readonly title: string;
+    readonly cuisine: string;
+    readonly minutes: number;
+  }
+
+  const RECIPES: Recipe[] = [
+    { title: 'Bean stew', cuisine: 'Brazilian', minutes: 50 },
+    { title: 'Apple pie', cuisine: 'American', minutes: 70 },
+    { title: 'Corn soup', cuisine: 'Mexican', minutes: 30 },
+  ];
+
+  const TWELVE_RECIPES: Recipe[] = Array.from({ length: 12 }, (_, i) => ({ title: `Recipe ${i + 1}`, cuisine: 'Test', minutes: i + 1 }));
+
+  const ITEM_TEMPLATE = `<ng-template #item let-recipe><p class="item">{{ recipe.title }}</p></ng-template>`;
+
+  /** Renders `template` in a throwaway host whose fields default to the recipes and spies below, overridden by `fields`. */
+  function renderHost(template: string, fields: Record<string, unknown> = {}) {
+    @Component({ standalone: true, imports: [DataViewComponent], template })
+    class DynamicHostComponent {
+      recipes: Recipe[] = [...RECIPES];
+      onLazyLoad = jest.fn();
+      onSortChange = jest.fn();
+      onLayoutChange = jest.fn();
+    }
+    const fixture = TestBed.createComponent(DynamicHostComponent);
+    Object.assign(fixture.componentInstance, fields);
+    fixture.detectChanges();
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  /** Runs change detection twice, so effects that write signals settle. */
+  function settle(fixture: ComponentFixture<unknown>): void {
+    fixture.detectChanges();
+    fixture.detectChanges();
+  }
+
+  /** Assigns `patch` to the host and marks it for check (zoneless hosts do not see plain field writes), then settles. */
+  function update(fixture: ComponentFixture<unknown>, patch: Record<string, unknown>): void {
+    Object.assign(fixture.componentInstance as object, patch);
+    fixture.changeDetectorRef.markForCheck();
+    settle(fixture);
+  }
+
+  function dataViewOf(fixture: ComponentFixture<unknown>): DataViewComponent<Recipe> {
+    return fixture.debugElement.query(By.directive(DataViewComponent)).componentInstance as DataViewComponent<Recipe>;
+  }
+
+  function typeSearch(fixture: ComponentFixture<unknown>, text: string): void {
+    const input = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
+    input.value = text;
+    input.dispatchEvent(new Event('input'));
+    settle(fixture);
+  }
+
+  function texts(fixture: ComponentFixture<unknown>, selector: string): string[] {
+    return Array.from(fixture.nativeElement.querySelectorAll(selector) as NodeListOf<HTMLElement>).map((el) => el.textContent?.trim() ?? '');
+  }
+
+  describe('DAT-011 layout model and page templates', () => {
+    it('DAT-011.S2: in grid layout a #grid template renders once with the current page items, replacing #item', () => {
+      const fixture = renderHost(`
+        <med-data-view [value]="recipes" layout="grid" paginator [rows]="2">
+          <ng-template #grid let-items>
+            <div class="grid-page">@for (recipe of items; track recipe.title) {<span class="grid-entry">{{ recipe.title }}</span>}</div>
+          </ng-template>
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `);
+      expect(fixture.nativeElement.querySelectorAll('.grid-page')).toHaveLength(1);
+      expect(texts(fixture, '.grid-entry')).toEqual(['Bean stew', 'Apple pie']);
+      expect(fixture.nativeElement.querySelectorAll('.item')).toHaveLength(0);
+    });
+
+    it('DAT-011.S3: a #header button calling changeLayout("grid") switches to grid classes with gridClass and emits layoutChange', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view [value]="recipes" [(layout)]="layout" gridClass="recipe-grid" (layoutChange)="onLayoutChange($event)">
+          <ng-template #header let-layout="layout" let-changeLayout="changeLayout">
+            <button type="button" class="to-grid" (click)="changeLayout('grid')">Grid ({{ layout }})</button>
+          </ng-template>
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `,
+        { layout: 'list' },
+      );
+      const container = () => (fixture.nativeElement.querySelector('.item') as HTMLElement).parentElement as HTMLElement;
+      expect(container().className).toContain('flex-col');
+      expect(container().className).not.toContain('recipe-grid');
+      expect(fixture.nativeElement.querySelector('.to-grid').textContent).toContain('Grid (list)');
+
+      (fixture.nativeElement.querySelector('.to-grid') as HTMLButtonElement).click();
+      settle(fixture);
+
+      expect(container().classList).toContain('grid');
+      expect(container().classList).toContain('recipe-grid');
+      expect(fixture.componentInstance.onLayoutChange).toHaveBeenCalledWith('grid');
+      expect((fixture.componentInstance as unknown as { layout: string }).layout).toBe('grid');
+    });
+
+    it('DAT-011.S4: a #grid page template renders inside a wrapper carrying class and gridClass, without the built-in grid classes', () => {
+      const fixture = renderHost(`
+        <med-data-view [value]="recipes" layout="grid" class="gap-2" gridClass="p-4">
+          <ng-template #grid let-items><div class="grid-page">{{ items.length }}</div></ng-template>
+        </med-data-view>
+      `);
+      const wrapper = (fixture.nativeElement.querySelector('.grid-page') as HTMLElement).parentElement as HTMLElement;
+      expect(wrapper.tagName).toBe('DIV');
+      expect(wrapper.classList).toContain('gap-2');
+      expect(wrapper.classList).toContain('p-4');
+      for (const builtIn of ['grid', 'grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-3']) {
+        expect(wrapper.classList).not.toContain(builtIn);
+      }
+    });
+  });
+
+  describe('DAT-012 loading icon and lazy search', () => {
+    it('DAT-012.S2: in lazy mode a search emits lazyLoad from the first page with the sort and the filter, and value renders unfiltered', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view
+          [value]="recipes"
+          lazy
+          paginator
+          [rows]="2"
+          [totalRecords]="20"
+          [filterBy]="['title']"
+          sortField="title"
+          [sortOrder]="-1"
+          (lazyLoad)="onLazyLoad($event)"
+        >
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `,
+      );
+      dataViewOf(fixture).first.set(2);
+      settle(fixture);
+      fixture.componentInstance.onLazyLoad.mockClear();
+
+      typeSearch(fixture, 'soup');
+
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenLastCalledWith({ first: 0, rows: 2, sortField: 'title', sortOrder: -1, filter: 'soup' });
+      expect(texts(fixture, '.item')).toEqual(['Bean stew', 'Apple pie', 'Corn soup']);
+    });
+
+    it('DAT-012.S3: a #loadingIcon template replaces the default spinning icon and the loading label stays', () => {
+      const fixture = renderHost(`
+        <med-data-view [value]="recipes" loading>
+          <ng-template #loadingIcon><span class="busy-icon">Busy</span></ng-template>
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `);
+      expect(fixture.nativeElement.querySelector('.busy-icon')?.textContent).toBe('Busy');
+      expect(fixture.nativeElement.querySelector('med-icon')).toBeNull();
+      expect(fixture.nativeElement.textContent).toContain('Loading...');
+    });
+  });
+
+  describe('DAT-070 sort field and order', () => {
+    it('DAT-070.S1: sortField "title" with sortOrder -1 renders titles descending without reordering value', () => {
+      const fixture = renderHost(`
+        <med-data-view [value]="recipes" sortField="title" [sortOrder]="-1">${ITEM_TEMPLATE}</med-data-view>
+      `);
+      expect(texts(fixture, '.item')).toEqual(['Corn soup', 'Bean stew', 'Apple pie']);
+      expect((fixture.componentInstance.recipes as Recipe[]).map((r) => r.title)).toEqual(['Bean stew', 'Apple pie', 'Corn soup']);
+    });
+
+    it('DAT-070.S2: setting sortOrder to -1 emits sortChange with the field and the new order', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view [value]="recipes" [(sortField)]="sortField" [(sortOrder)]="sortOrder" (sortChange)="onSortChange($event)">${ITEM_TEMPLATE}</med-data-view>
+      `,
+        { sortField: 'title', sortOrder: 1 },
+      );
+      expect(texts(fixture, '.item')).toEqual(['Apple pie', 'Bean stew', 'Corn soup']);
+      expect(fixture.componentInstance.onSortChange).not.toHaveBeenCalled();
+
+      update(fixture, { sortOrder: -1 });
+
+      expect(fixture.componentInstance.onSortChange).toHaveBeenCalledWith({ sortField: 'title', sortOrder: -1 });
+    });
+
+    it('DAT-070.S3: a sortComparator takes priority over sortField', () => {
+      const fixture = renderHost(
+        `<med-data-view [value]="recipes" sortField="title" [sortComparator]="byMinutes">${ITEM_TEMPLATE}</med-data-view>`,
+        { byMinutes: (a: Recipe, b: Recipe) => a.minutes - b.minutes },
+      );
+      expect(texts(fixture, '.item')).toEqual(['Corn soup', 'Bean stew', 'Apple pie']);
+    });
+  });
+
+  describe('DAT-071 field filter', () => {
+    it('DAT-071.S1: filterBy title and cuisine keeps only items where one field contains the query, ignoring case', () => {
+      const fixture = renderHost(
+        `<med-data-view [value]="recipes" [filterBy]="['title', 'cuisine']">${ITEM_TEMPLATE}</med-data-view>`,
+        {
+          recipes: [
+            { title: 'Corn soup', cuisine: 'Mexican', minutes: 30 },
+            { title: 'Apple pie', cuisine: 'American', minutes: 70 },
+          ],
+        },
+      );
+      const input = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
+      expect(input).not.toBeNull();
+      expect(input.getAttribute('aria-label')).toBe('Search');
+
+      typeSearch(fixture, 'MEX');
+
+      expect(texts(fixture, '.item')).toEqual(['Corn soup']);
+    });
+
+    it('DAT-071.S2: filterLocale "tr" folds the Turkish dotted capital I so "İZMİR" matches "İzmir köfte"', () => {
+      const fixture = renderHost(`<med-data-view [value]="recipes" [filterBy]="['title']" filterLocale="tr">${ITEM_TEMPLATE}</med-data-view>`, {
+        recipes: [
+          { title: 'İzmir köfte', cuisine: 'Turkish', minutes: 40 },
+          { title: 'Apple pie', cuisine: 'American', minutes: 70 },
+        ],
+      });
+      typeSearch(fixture, 'İZMİR');
+      expect(texts(fixture, '.item')).toEqual(['İzmir köfte']);
+    });
+  });
+
+  describe('DAT-072 paginator options', () => {
+    it('DAT-072.S1: paginatorPosition "both" renders labelled paginators above and below that share the page', () => {
+      const fixture = renderHost(`<med-data-view [value]="recipes" paginator [rows]="5" paginatorPosition="both">${ITEM_TEMPLATE}</med-data-view>`, {
+        recipes: TWELVE_RECIPES,
+      });
+      const paginators = Array.from(fixture.nativeElement.querySelectorAll('med-paginator') as NodeListOf<HTMLElement>);
+      expect(paginators).toHaveLength(2);
+      const firstItem = fixture.nativeElement.querySelector('.item') as HTMLElement;
+      expect(paginators[0].compareDocumentPosition(firstItem) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(paginators[1].compareDocumentPosition(firstItem) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+
+      (paginators[0].querySelector('button[aria-label="Next page"]') as HTMLButtonElement).click();
+      settle(fixture);
+
+      expect(texts(fixture, '.item')).toEqual(['Recipe 6', 'Recipe 7', 'Recipe 8', 'Recipe 9', 'Recipe 10']);
+      const current = Array.from(fixture.nativeElement.querySelectorAll('med-paginator') as NodeListOf<HTMLElement>).map(
+        (p) => p.querySelector('button[aria-current="page"]')?.textContent?.trim(),
+      );
+      expect(current).toEqual(['2', '2']);
+      const labels = Array.from(fixture.nativeElement.querySelectorAll('med-paginator nav') as NodeListOf<HTMLElement>).map((nav) => nav.getAttribute('aria-label'));
+      expect(labels).toEqual(['Pagination, top', 'Pagination, bottom']);
+    });
+
+    it('DAT-072.S2: forwards the jump dropdown, first/last buttons, page links count, hidden report and the start template', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view
+          [value]="recipes"
+          paginator
+          [rows]="2"
+          showJumpToPageDropdown
+          showFirstLastIcon
+          [showCurrentPageReport]="false"
+          [pageLinks]="3"
+        >
+          <ng-template #paginatorStart let-state><span class="pg-start">Start of page {{ state.page + 1 }}</span></ng-template>
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `,
+        { recipes: TWELVE_RECIPES },
+      );
+      const paginator = fixture.nativeElement.querySelector('med-paginator') as HTMLElement;
+      expect(paginator.querySelector('[role="combobox"][aria-label="Go to page"]')).not.toBeNull();
+      expect(paginator.querySelector('button[aria-label="First page"]')).not.toBeNull();
+      expect(paginator.querySelector('button[aria-label="Last page"]')).not.toBeNull();
+      expect(paginator.querySelectorAll('button[aria-label^="Page "]')).toHaveLength(3);
+      expect(paginator.querySelector('.pg-start')?.textContent).toBe('Start of page 1');
+      expect(paginator.querySelector('[aria-live="polite"]')).toBeNull();
+    });
+
+    it('DAT-072.S3: alwaysShowPaginator false renders no paginator when every item fits on one page', () => {
+      const fixture = renderHost(`<med-data-view [value]="recipes" paginator [rows]="5" [alwaysShowPaginator]="false">${ITEM_TEMPLATE}</med-data-view>`);
+      expect(fixture.nativeElement.querySelector('med-paginator')).toBeNull();
+      expect(texts(fixture, '.item')).toHaveLength(3);
+    });
+
+    it('DAT-072.S4: with alwaysShowPaginator false, choosing the show-all page size keeps the paginator', () => {
+      const fixture = renderHost(
+        `<med-data-view [value]="recipes" paginator [rows]="5" [alwaysShowPaginator]="false" [rowsPerPageOptions]="sizes">${ITEM_TEMPLATE}</med-data-view>`,
+        { recipes: TWELVE_RECIPES, sizes: [5, { showAll: 'All' }] },
+      );
+      expect(texts(fixture, '.item')).toHaveLength(5);
+
+      choosePageSize(fixture, 1);
+      settle(fixture);
+
+      expect(texts(fixture, '.item')).toHaveLength(12);
+      expect(fixture.nativeElement.querySelector('med-paginator')).not.toBeNull();
+      expect(pageSizeOptionValues(fixture)[0]).toBe(5);
+    });
+
+    it('DAT-072.S5: forwards every paginator label and the summary label template', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view
+          [value]="recipes"
+          paginator
+          [rows]="2"
+          showFirstLastIcon
+          showJumpToPageDropdown
+          [rowsPerPageOptions]="[2, 4]"
+          paginatorPreviousLabel="Back"
+          paginatorNextLabel="Forward"
+          paginatorFirstPageLabel="Start"
+          paginatorLastPageLabel="End"
+          paginatorPageLabel="Sheet"
+          paginatorRowsPerPageLabel="Per sheet"
+          paginatorJumpToPageLabel="Jump to"
+          [paginatorSummaryLabelTemplate]="summary"
+        >
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `,
+        { recipes: TWELVE_RECIPES, summary: (first: number, last: number, total: number) => `${first} to ${last} (${total})` },
+      );
+      const paginator = fixture.nativeElement.querySelector('med-paginator') as HTMLElement;
+      for (const label of ['Back', 'Forward', 'Start', 'End', 'Sheet 1']) {
+        expect(paginator.querySelector(`button[aria-label="${label}"]`)).not.toBeNull();
+      }
+      expect(paginator.querySelector('[role="combobox"][aria-label="Per sheet"]')).not.toBeNull();
+      expect(paginator.querySelector('[role="combobox"][aria-label="Jump to"]')).not.toBeNull();
+      expect(paginator.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe('1 to 2 (12)');
+    });
+
+    it('DAT-072.S6: a single top paginator carries paginatorClass, the default label, the report template and the end and dropdown item templates', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view
+          [value]="recipes"
+          paginator
+          [rows]="5"
+          paginatorPosition="top"
+          paginatorClass="pager-extra"
+          currentPageReportTemplate="Page {currentPage} of {totalPages}"
+          [rowsPerPageOptions]="[5, 10]"
+        >
+          <ng-template #paginatorEnd let-state><span class="pg-end">End of page {{ state.page + 1 }}</span></ng-template>
+          <ng-template #paginatorDropdownItem let-option><span class="pg-size">{{ option.value }} each</span></ng-template>
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `,
+        { recipes: TWELVE_RECIPES },
+      );
+      const paginators = Array.from(fixture.nativeElement.querySelectorAll('med-paginator') as NodeListOf<HTMLElement>);
+      expect(paginators).toHaveLength(1);
+      const [paginator] = paginators;
+      const firstItem = fixture.nativeElement.querySelector('.item') as HTMLElement;
+      expect(paginator.compareDocumentPosition(firstItem) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(paginator.classList).toContain('pager-extra');
+      expect(paginator.querySelector('nav')?.getAttribute('aria-label')).toBe('Pagination');
+      expect(paginator.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe('Page 1 of 3');
+      expect(paginator.querySelector('.pg-end')?.textContent).toBe('End of page 1');
+      expect(paginator.querySelector('[role="combobox"][aria-label="Rows per page"] .pg-size')?.textContent).toBe('5 each');
+    });
+  });
+
+  describe('DAT-074 lazy load event', () => {
+    it('DAT-074.S1: setting sortField on the third page emits exactly one lazyLoad, from the first page', () => {
+      const fixture = renderHost(
+        `
+        <med-data-view [value]="recipes" lazy paginator [rows]="2" [totalRecords]="20" [(sortField)]="sortField" (lazyLoad)="onLazyLoad($event)">
+          ${ITEM_TEMPLATE}
+        </med-data-view>
+      `,
+        { sortField: null },
+      );
+      dataViewOf(fixture).first.set(4);
+      settle(fixture);
+      fixture.componentInstance.onLazyLoad.mockClear();
+
+      update(fixture, { sortField: 'minutes' });
+
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledWith(expect.objectContaining({ first: 0, sortField: 'minutes' }));
+    });
+
+    it('DAT-074.S2: a lazy data view with only lazy and totalRecords emits the exact default payload on init', () => {
+      const fixture = renderHost(`<med-data-view [value]="recipes" lazy [totalRecords]="20" (lazyLoad)="onLazyLoad($event)">${ITEM_TEMPLATE}</med-data-view>`);
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledTimes(1);
+      expect(fixture.componentInstance.onLazyLoad).toHaveBeenCalledWith({ first: 0, rows: 10, sortField: null, sortOrder: 1, filter: '' });
     });
   });
 });

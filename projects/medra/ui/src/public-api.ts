@@ -142,6 +142,7 @@ export * from './lib/input-chips/input-chips.component';
 export * from './lib/input-chips/input-chips.styles';
 
 export * from './lib/data-view/data-view.component';
+export * from './lib/data-view/data-view.types';
 
 export * from './lib/carousel/carousel.component';
 

@@ -1,0 +1,1 @@
+`#header` and `#footer` render above and below the items without any styling of their own, and receive the whole `value` as `$implicit`. `#empty` replaces the default "No results found" text when there is nothing to show; `emptyLabel` changes that text instead if plain text is enough. Clear the list to see the empty template.

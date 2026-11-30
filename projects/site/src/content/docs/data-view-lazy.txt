@@ -1,7 +1,1 @@
-## Loading and server-side (lazy) mode
-
-`loading` is purely presentational, the same overlay-spinner-over-existing-content treatment
-DataTable's own `loading` uses. `lazy` reinterprets `value` as "the current page only" — the
-paginator's total comes from `totalRecords` instead of `value.length` — and `lazyLoad` emits
-`{ first, rows }` whenever the page changes, including once on initial mount (`lazyLoadOnInit`,
-default `true`). This demo simulates a 500ms server round-trip over a synthetic 23-item dataset.
+With `lazy`, `value` holds only the current page, already searched and sorted by the server, and `totalRecords` sizes the paginator. DataView does not sort, search or slice anything itself; instead `lazyLoad` emits a `DataViewLazyLoadEvent` with `first`, `rows`, `sortField`, `sortOrder` and the search text, once on init (unless `lazyLoadOnInit` is false) and again on every page, page size, sort or search change. Changing the sort or the search returns to the first page with a single request. Combine it with `loading` while the request runs.

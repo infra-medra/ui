@@ -1,8 +1,25 @@
-<med-data-view [value]="recipes()" [loading]="loading()" lazy [totalRecords]="23" paginator [rows]="5" (lazyLoad)="onLazyLoad($event)">
+<med-data-view
+  [value]="recipes()"
+  [loading]="loading()"
+  lazy
+  [totalRecords]="total()"
+  paginator
+  [rows]="5"
+  [filterBy]="['title']"
+  filterPlaceholder="Search the server"
+  (lazyLoad)="onLazyLoad($event)"
+>
   <ng-template #item let-recipe>
-    <div class="flex items-center justify-between gap-3 p-3">
+    <div data-testid="data-view-lazy-item" class="flex items-center justify-between gap-3 p-3">
       <span class="font-display text-surface-900 dark:text-surface-50">{{ recipe.title }}</span>
       <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe.minutes }} min</span>
     </div>
+  </ng-template>
+  <ng-template #footer>
+    @if (lastRequest(); as request) {
+      <p data-testid="data-view-lazy-request" class="text-sm text-surface-500 dark:text-surface-400">
+        Last request: first {{ request.first }}, rows {{ request.rows }}, filter "{{ request.filter }}"
+      </p>
+    }
   </ng-template>
 </med-data-view>

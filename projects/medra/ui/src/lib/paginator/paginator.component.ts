@@ -22,6 +22,7 @@ import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
 import { SelectComponent } from '../select/select.component';
 import { SelectOption } from '../select/select.types';
+import { DEFAULT_SUMMARY_LABEL } from './paginator-defaults';
 
 export interface PaginatorPageEvent {
   readonly first: number;
@@ -578,9 +579,4 @@ export class PaginatorComponent {
       this.navButtons()[targetSlot]?.nativeElement.focus();
     }
   }
-}
-
-/** Default `summaryLabelTemplate`; recognized by identity so the built-in label can apply `locale` formatting. */
-function DEFAULT_SUMMARY_LABEL(first: number, last: number, total: number): string {
-  return `Showing ${first}-${last} of ${total}`;
 }
