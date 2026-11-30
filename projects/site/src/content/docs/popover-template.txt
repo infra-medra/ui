@@ -1,0 +1,1 @@
+Instead of projecting content directly, project a `#content` template. Its context holds `close`, a function that closes the popover, so the content can close itself without a template reference to the popover. `class` merges with the panel's default classes, here a tighter padding.

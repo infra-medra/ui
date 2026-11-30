@@ -1,0 +1,9 @@
+<button medButton type="button" variant="outlined" #trigger (click)="pop.toggle(trigger)">
+  Show tip
+</button>
+
+<med-popover #pop ariaLabel="Tip" [focusOnShow]="false">
+  <p class="w-60 text-sm text-surface-600 dark:text-surface-300">
+    Drafts are saved every few seconds, so you can close this tab at any time.
+  </p>
+</med-popover>

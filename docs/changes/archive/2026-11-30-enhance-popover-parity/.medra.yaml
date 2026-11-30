@@ -1,0 +1,130 @@
+change: enhance-popover-parity
+created: 2026-11-30
+track: full
+phase: archived
+diff_base: bc12d0a
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T22:48:48Z
+    hash: 27204bb246c6c38b7071d95291d968035826bbb646b39e4ef490ef5066c1395b
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T22:48:49Z
+    hash: da3442c7cd23d07aebfa8170a4c83ca8f0d8d32178045f70120181f614e2dacf
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T23:20:45Z
+    hash: e26a1effba94126c83b3fb8ed29fb5eb8ba39aeff843630befc4097d142e60d0
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T23:29:37Z
+    hash: 5f6a6e0916f66c7df223b2baae274d0ebdf0ecb6905c95ff67b1f78e3ac91b7d
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T23:05:34Z
+    recorded_at: 2026-11-30T23:05:34.197Z
+    hash: ec2c1925615558fa09abc525214045252bba0c408fb492c03b41597e13285cd1
+    verdict: fail
+    report: reviews/2026-11-30-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T23:28:27Z
+    recorded_at: 2026-11-30T23:28:27.644Z
+    hash: b0d228c6ec32859ee6c0c6dafcc464fc3daba8089eabb5166c6e5c9ca628cc17
+    verdict: pass
+    report: reviews/2026-11-30-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/popover/popover.component.spec.ts: 988c7de0dc096a5ec65ccb97c3a213f061f795750c2134087f568314729cf12f
+  T002:
+    e2e/site/popover-docs.spec.ts: 5b469c0fe995b125463722622921dfb7a4e4494f9925b8c7f5a1382c2ebc1a2b
+test_snapshots:
+  988c7de0dc096a5ec65ccb97c3a213f061f795750c2134087f568314729cf12f: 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
+  5b469c0fe995b125463722622921dfb7a4e4494f9925b8c7f5a1382c2ebc1a2b: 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
+last_task_done_at: 2026-11-30T23:25:31.890Z
+suite:
+  at: 2026-11-30T23:27:51Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: f94ba52bc6cfc3e50a78519a9c3547b5e09d701d67a0bed264c152ad88e78e23
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/popover-parity.md: ddcc829dd19e5f5bfce65874b4a203c83e7d3a4c20def291fbb578b102c971c7
+      e2e/site/popover-docs.spec.ts: 6c7138cc77b26755d03622178c11686878fe06892b2e9c419a9fc79ee76ca997
+      projects/medra/ui/src/lib/popover/popover.component.spec.ts: 90039c5c93be186e95450fd0118029ea021b695687da720879b2530176a80af5
+      projects/medra/ui/src/lib/popover/popover.component.ts: 3fe949aef597c407bad836ed44636affe9a2191835652a82f987aa4d85f2a37f
+      projects/site/src/app/pages/docs/components/demos/popover-accessibility.demo.html: c57832a54366b749bb4dcf58dec08cdd30b9f57354b9a0928631432c6fa20ab3
+      projects/site/src/app/pages/docs/components/demos/popover-accessibility.demo.ts: 906a7f342b1a4518a073fea04c8392d6bf5c654d30891d4a1a2e902a6472aed2
+      projects/site/src/app/pages/docs/components/demos/popover-basic.demo.html: f7a96ab783c9550f93329c8a1e87a05b261cbc8dc05b7d9c515be4799cd3c520
+      projects/site/src/app/pages/docs/components/demos/popover-controlled.demo.html: cb934cb05f711f18afbe843a9efb93a84a3e1b8463ab9db8c577ec1e270864ed
+      projects/site/src/app/pages/docs/components/demos/popover-controlled.demo.ts: 350f0cd2a8b02fcb8ee42ee4eaa0a614c05696080b35093878964117d7198587
+      projects/site/src/app/pages/docs/components/demos/popover-customized.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/popover-customized.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/popover-dismissable.demo.html: c4f25cf756d4f030c2a7056322722be085df835041061b7afd5f9894b7f122b6
+      projects/site/src/app/pages/docs/components/demos/popover-dismissable.demo.ts: 2bd8ad31cee3ceb5993cfb95e8f9dace33b92c2640762c9a9b85f32c5adc63c9
+      projects/site/src/app/pages/docs/components/demos/popover-focus.demo.html: 8fcadbe11af7b81fd9cafb0b798fd0ec69477280b0f9a2d822c1242771a86ecb
+      projects/site/src/app/pages/docs/components/demos/popover-focus.demo.ts: c2bb61c7a942a1ad27d07c0978c6e77204c2bfd7d6083b01270b69c323e77ff7
+      projects/site/src/app/pages/docs/components/demos/popover-position.demo.html: 6caa1e885eb869451e78301ffca24238375988d3d7332fa96213f4d5d1ba7626
+      projects/site/src/app/pages/docs/components/demos/popover-position.demo.ts: b3527f1967bee8a75f982af2c6aefd3d19aed3bbc2b6d93389e41ca41913da97
+      projects/site/src/app/pages/docs/components/demos/popover-template.demo.html: 1161395363b19adb5fcc2fe9e00df5afbcccb40e904c42dc051bed977da3f3f8
+      projects/site/src/app/pages/docs/components/demos/popover-template.demo.ts: 2dd9b64b3ebfd4ad476eee56e999b540151d109e30ab5adc80ca55a775771add
+      projects/site/src/app/pages/docs/components/popover.page.ts: 32d2969aea811af838b54b84f6f11a2acc8fdf9540b9d8210276cddef233656c
+      projects/site/src/content/docs/popover-accessibility.txt: 91949ffa2abc115c4e8f60ce16724d67f7a3895603aba83e83e0969be479f1fa
+      projects/site/src/content/docs/popover-basic.txt: cad30bda4a9c7244406918cf262d73833dfc04f85276329d618ce5f964a910c4
+      projects/site/src/content/docs/popover-controlled.txt: b0841e765738b911c73468f600dcd88420a53d9af44f4af6092de32635097b14
+      projects/site/src/content/docs/popover-customized.txt: deleted
+      projects/site/src/content/docs/popover-dismissable.txt: 051ca147c19845b02c598a1e07722688283f5e1a781a361e4d59af60be1ac53d
+      projects/site/src/content/docs/popover-focus.txt: f008b24e648d3d0953598051c9695964a0f41b068fd5434b04dbbf73c0d80fbe
+      projects/site/src/content/docs/popover-intro.txt: 8ebda762af9b1fa98394d2ffe7d105b480e3567c0bc1e9e5d1183b8c7f52e522
+      projects/site/src/content/docs/popover-position.txt: 354b725be301ca27402dcdb65b26c53837d824f297ce1978a7741c5e2b5a0eba
+      projects/site/src/content/docs/popover-template.txt: b8fd1569ebd75d610730f2e01dba8ce2f3a3500eb7709f5e427195ad0c587b11
+    "2":
+      .changeset/popover-parity.md: ddcc829dd19e5f5bfce65874b4a203c83e7d3a4c20def291fbb578b102c971c7
+      e2e/site/popover-docs.spec.ts: 5b469c0fe995b125463722622921dfb7a4e4494f9925b8c7f5a1382c2ebc1a2b
+      projects/medra/ui/src/lib/popover/popover.component.spec.ts: 988c7de0dc096a5ec65ccb97c3a213f061f795750c2134087f568314729cf12f
+      projects/medra/ui/src/lib/popover/popover.component.ts: 4ac5755204181523d92773cf0658c2dc27d0ff48779daad20b0486b465a84e25
+      projects/site/src/app/pages/docs/components/demos/popover-accessibility.demo.html: c57832a54366b749bb4dcf58dec08cdd30b9f57354b9a0928631432c6fa20ab3
+      projects/site/src/app/pages/docs/components/demos/popover-accessibility.demo.ts: 906a7f342b1a4518a073fea04c8392d6bf5c654d30891d4a1a2e902a6472aed2
+      projects/site/src/app/pages/docs/components/demos/popover-basic.demo.html: f7a96ab783c9550f93329c8a1e87a05b261cbc8dc05b7d9c515be4799cd3c520
+      projects/site/src/app/pages/docs/components/demos/popover-controlled.demo.html: cb934cb05f711f18afbe843a9efb93a84a3e1b8463ab9db8c577ec1e270864ed
+      projects/site/src/app/pages/docs/components/demos/popover-controlled.demo.ts: 350f0cd2a8b02fcb8ee42ee4eaa0a614c05696080b35093878964117d7198587
+      projects/site/src/app/pages/docs/components/demos/popover-customized.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/popover-customized.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/popover-dismissable.demo.html: c4f25cf756d4f030c2a7056322722be085df835041061b7afd5f9894b7f122b6
+      projects/site/src/app/pages/docs/components/demos/popover-dismissable.demo.ts: 2bd8ad31cee3ceb5993cfb95e8f9dace33b92c2640762c9a9b85f32c5adc63c9
+      projects/site/src/app/pages/docs/components/demos/popover-focus.demo.html: 8fcadbe11af7b81fd9cafb0b798fd0ec69477280b0f9a2d822c1242771a86ecb
+      projects/site/src/app/pages/docs/components/demos/popover-focus.demo.ts: c2bb61c7a942a1ad27d07c0978c6e77204c2bfd7d6083b01270b69c323e77ff7
+      projects/site/src/app/pages/docs/components/demos/popover-position.demo.html: 6caa1e885eb869451e78301ffca24238375988d3d7332fa96213f4d5d1ba7626
+      projects/site/src/app/pages/docs/components/demos/popover-position.demo.ts: b3527f1967bee8a75f982af2c6aefd3d19aed3bbc2b6d93389e41ca41913da97
+      projects/site/src/app/pages/docs/components/demos/popover-template.demo.html: 1161395363b19adb5fcc2fe9e00df5afbcccb40e904c42dc051bed977da3f3f8
+      projects/site/src/app/pages/docs/components/demos/popover-template.demo.ts: 2dd9b64b3ebfd4ad476eee56e999b540151d109e30ab5adc80ca55a775771add
+      projects/site/src/app/pages/docs/components/popover.page.ts: 32d2969aea811af838b54b84f6f11a2acc8fdf9540b9d8210276cddef233656c
+      projects/site/src/content/docs/popover-accessibility.txt: 91949ffa2abc115c4e8f60ce16724d67f7a3895603aba83e83e0969be479f1fa
+      projects/site/src/content/docs/popover-basic.txt: cad30bda4a9c7244406918cf262d73833dfc04f85276329d618ce5f964a910c4
+      projects/site/src/content/docs/popover-controlled.txt: b0841e765738b911c73468f600dcd88420a53d9af44f4af6092de32635097b14
+      projects/site/src/content/docs/popover-customized.txt: deleted
+      projects/site/src/content/docs/popover-dismissable.txt: 051ca147c19845b02c598a1e07722688283f5e1a781a361e4d59af60be1ac53d
+      projects/site/src/content/docs/popover-focus.txt: f008b24e648d3d0953598051c9695964a0f41b068fd5434b04dbbf73c0d80fbe
+      projects/site/src/content/docs/popover-intro.txt: 8ebda762af9b1fa98394d2ffe7d105b480e3567c0bc1e9e5d1183b8c7f52e522
+      projects/site/src/content/docs/popover-position.txt: 354b725be301ca27402dcdb65b26c53837d824f297ce1978a7741c5e2b5a0eba
+      projects/site/src/content/docs/popover-template.txt: b8fd1569ebd75d610730f2e01dba8ce2f3a3500eb7709f5e427195ad0c587b11
+archived:
+  at: 2026-11-30
+  sequence: 84

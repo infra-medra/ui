@@ -1,0 +1,1 @@
+Set `focusOnShow` to `false` to leave focus on the trigger, for a popover that only shows information. Without a focusable element, a popover that keeps `focusOnShow` moves focus to its panel.

@@ -1,0 +1,39 @@
+<button
+  medButton
+  type="button"
+  variant="outlined"
+  #trigger
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="open()"
+  (click)="pop.toggle(trigger)"
+>
+  Choose team
+</button>
+
+<med-popover
+  #pop
+  ariaLabelledBy="popover-accessibility-heading"
+  (shown)="open.set(true)"
+  (hidden)="open.set(false)"
+>
+  <h3
+    id="popover-accessibility-heading"
+    class="text-sm font-medium text-surface-700 dark:text-surface-200"
+  >
+    Assign to a team
+  </h3>
+  <div class="mt-2 flex flex-col gap-1">
+    @for (team of teams; track team) {
+      <button
+        medButton
+        type="button"
+        size="sm"
+        variant="text"
+        class="justify-start"
+        (click)="pop.hide()"
+      >
+        {{ team }}
+      </button>
+    }
+  </div>
+</med-popover>

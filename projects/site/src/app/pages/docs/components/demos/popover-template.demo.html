@@ -1,0 +1,21 @@
+<button medButton type="button" variant="outlined" #trigger (click)="pop.toggle(trigger)">
+  Track flight
+</button>
+
+<med-popover #pop ariaLabel="Flight MX 208" class="p-3">
+  <ng-template #content let-close="close">
+    <div data-testid="popover-template-flight" class="flex w-72 flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-surface-900 dark:text-surface-50">MX 208</span>
+        <med-tag value="On time" severity="success" />
+      </div>
+      <div class="flex items-center justify-between text-sm text-surface-600 dark:text-surface-300">
+        <span>Lisbon 08:40</span>
+        <med-icon name="arrow-right" class="size-4" />
+        <span>Oslo 13:05</span>
+      </div>
+      <p class="text-xs text-surface-500 dark:text-surface-400">Gate B14 · boarding at 08:05</p>
+      <button medButton type="button" size="sm" (click)="close()">Done</button>
+    </div>
+  </ng-template>
+</med-popover>

@@ -1,0 +1,11 @@
+<button medButton type="button" variant="outlined" #trigger (click)="pop.toggle(trigger)">
+  Open to the right
+</button>
+
+<med-popover #pop ariaLabel="Keyboard shortcut" [positions]="toTheRight">
+  <p class="w-56 text-sm text-surface-600 dark:text-surface-300">
+    Press
+    <kbd class="rounded border border-surface-300 px-1 dark:border-surface-600">/</kbd> anywhere to
+    jump to search.
+  </p>
+</med-popover>

@@ -1,0 +1,1 @@
+By default the popover opens below its anchor, aligned to its start edge, and flips above when there is no room. Pass `positions`, a list of CDK connected positions tried in order, to open it somewhere else, such as to the right of the trigger.

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, TemplateRef, ViewContainerRef, booleanAttribute, inject, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, TemplateRef, ViewContainerRef, booleanAttribute, contentChild, inject, input, output, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
 import { mergeClasses } from '../utils/merge-classes';
@@ -11,6 +12,19 @@ import { mergeClasses } from '../utils/merge-classes';
  * dialog-shell.component.ts), so there's nothing here for that bug to win
  * against.
  */
+/** Same selector as `AutoFocusDirective`: the first match receives focus when the popover opens. */
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Context of the `#content` template: `$implicit` and `close` are the same function, which closes
+ * the popover the way `hide()` does (focus back on the trigger, `hidden` emitted).
+ */
+export interface PopoverContentContext {
+  readonly $implicit: () => void;
+  readonly close: () => void;
+}
+
 const POPOVER_PANEL_CLASS = ['rounded-lg', 'border', 'border-surface-200', 'bg-surface-0', 'p-4', 'shadow-overlay-lg', 'dark:border-surface-700', 'dark:bg-surface-800'];
 
 /**
@@ -45,13 +59,15 @@ const POPOVER_PANEL_CLASS = ['rounded-lg', 'border', 'border-surface-200', 'bg-s
  * this component could point an `aria-labelledby` at the way
  * `ConfirmPopupContentComponent` points one at its own fixed message.
  *
- * **Scope cut for v1**: unlike Dialog/Drawer, no built-in header or close
- * button
- * chrome (including calling `pop.close()` from its own close affordance,
- * if it wants one).
+ * No built-in header or close button: the content brings its own, calling `pop.hide()` or the
+ * `#content` template's `close`.
  *
- * **`class`, `dismissable`, `ariaLabelledBy`**, API
- *.
+ * **Focus on show.** On open, focus moves to the first focusable element of the content (the
+ * selector `AutoFocusDirective` uses), or to the pane when there is none; with `focusOnShow`
+ * `false` it stays where it was, for popovers that only show information. `OverlayService`
+ * returns focus to the trigger on close.
+ *
+ * **`#content`** replaces the directly projected content and receives a `PopoverContentContext`.
  *
  * **`class`** merges onto the fixed `POPOVER_PANEL_CLASS` via
  * `mergeClasses()` — the same escape-hatch mechanism every other
@@ -72,10 +88,15 @@ const POPOVER_PANEL_CLASS = ['rounded-lg', 'border', 'border-surface-200', 'bg-s
   selector: 'med-popover',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet],
   host: { class: 'hidden' },
   template: `
     <ng-template #panelTemplate>
-      <ng-content />
+      @if (contentTemplate(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="contentContext" />
+      } @else {
+        <ng-content />
+      }
     </ng-template>
   `,
 })
@@ -83,6 +104,7 @@ export class PopoverComponent implements OnDestroy {
   private readonly overlayService = inject(OverlayService);
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly panelTemplate = viewChild.required('panelTemplate', { read: TemplateRef });
+  protected readonly contentTemplate = contentChild<string, TemplateRef<PopoverContentContext>>('content', { read: TemplateRef });
 
   readonly positions = input<ConnectedPosition[] | null>(null);
   /** Labels the panel for assistive tech (`aria-label` on the overlay pane). Default: `null` — unlabeled unless the consumer sets one. */
@@ -92,11 +114,15 @@ export class PopoverComponent implements OnDestroy {
   /** Closes on an outside click. Default: `true`. Escape always closes the panel regardless — see class doc. */
   readonly dismissable = input(true, { transform: booleanAttribute });
   readonly class = input('', { alias: 'class' });
+  /** Moves focus to the first focusable element (else the pane) on open. `false` leaves focus where it was. Default: `true`. */
+  readonly focusOnShow = input(true, { transform: booleanAttribute });
 
   readonly shown = output<void>();
   readonly hidden = output<void>();
 
   private handle: OverlayTemplateHandle<void> | null = null;
+  private readonly closeFromTemplate = (): void => this.close();
+  protected readonly contentContext: PopoverContentContext = { $implicit: this.closeFromTemplate, close: this.closeFromTemplate };
 
   get isOpen(): boolean {
     return this.handle !== null;
@@ -161,7 +187,9 @@ export class PopoverComponent implements OnDestroy {
     if (this.ariaLabelledBy()) {
       paneElement.setAttribute('aria-labelledby', this.ariaLabelledBy()!);
     }
-    paneElement.focus();
+    if (this.focusOnShow()) {
+      (paneElement.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? paneElement).focus();
+    }
     this.shown.emit();
 
     handle.closed$.subscribe(() => {

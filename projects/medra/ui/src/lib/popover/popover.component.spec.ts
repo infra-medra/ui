@@ -50,8 +50,11 @@ describe('PopoverComponent', () => {
     expect(document.body.textContent).not.toContain('Arbitrary content');
   });
 
-  it('toggle() opens on the first call and closes on the second', () => {
+  // @scenario OVL-015.S1
+  it('OVL-015.S1: toggle() opens on the first call and closes on the second', () => {
     const fixture = create();
+    expect(document.querySelector('.cdk-overlay-pane')).toBeNull();
+    expect(fixture.componentInstance.pop.isOpen).toBe(false);
     trigger(fixture).click();
     fixture.detectChanges();
     expect(document.querySelector('.cdk-overlay-pane')).not.toBeNull();
@@ -69,11 +72,17 @@ describe('PopoverComponent', () => {
     expect(document.querySelector('.cdk-overlay-backdrop')).toBeNull();
   });
 
-  it('moves real focus onto the pane on open', () => {
+  // @scenario OVL-015.S3
+  it('OVL-015.S3: moves focus to the first focusable element inside the pane on open', () => {
     const fixture = create();
     trigger(fixture).click();
     fixture.detectChanges();
-    expect(document.activeElement).toBe(document.querySelector('.cdk-overlay-pane'));
+    const button = document.querySelector<HTMLButtonElement>('.cdk-overlay-pane .inner-button');
+    expect(button?.textContent).toBe('Do a thing');
+    const paragraph = document.querySelector('.cdk-overlay-pane .content-marker');
+    expect(paragraph?.tagName).toBe('P');
+    expect(paragraph!.compareDocumentPosition(button!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.activeElement).toBe(button);
   });
 
   it('gives the pane role="dialog"', () => {
@@ -264,5 +273,182 @@ describe('PopoverComponent', () => {
       fixture.detectChanges();
       expect(fixture.componentInstance.hiddenCount).toBe(1);
     });
+  });
+});
+
+describe('PopoverComponent (focus on show and content template)', () => {
+  @Component({
+    standalone: true,
+    imports: [PopoverComponent],
+    template: `
+      <button #trigger type="button" class="trigger" (click)="pop.toggle(trigger)">Toggle</button>
+      <div class="other">Elsewhere</div>
+      <med-popover
+        #pop
+        [focusOnShow]="focusOnShow"
+        [dismissable]="dismissable"
+        (hidden)="hiddenCount = hiddenCount + 1"
+      >
+        @if (useTemplate) {
+          <ng-template #content let-closeFn let-close="close">
+            <p class="template-marker">From the template</p>
+            <button type="button" class="done" (click)="useImplicit ? closeFn() : close()">Done</button>
+          </ng-template>
+        }
+        @if (textOnly) {
+          <p class="projected-text">Only text here</p>
+        } @else {
+          <p class="projected-text">Projected text</p>
+          <button type="button" class="disabled-button" disabled>Unavailable</button>
+          <button type="button" class="first-enabled">Pick</button>
+        }
+      </med-popover>
+    `,
+  })
+  class FocusHostComponent {
+    @ViewChild(PopoverComponent) pop!: PopoverComponent;
+    focusOnShow = true;
+    dismissable = true;
+    useTemplate = false;
+    useImplicit = false;
+    textOnly = false;
+    hiddenCount = 0;
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [OverlayModule] });
+  });
+
+  afterEach(() => {
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+  });
+
+  function create(configure?: (host: FocusHostComponent) => void) {
+    const fixture = TestBed.createComponent(FocusHostComponent);
+    configure?.(fixture.componentInstance);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  function open(fixture: { nativeElement: HTMLElement; detectChanges(): void }): HTMLButtonElement {
+    const button = fixture.nativeElement.querySelector('.trigger') as HTMLButtonElement;
+    button.focus();
+    button.click();
+    fixture.detectChanges();
+    return button;
+  }
+
+  function pane(): HTMLElement | null {
+    return document.querySelector<HTMLElement>('.cdk-overlay-pane');
+  }
+
+  function escape(): void {
+    pane()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  }
+
+  // @scenario OVL-015.S2
+  it('OVL-015.S2: a non-dismissable popover stays open on an outside click but closes on Escape', () => {
+    const fixture = create((host) => (host.dismissable = false));
+    open(fixture);
+
+    document.querySelector('.other')!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(pane()).not.toBeNull();
+
+    escape();
+    fixture.detectChanges();
+    expect(pane()).toBeNull();
+  });
+
+  // @scenario OVL-015.S4
+  it('OVL-015.S4: focuses the pane when its content has nothing focusable', () => {
+    @Component({
+      standalone: true,
+      imports: [PopoverComponent],
+      template: `
+        <button #trigger type="button" class="trigger" (click)="pop.toggle(trigger)">Toggle</button>
+        <med-popover #pop>
+          <p>Only text here</p>
+        </med-popover>
+      `,
+    })
+    class TextOnlyHostComponent {}
+
+    const fixture = TestBed.createComponent(TextOnlyHostComponent);
+    fixture.detectChanges();
+    open(fixture);
+    expect(pane()!.textContent).toContain('Only text here');
+    expect(document.activeElement).toBe(pane());
+  });
+
+  it('still projects an element named #content as plain content', () => {
+    @Component({
+      standalone: true,
+      imports: [PopoverComponent],
+      template: `
+        <button #trigger type="button" class="trigger" (click)="pop.toggle(trigger)">Toggle</button>
+        <med-popover #pop>
+          <div #content class="named-content">Named element</div>
+        </med-popover>
+      `,
+    })
+    class NamedElementHostComponent {}
+
+    const fixture = TestBed.createComponent(NamedElementHostComponent);
+    fixture.detectChanges();
+    open(fixture);
+    expect(pane()!.querySelector('.named-content')?.textContent).toBe('Named element');
+  });
+
+  // @scenario OVL-015.S5
+  it('OVL-015.S5: focusOnShow false keeps focus on the trigger', () => {
+    const fixture = create((host) => (host.focusOnShow = false));
+    const button = open(fixture);
+    expect(pane()!.querySelector('.first-enabled')).not.toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('skips a disabled button when choosing the first focusable element', () => {
+    const fixture = create();
+    open(fixture);
+    expect(document.activeElement).toBe(pane()!.querySelector('.first-enabled'));
+  });
+
+  it('returns focus to the trigger after Escape', () => {
+    const fixture = create();
+    const button = open(fixture);
+    expect(document.activeElement).not.toBe(button);
+
+    escape();
+    fixture.detectChanges();
+    expect(pane()).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  // @scenario OVL-027.S1
+  it('OVL-027.S1: a #content template replaces the projected content and closes the popover', () => {
+    const fixture = create((host) => (host.useTemplate = true));
+    open(fixture);
+
+    expect(pane()!.querySelector('.template-marker')?.textContent).toBe('From the template');
+    expect(pane()!.querySelector('.projected-text')).toBeNull();
+
+    pane()!.querySelector<HTMLButtonElement>('.done')!.click();
+    fixture.detectChanges();
+    expect(pane()).toBeNull();
+    expect(fixture.componentInstance.pop.isOpen).toBe(false);
+    expect(fixture.componentInstance.hiddenCount).toBe(1);
+  });
+
+  it('the #content context $implicit closes the popover too', () => {
+    const fixture = create((host) => {
+      host.useTemplate = true;
+      host.useImplicit = true;
+    });
+    open(fixture);
+
+    pane()!.querySelector<HTMLButtonElement>('.done')!.click();
+    fixture.detectChanges();
+    expect(pane()).toBeNull();
   });
 });

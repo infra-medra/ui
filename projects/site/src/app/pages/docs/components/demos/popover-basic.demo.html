@@ -1,9 +1,29 @@
-<button medButton variant="outlined" #trigger (click)="pop.toggle(trigger)">Share</button>
+<button medButton type="button" variant="outlined" #trigger (click)="pop.toggle(trigger)">
+  New folder
+</button>
 
-<med-popover #pop ariaLabel="Share this page">
-  <div class="flex flex-col gap-2">
-    <p class="text-sm font-medium text-surface-700 dark:text-surface-200">Share this page</p>
-    <input medInputText #link readonly value="https://medra.dev/docs/components/popover" class="w-64" />
-    <button medButton type="button" size="sm" (click)="pop.close()">Done</button>
-  </div>
+<med-popover #pop ariaLabel="New folder">
+  <form class="flex w-64 flex-col gap-3" (submit)="$event.preventDefault(); pop.hide()">
+    <div class="flex flex-col gap-2">
+      <label
+        for="popover-basic-name"
+        class="text-sm font-medium text-surface-700 dark:text-surface-200"
+        >Folder name</label
+      >
+      <input medInputText id="popover-basic-name" placeholder="Quarterly reports" />
+    </div>
+    <div class="flex justify-end gap-2">
+      <button
+        medButton
+        type="button"
+        size="sm"
+        variant="text"
+        severity="secondary"
+        (click)="pop.hide()"
+      >
+        Cancel
+      </button>
+      <button medButton type="submit" size="sm">Create</button>
+    </div>
+  </form>
 </med-popover>
