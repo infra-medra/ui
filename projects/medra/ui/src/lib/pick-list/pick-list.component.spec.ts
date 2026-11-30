@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { NgIf } from '@angular/common';
 import { PickListComponent } from './pick-list.component';
 
 @Component({
@@ -1646,5 +1647,95 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
         expect(spans).toEqual([iconClass]);
       }
     });
+  });
+});
+
+describe('PickListComponent (item template lookup)', () => {
+  @Component({
+    standalone: true,
+    imports: [PickListComponent],
+    template: `
+      <med-pick-list [(source)]="source" [(target)]="target">
+        <div>
+          <ng-template let-item><span class="wrapped-row">{{ item }}</span></ng-template>
+        </div>
+      </med-pick-list>
+    `,
+  })
+  class WrappedUnnamedHost {
+    source = ['Apple', 'Banana'];
+    target = ['Date'];
+  }
+
+  @Component({
+    standalone: true,
+    imports: [PickListComponent, NgIf],
+    template: `
+      <med-pick-list [(source)]="source" [(target)]="target">
+        <ng-template #sourceHeader><span *ngIf="true" class="conditional-source-header">Fruits</span></ng-template>
+        <ng-template #targetHeader><span *ngIf="true" class="conditional-target-header">Chosen</span></ng-template>
+        <div>
+          <ng-template let-item><span class="unnamed-row">{{ item }}</span></ng-template>
+        </div>
+      </med-pick-list>
+    `,
+  })
+  class ConditionalHeadersHost {
+    source = ['Apple', 'Banana'];
+    target = ['Date'];
+  }
+
+  @Component({
+    standalone: true,
+    imports: [PickListComponent],
+    template: `
+      <med-pick-list [(source)]="source" [(target)]="target">
+        <ng-template let-item><span class="unnamed-row">{{ item }}</span></ng-template>
+        <ng-template #item let-item><span class="named-row">{{ item }}</span></ng-template>
+      </med-pick-list>
+    `,
+  })
+  class NamedAndUnnamedHost {
+    source = ['Apple'];
+    target = ['Date'];
+  }
+
+  function rows(listEl: HTMLElement, selector: string): (string | undefined)[] {
+    return itemsIn(listEl).map((o) => o.querySelector(selector)?.textContent ?? undefined);
+  }
+
+  it('an unnamed template nested in a wrapper element renders the options of both lists', () => {
+    const fixture = TestBed.createComponent(WrappedUnnamedHost);
+    fixture.detectChanges();
+    const [source, target] = lists(fixture);
+
+    expect(rows(source, '.wrapped-row')).toEqual(['Apple', 'Banana']);
+    expect(rows(target, '.wrapped-row')).toEqual(['Date']);
+  });
+
+  it('templates rendered inside the header templates are not taken for the unnamed item template', () => {
+    const fixture = TestBed.createComponent(ConditionalHeadersHost);
+    fixture.detectChanges();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const [source, target] = lists(fixture);
+
+    expect(host.querySelector('med-pick-list .conditional-source-header')?.textContent).toBe('Fruits');
+    expect(host.querySelector('med-pick-list .conditional-target-header')?.textContent).toBe('Chosen');
+    expect(rows(source, '.unnamed-row')).toEqual(['Apple', 'Banana']);
+    expect(rows(target, '.unnamed-row')).toEqual(['Date']);
+    expect(source.querySelector('.conditional-source-header, .conditional-target-header')).toBeNull();
+    expect(target.querySelector('.conditional-source-header, .conditional-target-header')).toBeNull();
+  });
+
+  it('#item takes precedence over an unnamed template projected before it', () => {
+    const fixture = TestBed.createComponent(NamedAndUnnamedHost);
+    fixture.detectChanges();
+    const [source, target] = lists(fixture);
+
+    expect(rows(source, '.named-row')).toEqual(['Apple']);
+    expect(rows(target, '.named-row')).toEqual(['Date']);
+    expect(source.querySelector('.unnamed-row')).toBeNull();
+    expect(target.querySelector('.unnamed-row')).toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, WritableSignal, booleanAttribute, computed, contentChild, contentChildren, input, model, output, signal, viewChildren } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, WritableSignal, booleanAttribute, computed, contentChild, contentChildren, inject, input, model, output, signal, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
@@ -459,11 +459,15 @@ export class PickListComponent<T> {
   protected readonly moveAllToTargetIconTemplate = contentChild<TemplateRef<void>>('moveAllToTargetIcon');
   protected readonly moveToSourceIconTemplate = contentChild<TemplateRef<void>>('moveToSourceIcon');
   protected readonly moveAllToSourceIconTemplate = contentChild<TemplateRef<void>>('moveAllToSourceIcon');
-  private readonly projectedTemplates = contentChildren(TemplateRef);
+  private readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Includes templates nested in wrapper elements, as the single `contentChild(TemplateRef)` query this replaced did. */
+  private readonly projectedTemplates = contentChildren(TemplateRef, { descendants: true });
 
   /**
    * The first projected template that is none of the named ones above — the unnamed `<ng-template let-item>` item template.
    * Each query builds its own `TemplateRef` wrapper, so templates are compared by their anchor node, not by reference.
+   * The descendant query also sees templates declared inside views this component renders (an `*ngIf` in a header
+   * template, say); their anchors live inside the host element, unlike projected content, so they are skipped.
    */
   private readonly unnamedItemTemplate = computed(() => {
     const named = new Set<unknown>(
@@ -489,7 +493,11 @@ export class PickListComponent<T> {
         this.moveAllToSourceIconTemplate(),
       ].map((template) => template?.elementRef.nativeElement),
     );
-    const unnamed = this.projectedTemplates().find((template) => !named.has(template.elementRef.nativeElement));
+    const host = this.hostRef.nativeElement;
+    const unnamed = this.projectedTemplates().find((template) => {
+      const anchor = template.elementRef.nativeElement as Node;
+      return !named.has(anchor) && !host.contains(anchor);
+    });
     return (unnamed ?? null) as TemplateRef<PickListItemTemplateContext<T>> | null;
   });
   protected readonly sourceItemTemplate = computed(() => this.sourceItemTemplateRef() ?? this.namedItemTemplate() ?? this.unnamedItemTemplate());
