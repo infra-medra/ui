@@ -89,3 +89,4 @@
 | 85 | 2026-11-30 | fix-drawer-headless-template |  |  | `enhance-drawer-parity` typed the `#headless` query as `contentChild<TemplateRef<DrawerHeadlessContext>>('headless')`... |
 | 86 | 2026-11-30 | enhance-confirm-dialog-parity | dialog, overlays | +DLD-008 +OVL-029 ~OVL-010 ~OVL-011 | `ConfirmDialogService` already covers most of PrimeNG's ConfirmDialog (header, message, severity icon, labels, button... |
 | 87 | 2026-12-01 | enhance-confirm-popup-parity | overlays | +OVL-030 ~OVL-012 | `ConfirmPopupService` already covers most of PrimeNG's ConfirmPopup: an anchored `alertdialog` with a severity icon, ... |
+| 88 | 2026-12-01 | enhance-tooltip-parity | overlays | +OVL-031 ~OVL-016 ~OVL-017 | The `medTooltip` directive already covers most of PrimeNG's Tooltip: string or template content, `tooltipPosition`, `... |

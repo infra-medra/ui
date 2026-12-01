@@ -1,0 +1,1 @@
+Add `medTooltip` with the text to show. `tooltipPosition` picks the side: `top` (the default), `bottom`, `left` or `right`. When the panel does not fit on that side, it flips to the opposite one.

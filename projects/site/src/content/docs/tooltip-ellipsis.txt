@@ -1,0 +1,1 @@
+With `showOnEllipsis`, the tooltip only opens when its host's text is cut off, which suits labels in narrow columns. The first line is truncated and shows its full text on hover; the second fits and shows nothing.

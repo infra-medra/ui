@@ -1,0 +1,15 @@
+<div class="py-10">
+  <button medButton variant="outlined" [medTooltip]="releaseTip" tooltipPosition="bottom">
+    Release info
+  </button>
+</div>
+
+<ng-template #releaseTip>
+  <div class="flex items-start gap-2 py-1" data-testid="tooltip-template-content">
+    <med-icon name="sparkles" variant="mini" class="size-4 shrink-0 text-warn-300" />
+    <div>
+      <p class="font-semibold">Version 4.2</p>
+      <p class="text-surface-300">Faster exports and a new dark theme.</p>
+    </div>
+  </div>
+</ng-template>

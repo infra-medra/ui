@@ -1,0 +1,19 @@
+<div class="flex flex-wrap items-center gap-6 py-10">
+  <button
+    medButton
+    variant="outlined"
+    medTooltip="Shown after 700 ms"
+    [showDelay]="700"
+    [hideDelay]="300"
+  >
+    Delayed
+  </button>
+  <button
+    medButton
+    variant="outlined"
+    medTooltip="Hides after 1.5 seconds, even while hovered"
+    [life]="1500"
+  >
+    Self-hiding
+  </button>
+</div>

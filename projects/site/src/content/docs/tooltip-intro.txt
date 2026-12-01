@@ -1,7 +1,1 @@
-Tooltip is an attribute directive (`[medTooltip]="'Copy to clipboard'"`) on any host element,
-not a wrapping component — same reasoning as Button/InputText: it shouldn't change the host's
-tag or semantics. It shows on hover *and* focus (so keyboard users reach the same text a mouse
-user gets) and hides on the matching `mouseleave`/`blur`. `tooltipPosition` (`top`/`bottom`/
-`left`/`right`) picks the preferred side, with the opposite side as a fallback if it doesn't fit
-in the viewport. Content is plain text only — there's no `innerHTML` path, so there's no
-HTML/XSS surface to worry about sanitizing.
+Tooltip is an attribute directive, `medTooltip`, that shows a short hint for any element without changing its tag or semantics. It opens on hover and on keyboard focus, so keyboard users get the same text as mouse users, and on touch screens a tap opens it and a second tap closes it. Content is plain text or a template, never HTML.

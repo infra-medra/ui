@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { TooltipDirective } from '@medra.dev/ui';
 
 @Component({
-  selector: 'app-tooltip-behavior-demo',
+  selector: 'app-tooltip-ellipsis-demo',
   imports: [TooltipDirective],
-  templateUrl: './tooltip-behavior.demo.html',
+  templateUrl: './tooltip-ellipsis.demo.html',
 })
-export class TooltipBehaviorDemo {}
+export class TooltipEllipsisDemo {}

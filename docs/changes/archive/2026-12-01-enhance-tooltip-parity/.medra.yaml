@@ -1,0 +1,154 @@
+change: enhance-tooltip-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 756111b
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T11:54:54Z
+    hash: 2df2e73ed88d4856db3a94803696b101541c04482976cfce5a02e12ecdd5e364
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T12:12:49Z
+    hash: 0dd182a4178f4a692a31767d92532a87710bbf3fc86260d8b8e11c2a82c55f5e
+    note: "Re-approved by the user after review r1: D-01 removes only the tooltip id on close."
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T12:32:12Z
+    hash: f18c45e21fa4b04d6c2975f656a355e370300b9d7057881696b4ca249ba507f4
+    note: "Re-approved by the user after review r2: T008."
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T12:43:41Z
+    hash: 3f6ef4eefe9eab452421751eacbc7a9a4d71f179493a5b3410eea3a61f83bc28
+    note: Approved by the user after review r3 (pass).
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T12:10:55Z
+    recorded_at: 2026-12-01T12:10:55.677Z
+    hash: 03ace2435fa7241d8dea4c651c9d85a2bde24faa60ff9aedafc459c9b5222a83
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T12:19:50Z
+    recorded_at: 2026-12-01T12:19:50.104Z
+    hash: 9bb3e48790659cc284a30f3ebe1ebe0bde18cfa6a698cc4b4ef57c2d6606628d
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T12:40:20Z
+    recorded_at: 2026-12-01T12:40:20.120Z
+    hash: a0dd4cbd281f76916d3c16e62fcab1e875391f4e1ea331e879878de552e5c30f
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r3.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/tooltip/tooltip-parity.spec.ts: 3f834501fd1fbfab7a6582357b0c19c0c2eecdea5d9ba485b3492eef9e68ca04
+  T002:
+    e2e/site/tooltip-docs.spec.ts: 78db2b79c3a1cd47c0701a10f0f0f0c6476a225439829b615fa8c219ab06734c
+test_snapshots:
+  3f834501fd1fbfab7a6582357b0c19c0c2eecdea5d9ba485b3492eef9e68ca04: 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
+  78db2b79c3a1cd47c0701a10f0f0f0c6476a225439829b615fa8c219ab06734c: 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
+last_task_done_at: 2026-12-01T12:37:32.344Z
+suite:
+  at: 2026-12-01T12:39:44Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 98bfaa2081efb915a7fbae30f97693e9808c22c2f934a81e1df7f6c560189961
+handoff_snapshots:
+  check:
+    "2":
+      .changeset/tooltip-parity.md: ebf2cc7c3dfe4557fa1dc9b19026475be4404541bb0a1c78d88821b362869ac6
+      e2e/site/tooltip-docs.spec.ts: 78db2b79c3a1cd47c0701a10f0f0f0c6476a225439829b615fa8c219ab06734c
+      projects/medra/ui/src/lib/tooltip/tooltip-panel.component.ts: 5ce77bbb93aea846d02574f20575bd60bac837bf57264dc173ff5c3c874e6cc8
+      projects/medra/ui/src/lib/tooltip/tooltip-parity.spec.ts: 3f834501fd1fbfab7a6582357b0c19c0c2eecdea5d9ba485b3492eef9e68ca04
+      projects/medra/ui/src/lib/tooltip/tooltip-review.spec.ts: 584f4497cfb61f26e56b53a47ea8ed322d1c013e09ef7d3dccd90c84cec3697c
+      projects/medra/ui/src/lib/tooltip/tooltip.directive.ts: b37ddaeebdd7f3a7a00fd7383a734578e4becf0c4451e42187a2da3388920b0d
+      projects/site/src/app/pages/docs/components/demos/tooltip-accessibility.demo.html: b8a40afcda9d346ea049e52ae33a827370fefccbe3b1013b3ca9fde4a365307c
+      projects/site/src/app/pages/docs/components/demos/tooltip-accessibility.demo.ts: c190a3271fb923b326f9d2125e53336d9dc105ad079632443a3b3e308273ac92
+      projects/site/src/app/pages/docs/components/demos/tooltip-auto-hide.demo.html: 979c53506f51d5e5342d0c1160f363e946c7cc7a9e5f0ec44ce4b826e30ed422
+      projects/site/src/app/pages/docs/components/demos/tooltip-auto-hide.demo.ts: 41fbce31acca854d542abeb44ce0f2ffce383c84044dd088145e2a5002fd2bc6
+      projects/site/src/app/pages/docs/components/demos/tooltip-basic.demo.html: 1349e67dee086fa32a571d385933e17c40401e758337d89123e5dba58faf5d87
+      projects/site/src/app/pages/docs/components/demos/tooltip-behavior.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-behavior.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-custom.demo.html: 05b4db62e2f4ecd557c75441f05424e5dfa3cd03e9cba9df2a80125462fa862b
+      projects/site/src/app/pages/docs/components/demos/tooltip-custom.demo.ts: a4c8ca54d1c0d474923222c5d36cdeb551ddfab4cd57ae81d5469b9f58f42ee8
+      projects/site/src/app/pages/docs/components/demos/tooltip-ellipsis.demo.html: 1782c9abb30cd943129ff3d221aa615a9a452dc3963f7e2b926ca678e7f5beb1
+      projects/site/src/app/pages/docs/components/demos/tooltip-ellipsis.demo.ts: 3f3f6f5959a11f0147ea04c8cc16565a933aa0f8e7eee3c8efaef29d4906d95b
+      projects/site/src/app/pages/docs/components/demos/tooltip-states.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-states.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-template.demo.html: bb25fbcd4b80e24bc45c032281bdb42dbdbbafc09eea1c6de04a68b0f6696003
+      projects/site/src/app/pages/docs/components/demos/tooltip-template.demo.ts: ea9d95304eff98e0eadf00efd4ec0dd085d7dc06b16a0c83b5480c7dc453c2e3
+      projects/site/src/app/pages/docs/components/demos/tooltip-timing.demo.html: cd92293ad173430a9e6e9d8a1dfbe01b929442d9a9c1d63c1ba6ac9726073713
+      projects/site/src/app/pages/docs/components/demos/tooltip-timing.demo.ts: 6ed033db9c9ebb227b420ede28120b39bf6f88d84c57e6c3685a78f80716efde
+      projects/site/src/app/pages/docs/components/demos/tooltip-triggers.demo.html: be17dc95d940176a5ee57a4a5dfb55faac7f269dad3189f4635ae775ae51fad8
+      projects/site/src/app/pages/docs/components/demos/tooltip-triggers.demo.ts: b54560472919d8983d413a449577784e6a256e48b66b59b97bd0d22287cb2132
+      projects/site/src/app/pages/docs/components/tooltip.page.ts: 9737892ea1dfaef0d34c19014fd00aed4fbcb6d62149eb57a51cd5a12dde1f44
+      projects/site/src/content/docs/tooltip-accessibility.txt: fd79b62e916571b4dcd3fd17f6665c87c90505556baedd71bbb8103e13cbbac3
+      projects/site/src/content/docs/tooltip-auto-hide.txt: 98b9970ac1e451702b84d6e126dbb8a9c09dac94df698ff0bf91d45f78868b10
+      projects/site/src/content/docs/tooltip-basic.txt: ce47e7cc1a4de7e400c5347114bcb485a5e1eeb2df344ea367fe5109fe5fac65
+      projects/site/src/content/docs/tooltip-behavior.txt: deleted
+      projects/site/src/content/docs/tooltip-custom.txt: 89dfb5a4b4d848db00ad2256b0e9932c357bf3b21c47f23d8dfa5756b8d1e005
+      projects/site/src/content/docs/tooltip-ellipsis.txt: d71b61a8eccd074e4877502b660ab5ee6bacb7c619efd3880cf8a01844ea7707
+      projects/site/src/content/docs/tooltip-intro.txt: f982de92e8b2ba46ef5c593a8354e6382c44d8a8b783bf32cb5dd55ef8a2bb0f
+      projects/site/src/content/docs/tooltip-states.txt: deleted
+      projects/site/src/content/docs/tooltip-template.txt: 8c1d2ce90b390203a830f8ba15cb57983096351894c7336da82d203bbf74f4bd
+      projects/site/src/content/docs/tooltip-timing.txt: 45dc1aab6aa75167bc28b1569b4bb960ab2f435c345b8e076cf1cd3cff1ebdf5
+      projects/site/src/content/docs/tooltip-triggers.txt: dd0c2b4f74f993329ebcb393e0f82fefab95501e331ff0ff8dd648193d5c3221
+    "3":
+      .changeset/tooltip-parity.md: ebf2cc7c3dfe4557fa1dc9b19026475be4404541bb0a1c78d88821b362869ac6
+      e2e/site/tooltip-docs.spec.ts: 78db2b79c3a1cd47c0701a10f0f0f0c6476a225439829b615fa8c219ab06734c
+      projects/medra/ui/src/lib/tooltip/tooltip-focus-hover.spec.ts: 3da39d3b10bb0df4385e7847570cc20ef99fd6ec8b556bd136b031327c6d694b
+      projects/medra/ui/src/lib/tooltip/tooltip-panel.component.ts: 5ce77bbb93aea846d02574f20575bd60bac837bf57264dc173ff5c3c874e6cc8
+      projects/medra/ui/src/lib/tooltip/tooltip-parity.spec.ts: 3f834501fd1fbfab7a6582357b0c19c0c2eecdea5d9ba485b3492eef9e68ca04
+      projects/medra/ui/src/lib/tooltip/tooltip-review.spec.ts: 584f4497cfb61f26e56b53a47ea8ed322d1c013e09ef7d3dccd90c84cec3697c
+      projects/medra/ui/src/lib/tooltip/tooltip.directive.ts: 0a0eb8e06ab1969ef2b4e0a5c197169a1e113a90daaae87b7cc4d80a1ab7fafb
+      projects/site/src/app/pages/docs/components/demos/tooltip-accessibility.demo.html: b8a40afcda9d346ea049e52ae33a827370fefccbe3b1013b3ca9fde4a365307c
+      projects/site/src/app/pages/docs/components/demos/tooltip-accessibility.demo.ts: c190a3271fb923b326f9d2125e53336d9dc105ad079632443a3b3e308273ac92
+      projects/site/src/app/pages/docs/components/demos/tooltip-auto-hide.demo.html: 979c53506f51d5e5342d0c1160f363e946c7cc7a9e5f0ec44ce4b826e30ed422
+      projects/site/src/app/pages/docs/components/demos/tooltip-auto-hide.demo.ts: 41fbce31acca854d542abeb44ce0f2ffce383c84044dd088145e2a5002fd2bc6
+      projects/site/src/app/pages/docs/components/demos/tooltip-basic.demo.html: 1349e67dee086fa32a571d385933e17c40401e758337d89123e5dba58faf5d87
+      projects/site/src/app/pages/docs/components/demos/tooltip-behavior.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-behavior.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-custom.demo.html: 05b4db62e2f4ecd557c75441f05424e5dfa3cd03e9cba9df2a80125462fa862b
+      projects/site/src/app/pages/docs/components/demos/tooltip-custom.demo.ts: a4c8ca54d1c0d474923222c5d36cdeb551ddfab4cd57ae81d5469b9f58f42ee8
+      projects/site/src/app/pages/docs/components/demos/tooltip-ellipsis.demo.html: 1782c9abb30cd943129ff3d221aa615a9a452dc3963f7e2b926ca678e7f5beb1
+      projects/site/src/app/pages/docs/components/demos/tooltip-ellipsis.demo.ts: 3f3f6f5959a11f0147ea04c8cc16565a933aa0f8e7eee3c8efaef29d4906d95b
+      projects/site/src/app/pages/docs/components/demos/tooltip-states.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-states.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/tooltip-template.demo.html: bb25fbcd4b80e24bc45c032281bdb42dbdbbafc09eea1c6de04a68b0f6696003
+      projects/site/src/app/pages/docs/components/demos/tooltip-template.demo.ts: ea9d95304eff98e0eadf00efd4ec0dd085d7dc06b16a0c83b5480c7dc453c2e3
+      projects/site/src/app/pages/docs/components/demos/tooltip-timing.demo.html: cd92293ad173430a9e6e9d8a1dfbe01b929442d9a9c1d63c1ba6ac9726073713
+      projects/site/src/app/pages/docs/components/demos/tooltip-timing.demo.ts: 6ed033db9c9ebb227b420ede28120b39bf6f88d84c57e6c3685a78f80716efde
+      projects/site/src/app/pages/docs/components/demos/tooltip-triggers.demo.html: be17dc95d940176a5ee57a4a5dfb55faac7f269dad3189f4635ae775ae51fad8
+      projects/site/src/app/pages/docs/components/demos/tooltip-triggers.demo.ts: b54560472919d8983d413a449577784e6a256e48b66b59b97bd0d22287cb2132
+      projects/site/src/app/pages/docs/components/tooltip.page.ts: 9737892ea1dfaef0d34c19014fd00aed4fbcb6d62149eb57a51cd5a12dde1f44
+      projects/site/src/content/docs/tooltip-accessibility.txt: fd79b62e916571b4dcd3fd17f6665c87c90505556baedd71bbb8103e13cbbac3
+      projects/site/src/content/docs/tooltip-auto-hide.txt: 98b9970ac1e451702b84d6e126dbb8a9c09dac94df698ff0bf91d45f78868b10
+      projects/site/src/content/docs/tooltip-basic.txt: ce47e7cc1a4de7e400c5347114bcb485a5e1eeb2df344ea367fe5109fe5fac65
+      projects/site/src/content/docs/tooltip-behavior.txt: deleted
+      projects/site/src/content/docs/tooltip-custom.txt: 89dfb5a4b4d848db00ad2256b0e9932c357bf3b21c47f23d8dfa5756b8d1e005
+      projects/site/src/content/docs/tooltip-ellipsis.txt: d71b61a8eccd074e4877502b660ab5ee6bacb7c619efd3880cf8a01844ea7707
+      projects/site/src/content/docs/tooltip-intro.txt: f982de92e8b2ba46ef5c593a8354e6382c44d8a8b783bf32cb5dd55ef8a2bb0f
+      projects/site/src/content/docs/tooltip-states.txt: deleted
+      projects/site/src/content/docs/tooltip-template.txt: 8c1d2ce90b390203a830f8ba15cb57983096351894c7336da82d203bbf74f4bd
+      projects/site/src/content/docs/tooltip-timing.txt: 45dc1aab6aa75167bc28b1569b4bb960ab2f435c345b8e076cf1cd3cff1ebdf5
+      projects/site/src/content/docs/tooltip-triggers.txt: dd0c2b4f74f993329ebcb393e0f82fefab95501e331ff0ff8dd648193d5c3221
+archived:
+  at: 2026-12-01
+  sequence: 88

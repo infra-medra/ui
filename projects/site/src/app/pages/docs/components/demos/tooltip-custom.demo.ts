@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { ButtonDirective, TooltipDirective } from '@medra.dev/ui';
 
 @Component({
-  selector: 'app-tooltip-states-demo',
+  selector: 'app-tooltip-custom-demo',
   imports: [ButtonDirective, TooltipDirective],
-  templateUrl: './tooltip-states.demo.html',
+  templateUrl: './tooltip-custom.demo.html',
 })
-export class TooltipStatesDemo {}
+export class TooltipCustomDemo {}

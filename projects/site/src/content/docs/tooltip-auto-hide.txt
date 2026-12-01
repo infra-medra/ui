@@ -1,0 +1,1 @@
+By default the tooltip closes once the pointer leaves its trigger. Set `autoHide` to `false` and the pointer can move onto the tooltip, within `hideDelay`, to read or select its text; it closes after the pointer leaves the tooltip. Use this for longer text, so it stays readable for people who magnify the screen. A tooltip opened by a tap keeps its tap behavior.
