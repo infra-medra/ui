@@ -1,0 +1,5 @@
+Toast is an imperative service that shows short-lived notifications in a stack anchored to a
+corner of the screen. Call `ToastService` from anywhere, and place a `<med-toast>` host in a
+template to give a group of toasts their own key, position, defaults, templates and close event.
+Each toast reuses the Message card style. Reach for Toast to report something that just happened,
+and for Message when a status needs to stay visible as part of the page.

@@ -1,0 +1,170 @@
+change: enhance-toast-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: b17590b
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T13:58:51Z
+    hash: 04d15be71bd9a488323a011c6faca467fb619a146bef5efd43c436711d92d794
+    note: User approved toast proposal, plan and tasks (incl. docs-site-wave3 key edit)
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T13:58:51Z
+    hash: b64ea39af7e15b769c5a1dda39c17434cba19bb82133ccc33d5c488c6886225f
+    note: User approved toast proposal, plan and tasks (incl. docs-site-wave3 key edit)
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T14:43:49Z
+    hash: 4ddf80f730c926dd4adaecd929f72e8892de079954ec3b48310c2d0a2e348d50
+    note: "User approved r1 fixes: T007 (OVL-020.S1 test uses key b; wave3 comment rename)"
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T14:55:52Z
+    hash: 1b5d59a1d8094ae8351ca9c25fc97ee5d1481aa0723c81d471593aa8010fdb3d
+    note: "User approved verify after r2 pass. User-authorized test edits: docs-site-wave3 key and comment rename; OVL-020.S1 now uses key b (reviewer confirmed not a weakening)."
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T14:26:46Z
+    recorded_at: 2026-12-01T14:26:46.969Z
+    hash: 40668f396e6d18c173e08bbbf65f22a81511f9e3b2aec7b91314ae813dcb403b
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T14:46:26Z
+    recorded_at: 2026-12-01T14:46:26.404Z
+    hash: b72a632f96462570ecb56109a92f237d8acc2befa0d59169b293d826b9fe10ef
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/toast/toast-host.spec.ts: 78e9fdf869503110191a77ca9f828bf0ce106cbf0c298fab968b3c91c6b6bbaa
+    projects/medra/ui/src/lib/toast/toast-parity.spec.ts: eada1199cb38c5d5ea920ff4f785028dba3306030678a7a06ebfa473a0f4d06e
+  T002:
+    e2e/site/toast-docs.spec.ts: a5dbf8d4b7e6c2383514dceb7c2ec84612655bd55e7b48550f56b7441dd470b5
+test_snapshots:
+  eada1199cb38c5d5ea920ff4f785028dba3306030678a7a06ebfa473a0f4d06e: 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
+  a5dbf8d4b7e6c2383514dceb7c2ec84612655bd55e7b48550f56b7441dd470b5: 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
+  78e9fdf869503110191a77ca9f828bf0ce106cbf0c298fab968b3c91c6b6bbaa: H4sIAAAAAAAAA7VYW2/bNhR+96848AZIAmw5vT3UqbM2WbsO6FqgDvYSBBgtHtlsaFIjKbdGkP8+8CJZki+xU+whCEzx3L/zHZJsWUhl4B7eFQVnGTFMiq+YD+BKLgspUJgBaDYXhMMD5EouIXpLxLzkRI0yqTA677FKxTVqc4l098aRQW2YmDcFvqxQcbL+S9KS4w4xejeSfkvLjCTa1O7VYunI2A9pVn3ZkpmiWrEMtyS0X9+2waXG96tdRsy6QB2d93pva0fi+x6ANkRQwqXAMRhV4qAH4JXqMdy0Pb+1Hw0uC04MjuGfHgDAmyXSobMBd7ie9EkfCqmZLcukb2Qx5JibPowu3O63LIdYL+T3yzhJ4N6tbeuYNXXMpDFyOVRsvjB9uOEsx9tJ/9nZ2Vkf4sxGTJNJfyG1cZHrtCj1Iv4V7Y+kNvzQA/hn0HtIehknWsP1d/lRaqM3ZbHOKCRUCr4G5yJMApJim5nkvLlhY2/czf3NLUzg5va89/D/Z7vghIn+RZXHAn5ZotZkjhefpQEC4Vet582oqDdTtoJfFkgoR63D/upnQ4CylRd5M6qNX3Sy+Z7jEoWZctnK6EOvl5cis3W0oWd3Ok7G8PH6r09B4OY2pN2USsBNmqZUZqX9kv5bolpPkWNmpHrH+ZuG2EUc1a4MMykMYQJVlPic1ya/K1IUqL7ksTPespyM4Wo6nZo1x98x40Q5Iml644VShzBt4ijN6N1wzuWM8GFo8mGwECVAdEt7qq1m5w5FnSk2wzjq8ICFkI4GECcwuXCWORoIvT1uMcB5+EiK4ivm4w73nfd6ADPMpcL3JFvEG4VQUVyaSZGzeanw2rOap7D4vgG/FrkNtjtksLvMt/DgWgMq12FSW2XiG2YmboYS9vpItre2I3ObrfoeAMkNqq34vqE2aanxKxJ+zZaodBws7EVSKGVVwwZ+0lwGC8idDeSpwqVcYZw0XakRZkKO4orLMim0gZz9MKVqJiJTSAxuyGArucHpIJlSNJiZqwURc6wjCsAMe5w/1pvRCN7qDAVRTMKXvz8Nz56fpdNnllpMHG0Wxra/pTZAJWoQ0gBluuBkXbGEhlwqIEKaBSrLLy1wQiPaVr1TQml8b/ePISLRACgawvgYog9SwbtoANqw7G7tKa+Llpb0rCt9uU/a4ye1n2JflCr5rm3fWe4OjJPmTNA41i4SnRr8Ya6kMCjMbykTGS8p6jj4mnQ72VvDH4UFp1edpEZe4u+YM4G0ykVrR9NGkgppUiOvPMziEFYTTrsL+LxbwOdjTxlAbOXyHJVlkWpQapg79igslWEI/mcLeC0LsPP7yTW8dMMb3PA+pZTNdOo4sSn/SFb4CcXcLOLnQdIX3MjiE+bm5IrXwe0putfujx9fbQAnW2hFfxhaIYgKLZcYNwwnu7YeBFnbckt8MxVrm99KbVi+rpU5+1HO8cdQG6KO0EA4m4s/DS71CdLNCA/5gIIep2OPF7X8wX570e23F2MwC/SUaU+dwLRboJiTkoc1mQMzumbQTsNV0+kDucP2dDqmFVudNF1IZaKDTeOsEboiIgvWLtf2f/z69evdYo2U1uNyJum6ja0GrrwXjxp89jPmOlCuTT5Sv5fd+r0cA0VtlFwzMa9mnx/n2hXNNXOnYt0BfjJlTg1Z6yfz5R8S9wrvT+YBmmydKuqb5p/C3kQyTN09J9Vo4pxwjcecQk6n62dPQprL41NB4/L4OGZedTHzagzuSgXoOVqDIEuk9bUKiKCbSxMQhe4gVWqklt2rW1OXB/YdA3ceqJPded+FHeerxUu5XBJlV66Z4diewHT9xENUY97dnN1uI659svZ3spCnKNlMss8l57sAu7f0PoZTJFyQjwp0MLL7hvxENVsX5516Ogm7IYqRIScz5JO+e0Do3+7O3F4Uv3jZOeq7BT+53NUVZqUxUgAuLeVJkaF/GfIvJ786QLuFetZVjyonMmMAjkfpY08jTUAHT1JdzsJNOUZ/rmrq8s86mLSsMWox+hipWvtk5tri6DaIG8g/rmzV6e7S5bt+CMh4g68PcWcz2MME2tpq/VNItBTVmcflswu/rkiAfcpoEGO0LbF/Zmyevg67eYyG47w/VtO+oEL32B4pNfpTnGZizhH0giikge/I3FK/6xFcofKvfPbYF84RSE/sic0gdfJ1zduQbZzxnDNS7IXqYUHzXXYEB/X90DaFf0l1d56fuH110dholP3HxjqwJwvb4Opq2r//AHVO7ycKGAAA
+last_task_done_at: 2026-12-01T14:43:58.840Z
+suite:
+  at: 2026-12-01T14:55:51Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: a1417417f3a75a31212b0bdc3e660e515093c6dfe526c4018e5b7754d251ec28
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/toast-parity.md: 2c773578180bfdace236a6cc5ad2c0894c578fa045eb13eef4864ce3eb10b1d6
+      e2e/site/toast-docs.spec.ts: a5dbf8d4b7e6c2383514dceb7c2ec84612655bd55e7b48550f56b7441dd470b5
+      projects/medra/ui/src/lib/toast/toast-container.component.ts: 35cb676c6af6f1728fd31b54b4c97de96d4eab2d1a30e871296dcaedf14318ab
+      projects/medra/ui/src/lib/toast/toast-host.spec.ts: 64b1340cf43eae5c381a8b09ae29ba2f96ed71d4470a7b5d2845e4cec3cf6c67
+      projects/medra/ui/src/lib/toast/toast-parity.spec.ts: eada1199cb38c5d5ea920ff4f785028dba3306030678a7a06ebfa473a0f4d06e
+      projects/medra/ui/src/lib/toast/toast.component.ts: 5db5177944173deecbd3a74a7a51d6d73e0f98cf911d68d978a2395b1bcbc413
+      projects/medra/ui/src/lib/toast/toast.service.ts: 83e30af5abb076a9738aa9a0dedb50470b3c0ff5f1bd6d40d0f3ea4bf583de57
+      projects/medra/ui/src/lib/toast/toast.types.ts: f1ad30e3f2ab66a041a260642bdb4ed0a59f0cc3ab9c979326fd16ca66687925
+      projects/site/src/app/nav/site-nav.ts: 2e5fc50dfdfedd29b1e5615eca0f96b33eb1f058b845ba406b8b2b29bbf45449
+      projects/site/src/app/pages/docs/components/demos/toast-accessibility.demo.html: f249f55966eed9fc17688cc91e7d96919f284ab685a82c4632e48cd1857dbd00
+      projects/site/src/app/pages/docs/components/demos/toast-accessibility.demo.ts: 0495165039ea96a38cddb673ffeb3ebf3ff08f399a39ea64f76a0f9a2aff2004
+      projects/site/src/app/pages/docs/components/demos/toast-basic.demo.html: b2c599513dc51908e6ced20c22ddcabd1a1a84e413c811914a7cb1b8a0acd915
+      projects/site/src/app/pages/docs/components/demos/toast-basic.demo.ts: 4ded76435eee5d79b780496d12cb8a02aa25460e8045cca46c06c4fc0f35136f
+      projects/site/src/app/pages/docs/components/demos/toast-duplicates.demo.html: adb13b92be6d90de761fcca22d0bc48e5eea18375e294012ad59a1310b60440d
+      projects/site/src/app/pages/docs/components/demos/toast-duplicates.demo.ts: d79a2bcd8eb8f3188ff476199f66bf40d78e22c63b147a1b5472e44fb36fc603
+      projects/site/src/app/pages/docs/components/demos/toast-headless.demo.html: 3f49bcbe2c0af814aeb0f92bd278deefbc1b7ee934bd5e3be95559e57ff1382f
+      projects/site/src/app/pages/docs/components/demos/toast-headless.demo.ts: 5c514d42eca48297d3f98638119ad8a800bf0267350d271346a7e83d5c53a08c
+      projects/site/src/app/pages/docs/components/demos/toast-life.demo.html: bdf4e1faed1ff7cf706327f6f4a726bfa7458e023bbbe1a5ed08053c84f69db9
+      projects/site/src/app/pages/docs/components/demos/toast-life.demo.ts: 8084f664e1b014861a6f6f60548d219b6ee866b9a9ef8a48e1a9c21a236bb755
+      projects/site/src/app/pages/docs/components/demos/toast-message.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/toast-message.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/toast-multiple.demo.html: e4302650e96cc4e0a529edc82f9f8298209b1a5173f101fcfa5cc8bd9d338654
+      projects/site/src/app/pages/docs/components/demos/toast-multiple.demo.ts: b64679ad06d8498d1f76b9cd573a9e40063debd3c94c47817fe5964f3984dddb
+      projects/site/src/app/pages/docs/components/demos/toast-position.demo.html: 2b5e11d3195e0bc1d5928474cbf4b78c73132366f54f971d20a72270cfe14df2
+      projects/site/src/app/pages/docs/components/demos/toast-position.demo.ts: 88d621e1f290d8f3fa1935984f094bf08bbd7ab479107af5e7050e934386e2ff
+      projects/site/src/app/pages/docs/components/demos/toast-severity.demo.html: f5c0439b89b2c9571e92d4eb6b545d584b5fe5f51e65950b25f457b98926846b
+      projects/site/src/app/pages/docs/components/demos/toast-severity.demo.ts: 0477109ee6153c3fad901dab0f73159b1f61fb8868321e7ff899810d9b9e5980
+      projects/site/src/app/pages/docs/components/demos/toast-template.demo.html: 858882267d98bc5d186e37a6f48cecabc0320f95911ed42bde63d8b49a7fc013
+      projects/site/src/app/pages/docs/components/demos/toast-template.demo.ts: e40716f596ff1cb12a950f256e578d60c2cd456f220ada53efc30b8464fa123a
+      projects/site/src/app/pages/docs/components/message-toast.page.ts: deleted
+      projects/site/src/app/pages/docs/components/toast.page.ts: 05e791b6951c5adbc3bca5df7b087d8a66d42e4ff434af6646467356be13c4d5
+      projects/site/src/content/docs/message-toast-headless.txt: deleted
+      projects/site/src/content/docs/message-toast-intro.txt: deleted
+      projects/site/src/content/docs/message-toast-position.txt: deleted
+      projects/site/src/content/docs/message-toast-toast.txt: deleted
+      projects/site/src/content/docs/toast-accessibility.txt: 54cd60621134c5e39c403b380ac82b9c585ee74f99581406bd01395cf6c49487
+      projects/site/src/content/docs/toast-basic.txt: 923ba061f62fee20138303b06a6e4a9f19f1a3aef86e688bd549aebe28c455c8
+      projects/site/src/content/docs/toast-duplicates.txt: b58d9030aa9d7a0785792947035a387fb35aea66ced2122def7a2c4c7e88b01c
+      projects/site/src/content/docs/toast-headless.txt: 56e82a37e51ca59c7b0c87d16ad1269c1e578f35509d1627e096ad272d750301
+      projects/site/src/content/docs/toast-intro.txt: 67c114093df589700a51fbc72f80cd58a45a48e215aa0c3f9e8910a2220b0f6d
+      projects/site/src/content/docs/toast-life.txt: 3cd6f368901038a7fb9aac4849a2cf31d7cb9f0119bdf3fa28ed607f282fd607
+      projects/site/src/content/docs/toast-message.txt: deleted
+      projects/site/src/content/docs/toast-multiple.txt: da4279c4cd36bb1a3a304b0c964c6719025e2bb63b999d3c3ff10a89be4ab20b
+      projects/site/src/content/docs/toast-position.txt: 7c209fa8d9b7ee5f78df397b41b8b676283f11102afd607bbb525936f008e1ca
+      projects/site/src/content/docs/toast-severity.txt: c028aef48c6ec5d6c144df42baa9e14bc551c87051f8002ea53dcb9c5e229e66
+      projects/site/src/content/docs/toast-template.txt: 46b879888a4f7def1d160171b30a441aa4a4e3ef9c217cfd1284a69c6c8a01a5
+      projects/site/tools/generate-api-docs.mts: 3ab35ade4c96d41adbc7caed83f1270698cd1b6f6b77b89888edc35653514145
+      tests/parity/docs-site-wave3.test.ts: bdbcec8bb4226008f082f8e19941f56f896b0523069717811b96b8485e1f04ab
+    "2":
+      .changeset/toast-parity.md: 2c773578180bfdace236a6cc5ad2c0894c578fa045eb13eef4864ce3eb10b1d6
+      e2e/site/toast-docs.spec.ts: a5dbf8d4b7e6c2383514dceb7c2ec84612655bd55e7b48550f56b7441dd470b5
+      projects/medra/ui/src/lib/toast/toast-container.component.ts: 35cb676c6af6f1728fd31b54b4c97de96d4eab2d1a30e871296dcaedf14318ab
+      projects/medra/ui/src/lib/toast/toast-host.spec.ts: 78e9fdf869503110191a77ca9f828bf0ce106cbf0c298fab968b3c91c6b6bbaa
+      projects/medra/ui/src/lib/toast/toast-parity.spec.ts: eada1199cb38c5d5ea920ff4f785028dba3306030678a7a06ebfa473a0f4d06e
+      projects/medra/ui/src/lib/toast/toast.component.ts: 5db5177944173deecbd3a74a7a51d6d73e0f98cf911d68d978a2395b1bcbc413
+      projects/medra/ui/src/lib/toast/toast.service.ts: 83e30af5abb076a9738aa9a0dedb50470b3c0ff5f1bd6d40d0f3ea4bf583de57
+      projects/medra/ui/src/lib/toast/toast.types.ts: f1ad30e3f2ab66a041a260642bdb4ed0a59f0cc3ab9c979326fd16ca66687925
+      projects/site/src/app/nav/site-nav.ts: 2e5fc50dfdfedd29b1e5615eca0f96b33eb1f058b845ba406b8b2b29bbf45449
+      projects/site/src/app/pages/docs/components/demos/toast-accessibility.demo.html: f249f55966eed9fc17688cc91e7d96919f284ab685a82c4632e48cd1857dbd00
+      projects/site/src/app/pages/docs/components/demos/toast-accessibility.demo.ts: 0495165039ea96a38cddb673ffeb3ebf3ff08f399a39ea64f76a0f9a2aff2004
+      projects/site/src/app/pages/docs/components/demos/toast-basic.demo.html: b2c599513dc51908e6ced20c22ddcabd1a1a84e413c811914a7cb1b8a0acd915
+      projects/site/src/app/pages/docs/components/demos/toast-basic.demo.ts: 4ded76435eee5d79b780496d12cb8a02aa25460e8045cca46c06c4fc0f35136f
+      projects/site/src/app/pages/docs/components/demos/toast-duplicates.demo.html: adb13b92be6d90de761fcca22d0bc48e5eea18375e294012ad59a1310b60440d
+      projects/site/src/app/pages/docs/components/demos/toast-duplicates.demo.ts: d79a2bcd8eb8f3188ff476199f66bf40d78e22c63b147a1b5472e44fb36fc603
+      projects/site/src/app/pages/docs/components/demos/toast-headless.demo.html: 3f49bcbe2c0af814aeb0f92bd278deefbc1b7ee934bd5e3be95559e57ff1382f
+      projects/site/src/app/pages/docs/components/demos/toast-headless.demo.ts: 5c514d42eca48297d3f98638119ad8a800bf0267350d271346a7e83d5c53a08c
+      projects/site/src/app/pages/docs/components/demos/toast-life.demo.html: bdf4e1faed1ff7cf706327f6f4a726bfa7458e023bbbe1a5ed08053c84f69db9
+      projects/site/src/app/pages/docs/components/demos/toast-life.demo.ts: 8084f664e1b014861a6f6f60548d219b6ee866b9a9ef8a48e1a9c21a236bb755
+      projects/site/src/app/pages/docs/components/demos/toast-message.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/toast-message.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/toast-multiple.demo.html: e4302650e96cc4e0a529edc82f9f8298209b1a5173f101fcfa5cc8bd9d338654
+      projects/site/src/app/pages/docs/components/demos/toast-multiple.demo.ts: b64679ad06d8498d1f76b9cd573a9e40063debd3c94c47817fe5964f3984dddb
+      projects/site/src/app/pages/docs/components/demos/toast-position.demo.html: 2b5e11d3195e0bc1d5928474cbf4b78c73132366f54f971d20a72270cfe14df2
+      projects/site/src/app/pages/docs/components/demos/toast-position.demo.ts: 88d621e1f290d8f3fa1935984f094bf08bbd7ab479107af5e7050e934386e2ff
+      projects/site/src/app/pages/docs/components/demos/toast-severity.demo.html: f5c0439b89b2c9571e92d4eb6b545d584b5fe5f51e65950b25f457b98926846b
+      projects/site/src/app/pages/docs/components/demos/toast-severity.demo.ts: 0477109ee6153c3fad901dab0f73159b1f61fb8868321e7ff899810d9b9e5980
+      projects/site/src/app/pages/docs/components/demos/toast-template.demo.html: 858882267d98bc5d186e37a6f48cecabc0320f95911ed42bde63d8b49a7fc013
+      projects/site/src/app/pages/docs/components/demos/toast-template.demo.ts: e40716f596ff1cb12a950f256e578d60c2cd456f220ada53efc30b8464fa123a
+      projects/site/src/app/pages/docs/components/message-toast.page.ts: deleted
+      projects/site/src/app/pages/docs/components/toast.page.ts: 05e791b6951c5adbc3bca5df7b087d8a66d42e4ff434af6646467356be13c4d5
+      projects/site/src/content/docs/message-toast-headless.txt: deleted
+      projects/site/src/content/docs/message-toast-intro.txt: deleted
+      projects/site/src/content/docs/message-toast-position.txt: deleted
+      projects/site/src/content/docs/message-toast-toast.txt: deleted
+      projects/site/src/content/docs/toast-accessibility.txt: 54cd60621134c5e39c403b380ac82b9c585ee74f99581406bd01395cf6c49487
+      projects/site/src/content/docs/toast-basic.txt: 923ba061f62fee20138303b06a6e4a9f19f1a3aef86e688bd549aebe28c455c8
+      projects/site/src/content/docs/toast-duplicates.txt: b58d9030aa9d7a0785792947035a387fb35aea66ced2122def7a2c4c7e88b01c
+      projects/site/src/content/docs/toast-headless.txt: 56e82a37e51ca59c7b0c87d16ad1269c1e578f35509d1627e096ad272d750301
+      projects/site/src/content/docs/toast-intro.txt: 67c114093df589700a51fbc72f80cd58a45a48e215aa0c3f9e8910a2220b0f6d
+      projects/site/src/content/docs/toast-life.txt: 3cd6f368901038a7fb9aac4849a2cf31d7cb9f0119bdf3fa28ed607f282fd607
+      projects/site/src/content/docs/toast-message.txt: deleted
+      projects/site/src/content/docs/toast-multiple.txt: da4279c4cd36bb1a3a304b0c964c6719025e2bb63b999d3c3ff10a89be4ab20b
+      projects/site/src/content/docs/toast-position.txt: 7c209fa8d9b7ee5f78df397b41b8b676283f11102afd607bbb525936f008e1ca
+      projects/site/src/content/docs/toast-severity.txt: c028aef48c6ec5d6c144df42baa9e14bc551c87051f8002ea53dcb9c5e229e66
+      projects/site/src/content/docs/toast-template.txt: 46b879888a4f7def1d160171b30a441aa4a4e3ef9c217cfd1284a69c6c8a01a5
+      projects/site/tools/generate-api-docs.mts: 3ab35ade4c96d41adbc7caed83f1270698cd1b6f6b77b89888edc35653514145
+      tests/parity/docs-site-wave3.test.ts: a696056248d328466601b725fdad16de924f760855c0e9c3e03a7cc19541ad5d
+archived:
+  at: 2026-12-01
+  sequence: 90

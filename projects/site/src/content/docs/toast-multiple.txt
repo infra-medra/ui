@@ -1,0 +1,3 @@
+`addAll()` shows several toasts in one call, in order, and returns their ids. Each entry takes the
+same options as `show()`; here the last one also sets its own `icon`. Pass `styleClass` to add a
+class to a toast's element, for example to change its width.

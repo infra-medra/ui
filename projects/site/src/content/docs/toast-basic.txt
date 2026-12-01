@@ -1,0 +1,5 @@
+`show()` adds a toast and returns its id; `info()`, `success()`, `warn()` and `error()` are
+shortcuts that set the severity and take the detail text. `summary` is shown in bold above
+`detail`. The `key` routes the toast to the `<med-toast>` host with the same key: while any host is
+on the page, a call whose key matches no host is dropped, and with no host at all every call goes
+to one shared stack.

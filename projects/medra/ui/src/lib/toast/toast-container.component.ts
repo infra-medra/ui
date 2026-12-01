@@ -1,18 +1,25 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MessageComponent } from '../message/message.component';
-import { ToastMessage } from './toast.types';
+import { ToastCloseEvent, ToastMessage } from './toast.types';
 
 /**
- * Internal: a single persistent container that stacks active toast
- * messages. Created once (lazily) by `ToastService` via `OverlayService`,
- * never disposed for the lifetime of the app. Not part of the public API.
+ * Internal: one toast stack. `ToastService` creates one lazily through `OverlayService` for each
+ * `<med-toast>` host, plus one shared stack for calls made with no host registered. Not part of
+ * the public API.
  *
- * **`message.messageTemplate`/`message.headlessTemplate`** — see `ToastService`'s own doc. `headless` skips `<med-message>`
- * entirely (no chrome, no close button — the projected template supplies
- * its own, wired to `onClose`); `message` renders inside `<med-message>`
- * as usual (icon, severity color, close button all still apply) but
- * replaces the summary/detail paragraphs with the projected content.
+ * Each toast sits in a wrapper `div` that carries its `styleClass` and the pointer and focus
+ * listeners: while the pointer is over the toast or focus is inside it, its `life` timer is
+ * paused, and once both have left the timer restarts with the full `life`.
+ *
+ * **`message.messageTemplate`/`message.headlessTemplate`** — see `ToastService`'s own doc.
+ * `headless` skips `<med-message>` entirely (no chrome, no close button — the projected template
+ * supplies its own, wired to `onClose`); `message` renders inside `<med-message>` as usual (icon,
+ * severity color, close button all still apply) but replaces the summary/detail paragraphs with
+ * the projected content, which also gets `onClose`.
+ *
+ * `close(id, reason)` is the user and timer path and reports the closing through `onClosed`;
+ * `dismiss(id)` and `clear()` are the programmatic path and report nothing.
  */
 @Component({
   selector: 'med-toast-container',
@@ -31,28 +38,46 @@ import { ToastMessage } from './toast.types';
   },
   template: `
     @for (message of messages(); track message.id) {
-      @if (message.headlessTemplate; as tpl) {
-        <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: message, onClose: closeCallback(message.id) }" />
-      } @else {
-        <med-message
-          class="pointer-events-auto shadow-overlay-sm"
-          [severity]="message.severity"
-          [closable]="message.closable"
-          [closeLabel]="message.closeLabel"
-          (closed)="dismiss(message.id)"
-        >
-          @if (message.messageTemplate; as tpl) {
-            <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: message }" />
-          } @else {
-            @if (message.summary) {
-              <p class="font-semibold">{{ message.summary }}</p>
+      <div
+        [class]="'pointer-events-auto ' + (message.styleClass ?? '')"
+        (mouseenter)="setPaused(message.id, 'hovered', true)"
+        (mouseleave)="setPaused(message.id, 'hovered', false)"
+        (focusin)="setPaused(message.id, 'focused', true)"
+        (focusout)="onFocusOut(message.id, $event)"
+      >
+        @if (message.headlessTemplate; as tpl) {
+          <ng-container
+            [ngTemplateOutlet]="tpl"
+            [ngTemplateOutletContext]="{ $implicit: message, onClose: closeCallback(message.id) }"
+          />
+        } @else {
+          <med-message
+            class="shadow-overlay-sm"
+            [severity]="message.severity"
+            [icon]="message.icon ?? null"
+            [closable]="message.closable"
+            [closeLabel]="message.closeLabel"
+            (closed)="close(message.id, 'close')"
+          >
+            @if (message.messageTemplate; as tpl) {
+              <ng-container
+                [ngTemplateOutlet]="tpl"
+                [ngTemplateOutletContext]="{
+                  $implicit: message,
+                  onClose: closeCallback(message.id),
+                }"
+              />
+            } @else {
+              @if (message.summary) {
+                <p class="font-semibold">{{ message.summary }}</p>
+              }
+              @if (message.detail) {
+                <p>{{ message.detail }}</p>
+              }
             }
-            @if (message.detail) {
-              <p>{{ message.detail }}</p>
-            }
-          }
-        </med-message>
-      }
+          </med-message>
+        }
+      </div>
     }
   `,
 })
@@ -60,26 +85,40 @@ export class ToastContainerComponent {
   private readonly messagesSignal = signal<ToastMessage[]>([]);
   protected readonly messages = this.messagesSignal.asReadonly();
   private readonly timers = new Map<number, ReturnType<typeof setTimeout>>();
+  private readonly pauses = new Map<number, { hovered: boolean; focused: boolean }>();
+
+  /** Set by `ToastService`: called when a user closes a toast or its `life` runs out. */
+  onClosed: (event: ToastCloseEvent) => void = () => undefined;
+
+  /** Whether this stack shows no toast. */
+  isEmpty(): boolean {
+    return this.messagesSignal().length === 0;
+  }
 
   push(message: ToastMessage): void {
     this.messagesSignal.update((list) => [...list, message]);
-    if (message.life > 0) {
-      const timer = setTimeout(() => this.dismiss(message.id), message.life);
-      this.timers.set(message.id, timer);
-    }
+    this.startTimer(message);
   }
 
-  /** Bound `dismiss(id)` closure for a `headlessTemplate`'s `onClose` context — one per message, not memoized (the message list is short-lived and typically small). */
+  /** Bound `close(id, 'close')` closure for a template's `onClose` context. */
   protected closeCallback(id: number): () => void {
-    return () => this.dismiss(id);
+    return () => this.close(id, 'close');
   }
 
-  dismiss(id: number): void {
-    const timer = this.timers.get(id);
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      this.timers.delete(id);
+  /** Removes a toast closed by the user or its timer, and reports it through `onClosed`. */
+  close(id: number, reason: ToastCloseEvent['reason']): void {
+    const message = this.messagesSignal().find((m) => m.id === id);
+    if (!message) {
+      return;
     }
+    this.dismiss(id);
+    this.onClosed({ message, reason });
+  }
+
+  /** Removes a toast without reporting it. */
+  dismiss(id: number): void {
+    this.stopTimer(id);
+    this.pauses.delete(id);
     this.messagesSignal.update((list) => list.filter((m) => m.id !== id));
   }
 
@@ -94,24 +133,60 @@ export class ToastContainerComponent {
   }
 
   clear(key?: string): void {
-    if (key === undefined) {
-      for (const timer of this.timers.values()) {
-        clearTimeout(timer);
+    for (const msg of this.messagesSignal()) {
+      if (key === undefined || msg.key === key) {
+        this.stopTimer(msg.id);
+        this.pauses.delete(msg.id);
       }
-      this.timers.clear();
-      this.messagesSignal.set([]);
+    }
+    this.messagesSignal.update((list) =>
+      key === undefined ? [] : list.filter((m) => m.key !== key),
+    );
+  }
+
+  protected setPaused(id: number, flag: 'hovered' | 'focused', value: boolean): void {
+    const message = this.messagesSignal().find((m) => m.id === id);
+    if (!message || message.life <= 0) {
       return;
     }
+    const state = this.pauses.get(id) ?? { hovered: false, focused: false };
+    const wasPaused = state.hovered || state.focused;
+    state[flag] = value;
+    this.pauses.set(id, state);
+    const isPaused = state.hovered || state.focused;
 
-    for (const msg of this.messagesSignal()) {
-      if (msg.key === key) {
-        const timer = this.timers.get(msg.id);
-        if (timer !== undefined) {
-          clearTimeout(timer);
-          this.timers.delete(msg.id);
-        }
-      }
+    if (isPaused && !wasPaused) {
+      this.stopTimer(id);
+    } else if (!isPaused && wasPaused) {
+      this.startTimer(message);
     }
-    this.messagesSignal.update((list) => list.filter((m) => m.key !== key));
+  }
+
+  /** Focus moving between elements inside the same toast keeps it paused. */
+  protected onFocusOut(id: number, event: FocusEvent): void {
+    const wrapper = event.currentTarget as HTMLElement | null;
+    const next = event.relatedTarget as Node | null;
+    if (wrapper && next && wrapper.contains(next)) {
+      return;
+    }
+    this.setPaused(id, 'focused', false);
+  }
+
+  private startTimer(message: ToastMessage): void {
+    if (message.life > 0) {
+      this.stopTimer(message.id);
+      this.timers.set(
+        message.id,
+        setTimeout(() => this.close(message.id, 'life'), message.life),
+      );
+    }
+  }
+
+  private stopTimer(id: number): void {
+    const timer = this.timers.get(id);
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      this.timers.delete(id);
+    }
   }
 }

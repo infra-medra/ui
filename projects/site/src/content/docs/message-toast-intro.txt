@@ -1,4 +1,0 @@
-Toast is an imperative service that stacks short-lived notifications in a fixed corner of the
-screen and dismisses them on a timer. Each toast reuses the Message card style, so severities look
-the same as an inline Message. Reach for Toast for a one-off notification about something that
-just happened, and for Message when a status needs to stay visible as part of the page.

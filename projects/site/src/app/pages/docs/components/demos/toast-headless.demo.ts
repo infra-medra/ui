@@ -1,18 +1,15 @@
-import { Component, TemplateRef, ViewChild, inject } from '@angular/core';
-import { ButtonDirective, IconComponent, type ToastMessage, ToastService } from '@medra.dev/ui';
+import { Component, inject } from '@angular/core';
+import { ButtonDirective, IconComponent, ToastComponent, ToastService } from '@medra.dev/ui';
 
 @Component({
   selector: 'app-toast-headless-demo',
-  imports: [ButtonDirective, IconComponent],
+  imports: [ButtonDirective, IconComponent, ToastComponent],
   templateUrl: './toast-headless.demo.html',
 })
 export class ToastHeadlessDemo {
   private readonly toastService = inject(ToastService);
 
-  @ViewChild('headlessTpl')
-  protected headlessTpl!: TemplateRef<{ $implicit: ToastMessage; onClose: () => void }>;
-
-  protected showHeadless(): void {
-    this.toastService.show({ detail: 'Custom pill-shaped toast.', headlessTemplate: this.headlessTpl });
+  protected show(): void {
+    this.toastService.show({ key: 'headless', detail: 'Uploading report.pdf', life: 4000 });
   }
 }

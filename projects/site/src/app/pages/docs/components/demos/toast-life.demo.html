@@ -1,0 +1,8 @@
+<med-toast key="life" (closed)="onClosed($event)" />
+<div class="flex flex-wrap items-center gap-2">
+  <button medButton type="button" variant="outlined" (click)="showSticky()">Sticky</button>
+  <button medButton type="button" variant="outlined" (click)="showTimed()">Two seconds</button>
+  <span class="text-sm text-surface-600 dark:text-surface-400" aria-live="polite">{{
+    lastClosed()
+  }}</span>
+</div>

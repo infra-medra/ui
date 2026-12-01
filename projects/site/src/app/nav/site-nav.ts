@@ -83,7 +83,7 @@ export const COMPONENT_GROUPS: NavGroup[] = [
     label: 'Messages / feedback',
     items: [
       { slug: 'message', label: 'Message' },
-      { slug: 'message-toast', label: 'Toast' },
+      { slug: 'toast', label: 'Toast' },
       { slug: 'inline-message', label: 'InlineMessage' },
       { slug: 'progress-bar', label: 'ProgressBar' },
       { slug: 'progress-spinner', label: 'ProgressSpinner' },

@@ -34,7 +34,7 @@ const COMPONENTS: { slug: string; files: string[]; optionTypes?: string[] }[] = 
   { slug: 'dialog', files: [resolve(libRoot, 'dialog/dialog.component.ts'), resolve(libRoot, 'dialog/dialog.service.ts')] },
   { slug: 'message', files: [resolve(libRoot, 'message/message.component.ts')] },
   {
-    slug: 'message-toast',
+    slug: 'toast',
     files: [resolve(libRoot, 'toast/toast.component.ts'), resolve(libRoot, 'toast/toast.service.ts'), resolve(libRoot, 'toast/toast.types.ts')],
     optionTypes: ['ToastOptions'],
   },

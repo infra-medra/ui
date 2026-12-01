@@ -1,0 +1,3 @@
+With `preventDuplicates` on the host, or in a call, a toast is not shown while its stack already
+shows one with the same `key`, `severity`, `summary` and `detail`. Only visible toasts count: once
+the earlier one is gone, the same toast can be shown again.
