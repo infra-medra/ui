@@ -45,7 +45,8 @@ export const appConfig: ApplicationConfig = {
     // demo addition (outline `creditCard` — Fieldset's rich-legend slot demo). Paginator icons
     // demo (mini `backward`/`forward`/`arrowLongLeft`/`arrowLongRight`). Message severity icons
     // (solid `chatBubbleLeftEllipsis` — `secondary`; solid `megaphone` — `contrast`) and solid
-    // `receiptPercent` — Message's Icon demo.
+    // `receiptPercent` — Message's Icon demo. Mini `chatBubbleLeftEllipsis`/`megaphone` — InlineMessage's
+    // `secondary`/`contrast` severity icons.
     provideIcons({
       outline: {
         xMark: heroOutlineIcons.xMark,
@@ -113,6 +114,8 @@ export const appConfig: ApplicationConfig = {
         xCircle: heroMiniIcons.xCircle,
         magnifyingGlass: heroMiniIcons.magnifyingGlass,
         magnifyingGlassPlus: heroMiniIcons.magnifyingGlassPlus,
+        chatBubbleLeftEllipsis: heroMiniIcons.chatBubbleLeftEllipsis,
+        megaphone: heroMiniIcons.megaphone,
         magnifyingGlassMinus: heroMiniIcons.magnifyingGlassMinus,
         eye: heroMiniIcons.eye,
         eyeSlash: heroMiniIcons.eyeSlash,

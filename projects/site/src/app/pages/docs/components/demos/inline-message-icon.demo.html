@@ -1,0 +1,16 @@
+<div class="flex flex-col items-start gap-2">
+  <med-inline-message data-testid="inline-custom-icon" severity="warn" icon="pencil">
+    You have unsaved edits.
+  </med-inline-message>
+  <med-inline-message severity="secondary">
+    <ng-template #icon>
+      <span
+        data-testid="inline-icon-template"
+        aria-hidden="true"
+        class="mt-0.5 inline-flex size-4 items-center justify-center rounded-full bg-primary-600 text-[9px] font-semibold text-white"
+        >JD</span
+      >
+    </ng-template>
+    Jordan is editing this field.
+  </med-inline-message>
+</div>

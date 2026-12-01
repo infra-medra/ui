@@ -1,0 +1,4 @@
+`icon` shows another registered icon instead of the severity icon, keeping the severity color.
+For anything other than an icon, such as initials or an avatar, put it in an `<ng-template #icon>`,
+which replaces the icon element and wins over `icon`. Keep the template's content decorative with
+`aria-hidden`, or make sure it makes sense when read aloud.
