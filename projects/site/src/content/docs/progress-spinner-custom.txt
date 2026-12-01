@@ -1,0 +1,2 @@
+`strokeWidth` sets the ring width (default `5`, in a 50-unit view box), `animationDuration` the time
+per turn as a CSS duration (default `1s`), and `fill` a background color for the circle.

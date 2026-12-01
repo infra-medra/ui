@@ -1,0 +1,130 @@
+change: enhance-progress-spinner-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 65669cc
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T16:37:32Z
+    hash: 6f636b85b5504b82068d4de63f9f17aa0ce476e435113d848797f3ddb6565e8d
+    note: User approved progress-spinner proposal, plan and tasks
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T17:19:50Z
+    hash: 47e2c85fac7cb97f809250d69ef2c0158f47e635ca6b6fa46fc423c2a4478974
+    note: "User approved r1 fixes: butt caps, neutral value fill, motion E2E, prose fixes"
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T17:19:50Z
+    hash: 4db41d0616d02ce9e575913dc58740f1f632d55804f9e8f71fb526ff80f28689
+    note: User approved r1 fix tasks T005-T006
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T17:45:49Z
+    hash: bcdc514314b369b32e393937b9f931c709f1b48ec25307ccdf6c199a8553da7d
+    note: User approved verify after r2 pass-with-findings; r2 F-01 (TSDoc 'square' -> 'flat (butt)') fixed. Unrelated flaky E2E SITE-013.S2 passed on rerun.
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T16:57:40Z
+    recorded_at: 2026-12-01T16:57:40.564Z
+    hash: 9ca684ebb86204810945580a464fc3ba7859ca71420c276bbb251199514cbfe0
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T17:30:02Z
+    recorded_at: 2026-12-01T17:30:02.139Z
+    hash: fe330e16efea05505314a8b39374f04d249dbfb47700b368b4563f024a184c6d
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/progress-spinner/progress-spinner-parity.spec.ts: ce0469565481086ec1166a1c855d5ef228e9b110b59b1a23dd6dcf13b36cff1e
+  T002:
+    e2e/site/progress-spinner-docs.spec.ts: 5ce48f2a2c4b261526812e6da1995910a1a3727cd2208e7da052f33b1c22c95a
+  T005:
+    projects/medra/ui/src/lib/progress-spinner/progress-spinner-parity.spec.ts: ce0469565481086ec1166a1c855d5ef228e9b110b59b1a23dd6dcf13b36cff1e
+    projects/medra/ui/src/lib/progress-spinner/progress-spinner-render.spec.ts: bf21a4122ecdb510f535c6297881e21e22fa0c06b4abcb6d986131ae9cde3b23
+test_snapshots:
+  ce0469565481086ec1166a1c855d5ef228e9b110b59b1a23dd6dcf13b36cff1e: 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
+  5ce48f2a2c4b261526812e6da1995910a1a3727cd2208e7da052f33b1c22c95a: H4sIAAAAAAAAA51XW2/aSBR+51ccpVnZVsGYrFJliVi1SbO70UbpKrR9QagZ7IM9YjzjnRlD2JT/vpoZGwyBlvYBAcfn+p2raV4IqeEZ8KnAWLdBo9KwgqkUOXhvC0aWC0nTTHfNA++y1YoFVxqGN9cfbz/cf7l9P4QBjFoAHj6RvGDYmRBFY6/dJCmco6R6uUOl/6HaJsWl0iLfpiWoUeaUE407D5ac5LumSByjUnRCmbM3vmy1jOthqdB/hjnFhYm4D8+woInO+tA7u4jakKGJsg8XUQQrWAW1WIIqlnSCvvePFKlEpYYF5RwlJCJWUJAUvTb4AQx+h+cWQLcLb1WMnEgq4I+rvztR77dw2GuBRdb3NqQ+GFSWUHkOCmNNBQeqQCKJMzJhCAuqMyikUNgGAgshZ5SnkGAugPAECMQiQZgwEc+8NhC15DH4z9YtWK2dAnBZQymFVH1QWlKejsYmdeNLy2AkQsF9z/ywfCYslNIqcYJhUarM0MIclSIpBsGOsDEjmEUkV2nDPgCdWlqolwUauAYD8Jwd+PoVuvd/RufRKOqcj79my0QSA0WXhhY0K4ZP2g+CYK0PtpxqsFxWDCv7bTNpfpAFodp5mgotfK9rEtiNRV4IjlyrblEluKNchr22KRJC9SeuKeuDx1HbDCQMPat4o9e1j+/Uo75aPgiGvpchSShPrSZOcuzDbhl5bWA4R9aHHqyCINTiCj9TRScM/dp1lzwt4nsyh4GLgYmYaCF9j5P5iEhKOoxMkA1OPnDQGXWVeTL2Ki+nQoLv9NAExLTZwBtMX8ZSm3nMzl6dPtNk9fjSRyfrlDPKZzCofN1Ik1EmcXo6OHFKTsaPa7ktm0b8gH7HZxjCmNF4tvuk4bXR8BeZ46eHO5/jAh4wvXkq/Edn/PQxOCx6OOBb/rmaHbXllctOtwu3XEsBr0FwdM3qOhIKlHVbX8KtG7WOa9O2TabwQEWtk02KomMNeEEd5LUoufYb6QwZ8lRn8Bp6B0t0S6HxpeNGyI9oPa6kHINiZQoDoEkosWAkRn89sL02eN4xCali32rRzumzUb3qmIn4uON970Wersxq6gMBK24mqdJElypstJldXy+6bK9xy2pNe0Gz653SZtPfCTcH9k8Nq2dv2e9j40LXYQ6Hvkc4ze207BhbBk0uOHr17Oh2YVht3z5M6dyUHjNjsxGyo8CgMSOrdHwHgHqvWwxAzVMvqAVxTlhJNL5jzPeRKbdGmApzUhiC/Z+ivhZ5UWpMhnrJ0NBD603dolXozsM6vXe2FP3zbR7T6UPc8JrzwoFqOddomKujDzqTiEB5LJEoWwmG3kTFngc/hYrR9LOQILOVJEpuCuaaUeT6wYQXhNahHWCckzvA/LqPZxSNHRp3qNTHjPCa3hvvZe8dYD8bN8C8tveaQZPGM5RtmBKlzbe9WwhMKWOYwITEs1SamLbKzgof12qOtwHqnv5wPMH+5khKd1OYBonCc/UNDRtXYipjhiOlpZhhxwIwOLkwW3V70pz9gDIDyeDkFZ7hxTR6qarXQPf95vK1Q0tTxoDI2KFLtQJTUaaKQWcIMXKNsolw43Q+DuaGwJ65VrNPiNwLX0O6Duqd1pJOSo2+Z48U6zAXC5OGN+fHavnOoPuWik3A5jzcoP3RHIvem/NfmpPyvXuj6LsDHBX0oqhtsOUgUWki9daEqF5AjoTWMVewXr5Uc0UkDOo/PwT7Wv4Y1HtRZDeTpjmKUvehd/4lMi89W6r3uDEptbb9s95qDw4Ts9W2b7KD7m121/dcbGTlXfOVrm+NJzBZugZw+xJMcpupcUxHJWbrjfGobT4kc7MxlqKUEGeEp6gObHbrxt7NXjE4bstmbO6iYm96r7pA70vG1u8Elbx7BzLPb/4tCfNHbpgbZ8znf865IPTfDwAA
+  bf21a4122ecdb510f535c6297881e21e22fa0c06b4abcb6d986131ae9cde3b23: H4sIAAAAAAAAA61U224bNxB9368Y5GW5qLRSgKJAJMu5COnloUABG3lxDYTijlaEqeF2OHRsuP73gtRqdXGCFEUfpIXEOWcOz5lZu+08CzzB0m87T0gygmBb0g6eYc1+C+U7TW10mifGM5bzwr6A/GwfJDKO4BqDfMDm69CJYBBL7THFH+xbxhCuOkuEPDAODPWk60vGYVdTm31ROS+KdwNEPRUAQTQ12nnCGQhHHBUAu2ZhBjff6nabygS3ndOCM/h8scVmfN4Xbu61i3i7eJWfqnoFYeO/fEo/YHL5eVQ8V4VxOgT41Qc5XCXpYtSNJ/cIGQuL3uMLitsVMvwNFJ27VOm7mhfPRdFgMGxXqMoz0cBIDXLycQSqgsVlbuBQYL2LYfYimIsTQZfzogBY4dozftRmow4ssE+wNp7Wto2M17vQfvdNdKiejtw8Ib2F52qeGXoVsDhwMWrBQ1AnwFNU3aCgkeVGU4tB5cNEXACsIxmxnkCzUdUMrj79srRsHH50uN37DGA8BQGTTwIsBmLSYu/3tfVfEfnxCh0a8fzeOVWG+7ZHlb0kRolMe6qb/lk7pFY2MIbXt6DDCxlZ8YnegJKHROXsZ3CSeTWDe2+bXvxe7DDiv1GaaIN1xtYBZcfyfdcOUYo1d72TSZcVVd4hdgHYR2rA6C6AJ5ANgqXExFtLWhBeDBkAPnRoROUI6hblvQjbVRRUZRD2dzh2ltDorqyqWvwHVGXuUh4nmRTEgAFWUWTor+G4t2YzguBhCp22JAHIy8ZSC5qaLFWzgbxRxvnEpQVeT6dncgfrp70n/0F/ErkfiYHvzU//B+GRHw3rLyFfzCAJMjb9q8ImZwijsHZgvPM8Sl7k0oD3yFYed/9/6+4/7i+/Ww3BB/l3e7FbilRfVv2oX+ODHA36sG7ptZfXTaXyMyPyaVnB27dQllUdOmdFTf4MP0xOTexZkk9LT6ItqXJtnRuHyGttcPxmOi2/D2k0381OcOeor2hM9Ski8tLHZCIzkiyztUNc6fMPmaVTnjQHAAA=
+last_task_done_at: 2026-12-01T17:25:14.152Z
+suite:
+  at: 2026-12-01T17:32:37Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: a15739ebcbaa6ea102ee263171aa5259fe48a2995922d2841703f73b4ecbf9d5
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/progress-spinner-parity.md: 79c74dd9b59ad2ca0679c6b8b4dbdece3b89bfabbdcba4ef5f21271dd94d4a00
+      e2e/site/progress-spinner-docs.spec.ts: 5ce48f2a2c4b261526812e6da1995910a1a3727cd2208e7da052f33b1c22c95a
+      projects/medra/ui/src/lib/progress-spinner/progress-spinner-parity.spec.ts: ce0469565481086ec1166a1c855d5ef228e9b110b59b1a23dd6dcf13b36cff1e
+      projects/medra/ui/src/lib/progress-spinner/progress-spinner.component.ts: 3db24de4048dd7f48e870f9b77a355387312d90f7df759bf66d14d6624076576
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-accessibility.demo.html: 97ac15a10de030616085ff6443d1edbdaa98e0bf3fe0ff7ecae65d02776fa1ad
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-accessibility.demo.ts: 66e623ba763ffffd17ef95f506acc398783e9a04539c157e449647d1534019ec
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-basic.demo.html: 075158c4484d38fbeddeb0c1d3e394e698e0024fe45cce168c32f79ad04fef05
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-custom.demo.html: f7121231800c1813214ea33fe83b4235de3f4ae3c8ac8437423a0a8d36c7012d
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-custom.demo.ts: 8f546328fc6de73b5513693605f86da1eb4e72f24f64d97aa6e5d599eb55633e
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-determinate.demo.html: 1e46868ff12a1aaab885a276e92a2f6ac5a8356b021bf0cb882d9d48b86e6a64
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-determinate.demo.ts: 627400c7d611fb7fcb601ab80f5a629494e0fd91f4e02c587a3038a469998883
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-dynamic.demo.html: c4910101a36bf9ddf763aded093eab5d8164c552182d982d32a7722e7d1b5563
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-dynamic.demo.ts: 9385fc28bde3196b4802a7f0fec989192ba34a65a14c2b4e418d0c7c9449c460
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-severity.demo.html: 12987c12375aa9464181049e0c6f9975e58dace6fc7c387db2ad573cbb576862
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-severity.demo.ts: dfa09f5b187d5fb16f4c89d7d8ce5478e0ac88d0c252c1460e55c4f53d58f4d5
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-sizes.demo.html: 4a61631579eb2e15287cbbe001d82ed811f81f5383cb8dc53f99cb8ed7c9d72e
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-sizes.demo.ts: 7fb4fb0e70d51f135fe98d65239f1b898c9283b1dec3032f41be64f033f20550
+      projects/site/src/app/pages/docs/components/progress-spinner.page.ts: 70503683bab8e2bb225b1f26a41269369eecfacc614446ae60ec8b3823e09752
+      projects/site/src/content/docs/progress-spinner-accessibility.txt: 47d4625306040c24dc8be988c3d3533214e9e077d72882f487a6ca548032584d
+      projects/site/src/content/docs/progress-spinner-basic.txt: 856446b82688917074f7a86301447c835c32d2dd68428f2a6c0eaf78bab21342
+      projects/site/src/content/docs/progress-spinner-custom.txt: 9995c633bd98ce411bee3ce6596979403637737f39e3cac411c27b298bcf86ef
+      projects/site/src/content/docs/progress-spinner-determinate.txt: c3211b45747beb5f6ac626d0c9450ca6d349f7ca2ae105d9a1e9b393f6d9259b
+      projects/site/src/content/docs/progress-spinner-dynamic.txt: 7b6a506c05f7bb1069aff899897ceb1915e9d87474b22f7574d9d0837d3de1f9
+      projects/site/src/content/docs/progress-spinner-intro.txt: 39f7ea4ca122240e9c91458357e725e0ae80645922d5aa13a4cf8d70adb4da21
+      projects/site/src/content/docs/progress-spinner-severity.txt: de59b49de0cefb72344d71f22bdbd21fc0bbb38919837c05d4cff62f5176aeeb
+      projects/site/src/content/docs/progress-spinner-sizes.txt: 47accfad8e55971cb6326b984a5b73af6a8b1b4936360ad1442a2a1d7ab293bd
+    "2":
+      .changeset/progress-spinner-parity.md: ad0a6a2ec7499a75646f3bd117c01cdf89582ecde201c9cd301c219168b9ce15
+      e2e/site/progress-spinner-docs.spec.ts: 5ce48f2a2c4b261526812e6da1995910a1a3727cd2208e7da052f33b1c22c95a
+      e2e/site/progress-spinner-motion.spec.ts: 35d9d416b42547929756eb77bbcfa6dd506e6bfde175e193a6a7cfea312fe9ef
+      projects/medra/ui/src/lib/progress-spinner/progress-spinner-parity.spec.ts: ce0469565481086ec1166a1c855d5ef228e9b110b59b1a23dd6dcf13b36cff1e
+      projects/medra/ui/src/lib/progress-spinner/progress-spinner-render.spec.ts: bf21a4122ecdb510f535c6297881e21e22fa0c06b4abcb6d986131ae9cde3b23
+      projects/medra/ui/src/lib/progress-spinner/progress-spinner.component.ts: 183b8662581cca98c0a9c7183c7e0af4902f77b40ab1226a71a58d16dd036c1d
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-accessibility.demo.html: 97ac15a10de030616085ff6443d1edbdaa98e0bf3fe0ff7ecae65d02776fa1ad
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-accessibility.demo.ts: 66e623ba763ffffd17ef95f506acc398783e9a04539c157e449647d1534019ec
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-basic.demo.html: 075158c4484d38fbeddeb0c1d3e394e698e0024fe45cce168c32f79ad04fef05
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-custom.demo.html: f7121231800c1813214ea33fe83b4235de3f4ae3c8ac8437423a0a8d36c7012d
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-custom.demo.ts: 8f546328fc6de73b5513693605f86da1eb4e72f24f64d97aa6e5d599eb55633e
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-determinate.demo.html: 1e46868ff12a1aaab885a276e92a2f6ac5a8356b021bf0cb882d9d48b86e6a64
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-determinate.demo.ts: 627400c7d611fb7fcb601ab80f5a629494e0fd91f4e02c587a3038a469998883
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-dynamic.demo.html: c4910101a36bf9ddf763aded093eab5d8164c552182d982d32a7722e7d1b5563
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-dynamic.demo.ts: 9385fc28bde3196b4802a7f0fec989192ba34a65a14c2b4e418d0c7c9449c460
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-severity.demo.html: 12987c12375aa9464181049e0c6f9975e58dace6fc7c387db2ad573cbb576862
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-severity.demo.ts: dfa09f5b187d5fb16f4c89d7d8ce5478e0ac88d0c252c1460e55c4f53d58f4d5
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-sizes.demo.html: 4a61631579eb2e15287cbbe001d82ed811f81f5383cb8dc53f99cb8ed7c9d72e
+      projects/site/src/app/pages/docs/components/demos/progress-spinner-sizes.demo.ts: 7fb4fb0e70d51f135fe98d65239f1b898c9283b1dec3032f41be64f033f20550
+      projects/site/src/app/pages/docs/components/progress-spinner.page.ts: 70503683bab8e2bb225b1f26a41269369eecfacc614446ae60ec8b3823e09752
+      projects/site/src/content/docs/progress-spinner-accessibility.txt: c4f2808fc3e4a43ef940ef9d004c86d43345db2406955c5206d7098a7b167c8a
+      projects/site/src/content/docs/progress-spinner-basic.txt: 4f8fbb814ef1df733f8335f92525e35efe84b5a99d50dd9836436c296d8a7248
+      projects/site/src/content/docs/progress-spinner-custom.txt: 9995c633bd98ce411bee3ce6596979403637737f39e3cac411c27b298bcf86ef
+      projects/site/src/content/docs/progress-spinner-determinate.txt: dac6a7e02baa7f689a203a9f6d55ae8766a767dcc320c73a7ed95113427181ae
+      projects/site/src/content/docs/progress-spinner-dynamic.txt: 7b6a506c05f7bb1069aff899897ceb1915e9d87474b22f7574d9d0837d3de1f9
+      projects/site/src/content/docs/progress-spinner-intro.txt: 39f7ea4ca122240e9c91458357e725e0ae80645922d5aa13a4cf8d70adb4da21
+      projects/site/src/content/docs/progress-spinner-severity.txt: de59b49de0cefb72344d71f22bdbd21fc0bbb38919837c05d4cff62f5176aeeb
+      projects/site/src/content/docs/progress-spinner-sizes.txt: 47accfad8e55971cb6326b984a5b73af6a8b1b4936360ad1442a2a1d7ab293bd
+archived:
+  at: 2026-12-01
+  sequence: 93

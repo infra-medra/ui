@@ -1,0 +1,2 @@
+`severity` sets the ring color from the same scale as Button: `primary` (the default),
+`secondary`, `info`, `success`, `warn`, `help`, `danger` and `contrast`.

@@ -94,3 +94,4 @@
 | 90 | 2026-12-01 | enhance-toast-parity | overlays | +OVL-032 +OVL-033 +OVL-034 +OVL-035 ~OVL-020 | `ToastService` and `<med-toast>` already cover the core of PrimeNG's Toast: severities, `summary`/`detail`, `life` an... |
 | 91 | 2026-12-01 | enhance-inline-message-parity | feedback-and-status | +FBK-017 ~FBK-003 | PrimeNG dropped its separate InlineMessage; its equivalent is Message with `variant="simple"`, which offers an `icon`... |
 | 92 | 2026-12-01 | enhance-progress-bar-parity | feedback-and-status | +FBK-018 ~FBK-011 | `med-progress-bar` already covers PrimeNG's ProgressBar core: `value` clamped to 0-100, `determinate` and `indetermin... |
+| 93 | 2026-12-01 | enhance-progress-spinner-parity | feedback-and-status | +FBK-019 ~FBK-012 | `med-progress-spinner` is indeterminate only, with `severity`, `size`, `strokeWidth` and `ariaLabel`. |

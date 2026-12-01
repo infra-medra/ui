@@ -1,0 +1,4 @@
+Set `value` to show progress instead of activity: the ring stops and an arc starting at the top
+covers the value's share between `min` (default 0) and `max` (default 100). Values outside that
+range are clamped. `showValue` shows the value in the center with `unit` (default `%`), in a neutral
+color; the text scales with the spinner, so use `lg` or a larger size class when you show it.

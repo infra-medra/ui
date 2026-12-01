@@ -1,0 +1,2 @@
+`size` sets the spinner size: `sm`, `default` and `lg`. For another size, pass a size class such as
+`size-20` through `class`.
