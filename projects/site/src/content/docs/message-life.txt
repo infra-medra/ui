@@ -1,0 +1,1 @@
+`life` emits `closed` after that many milliseconds, the same event as the close button, so one handler covers both. The timer only runs in the browser and is cleared when the message is destroyed.

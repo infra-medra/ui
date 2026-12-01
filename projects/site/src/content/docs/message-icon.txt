@@ -1,0 +1,1 @@
+`icon` swaps the severity icon for any icon name. For anything else, such as an avatar, put an `<ng-template #icon>` inside the message; it replaces the icon element. Keep that content decorative with `aria-hidden="true"`, since the message text should make sense on its own.

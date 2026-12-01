@@ -1,0 +1,1 @@
+Message shows a status inline, as part of the page, and stays until you remove it. It is purely presentational: closing it, or letting its `life` run out, emits `closed`, and your template decides whether to remove it. Toast uses the same card for short-lived notifications.

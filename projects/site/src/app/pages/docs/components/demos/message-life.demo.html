@@ -1,0 +1,16 @@
+<div class="flex flex-col items-start gap-3">
+  <button
+    medButton
+    type="button"
+    variant="outlined"
+    [disabled]="visible()"
+    (click)="visible.set(true)"
+  >
+    Show for 2 seconds
+  </button>
+  @if (visible()) {
+    <med-message severity="success" icon="check" [life]="2000" (closed)="visible.set(false)"
+      >Link copied to the clipboard.</med-message
+    >
+  }
+</div>

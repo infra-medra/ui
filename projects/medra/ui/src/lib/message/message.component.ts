@@ -1,5 +1,17 @@
-import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, PLATFORM_ID, booleanAttribute, computed, effect, inject, input, output } from '@angular/core';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  PLATFORM_ID,
+  TemplateRef,
+  booleanAttribute,
+  computed,
+  contentChild,
+  effect,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ButtonDirective } from '../button/button.directive';
 import { mergeClasses } from '../utils/merge-classes';
@@ -10,51 +22,46 @@ import {
   MESSAGE_SEVERITY_ICON_CLASS,
   MessageSeverity,
   MessageSize,
+  MessageVariant,
   messageCardVariants,
 } from './message.styles';
 
 /**
- * Inline, static status message (Trilha 3, pilot #5 — the non-ephemeral half
- * of "Message/Toast"). Purely presentational: it doesn't track its own
- * visibility — closing emits `(closed)` and the consumer decides whether to
- * remove it from their template. Toast reuses the same severity card style
- * (and this same component directly — `toast-container.component.ts` renders
- * one `<med-message>` per stacked toast), so `role`/`aria-live` are computed
- * from `severity()` rather than fixed: `danger` escalates to `role="alert"` /
- * `aria-live="assertive"` (an error needs more urgent announcement than a
- * routine status update), every other severity stays `role="status"` /
- * `aria-live="polite"`. This is what gives error-severity toasts their
- * assertive treatment — a live-region's politeness is resolved by the
- * nearest ancestor that declares one, so the escalation has to live on this
- * component's own host (the innermost element), not on a wrapper in the
- * toast container.
+ * Inline, static status message. Purely presentational: it does not track its own visibility.
+ * Closing (the close button, or `life` elapsing) emits `(closed)`, and the consumer decides whether
+ * to remove it. Toast renders one `<med-message>` per stacked toast, so the card style and the
+ * announcement rules are shared.
  *
- * **`icon`/`size`/`life`**. `icon` overrides the severity-derived default (`MESSAGE_SEVERITY_ICON`)
- * icon-font class string rendered on a bare `<i>`; uses this library's own icon system, an
- * `IconComponent` `name` string, same convention Accordion's `expandIcon`/`collapseIcon` and
- * DataView's `loadingIcon` already established. `size` (`sm`/`default`/`lg`) matches The reference
- * library's own two extra sizes (`small`/`large` there — renamed to this library's existing
- * `sm`/`default`/`lg` scale, same as Button/ProgressBar).
+ * **Announcement.** `role`/`aria-live` follow `severity()`: `danger` is an assertive `alert`, every
+ * other severity a polite `status`. The politeness has to live on this host, the innermost element,
+ * because a live region's politeness is resolved by its nearest ancestor that declares one.
  *
- * `life` (auto-dismiss after N ms) can't reach into an internal visibility signal, because — per
- * this component's own "purely presentational" contract above — there isn't one: adapted to emit
- * `(closed)` automatically once `life` elapses, the exact same event the close button emits, so a
- * consumer only ever needs the one `(closed)` handler regardless of which triggered it. Same
- * `effect()`-plus-`onCleanup()` shape `TooltipDirective`'s `hideOnEscape` already uses for a
- * reactive, auto-torn-down side effect (here a `setTimeout` instead of a `document` listener) —
- * `Toast` already has its own, separate `life` timer at the container level
- * (`ToastContainerComponent`, predates this item); this is the same capability for `Message` used
- * directly, not projected through Toast.
+ * **Appearance.** `severity` (`info`, `success`, `warn`, `danger`, `secondary`, `contrast`) picks
+ * the colors and the default icon; `variant` picks the box (`default` filled card, `outlined`
+ * border and text, `simple` text only, as under a form field); `size` (`sm`/`default`/`lg`) the
+ * padding and text size.
+ *
+ * **Icons.** `icon` swaps the severity icon for another `IconComponent` name, and an
+ * `<ng-template #icon>` replaces the icon element entirely (an avatar, a spinner). `closeIcon` sets
+ * the close button's icon; the button stays named by `closeLabel`.
+ *
+ * **`life`** emits `(closed)` once that many ms have passed, the same event as the close button,
+ * so one handler covers both. The timer is a browser-only `effect()` that is cleared on destroy;
+ * on the server the message renders and never auto-closes.
  */
 @Component({
   selector: 'med-message',
   standalone: true,
-  imports: [IconComponent, ButtonDirective],
+  imports: [IconComponent, ButtonDirective, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block', '[attr.role]': 'roleAttr()', '[attr.aria-live]': 'ariaLiveAttr()' },
   template: `
     <div [class]="cardClass()">
-      <med-icon [name]="iconName()" variant="solid" [class]="iconClass()" />
+      @if (iconTemplate(); as tpl) {
+        <span class="shrink-0"><ng-container [ngTemplateOutlet]="tpl" /></span>
+      } @else {
+        <med-icon [name]="iconName()" variant="solid" [class]="iconClass()" />
+      }
       <div class="flex-1"><ng-content /></div>
       @if (closable()) {
         <button
@@ -67,7 +74,7 @@ import {
           [attr.aria-label]="closeLabel()"
           (click)="closed.emit()"
         >
-          <med-icon name="x-mark" [class]="closeIconClass()" />
+          <med-icon [name]="closeIcon()" [class]="closeIconClass()" />
         </button>
       }
     </div>
@@ -82,13 +89,20 @@ export class MessageComponent {
   /** Overrides the severity-derived default icon (an `IconComponent` name). */
   readonly icon = input<string | null>(null);
   readonly size = input<MessageSize>('default');
+  /** `default` filled card, `outlined` colored border and text, or `simple` colored text with no box. Default: `'default'`. */
+  readonly variant = input<MessageVariant>('default');
+  /** Icon name for the close button. Default: `'x-mark'`. */
+  readonly closeIcon = input('x-mark');
   /** Milliseconds until this message auto-emits `(closed)`; `null` (default) never auto-closes. */
   readonly life = input<number | null>(null);
 
   readonly closed = output<void>();
 
+  /** An `<ng-template #icon>` that replaces the icon element. */
+  readonly iconTemplate = contentChild<string, TemplateRef<void>>('icon', { read: TemplateRef });
+
   protected readonly cardClass = computed(() =>
-    mergeClasses(messageCardVariants({ severity: this.severity(), size: this.size() }), this.class()),
+    mergeClasses(messageCardVariants({ severity: this.severity(), variant: this.variant(), size: this.size() }), this.class()),
   );
   protected readonly iconName = computed(() => this.icon() ?? MESSAGE_SEVERITY_ICON[this.severity()]);
   protected readonly iconClass = computed(

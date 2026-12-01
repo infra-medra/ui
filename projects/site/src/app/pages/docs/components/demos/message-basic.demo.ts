@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { MessageComponent } from '@medra.dev/ui';
 
 @Component({
@@ -6,6 +6,4 @@ import { MessageComponent } from '@medra.dev/ui';
   imports: [MessageComponent],
   templateUrl: './message-basic.demo.html',
 })
-export class MessageBasicDemo {
-  protected readonly visible = signal(true);
-}
+export class MessageBasicDemo {}

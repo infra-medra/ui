@@ -43,7 +43,9 @@ export const appConfig: ApplicationConfig = {
     // `checkCircle` — Toast headless). Onda 5 demo additions (mini `user` — Chip's broken-image
     // fallback icon; mini `envelope`/`bell` — Menu's link/badge demo item icons). Onda 6 batch 9
     // demo addition (outline `creditCard` — Fieldset's rich-legend slot demo). Paginator icons
-    // demo (mini `backward`/`forward`/`arrowLongLeft`/`arrowLongRight`).
+    // demo (mini `backward`/`forward`/`arrowLongLeft`/`arrowLongRight`). Message severity icons
+    // (solid `chatBubbleLeftEllipsis` — `secondary`; solid `megaphone` — `contrast`) and solid
+    // `receiptPercent` — Message's Icon demo.
     provideIcons({
       outline: {
         xMark: heroOutlineIcons.xMark,
@@ -76,6 +78,9 @@ export const appConfig: ApplicationConfig = {
         magnifyingGlassPlus: heroSolidIcons.magnifyingGlassPlus,
         arrowLeftCircle: heroSolidIcons.arrowLeftCircle,
         arrowRightCircle: heroSolidIcons.arrowRightCircle,
+        chatBubbleLeftEllipsis: heroSolidIcons.chatBubbleLeftEllipsis,
+        megaphone: heroSolidIcons.megaphone,
+        receiptPercent: heroSolidIcons.receiptPercent,
       },
       mini: {
         backward: heroMiniIcons.backward,

@@ -1,0 +1,1 @@
+`closable` adds a close button named by `closeLabel` (default "Close"), and `closeIcon` changes its icon. The message does not remove itself: handle `closed` and remove it from your template.

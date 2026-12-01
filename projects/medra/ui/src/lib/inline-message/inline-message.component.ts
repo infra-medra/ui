@@ -9,6 +9,8 @@ const TEXT_CLASS: Record<MessageSeverity, string> = {
   success: 'text-success-600 dark:text-success-400',
   warn: 'text-warn-600 dark:text-warn-400',
   danger: 'text-danger-600 dark:text-danger-400',
+  secondary: 'text-surface-600 dark:text-surface-400',
+  contrast: 'text-surface-900 dark:text-surface-0',
 };
 
 /**

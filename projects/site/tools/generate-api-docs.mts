@@ -32,9 +32,10 @@ const COMPONENTS: { slug: string; files: string[]; optionTypes?: string[] }[] = 
   { slug: 'checkbox', files: [resolve(libRoot, 'checkbox/checkbox.component.ts')] },
   { slug: 'input-text', files: [resolve(libRoot, 'input-text/input-text.directive.ts')] },
   { slug: 'dialog', files: [resolve(libRoot, 'dialog/dialog.component.ts'), resolve(libRoot, 'dialog/dialog.service.ts')] },
+  { slug: 'message', files: [resolve(libRoot, 'message/message.component.ts')] },
   {
     slug: 'message-toast',
-    files: [resolve(libRoot, 'message/message.component.ts'), resolve(libRoot, 'toast/toast.component.ts'), resolve(libRoot, 'toast/toast.service.ts'), resolve(libRoot, 'toast/toast.types.ts')],
+    files: [resolve(libRoot, 'toast/toast.component.ts'), resolve(libRoot, 'toast/toast.service.ts'), resolve(libRoot, 'toast/toast.types.ts')],
     optionTypes: ['ToastOptions'],
   },
   { slug: 'split-button', files: [resolve(libRoot, 'split-button/split-button.component.ts')] },
