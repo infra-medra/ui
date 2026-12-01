@@ -97,3 +97,4 @@
 | 93 | 2026-12-01 | enhance-progress-spinner-parity | feedback-and-status | +FBK-019 ~FBK-012 | `med-progress-spinner` is indeterminate only, with `severity`, `size`, `strokeWidth` and `ariaLabel`. |
 | 94 | 2026-12-01 | enhance-skeleton-parity | feedback-and-status | +FBK-020 ~FBK-015 | `med-skeleton` already matches PrimeNG's Skeleton API: `shape`, `animation`, `width`, `height`, `size` and `borderRad... |
 | 95 | 2026-12-01 | enhance-block-ui-parity | overlays | +OVL-036 ~OVL-022 | `med-block-ui` blocks the content it wraps (the content becomes `inert` under a mask with a spinner or a custom templ... |
+| 96 | 2026-12-01 | enhance-breadcrumb-parity | menus-and-navigation | +NAV-034 ~NAV-013 ~NAV-014 | `med-breadcrumb` already covers PrimeNG Breadcrumb's model, home item, item and separator templates and item click ev... |

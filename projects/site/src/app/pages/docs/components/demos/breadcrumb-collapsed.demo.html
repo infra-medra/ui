@@ -1,0 +1,10 @@
+<med-breadcrumb [items]="items()" (itemSelect)="onSelect($event)">
+  <ng-template #item let-crumb>
+    @if (crumb.label === moreLabel) {
+      <med-icon name="ellipsis-horizontal" variant="mini" class="size-4" />
+      <span class="sr-only">{{ crumb.label }}</span>
+    } @else {
+      {{ crumb.label }}
+    }
+  </ng-template>
+</med-breadcrumb>

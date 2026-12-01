@@ -1,0 +1,5 @@
+A long trail can hide its middle levels behind an ellipsis item and show them on request. Here the
+ellipsis is a regular item whose `itemSelect` handler calls `preventDefault()` and expands the
+trail; the item template shows an icon and keeps the label available to screen readers. Expanding
+removes the ellipsis link, so the handler also moves focus to the first revealed level after the
+next render (`afterNextRender`); otherwise a keyboard user's focus falls back to the page.

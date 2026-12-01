@@ -8,8 +8,8 @@ import { BreadcrumbComponent, type BreadcrumbItem } from '@medra.dev/ui';
 })
 export class BreadcrumbBasicDemo {
   protected readonly items: BreadcrumbItem[] = [
-    { label: 'Home', url: '/', icon: 'home' },
-    { label: 'Components', url: '/docs' },
-    { label: 'Breadcrumb' },
+    { label: 'Workspace', url: '/docs' },
+    { label: 'Projects', url: '/docs/getting-started/introduction' },
+    { label: 'Atlas' },
   ];
 }

@@ -1,0 +1,7 @@
+An item with `routerLink` navigates through the Angular Router, using the same integration as the
+menus: add `provideMedraMenuRouterLinks()` from `@medra.dev/ui/router` to the app providers after
+`provideRouter(...)`. The Router builds the `href`, a plain click navigates without reloading the
+page, and Ctrl/Cmd+click still opens a new tab. `routerLink` wins over `url`, and a breadcrumb link
+is never marked as the current page, even while its route is active. The click on such
+a link navigates before `itemSelect` is emitted, so `preventDefault()` in that handler does not
+cancel it; use a `url` item when the handler needs to decide.

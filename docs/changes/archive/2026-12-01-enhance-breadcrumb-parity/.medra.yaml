@@ -1,0 +1,143 @@
+change: enhance-breadcrumb-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 73f4192
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T21:06:58Z
+    hash: 1ebc493c703ae3778f4bdce0f77dfa024999f5a28687806794e194cb4830d790
+    note: User re-approved the breadcrumb proposal with routerLink (B6)
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T22:24:09Z
+    hash: 2d7a17afc5abadafc81634134c213cbb7d97ce09cea1361c3a68defbba844ca3
+    note: User re-approved after the F-02 mechanism changed from viewProviders to a link-level directive
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T22:24:09Z
+    hash: 55fb9ba9aa3dc27eb30c3347b5949ac03aad3d87b71990637ebf8fb43eac21dd
+    note: User re-approved after the F-02 mechanism changed from viewProviders to a link-level directive
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T22:58:12Z
+    hash: 77f441cb5e90b7c65722cd427975839fb41232b766d53e5d526cadb763f0dacd
+    note: User approved verify after review r2 (minor prose finding applied); full site E2E green
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T21:33:26Z
+    recorded_at: 2026-12-01T21:33:26.472Z
+    hash: 3e5f0ed80b788f8dad3bc3bb940602c6d3dc21ea386e4307ba855361b683ab01
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T22:25:19Z
+    recorded_at: 2026-12-01T22:25:19.139Z
+    hash: 21fefa5f29dbb202c2fe0b8df31b7651f35f952056dcf9cbd7835eda8b340583
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/breadcrumb/breadcrumb-parity.spec.ts: 2e933b64cb01f00cea330cabc26083e8d6c0d9e5e9934cd43ead3eafc9e8ad35
+  T002:
+    e2e/site/breadcrumb-docs.spec.ts: 7cb98e3bb1f209e747b0011f6a2fb56559b2823e99bec7098a860b332ae15fc8
+  T005:
+    e2e/site/breadcrumb-collapsed.spec.ts: 6adf0f2eec8f8efa0a41461a3d2fca1703c3568517e62ff854adcae189619429
+    projects/medra/ui/src/lib/breadcrumb/breadcrumb-parity.spec.ts: 2e933b64cb01f00cea330cabc26083e8d6c0d9e5e9934cd43ead3eafc9e8ad35
+    projects/medra/ui/src/lib/breadcrumb/breadcrumb-review.spec.ts: ebdf1fdc72a67381058b2e32954a0c9ea81df866a20fba4190d195e011691d71
+test_snapshots:
+  2e933b64cb01f00cea330cabc26083e8d6c0d9e5e9934cd43ead3eafc9e8ad35: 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
+  7cb98e3bb1f209e747b0011f6a2fb56559b2823e99bec7098a860b332ae15fc8: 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
+  6adf0f2eec8f8efa0a41461a3d2fca1703c3568517e62ff854adcae189619429: H4sIAAAAAAAAA42SQWsbMRCF7/4Vc5MM612np7AlpRhSeugpITdfZGm8K6zVCGm8G7P4vxfJiWNDDz0IgWbmvTcfskOgyDADvgfUXAFjYjjDPtIA4mdw6jRF2/Xc5IL4vljkuz4mlDOMFqc83sIMkzXct/Dw7XFdQY95pIXH9RrOcF5+jhlMOtodSrGJqIyOx2EHmpxTIaEBgwOJCuQSnn7AvIASRgp8D8ob6zvgHqG3xqAHhyO6BJPlvjwf8LQjFQ0MNGKCPeljAqZS29uYGCKOqByay6ioQKWT1yBnCKpDOF9dAdSkLJfnuiMmKRpDOjWahkAePadmd80vqry9svzm2boWhEeeKB6scSjK7llRk098s+rTRd2RVkxRChXC6ktzdW1cFSYfIpdY11rdIW9OL+RQCmf9oSTxasAWxGtP0z2qnKUuWOSdXMnxSa8OEVOS4tkzxnvbyweR/+X+7DvrEaP1XbZd1kwb/JW90ch/qeYQueu3GvHt5Y9stoX49gb59oZ5UzQy23z+Aqzc52vEAgAA
+  ebdf1fdc72a67381058b2e32954a0c9ea81df866a20fba4190d195e011691d71: H4sIAAAAAAAAA61V227jNhB911dM0wfJgS6LAvui2EYuGzSLOotg4y6wMIKEkkYyG4pUScqJYfjfC1I323HQLboGbEOcmcPDc4YjWlZCatjAlSgrwZFrHz5RiammK/SB8r8w1bCFXIoS3HPCi5oRGaVConvm0K56jkpfYnY8MdKoNOXFbsHl+m1uxYjOhSyDRIoXhXI3//b60+Pt9Zc/H2efv/zxeD//ejG//v27D7fI6xnlz/daEo3FgBqGUYm8tj8Bo/x5b3eJJEtlXSb9sYfCKOmjYdqFj1d/1lgeL9TrCpV75jip4ErDxd1dTzp+S3oCGwdgKTGPwTNkRzCZwr2WlBfNs+8AcLKiBdEYg2fjNc8wpxwzE6TqwnrWBbWs0Xe2Z44TnZ7CVySZAr1EMGiguo1XVNGEIbwsUaKNG751idJV8PQr1Vg+gcbSWINAFWSYMiIxC+E0cs77TvE2oJBhqoWMwV1UUiTYne7B9UFpwjPCBMfYMoPtyEkZUQrudlN7PKuHUVNwth7oTtqG9N5rhw2ISlPBCev3OXO2jnPe++wZ5EM6VkBrr4phcaQ7/Hd4PpjKTp8YnhwAgHGJWTD0AiyMjOphcmL/T6Y2CWDMi6CX1koNDHVga6ZjVREOezpONxtomouRBBlst+PIZE3H0Q5Sgz6O9jmY1Sff2Vf9Rig99P+e4pZpfNDpiweYwGIDdvsY3DspjBnK9UGKWqM0PR2DG1VdALbGki7/QjNi1h5+iiWH0v+L6hBN9wRghPKfKEAt2Q+fPEOVSpqg5w7wIHFF8QVy+ooGr7nEhlKCuZB4TdKlNyxCN3HDVPCcFrXEeTNkb0VWM/Q2bZMNEr613D+iglXVfCopVjRDaUo33VP87hyuFX4jrMZ4b9TBtsUz17D5NbZq76SgK1SHA8fegf5KmCCpKlftzywfuNA2OJjtKniRpKpQnuxKB9BM35y+6loiTAbVJBKNQwe+FccShq40zFBjqq+WhBeovDbYoNtLqmCyk5vUxTXDErkO/65Rri8Y8y7XYdaPy+PTZNTi4mtlhlwDPAq1uCErnCEv9NL7rSMmJHg7BEDkLZMRdObv4oTN5BQyLFC/t3/YiWw2vURv18t23+2ej+4zYtX4mIu0VmDeWPBCM72E5qKRXKOEEmVhInbtoMH/g0tv2vXHXbI9NAGvS+XEnLh1CYiCm/ntrH0cNa7dt280zyXu6Jc9awxaaA8zo0obta4E14Ryz7U6BO2LNTZ6BB6z3sVB0ATtohVp5I7+B24iCc+Cjx8+uP31Mt9/ANT3GxnUCQAA
+last_task_done_at: 2026-12-01T22:13:26.088Z
+suite:
+  at: 2026-12-01T22:58:09Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: bbe9f757c6f5d84dfdf8d5d4177f083cfc66a08752cb2947ec8c279dcb240dd9
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/breadcrumb-parity.md: 78312948d3ec5d3d8f81dd8156f98c9c2b64f693a587cf697d3bdfd2257597af
+      e2e/site/breadcrumb-docs.spec.ts: 7cb98e3bb1f209e747b0011f6a2fb56559b2823e99bec7098a860b332ae15fc8
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb-parity.spec.ts: 2e933b64cb01f00cea330cabc26083e8d6c0d9e5e9934cd43ead3eafc9e8ad35
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb.component.ts: 8b0c0faf2b69310c6bd2d98410aece01438ae92f17850d2c2c452d975bc414f2
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb.types.ts: 0d63b946321e3d1b58d2df7d337944527abd9c6bf795823d30d7d902b17dc16b
+      projects/site/src/app/app.config.ts: 7e9c31b52b3f3a8b67e4fe993cbe7c27136f89406db68d4d965cfd16dca73c94
+      projects/site/src/app/pages/docs/components/breadcrumb.page.ts: bd83627692c1e7d6b768b108cf2f5f47e67bf402a1f7c76ca7ce3f536369d0e7
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-accessibility.demo.html: 9ffe5bd3821fa82601da87781055d6dddb214c364ced2806a081d0b16f38def5
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-accessibility.demo.ts: 1ea9b320dad19ad036cfc8f578d5a2e83b977f2b0f8efcab6e8deef5efeb9501
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-basic.demo.ts: df4347f8284d57012de5b9d4020815771439b43fc119cb53ff089f94baf1aa8d
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-collapsed.demo.html: 27990206e54b08b046797b1040494ec03ba0ae3cf68edbdc1e8a4357f175111d
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-collapsed.demo.ts: 867adb1987d6ef34d9d41e55fefc21dd59058eb9c0abe14a6e085305ce503350
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home-templates.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home-templates.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home.demo.html: 682523826d64dee03ef3e27a4618c3a14c0a1783ff044f02620ee6f59fbb2d30
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home.demo.ts: f459fba2e38155f0e1936a826bbec8e5235548278575c1440b058ebf069a1589
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-router.demo.html: 722a37e14df075f06843d20a7758f5480ce9579015770cd2b9645b34da562692
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-router.demo.ts: d272f2b62f4bbe14df6112e202be9e975de930f196f1ede0cfb5a976c82bc8ae
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-separator.demo.html: 58905ed95f1838890ca65979c709808e9b5924141bf80241a72e34b6fb00fa20
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-separator.demo.ts: 84db89a664e72c299b6ffe2d794fc78633c95609e692d32927f015739c2bbad9
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-template.demo.html: 4008291753a393861c5756ad5ecaee68000844cdcacf9575618c0d72fcb6eec6
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-template.demo.ts: dc43220e9f7efdae280809bfb7a54b2a3b219163f529ce0d0b91d62b8d619f1e
+      projects/site/src/content/docs/breadcrumb-accessibility.txt: 37e82a8bb7bdb4953c7087356d05b62585241b59117b98fbb67ce12c244e16a2
+      projects/site/src/content/docs/breadcrumb-basic.txt: 1f72289b92a1414110c1d7b99f00b272d6fc7542fa0509bda3cc0110268ee820
+      projects/site/src/content/docs/breadcrumb-collapsed.txt: e68abebd489a1af45255dacbc9c21def2ac99914e2cdb5ae26272f206c7cde1d
+      projects/site/src/content/docs/breadcrumb-home-templates.txt: deleted
+      projects/site/src/content/docs/breadcrumb-home.txt: 12ac5e4c35f3e53a1c0d9139df285eb43a4cd5b874e9f11f440180852031c23b
+      projects/site/src/content/docs/breadcrumb-intro.txt: 4f7a56d65bad2d9988b886f67f165b72c675f819992f8e39950efcbd09978343
+      projects/site/src/content/docs/breadcrumb-router.txt: 33730f2c382e9b8df49824062c791840d24abb82599056689cbb21813cd3c832
+      projects/site/src/content/docs/breadcrumb-separator.txt: 63d6911863744a2bbc77315d346363b475d90b153938e5fbaa8f03eca967e812
+      projects/site/src/content/docs/breadcrumb-template.txt: 6addec3ddba1ae6acd771dc668a35993286ebd2ef714266218a37ec497afc9b6
+    "2":
+      .changeset/breadcrumb-parity.md: 78312948d3ec5d3d8f81dd8156f98c9c2b64f693a587cf697d3bdfd2257597af
+      e2e/site/breadcrumb-collapsed.spec.ts: 6adf0f2eec8f8efa0a41461a3d2fca1703c3568517e62ff854adcae189619429
+      e2e/site/breadcrumb-docs.spec.ts: 7cb98e3bb1f209e747b0011f6a2fb56559b2823e99bec7098a860b332ae15fc8
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb-parity.spec.ts: 2e933b64cb01f00cea330cabc26083e8d6c0d9e5e9934cd43ead3eafc9e8ad35
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb-review.spec.ts: ebdf1fdc72a67381058b2e32954a0c9ea81df866a20fba4190d195e011691d71
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb.component.ts: 772d8c1c93ebcb211955db9b07829b8c26d0735dd721a6bb7913d1c000bd914a
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb.types.ts: 0d63b946321e3d1b58d2df7d337944527abd9c6bf795823d30d7d902b17dc16b
+      projects/site/src/app/app.config.ts: 7e9c31b52b3f3a8b67e4fe993cbe7c27136f89406db68d4d965cfd16dca73c94
+      projects/site/src/app/pages/docs/components/breadcrumb.page.ts: bd83627692c1e7d6b768b108cf2f5f47e67bf402a1f7c76ca7ce3f536369d0e7
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-accessibility.demo.html: 9ffe5bd3821fa82601da87781055d6dddb214c364ced2806a081d0b16f38def5
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-accessibility.demo.ts: 1ea9b320dad19ad036cfc8f578d5a2e83b977f2b0f8efcab6e8deef5efeb9501
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-basic.demo.ts: df4347f8284d57012de5b9d4020815771439b43fc119cb53ff089f94baf1aa8d
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-collapsed.demo.html: 27990206e54b08b046797b1040494ec03ba0ae3cf68edbdc1e8a4357f175111d
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-collapsed.demo.ts: f5ff8a87d6d2c4ecb14a4683b1f6a3882d80d55499f6f4f943ff475283d22793
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home-templates.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home-templates.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home.demo.html: 682523826d64dee03ef3e27a4618c3a14c0a1783ff044f02620ee6f59fbb2d30
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-home.demo.ts: f459fba2e38155f0e1936a826bbec8e5235548278575c1440b058ebf069a1589
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-router.demo.html: 722a37e14df075f06843d20a7758f5480ce9579015770cd2b9645b34da562692
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-router.demo.ts: d272f2b62f4bbe14df6112e202be9e975de930f196f1ede0cfb5a976c82bc8ae
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-separator.demo.html: 58905ed95f1838890ca65979c709808e9b5924141bf80241a72e34b6fb00fa20
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-separator.demo.ts: 84db89a664e72c299b6ffe2d794fc78633c95609e692d32927f015739c2bbad9
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-template.demo.html: 4008291753a393861c5756ad5ecaee68000844cdcacf9575618c0d72fcb6eec6
+      projects/site/src/app/pages/docs/components/demos/breadcrumb-template.demo.ts: dc43220e9f7efdae280809bfb7a54b2a3b219163f529ce0d0b91d62b8d619f1e
+      projects/site/src/content/docs/breadcrumb-accessibility.txt: 37e82a8bb7bdb4953c7087356d05b62585241b59117b98fbb67ce12c244e16a2
+      projects/site/src/content/docs/breadcrumb-basic.txt: 1f72289b92a1414110c1d7b99f00b272d6fc7542fa0509bda3cc0110268ee820
+      projects/site/src/content/docs/breadcrumb-collapsed.txt: e68abebd489a1af45255dacbc9c21def2ac99914e2cdb5ae26272f206c7cde1d
+      projects/site/src/content/docs/breadcrumb-home-templates.txt: deleted
+      projects/site/src/content/docs/breadcrumb-home.txt: 12ac5e4c35f3e53a1c0d9139df285eb43a4cd5b874e9f11f440180852031c23b
+      projects/site/src/content/docs/breadcrumb-intro.txt: 4f7a56d65bad2d9988b886f67f165b72c675f819992f8e39950efcbd09978343
+      projects/site/src/content/docs/breadcrumb-router.txt: 94c1571a64af97b8837728ffe51ceac0421463c83b3684ea6b2ef9bee5dae00a
+      projects/site/src/content/docs/breadcrumb-separator.txt: 63d6911863744a2bbc77315d346363b475d90b153938e5fbaa8f03eca967e812
+      projects/site/src/content/docs/breadcrumb-template.txt: 407fe3e8e42adb87b9c1eb578b51172b91778e5dff876c13e7bc77f6d43bf09f
+      roadmap/roadmap-execucao.md: 9b5811e0f9fb2cb864fbe7b672d7cf9014d96d5784dc177847c96e85f6977d12
+archived:
+  at: 2026-12-01
+  sequence: 96

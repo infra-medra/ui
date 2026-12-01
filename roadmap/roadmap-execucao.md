@@ -84,3 +84,13 @@ Critério de pronto (não é "100% dos 89 componentes"):
 - Cada componente concluído vira conteúdo de changelog público.
 - Reavaliar expansão multi-framework (Vue/React) só depois de consolidar a biblioteca em
   Angular — arquitetura já deixa tokens/CVA prontos pra isso sem retrabalho.
+
+### Pendência: anel de foco descartado pelo `mergeClasses` (registrado em 2026-12-01)
+Na paridade do Breadcrumb, o `mergeClasses` (tailwind-merge) descartou em silêncio
+`focus-visible:ring-(--focus-ring-width)` por tratá-la como conflito com a cor do anel
+(`focus-visible:ring-brand-500`): o link ficava sem anel de foco visível. A correção foi
+tipar a variável como largura, `ring-(length:--focus-ring-width)`. Cerca de 28 outros
+componentes da biblioteca usam `ring-(--focus-ring-width)`; os que passam essas classes pelo
+`mergeClasses` junto de uma cor de anel provavelmente têm o mesmo problema. Fazer uma mudança
+própria que audite todos, troque para `ring-(length:--focus-ring-width)` e cubra com um E2E que
+meça o `box-shadow` calculado em foco por teclado — um teste unitário de classes não pega isso.

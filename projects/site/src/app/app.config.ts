@@ -141,6 +141,7 @@ export const appConfig: ApplicationConfig = {
         pencilSquare: heroMiniIcons.pencilSquare,
         funnel: heroMiniIcons.funnel,
         arrowPath: heroMiniIcons.arrowPath,
+        ellipsisHorizontal: heroMiniIcons.ellipsisHorizontal,
       },
     }),
   ],

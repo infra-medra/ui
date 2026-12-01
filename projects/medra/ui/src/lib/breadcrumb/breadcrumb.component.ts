@@ -1,141 +1,193 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, computed, contentChild, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  TemplateRef,
+  computed,
+  contentChild,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
+import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
+import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
+import { MenuItem } from '../menu/menu.types';
 import { mergeClasses } from '../utils/merge-classes';
-import { BreadcrumbHomeItem, BreadcrumbItem } from './breadcrumb.types';
+import { BreadcrumbHomeItem, BreadcrumbItem, BreadcrumbItemContext } from './breadcrumb.types';
+
+// `length:` tells tailwind-merge the variable is a ring width, so it is not dropped as a conflict with the ring color.
+const FOCUS_RING_CLASS =
+  'rounded-sm focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-offset-(--focus-ring-offset) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400';
+const LINK_CLASS = `flex items-center gap-1 text-surface-500 hover:text-surface-700 hover:underline dark:text-surface-400 dark:hover:text-surface-200 ${FOCUS_RING_CLASS}`;
+const CURRENT_CLASS = 'flex items-center gap-1 font-medium text-surface-900 dark:text-surface-50';
+const DISABLED_CLASS = 'flex items-center gap-1 text-surface-400 dark:text-surface-500';
+
+/** How a row renders: a Router link, a plain `href` link, or text (current page or disabled). */
+type RowKind = 'router' | 'href' | 'text';
+
+interface BreadcrumbRow {
+  readonly item: BreadcrumbItem | BreadcrumbHomeItem;
+  readonly kind: RowKind;
+  readonly classes: string;
+  readonly context: BreadcrumbItemContext;
+  /** What `medMenuRouterLink` reads; only set for `'router'` rows. */
+  readonly menuItem: MenuItem | null;
+  readonly separator: boolean;
+}
 
 /**
- * Breadcrumb primitive (Tier 1). Plain `<a [href]>` for navigable items
- * (real, working links even without JS) plus an `itemSelect` output on
- * every enabled, non-last item's click — a consumer using Angular Router
- * can `event.preventDefault()` in their own handler and navigate via
- * `Router.navigateByUrl()` for SPA routing instead of a full page load.
- * The library itself doesn't depend on `@angular/router`.
+ * The parent `MED_MENU_LINK_STRATEGY`, if any, with `isActive` always `false`: every breadcrumb link
+ * is an ancestor of the current page, which only the last item, as text, marks with
+ * `aria-current`, so `medMenuRouterLink` must never add its own `aria-current` or active colors.
+ * Without a parent strategy it stays `null`, so the directive throws its configuration error.
+ */
+function breadcrumbLinkStrategy(): MenuLinkStrategy | null {
+  const parent = inject(MED_MENU_LINK_STRATEGY, { optional: true, skipSelf: true });
+  return parent
+    ? {
+        href: (link) => parent.href(link),
+        navigate: (link) => parent.navigate(link),
+        isActive: () => false,
+      }
+    : null;
+}
+
+/**
+ * Internal: gives the `medMenuRouterLink` on the same `<a>` the breadcrumb's link strategy. It is
+ * provided on the link element itself, not on the component, because a consumer's `#item` or
+ * `#separator` template resolves its dependencies through `<med-breadcrumb>`, where even
+ * `viewProviders` are visible to it, but never through this `<a>`.
+ */
+@Directive({
+  selector: 'a[medBreadcrumbLinkScope]',
+  standalone: true,
+  providers: [{ provide: MED_MENU_LINK_STRATEGY, useFactory: breadcrumbLinkStrategy }],
+})
+class BreadcrumbLinkScopeDirective {}
+
+/**
+ * Breadcrumb primitive (Tier 1). Navigable items are real links, which work even without
+ * JavaScript, and every enabled, non-last item's click emits `itemSelect` with `{ item, event }`.
  *
- * The last item is always rendered as plain text with `aria-current="page"`
- * (never a link), regardless of whether it has a `url` — it represents the
- * current page, which isn't itself navigable.
+ * **Links.** An item with `url` renders `<a [href]>`; `target` forwards to the `<a target>`. An item
+ * with `routerLink` (which wins over `url`) is a Router link through the same integration the menus
+ * use, `provideMedraMenuRouterLinks()` from `@medra.dev/ui/router`: the Router builds the `href`, a
+ * plain left click navigates without a page reload, Ctrl/Cmd/Shift/Alt clicks and an explicit
+ * `target` are left to the browser, and rendering such an item without the provider throws. The
+ * library itself does not depend on `@angular/router`. On a `routerLink` item, `itemSelect` is
+ * emitted after the navigation has started, so calling `preventDefault()` in its handler does not
+ * cancel it; on a `url` item it does. Links show the shared focus ring under `focus-visible`.
  *
- * **`home`/`homeAriaLabel`, `itemTemplate`/`separatorTemplate`, `target`/`visible` per item**.
+ * **Current page.** The last visible item is always plain text with `aria-current="page"`, never a
+ * link, whatever `url` or `routerLink` it has: it is the page the user is on. No link is ever marked
+ * current, even when its route is active. Disabled items are text with `aria-disabled="true"`.
  *
- * **`home`** is a separate leading item (`BreadcrumbHomeItem` — same shape as `BreadcrumbItem` but
- * `label` is optional, since a home crumb is usually icon-only), not folded into `items()`: it
- * needs its own default icon (`'home'`, when `home()` doesn't set one) and its own `homeAriaLabel`
- * (an icon-only link needs *some* accessible name), neither of which any other item in `items()`
- * gets. Its separator only renders when both `home()` and at least one visible item in `items()`
- * exist.
+ * **`home`** is a separate leading item (`BreadcrumbHomeItem`, the same shape as `BreadcrumbItem`
+ * with an optional `label`, since a home item is usually icon-only). It gets the `'home'` icon when
+ * it sets none and `homeAriaLabel` (default `'Home'`) as the link's accessible name. Its separator
+ * only renders when at least one visible item follows.
  *
- * **`itemTemplate` (`<ng-template #item let-item>`) replaces only the icon+label *content* of each
- * item, not the `<a>`/`<span>` wrapper itself** — this component keeps that wrapper itself under
- * its own control so a consumer's template can't accidentally drop the working link/
- * `aria-current`/`aria-disabled` semantics the component already gets right — the same "consumer
- * decides display, component decides the interactive shell" split
- * `TableColumnComponent.cellTemplate` already uses for `<td>`. Context: `{ $implicit: item }`, used
- * for `home()` too.
+ * **`class`** on an item is merged onto its link or text through `mergeClasses`, so a plain class
+ * replaces the matching default, such as the text color or font weight. Variant defaults such as
+ * `hover:` and `dark:` colors stay unless the class sets those variants too.
  *
- * **`separatorTemplate` (`<ng-template #separator>`)** replaces the
- * default `chevron-right` icon between every pair of adjacent (visible)
- * items, no context — there's nothing per-separator to bind.
+ * **`itemTemplate` (`<ng-template #item let-item let-current="current" let-home="home">`)**
+ * replaces the icon and label *inside* each item, home included, while the component keeps the
+ * `<a>`/`<span>` wrapper and its link, `aria-current` and `aria-disabled` semantics. The context is
+ * `BreadcrumbItemContext`: the item, `current` (the last visible item) and `home` (the home item).
  *
- * **`target`** forwards straight to the rendered `<a target>`.
- * **`visible`** (default `true`) hides an item — and the separator right
- * after it — entirely.
+ * **Separators.** `separatorTemplate` (`<ng-template #separator>`, no context) replaces the default
+ * `chevron-right` icon between adjacent visible items. Every separator, default or custom, sits in
+ * an `aria-hidden="true"` wrapper, so a text separator such as "/" is not read aloud.
+ *
+ * **`visible: false`** hides an item, and the separator before it, entirely.
  */
 @Component({
   selector: 'med-breadcrumb',
   standalone: true,
-  imports: [IconComponent, NgTemplateOutlet],
+  imports: [IconComponent, NgTemplateOutlet, MenuRouterLinkDirective, BreadcrumbLinkScopeDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
     <nav [attr.aria-label]="ariaLabel()">
       <ol [class]="listClass()">
-        @if (home(); as homeItem) {
+        @for (row of rows(); track row.item) {
           <li class="flex items-center gap-1">
-            @if (!homeItem.disabled) {
-              <a
-                [href]="homeItem.url ?? null"
-                [target]="homeItem.target ?? null"
-                [attr.aria-label]="homeAriaLabel()"
-                class="flex items-center gap-1 text-surface-500 hover:text-surface-700 hover:underline dark:text-surface-400 dark:hover:text-surface-200"
-                (click)="itemSelect.emit({ item: homeItem, event: $event })"
-              >
-                @if (itemTemplate(); as t) {
-                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: homeItem }" />
-                } @else {
-                  <med-icon [name]="homeItem.icon ?? 'home'" variant="mini" class="size-4" />
-                  @if (homeItem.label) {
-                    {{ homeItem.label }}
-                  }
-                }
-              </a>
-            } @else {
-              <span class="flex items-center gap-1 text-surface-400 dark:text-surface-500" aria-disabled="true">
-                @if (itemTemplate(); as t) {
-                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: homeItem }" />
-                } @else {
-                  <med-icon [name]="homeItem.icon ?? 'home'" variant="mini" class="size-4" />
-                  @if (homeItem.label) {
-                    {{ homeItem.label }}
-                  }
-                }
-              </span>
-            }
-            @if (visibleItems().length > 0) {
-              @if (separatorTemplate(); as t) {
-                <ng-container [ngTemplateOutlet]="t" />
-              } @else {
-                <med-icon name="chevron-right" variant="mini" class="size-4 text-surface-300 dark:text-surface-600" />
+            @switch (row.kind) {
+              @case ('router') {
+                <a
+                  medBreadcrumbLinkScope
+                  [medMenuRouterLink]="row.menuItem!"
+                  [target]="row.item.target ?? null"
+                  [attr.aria-label]="row.context.home ? homeAriaLabel() : null"
+                  [class]="row.classes"
+                  (click)="itemSelect.emit({ item: row.item, event: $event })"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="content"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                </a>
+              }
+              @case ('href') {
+                <a
+                  [href]="row.item.url ?? null"
+                  [target]="row.item.target ?? null"
+                  [attr.aria-label]="row.context.home ? homeAriaLabel() : null"
+                  [class]="row.classes"
+                  (click)="itemSelect.emit({ item: row.item, event: $event })"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="content"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                </a>
+              }
+              @default {
+                <span
+                  [class]="row.classes"
+                  [attr.aria-current]="row.context.current ? 'page' : null"
+                  [attr.aria-disabled]="row.context.current ? null : 'true'"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="content"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                </span>
               }
             }
-          </li>
-        }
-        @for (item of visibleItems(); track item; let last = $last) {
-          <li class="flex items-center gap-1">
-            @if (!last && !item.disabled) {
-              <a
-                [href]="item.url ?? null"
-                [target]="item.target ?? null"
-                class="flex items-center gap-1 text-surface-500 hover:text-surface-700 hover:underline dark:text-surface-400 dark:hover:text-surface-200"
-                (click)="itemSelect.emit({ item, event: $event })"
-              >
-                @if (itemTemplate(); as t) {
-                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: item }" />
+            @if (row.separator) {
+              <span aria-hidden="true" class="flex items-center">
+                @if (separatorTemplate(); as t) {
+                  <ng-container [ngTemplateOutlet]="t" />
                 } @else {
-                  @if (item.icon) {
-                    <med-icon [name]="item.icon" variant="mini" class="size-4" />
-                  }
-                  {{ item.label }}
-                }
-              </a>
-            } @else {
-              <span
-                class="flex items-center gap-1"
-                [class]="last ? 'font-medium text-surface-900 dark:text-surface-50' : 'text-surface-400 dark:text-surface-500'"
-                [attr.aria-current]="last ? 'page' : null"
-                [attr.aria-disabled]="!last && item.disabled ? 'true' : null"
-              >
-                @if (itemTemplate(); as t) {
-                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: item }" />
-                } @else {
-                  @if (item.icon) {
-                    <med-icon [name]="item.icon" variant="mini" class="size-4" />
-                  }
-                  {{ item.label }}
+                  <med-icon
+                    name="chevron-right"
+                    variant="mini"
+                    class="size-4 text-surface-300 dark:text-surface-600"
+                  />
                 }
               </span>
-            }
-            @if (!last) {
-              @if (separatorTemplate(); as t) {
-                <ng-container [ngTemplateOutlet]="t" />
-              } @else {
-                <med-icon name="chevron-right" variant="mini" class="size-4 text-surface-300 dark:text-surface-600" />
-              }
             }
           </li>
         }
       </ol>
     </nav>
+
+    <ng-template #content let-row>
+      @if (itemTemplate(); as t) {
+        <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="row.context" />
+      } @else {
+        @if (row.context.home ? (row.item.icon ?? 'home') : row.item.icon; as icon) {
+          <med-icon [name]="icon" variant="mini" class="size-4" />
+        }
+        @if (row.item.label) {
+          {{ row.item.label }}
+        }
+      }
+    </ng-template>
   `,
 })
 export class BreadcrumbComponent {
@@ -149,10 +201,58 @@ export class BreadcrumbComponent {
 
   readonly itemSelect = output<{ item: BreadcrumbItem | BreadcrumbHomeItem; event: MouseEvent }>();
 
-  protected readonly itemTemplate = contentChild('item', { read: TemplateRef });
+  protected readonly itemTemplate = contentChild<string, TemplateRef<BreadcrumbItemContext>>(
+    'item',
+    {
+      read: TemplateRef,
+    },
+  );
   protected readonly separatorTemplate = contentChild('separator', { read: TemplateRef });
 
-  protected readonly listClass = computed(() => mergeClasses('flex flex-wrap items-center gap-1 text-sm', this.class()));
-  /** `visible: false` items are filtered out entirely before rendering — `$last` in the template's `@for` then naturally means "the last *visible* item," not just the last array entry. */
-  protected readonly visibleItems = computed(() => this.items().filter((item) => item.visible ?? true));
+  protected readonly listClass = computed(() =>
+    mergeClasses('flex flex-wrap items-center gap-1 text-sm', this.class()),
+  );
+  /** `visible: false` items are filtered out before rendering, so "last" means the last *visible* item. */
+  protected readonly visibleItems = computed(() =>
+    this.items().filter((item) => item.visible ?? true),
+  );
+
+  protected readonly rows = computed<BreadcrumbRow[]>(() => {
+    const items = this.visibleItems();
+    const home = this.home();
+    const rows: BreadcrumbRow[] = [];
+    if (home) {
+      rows.push(toRow(home, { home: true, current: false, separator: items.length > 0 }));
+    }
+    items.forEach((item, index) => {
+      const last = index === items.length - 1;
+      rows.push(toRow(item, { home: false, current: last, separator: !last }));
+    });
+    return rows;
+  });
+}
+
+function toRow(
+  item: BreadcrumbItem | BreadcrumbHomeItem,
+  flags: { home: boolean; current: boolean; separator: boolean },
+): BreadcrumbRow {
+  const kind: RowKind =
+    flags.current || item.disabled ? 'text' : item.routerLink !== undefined ? 'router' : 'href';
+  const base = kind === 'text' ? (flags.current ? CURRENT_CLASS : DISABLED_CLASS) : LINK_CLASS;
+  return {
+    item,
+    kind,
+    classes: mergeClasses(base, item.class ?? ''),
+    context: { $implicit: item, current: flags.current, home: flags.home },
+    menuItem:
+      kind === 'router'
+        ? {
+            label: item.label,
+            routerLink: item.routerLink,
+            target: item.target,
+            disabled: item.disabled,
+          }
+        : null,
+    separator: flags.separator,
+  };
 }
