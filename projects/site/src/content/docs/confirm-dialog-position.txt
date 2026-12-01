@@ -1,0 +1,1 @@
+`position` places the dialog at the center (the default), the top or bottom edge, or one of the four corners.

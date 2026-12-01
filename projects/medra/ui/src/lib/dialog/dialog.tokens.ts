@@ -38,6 +38,10 @@ export interface DialogShellOptions {
   breakpoints?: Record<string, string>;
   /** Renders the dialog as modal with a backdrop and `aria-modal="true"`. Default: `true`. */
   modal?: boolean;
+  /** ARIA role of the shell. Default: `'dialog'`. */
+  role?: 'dialog' | 'alertdialog';
+  /** Id set as the shell's `aria-describedby`. */
+  ariaDescribedBy?: string;
 }
 
 export const DIALOG_SHELL_OPTIONS = new InjectionToken<DialogShellOptions>('DIALOG_SHELL_OPTIONS');

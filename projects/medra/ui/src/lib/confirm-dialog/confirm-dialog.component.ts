@@ -47,12 +47,28 @@ export class ConfirmDialogComponent implements OnInit, OnDestroy {
   readonly defaultFocus = input<'accept' | 'reject' | 'close' | 'none'>('reject');
   readonly position = input<GlobalOverlayPosition | undefined>(undefined);
   readonly draggable = input(false, { transform: booleanAttribute });
+  /** Default for `closeOnEscape` on calls with this host's key. Unset keeps the dialog default, `true`. */
+  readonly closeOnEscape = input<boolean | undefined>(undefined);
+  /** Default for `dismissableMask` on calls with this host's key. Unset keeps the dialog default, `true`. */
+  readonly dismissableMask = input<boolean | undefined>(undefined);
+  /** Default for `modal` on calls with this host's key. Unset keeps the dialog default, `true`. */
+  readonly modal = input<boolean | undefined>(undefined);
+  /** Default for `breakpoints` on calls with this host's key. */
+  readonly breakpoints = input<Record<string, string> | undefined>(undefined);
+  /** Default icon name rendered before the accept button's label. */
+  readonly acceptIcon = input<string | undefined>(undefined);
+  /** Default icon name rendered before the reject button's label. */
+  readonly rejectIcon = input<string | undefined>(undefined);
 
-  readonly contentTemplate = contentChild<TemplateRef<{ $implicit: ConfirmDialogData }>>('content');
-  readonly messageTemplate = contentChild<TemplateRef<{ $implicit: ConfirmDialogData }>>('message');
+  /** `#content` template, kept as an alias of `#message`. Only an `ng-template` counts. */
+  readonly contentTemplate = contentChild<string, TemplateRef<{ $implicit: ConfirmDialogData }>>('content', { read: TemplateRef });
+  /** `#message` template replacing the plain message. Only an `ng-template` counts. */
+  readonly messageTemplate = contentChild<string, TemplateRef<{ $implicit: ConfirmDialogData }>>('message', { read: TemplateRef });
+  /** `#headless` template replacing the whole body. Only an `ng-template` counts. */
   readonly headlessTemplate = contentChild<
+    string,
     TemplateRef<{ $implicit: ConfirmDialogData; onAccept: () => void; onReject: () => void }>
-  >('headless');
+  >('headless', { read: TemplateRef });
 
   ngOnInit(): void {
     this.confirmDialogService.registerHost(this);

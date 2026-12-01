@@ -88,7 +88,8 @@ const MIN_HEIGHT_PX = 160;
   host: {
     class:
       'relative flex w-[calc(100vw-2rem)] max-h-[85vh] flex-col rounded-lg bg-surface-0 shadow-overlay-lg dark:bg-surface-800 sm:w-auto sm:min-w-[24rem] sm:max-w-lg',
-    role: 'dialog',
+    '[attr.role]': 'options.role ?? "dialog"',
+    '[attr.aria-describedby]': 'options.ariaDescribedBy ?? null',
     '[attr.aria-modal]': 'modal ? "true" : null',
     '[attr.aria-labelledby]': 'options.header ? headerId : null',
     '[attr.data-dialog-id]': 'dialogId',

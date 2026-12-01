@@ -87,3 +87,4 @@
 | 83 | 2026-11-30 | enhance-drawer-parity | overlays | +OVL-023 +OVL-024 +OVL-025 +OVL-026 ~OVL-013 | `med-drawer` already covers PrimeNG's core Drawer behavior (positions, full screen, modal and non-modal, header, foot... |
 | 84 | 2026-11-30 | enhance-popover-parity | overlays | +OVL-027 +OVL-028 ~OVL-015 | `med-popover` already matches PrimeNG's Popover API for opening and closing (`toggle`, `show` with a target override,... |
 | 85 | 2026-11-30 | fix-drawer-headless-template |  |  | `enhance-drawer-parity` typed the `#headless` query as `contentChild<TemplateRef<DrawerHeadlessContext>>('headless')`... |
+| 86 | 2026-11-30 | enhance-confirm-dialog-parity | dialog, overlays | +DLD-008 +OVL-029 ~OVL-010 ~OVL-011 | `ConfirmDialogService` already covers most of PrimeNG's ConfirmDialog (header, message, severity icon, labels, button... |

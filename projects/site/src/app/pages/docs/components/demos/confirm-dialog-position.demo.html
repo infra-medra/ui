@@ -1,0 +1,5 @@
+<div class="grid max-w-md grid-cols-3 gap-2">
+  @for (position of positions; track position.value) {
+    <button medButton variant="outlined" severity="secondary" (click)="open(position.value)">{{ position.label }}</button>
+  }
+</div>

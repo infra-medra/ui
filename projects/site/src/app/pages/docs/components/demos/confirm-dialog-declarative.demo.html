@@ -1,0 +1,9 @@
+<button medButton severity="secondary" variant="outlined" (click)="confirmLeave()">Leave workspace</button>
+
+<med-confirm-dialog key="leave-workspace" header="Leave workspace" severity="warn" acceptLabel="Leave" rejectLabel="Stay">
+  <ng-template #message let-data>
+    <p data-testid="confirm-declarative-message">
+      You will lose access to <strong>{{ data.message }}</strong> and its shared files.
+    </p>
+  </ng-template>
+</med-confirm-dialog>
