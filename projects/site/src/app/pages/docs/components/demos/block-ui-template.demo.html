@@ -1,0 +1,15 @@
+<med-block-ui [blocked]="true" blockedLabel="Uploading files">
+  <div
+    class="h-32 rounded-lg border border-dashed border-surface-300 p-4 text-sm text-surface-600 dark:border-surface-600 dark:text-surface-300"
+  >
+    Drop files here to upload them.
+  </div>
+  <ng-template>
+    <div
+      class="flex items-center gap-2 rounded-md bg-surface-0 px-3 py-2 text-sm shadow-overlay-sm dark:bg-surface-800"
+    >
+      <med-progress-spinner size="sm" ariaLabel="Uploading" />
+      <span>Uploading 3 files…</span>
+    </div>
+  </ng-template>
+</med-block-ui>

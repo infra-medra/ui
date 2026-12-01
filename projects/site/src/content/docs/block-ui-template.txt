@@ -1,0 +1,3 @@
+An `<ng-template>` inside `med-block-ui` replaces the default spinner with your own mask content,
+such as a progress message. `maskClass` changes the mask itself, for example its color or its
+`z-index` when the blocked content has layers of its own.

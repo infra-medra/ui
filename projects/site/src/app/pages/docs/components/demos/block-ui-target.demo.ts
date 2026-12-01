@@ -1,4 +1,4 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { BlockUiComponent, ButtonDirective } from '@medra.dev/ui';
 
 @Component({
@@ -7,10 +7,5 @@ import { BlockUiComponent, ButtonDirective } from '@medra.dev/ui';
   templateUrl: './block-ui-target.demo.html',
 })
 export class BlockUiTargetDemo {
-  protected readonly panel = viewChild.required<ElementRef<HTMLElement>>('panelEl');
   protected readonly blocked = signal(false);
-
-  protected toggle(): void {
-    this.blocked.update((value) => !value);
-  }
 }
