@@ -1,0 +1,11 @@
+<ul class="max-w-sm space-y-4">
+  @for (row of rows; track row) {
+    <li class="flex items-center gap-3">
+      <med-skeleton shape="circle" size="2.5rem" />
+      <div class="flex-1 space-y-2">
+        <med-skeleton width="70%" />
+        <med-skeleton width="45%" height="0.75rem" />
+      </div>
+    </li>
+  }
+</ul>

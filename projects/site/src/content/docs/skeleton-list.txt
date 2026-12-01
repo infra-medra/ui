@@ -1,0 +1,2 @@
+Repeat a row of skeletons with `@for` for a list. Show about as many rows as the real list usually
+has, so the page height stays close when the data arrives.

@@ -1,0 +1,2 @@
+Pass a background class through `class` to change the placeholder color, with a `dark:` pair for
+dark mode. The shimmer stays on top of the new color.

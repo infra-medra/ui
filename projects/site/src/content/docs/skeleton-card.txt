@@ -1,0 +1,2 @@
+Combine skeletons to mirror a real layout. This card has an avatar, two text lines, an image area
+and two buttons, laid out with the same spacing as the card it replaces.

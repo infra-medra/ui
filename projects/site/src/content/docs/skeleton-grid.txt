@@ -1,0 +1,2 @@
+Tiles in a grid work the same way: give each skeleton the height of a real tile and let the grid
+set the widths.

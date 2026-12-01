@@ -1,0 +1,3 @@
+`shape="circle"` makes a fully rounded placeholder, such as an avatar; `size` sets the width and
+height at once. Without a shape it is a rectangle, a square when `size` is set, and `borderRadius`
+replaces its corner radius.

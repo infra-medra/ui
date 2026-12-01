@@ -95,3 +95,4 @@
 | 91 | 2026-12-01 | enhance-inline-message-parity | feedback-and-status | +FBK-017 ~FBK-003 | PrimeNG dropped its separate InlineMessage; its equivalent is Message with `variant="simple"`, which offers an `icon`... |
 | 92 | 2026-12-01 | enhance-progress-bar-parity | feedback-and-status | +FBK-018 ~FBK-011 | `med-progress-bar` already covers PrimeNG's ProgressBar core: `value` clamped to 0-100, `determinate` and `indetermin... |
 | 93 | 2026-12-01 | enhance-progress-spinner-parity | feedback-and-status | +FBK-019 ~FBK-012 | `med-progress-spinner` is indeterminate only, with `severity`, `size`, `strokeWidth` and `ariaLabel`. |
+| 94 | 2026-12-01 | enhance-skeleton-parity | feedback-and-status | +FBK-020 ~FBK-015 | `med-skeleton` already matches PrimeNG's Skeleton API: `shape`, `animation`, `width`, `height`, `size` and `borderRad... |
