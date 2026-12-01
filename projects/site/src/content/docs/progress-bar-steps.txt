@@ -1,0 +1,3 @@
+For a task made of steps, derive `value` from the current step. This demo shows four steps with Back
+and Next, and names the bar after the visible step text with `ariaLabelledBy`, so screen readers hear
+"Step 2 of 4" together with the value.

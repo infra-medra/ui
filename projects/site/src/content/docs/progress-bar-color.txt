@@ -1,0 +1,3 @@
+`color` takes any CSS color for the fill and replaces the severity color, for a brand color or a
+value-based color. An inside label keeps its severity's text color, dark on most severities, so set
+a contrasting color through `valueClass`; this demo uses white text on violet.

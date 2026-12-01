@@ -93,3 +93,4 @@
 | 89 | 2026-12-01 | enhance-message-parity | feedback-and-status | +FBK-016 ~FBK-001 ~FBK-002 ~FBK-003 | `med-message` already covers most of PrimeNG's Message: severities with their own icon, `closable` with a `closed` ev... |
 | 90 | 2026-12-01 | enhance-toast-parity | overlays | +OVL-032 +OVL-033 +OVL-034 +OVL-035 ~OVL-020 | `ToastService` and `<med-toast>` already cover the core of PrimeNG's Toast: severities, `summary`/`detail`, `life` an... |
 | 91 | 2026-12-01 | enhance-inline-message-parity | feedback-and-status | +FBK-017 ~FBK-003 | PrimeNG dropped its separate InlineMessage; its equivalent is Message with `variant="simple"`, which offers an `icon`... |
+| 92 | 2026-12-01 | enhance-progress-bar-parity | feedback-and-status | +FBK-018 ~FBK-011 | `med-progress-bar` already covers PrimeNG's ProgressBar core: `value` clamped to 0-100, `determinate` and `indetermin... |

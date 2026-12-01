@@ -1,0 +1,21 @@
+<div class="flex flex-col gap-3">
+  <p id="progress-steps-title" class="text-sm text-surface-700 dark:text-surface-200">
+    Step {{ step() }} of {{ total }}
+  </p>
+  <med-progress-bar [value]="value()" severity="success" ariaLabelledBy="progress-steps-title" />
+  <div class="flex gap-2">
+    <button
+      medButton
+      type="button"
+      size="sm"
+      variant="outlined"
+      [disabled]="step() === 1"
+      (click)="back()"
+    >
+      Back
+    </button>
+    <button medButton type="button" size="sm" [disabled]="step() === total" (click)="next()">
+      Next
+    </button>
+  </div>
+</div>

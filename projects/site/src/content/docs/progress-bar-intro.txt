@@ -1,6 +1,3 @@
-ProgressBar is a linear indicator with two modes: `determinate` (the default) shows a real
-`value` from 0-100, clamped at both ends; `indeterminate` sweeps a fixed-width segment back and
-forth for "in progress, duration unknown" work. `aria-valuenow` is correctly omitted in
-indeterminate mode, per the ARIA `progressbar` spec — there's no real number to report.
-`showValue` adds the percentage as text under the bar, only meaningful (and only shown) in
-determinate mode.
+ProgressBar shows how far a task has gone. In `determinate` mode it fills to a `value` from 0 to
+100; in `indeterminate` mode it sweeps a segment back and forth for work of unknown length. It is a
+`role="progressbar"` element, so assistive technology reports its name and value.

@@ -1,0 +1,3 @@
+An `<ng-template #content let-value>` replaces the label's text; its context is the clamped value.
+Use it for a label that is not a percentage, such as a count. `valueClass` adds classes to the label
+in either position. The template only shows when `showValue` is set.

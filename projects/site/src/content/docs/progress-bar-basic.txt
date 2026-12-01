@@ -1,0 +1,5 @@
+Set `value` to fill the bar; values outside 0 to 100 are clamped. `showValue` shows the value
+with `unit` (default `%`), under the bar by default or inside the fill with `valuePosition="inside"`,
+which also makes the bar tall enough for the text. The inside label meets WCAG AA contrast on every
+severity with the default palette, but it is clipped away while the fill is too narrow for it, so keep the label below when
+the value must always be visible.
