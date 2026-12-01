@@ -1,0 +1,1 @@
+Escape and a click outside dismiss the popup by default. Set `closeOnEscape` to `false` when the user must pick an answer from the keyboard; a click outside still closes it.

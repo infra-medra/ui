@@ -1,0 +1,1 @@
+`contentTemplate` replaces the icon and message with your own content, keeping the built-in buttons; its context is `{ $implicit: data }`, the resolved options. `acceptIcon` and `rejectIcon` add an icon before each button's label.

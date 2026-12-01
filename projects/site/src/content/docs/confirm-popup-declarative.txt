@@ -1,0 +1,1 @@
+A `<med-confirm-popup>` host renders nothing itself. Its inputs and its `#content` or `#headless` template become the defaults for every `confirm()` call with the same `key`, and the call's own options still win. Here the call passes only the trigger, the key and the name shown in the message.

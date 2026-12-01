@@ -1,8 +1,1 @@
-ConfirmPopupService is the anchored, non-modal counterpart to ConfirmDialog — same icon + message
-+ Accept/Reject shape, but positioned next to the element that triggered it instead of centered
-over a dimmed backdrop. `confirm()` takes that trigger element explicitly as its first argument
-(the caller already has it from its own click handler, the same way `MenuComponent.open()` and
-`PopoverComponent.open()` work) and returns an `OverlayHandle` whose `closed$` resolves the same
-`true`/`false`/`undefined` shape ConfirmDialog does. Use this for a lightweight "are you sure?"
-right next to a row's delete button; reach for ConfirmDialog when the action is significant enough
-to warrant blocking the whole page.
+ConfirmPopup asks for a quick decision right next to the control that triggered it. It has the same icon, message and Accept/Reject buttons as ConfirmDialog, but it is anchored to its trigger instead of centered over a backdrop. Use it for a lightweight "are you sure?" beside a row action, and ConfirmDialog when the action deserves the whole page's attention.

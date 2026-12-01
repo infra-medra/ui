@@ -8,11 +8,24 @@ import { ButtonDirective, ConfirmPopupService } from '@medra.dev/ui';
 })
 export class ConfirmPopupBasicDemo {
   private readonly confirmPopup = inject(ConfirmPopupService);
-  protected readonly result = signal('No decision yet.');
+  protected readonly result = signal('Result: none yet');
 
-  protected confirmDelete(origin: HTMLElement): void {
-    this.confirmPopup.confirm(origin, { message: 'Delete this row?', severity: 'danger' })?.closed$.subscribe((accepted) => {
-      this.result.set(accepted === undefined ? 'Dismissed.' : accepted ? 'Confirmed — row deleted.' : 'Cancelled.');
-    });
+  protected confirmDelete(trigger: HTMLElement): void {
+    this.confirmPopup
+      .confirm(trigger, {
+        message: 'Delete this row? This cannot be undone.',
+        severity: 'danger',
+        acceptLabel: 'Delete',
+        rejectLabel: 'Cancel',
+      })
+      ?.closed$.subscribe((accepted) => {
+        this.result.set(
+          accepted === undefined
+            ? 'Result: dismissed'
+            : accepted
+              ? 'Result: accepted'
+              : 'Result: rejected',
+        );
+      });
   }
 }

@@ -1,0 +1,1 @@
+`acceptVisible` and `rejectVisible` hide either button, which turns the popup into a one-button notice. `defaultFocus` picks where focus starts: `reject` by default, so an accidental Enter dismisses, `accept`, or `none` to focus the popup itself. When the requested button is hidden, focus moves to the visible one.
