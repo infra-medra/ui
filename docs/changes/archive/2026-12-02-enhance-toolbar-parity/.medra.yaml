@@ -1,0 +1,101 @@
+change: enhance-toolbar-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: "99177e4"
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T12:31:45Z
+    hash: 2c5fb005c9d28d8038cd6a011c496d04551253ba6c500f3139b158d6ce66e51d
+    note: User approved the Toolbar parity proposal in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T13:18:29Z
+    hash: 01121218d032cec40ad04fb3c301c69bd11eff6af83f400f534d27d1ad7edba7
+    note: User re-approved the plan after adding the verify r2 task T009
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T13:18:29Z
+    hash: 3f750e8660b7e7d610cacb2de0514b9ecdb8371e7c2d84d11208700aac361152
+    note: User re-approved the tasks after adding the verify r2 task T009
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T13:37:12Z
+    hash: b7aafd37809aa5f383c33cf54c0af31e46bdb4169a786473309bf823384720f3
+    note: User approved verify after reviewer r3 pass; full site E2E green
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/toolbar/toolbar-layout.spec.ts: 16e1f6ed8ed62033b33897e31ad2c3abe66aa6e4d8837c3b3646237dd18c292d
+  T002:
+    projects/medra/ui/src/lib/toolbar/toolbar-semantics.spec.ts: 059aaa4e8241469d21d2b2b03d99b5822d8f774c13205ce7f994b61a07b4e115
+  T003:
+    e2e/site/toolbar-docs.spec.ts: 7bb9b98d4143785c39c6018a38a8cb5a1ae3d2547c4d7917b03ffcf25805357c
+  T007:
+    projects/medra/ui/src/lib/toolbar/toolbar-review.spec.ts: 3dd1e66415d89d8713be297edc4f7c75daca152de6580164d5ce4615597815c5
+    projects/medra/ui/src/lib/toolbar/toolbar-semantics.spec.ts: 059aaa4e8241469d21d2b2b03d99b5822d8f774c13205ce7f994b61a07b4e115
+test_snapshots:
+  16e1f6ed8ed62033b33897e31ad2c3abe66aa6e4d8837c3b3646237dd18c292d: H4sIAAAAAAAAA9VX3W/bNhB/119xy4skwJabpNiDv5Ymy5ACaVPUfjOMlpHONjeK9Mhzk6DI/z6IlGLJkhUnGNb1wbHBu9998H53x/B0rTTBd7hQ6VpJlASPsNAqBf+MyeVGMN2LlUZ/4PGa6h/8njYaOzBFQ+eYNEN7hIa4XJZNTJUSt0zXnUY9cqIoLmQlnAdPSJSE+neuMSb+DTtbyaVMmo4nxDSVBHWHSSE0/sDzYiUNweT6Zvrl/YdPN5+nExjBrBRAEV6LjxdHOx943tmT5SDL1xCTCRNKYh9IbyzWXYfpV8LLBITpWjDCPnz1AACGKSbdPL+xPQEYmjWTkGJSDnps/0KsJKGkYS/T2QdwyYzd12GQS5mML2XSpDzs7cT4teM9hl4smDHwToiJUGSulKEtV74//qhbupHiIfOlD0/BAjPc/yWHF1T6tWX7qBw5/ruU8wSs+9FRvDGk0kJ2lAtt3S6cxpKtu78WgtgGm0sWSlLXYMpvlUgKDZRJCXjsjn/GhvqMS66kzQUbumqxkTFxJUGjTFAPp+NgpQz1QeIdBCGMxjAN+7UFMJyO7Wx2M3PhDmFUrIUo1sgIt6XPbIYDDwrVKEHCmC5WTC7RBFakkTZaFhoDrxxdnlyQCxsC2si/pLqT47APV9MP15cCU5vj1nABjiTLZm+hwUwZEEZ/b1A/TFBgTEoPS6Jx4M+0Ejg6Kmg298NfqnFqe9vmxXHO5uVI32nNHqJsWwU7iYdRvOIi0SjDncBncxtJgibW/BYDP+dNEZLfycuZ+en14MzEKJnmCs6nH7tvjk+jyXHWixT424N+TgsDtNKIhS1YKZFwuQRaoWuyjm0pjcBkkvVOQVPgEmjFCJROUFdiqJPH+QoaV4BlSAGZlXyi7mQO5xZfufwcgvdrjCnYFYYRqSv2Da9RLmkVnFa1rYOI8J4uXCK/RaR5GljYOQZ+pdn9KtiF1YauNv4OHGXShi0NgWa/tu+vuaEoU2NcmsD/c2OILx66TsUvjGUTuO68zQDKpI5+DAfeXlad7LLqpA93nFagstXKHH/ACEWdEttyXuU1tbRiEjBd04PllzvvWEtqQ8AKAjrBYUxr3tQVqjEhnmMWE2KHTCc1hdmbeVtNt68Mvw49boU2A15cwrKByKgUg7xj7C26n4cxK7e8YMIcwI7TXXac9p9qmlc0J3uJHXfqaRJZJmV0KQ8dJvhSYgKkCtFhfGh8xfwAOrQNl+cZsX9A/GzkeLtLjrd9SFEv0U2IfDe6N6DbPCxeFSPDnXJJCjgZQLcmDyPC/kdT9T7q27nhEqpv06bbfeFWqy+qJrf2wdtSy3bkiV+v1QHQhcD77vGu1wOXVOUh3hL5v7HnWmxU029IYd+OtP8pvGK3Pnvfr17K2ecf6HZUj/ARAAA=
+  059aaa4e8241469d21d2b2b03d99b5822d8f774c13205ce7f994b61a07b4e115: H4sIAAAAAAAAA+VWS2/bOBC+61fM5iIJkOVtm5P8QOxsFy22u4fGtyBAKXJsE6ZILTmyIwT+74Uefslu2gTtqQcdRsNvHt980lBmubEET3Brstxo1ARbmFuTgX/D9KJQzPa5segPPHl29G/5SIXFCGboaIriMrRP6EjqxXGImTEqZfY8adynxhXzne8C7o6Ypb+kRU5yjRfAYudz/sDzbvZ5gicPwBHTgimjMQGyBUYeQJPBJXDfLS26nPShQhFmuWKECXzxAACGGYpeW8O4fgMwFHINGYrjKDsfwDAtiIwGKnMcXTXG1XhqlBj2G+t7Zz8SU5J3Tw/7Qq4bY9jvVPUl8rahxxVzDqY1yn0wjg7DeNp63rzQnGSVrQEG82bYydn4h4VeabPR4zCBD7N/P71XmNVRPACLVFgNO3CsWcXd7gRzx4Aw/r9AW96hQk7GDo9c48C/t0bh6Kqt5urBD/8YeFvPE+i4lSkGfkswOMyYJsmdH0EQwmhcV9Lvw43jqJmVBqaz/3p/vrmO795Uo6fAP7xIwCE5oCUCs5L1FEtRNfqq7E+VeRIYgBvtCNoWYbT7GmJukREetNdVVjio4Ttu9oL/jPPYIX3UeUGBf5zVn9QzcX4HKpCQ0+2S6QW6oHXiY46cgs78wniBNCGyMi0Im/BNk34YxmSmGJxm2YYD75v8ve3y9zaBjaSlKehAFxh7MBSKaRnBkjnQ5pji9lBjKRRp+WtofhFXS+ae52rOlMNXBmmaPI/0LOPvuoy/SzrkgsVcMY5dEf9Wqv1Z03hRrzX9VcNt0h5JUvhL2j6t9nLCnyDqZ6V43ZXidQIrxLwRnjY2YwpmLAVjBdro6Mdgzaa3whI0W8sFq9eMsUAslVrg4yuFemmV/Qj1wvCiWjJxakQZszxHLW6XUonLW6tFNVXdz6V1FIFDbrR4gBFMrGVlXO2Lc+JP9ttEqcBvlrYfHpRmHcVzw4uuMvZVMn5cTDuwCrbvtQohpMsZ8eX7dUVNeynQuIF/sEwNs6Jx+CsshdloP4InWGGZgD+ppvNZLpbkR5AWaarQtfck4ExzVCxV7c0JtmFUx/4ez6/qpD3fNHQq2r1UnvkPNzN5CfAHrykWM7PGYP+BVM9XUHGwp0gLAAA=
+  7bb9b98d4143785c39c6018a38a8cb5a1ae3d2547c4d7917b03ffcf25805357c: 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
+  3dd1e66415d89d8713be297edc4f7c75daca152de6580164d5ce4615597815c5: H4sIAAAAAAAAA5WRwW7CMBBE7/mKLRc7Eg0fgKgKqFIr0UvLrerBcSZg1bFTe0NBiH+vgIQC4tKDD9bsG+3smKr2gWlLc0SeoKAdlcFXJB6VWzRWhYH2AQNGZOMWYpiYE+C9zVWY+qr2Do5PZDbgo5TpThPDJCkQdTA5pGhJClgZ/JBWEVH0SaY0eqBtQmRYCuUIVc0bUsGomcphLYrJhgJcgRDJ+YNyb1sp35ByBX0BdSRe4ky98CbS3kWm0qy5CaBRlzzTAYpxyiOvA6bDA96Cf+HeUGYR/OLqZr93t67okxhrNt5F8U/0kHTPX4MFGJqnS+UWiLIVj3nam9OIZDftFJsVniyqfT0q0vP8ddZ+0+y7Qdi8w0KzD1J8BG8x6rU2vU+R3h3tsa6hWXadLlUcMweTN4zjymcViDTN2E8gS2Uj0psGC/BNgxN7ebVdOkz27xe2JUlCqQIAAA==
+last_task_done_at: 2026-12-02T13:29:15.408Z
+suite:
+  at: 2026-12-02T13:37:06Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: be21929f79df12baa0d529efbe98aadf2b638e09ad4c05c627bdd275918e29bf
+handoff_snapshots:
+  check:
+    "2":
+      .changeset/toolbar-parity.md: ea6ee0f6515dac6ecc35371986fdaba0575ab4fc3559e533c8355d8baa495682
+      e2e/site/toolbar-docs.spec.ts: 7bb9b98d4143785c39c6018a38a8cb5a1ae3d2547c4d7917b03ffcf25805357c
+      projects/medra/ui/src/lib/toolbar/toolbar-layout.spec.ts: 16e1f6ed8ed62033b33897e31ad2c3abe66aa6e4d8837c3b3646237dd18c292d
+      projects/medra/ui/src/lib/toolbar/toolbar-review.spec.ts: 3dd1e66415d89d8713be297edc4f7c75daca152de6580164d5ce4615597815c5
+      projects/medra/ui/src/lib/toolbar/toolbar-semantics.spec.ts: 059aaa4e8241469d21d2b2b03d99b5822d8f774c13205ce7f994b61a07b4e115
+      projects/medra/ui/src/lib/toolbar/toolbar.component.ts: 28379e81916746eb18dfec50a480390cfb8203fb566883566d22f43552500090
+      projects/medra/ui/src/lib/toolbar/toolbar.directives.ts: a5287938c5dc19b4af395c9bbe66a2354b20b5959263af76988367d22178d88c
+      projects/site/src/app/pages/docs/components/demos/toolbar-accessibility.demo.html: ebb8fd8b8ff30a3f9c2438882b0d24698c593b55fff740f3da069029d7613782
+      projects/site/src/app/pages/docs/components/demos/toolbar-accessibility.demo.ts: 809320b09a137f5cb45e6d29e43653dd84651bdc680b401ddff8caed09f1dc30
+      projects/site/src/app/pages/docs/components/demos/toolbar-basic.demo.html: fa5104eacc329ab13d1a731987ffc08de74d274edf28ccc2b881f9f42b21a74f
+      projects/site/src/app/pages/docs/components/demos/toolbar-basic.demo.ts: b03f76b580b8bdad3ce968364fb467334fd48572ce79added0ec111c002b2a39
+      projects/site/src/app/pages/docs/components/demos/toolbar-custom.demo.html: cd93498f607f61e767fb782a684e8db53297c9070d380ae07b1c1cb037533c00
+      projects/site/src/app/pages/docs/components/demos/toolbar-custom.demo.ts: 84d493eb5d6508adad10e3604e965144588eb11c3541b51912276d9c1090efa3
+      projects/site/src/app/pages/docs/components/toolbar.page.ts: 13418a2ca52985765162d6f0ef8d0bd5839164fb3250413a1622d9128923c49b
+      projects/site/src/content/docs/toolbar-accessibility.txt: 239e20c2a5b4065b98ca2492f385f36889bf991b9041675bd9166da07a038927
+      projects/site/src/content/docs/toolbar-basic.txt: 7f6fa2458565cf93040e3cbc031c2aaa99d0256b332877ba9af5581138d0576a
+      projects/site/src/content/docs/toolbar-custom.txt: a680cb5c4d009d56d5955524a526d15e93115ec5f32d38aedac7340c868d2a1e
+      projects/site/src/content/docs/toolbar-intro.txt: 49a92adfbf3b9e7f6af3a0fa1361d63f369754c268be52ce1d610c4fe49fa264
+    "3":
+      .changeset/toolbar-parity.md: ea6ee0f6515dac6ecc35371986fdaba0575ab4fc3559e533c8355d8baa495682
+      e2e/site/toolbar-docs.spec.ts: 7bb9b98d4143785c39c6018a38a8cb5a1ae3d2547c4d7917b03ffcf25805357c
+      projects/medra/ui/src/lib/toolbar/toolbar-layout.spec.ts: 16e1f6ed8ed62033b33897e31ad2c3abe66aa6e4d8837c3b3646237dd18c292d
+      projects/medra/ui/src/lib/toolbar/toolbar-review.spec.ts: 3dd1e66415d89d8713be297edc4f7c75daca152de6580164d5ce4615597815c5
+      projects/medra/ui/src/lib/toolbar/toolbar-semantics.spec.ts: 059aaa4e8241469d21d2b2b03d99b5822d8f774c13205ce7f994b61a07b4e115
+      projects/medra/ui/src/lib/toolbar/toolbar.component.ts: d1aa5591c6db431d73e6449993ae7f9e53e22c4b7e0e348802b0bd489e1d9649
+      projects/medra/ui/src/lib/toolbar/toolbar.directives.ts: a5287938c5dc19b4af395c9bbe66a2354b20b5959263af76988367d22178d88c
+      projects/site/src/app/pages/docs/components/demos/toolbar-accessibility.demo.html: 401a5e06ef1eaf850ad9e4cf9d0d35f2a276009f226a1930fa8946951e1c248f
+      projects/site/src/app/pages/docs/components/demos/toolbar-accessibility.demo.ts: 809320b09a137f5cb45e6d29e43653dd84651bdc680b401ddff8caed09f1dc30
+      projects/site/src/app/pages/docs/components/demos/toolbar-basic.demo.html: fa5104eacc329ab13d1a731987ffc08de74d274edf28ccc2b881f9f42b21a74f
+      projects/site/src/app/pages/docs/components/demos/toolbar-basic.demo.ts: b03f76b580b8bdad3ce968364fb467334fd48572ce79added0ec111c002b2a39
+      projects/site/src/app/pages/docs/components/demos/toolbar-custom.demo.html: cd93498f607f61e767fb782a684e8db53297c9070d380ae07b1c1cb037533c00
+      projects/site/src/app/pages/docs/components/demos/toolbar-custom.demo.ts: 84d493eb5d6508adad10e3604e965144588eb11c3541b51912276d9c1090efa3
+      projects/site/src/app/pages/docs/components/toolbar.page.ts: 13418a2ca52985765162d6f0ef8d0bd5839164fb3250413a1622d9128923c49b
+      projects/site/src/content/docs/toolbar-accessibility.txt: 239e20c2a5b4065b98ca2492f385f36889bf991b9041675bd9166da07a038927
+      projects/site/src/content/docs/toolbar-basic.txt: 7f6fa2458565cf93040e3cbc031c2aaa99d0256b332877ba9af5581138d0576a
+      projects/site/src/content/docs/toolbar-custom.txt: a680cb5c4d009d56d5955524a526d15e93115ec5f32d38aedac7340c868d2a1e
+      projects/site/src/content/docs/toolbar-intro.txt: 49a92adfbf3b9e7f6af3a0fa1361d63f369754c268be52ce1d610c4fe49fa264
+archived:
+  at: 2026-12-02
+  sequence: 102

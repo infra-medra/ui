@@ -1,0 +1,3 @@
+A typical document toolbar: icon buttons at the start, a search field in the centre and the main
+actions at the end. Icon-only buttons need an `aria-label`, since they have no visible text. The
+centre region is only rendered when you give it content.

@@ -1,0 +1,5 @@
+The bar has `role="toolbar"` and is named by `ariaLabel`, or by the element whose id you pass to
+`ariaLabelledBy`, such as a visible heading; then it has no `aria-label`. The toolbar adds no
+keyboard handling of its own: its content can be anything, so every control keeps its own stop in
+the normal Tab order and its own keys. Toggle buttons like these report their state with
+`aria-pressed`.
