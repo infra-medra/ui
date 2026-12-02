@@ -102,3 +102,10 @@ abaixo do próprio passo (o `StepItem`), como um acordeão. Aqui todos os `<med-
 projetados numa só área, então esse layout exige uma API nova de autoria (por exemplo um
 `<med-step-item>` que agrupe cabeçalho e painel, ou painéis em `ng-template`). Avaliar numa
 mudança própria, mantendo o modo atual como padrão.
+
+### Pendência: estrutura de lista na coluna vertical do Stepper (registrado em 2026-12-01)
+Na paridade do Steps, os `<li>` do `med-steps` ganharam `role="none"` enquanto a lista é uma
+toolbar, porque o `role="toolbar"` no `<ol>` deixa os itens sem lista pai (regra `listitem` do
+axe). A coluna vertical do `med-stepper` tem a mesma estrutura (`<ol role="toolbar">` com `<li>`)
+e o mesmo problema. Aplicar a mesma correção numa mudança própria; o teste travado do NAV-017.S2
+verifica só o papel do `<ol>`, então a correção não deve exigir editar teste travado.

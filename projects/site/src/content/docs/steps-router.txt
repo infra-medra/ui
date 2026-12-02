@@ -1,0 +1,7 @@
+An item with `routerLink` renders as a link through the Angular Router, using the same integration
+as the menus: add `provideMedraMenuRouterLinks()` from `@medra.dev/ui/router` to the app providers
+after `provideRouter(...)`. The Router builds the `href`, a plain click navigates without reloading
+the page and selects the step, and Ctrl/Cmd+click still opens a new tab without
+selecting the step. The active step still
+comes from `activeIndex`, never from the current route, so set it from your route when the steps
+follow the URL. A link step is never marked as the current page.

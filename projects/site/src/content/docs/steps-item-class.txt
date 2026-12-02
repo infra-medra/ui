@@ -1,0 +1,2 @@
+An item's `class` is merged onto its step's button, link or span, so a plain class replaces the
+matching default. Here the Review step gets a pill background.

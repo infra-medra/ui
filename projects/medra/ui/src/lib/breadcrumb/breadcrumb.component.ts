@@ -1,17 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Directive,
   TemplateRef,
   computed,
   contentChild,
-  inject,
   input,
   output,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
-import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
+import { InactiveLinkScopeDirective } from '../menu/inactive-link-scope.directive';
 import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
 import { MenuItem } from '../menu/menu.types';
 import { mergeClasses } from '../utils/merge-classes';
@@ -36,36 +34,6 @@ interface BreadcrumbRow {
   readonly menuItem: MenuItem | null;
   readonly separator: boolean;
 }
-
-/**
- * The parent `MED_MENU_LINK_STRATEGY`, if any, with `isActive` always `false`: every breadcrumb link
- * is an ancestor of the current page, which only the last item, as text, marks with
- * `aria-current`, so `medMenuRouterLink` must never add its own `aria-current` or active colors.
- * Without a parent strategy it stays `null`, so the directive throws its configuration error.
- */
-function breadcrumbLinkStrategy(): MenuLinkStrategy | null {
-  const parent = inject(MED_MENU_LINK_STRATEGY, { optional: true, skipSelf: true });
-  return parent
-    ? {
-        href: (link) => parent.href(link),
-        navigate: (link) => parent.navigate(link),
-        isActive: () => false,
-      }
-    : null;
-}
-
-/**
- * Internal: gives the `medMenuRouterLink` on the same `<a>` the breadcrumb's link strategy. It is
- * provided on the link element itself, not on the component, because a consumer's `#item` or
- * `#separator` template resolves its dependencies through `<med-breadcrumb>`, where even
- * `viewProviders` are visible to it, but never through this `<a>`.
- */
-@Directive({
-  selector: 'a[medBreadcrumbLinkScope]',
-  standalone: true,
-  providers: [{ provide: MED_MENU_LINK_STRATEGY, useFactory: breadcrumbLinkStrategy }],
-})
-class BreadcrumbLinkScopeDirective {}
 
 /**
  * Breadcrumb primitive (Tier 1). Navigable items are real links, which work even without
@@ -107,7 +75,7 @@ class BreadcrumbLinkScopeDirective {}
 @Component({
   selector: 'med-breadcrumb',
   standalone: true,
-  imports: [IconComponent, NgTemplateOutlet, MenuRouterLinkDirective, BreadcrumbLinkScopeDirective],
+  imports: [IconComponent, NgTemplateOutlet, MenuRouterLinkDirective, InactiveLinkScopeDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -118,7 +86,7 @@ class BreadcrumbLinkScopeDirective {}
             @switch (row.kind) {
               @case ('router') {
                 <a
-                  medBreadcrumbLinkScope
+                  medInactiveLinkScope
                   [medMenuRouterLink]="row.menuItem!"
                   [target]="row.item.target ?? null"
                   [attr.aria-label]="row.context.home ? homeAriaLabel() : null"
