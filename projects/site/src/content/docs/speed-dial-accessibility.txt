@@ -1,0 +1,8 @@
+The main button has `aria-haspopup="menu"`, `aria-expanded` and `aria-controls` pointing at the
+actions, a `role="menu"` named by the main button; each action is a `menuitem` named by its label.
+`toggleLabel` (default "Toggle actions") names the main button, or `ariaLabelledBy` points at
+another element. Enter or Space opens the dial and focuses the first action; ArrowDown/ArrowRight
+and ArrowUp/ArrowLeft move between actions with wrap, Home and End jump to the ends, Enter runs the
+focused action and Escape closes the dial and returns focus to the main button. A press outside
+the dial closes it too, leaving focus where you pressed; set `hideOnClickOutside` to `false` to
+keep it open.

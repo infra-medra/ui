@@ -9,7 +9,7 @@ import { SpeedDialComponent, type MenuItem } from '@medra.dev/ui';
 export class SpeedDialMaskDemo {
   protected readonly items: MenuItem[] = [
     { label: 'Share', icon: 'arrow-up-tray' },
-    { label: 'Copy link', icon: 'document-duplicate' },
+    { label: 'Copy link', icon: 'link' },
     { label: 'Delete', icon: 'trash' },
   ];
 }

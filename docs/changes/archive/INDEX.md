@@ -101,3 +101,4 @@
 | 97 | 2026-12-01 | enhance-context-menu-parity | menus-and-navigation | +NAV-035 ~NAV-009 | `[medContextMenu]` already covers most of PrimeNG ContextMenu: - opening at the cursor on right-click, from the keybo... |
 | 98 | 2026-12-01 | enhance-stepper-parity | menus-and-navigation | +NAV-036 ~NAV-015 ~NAV-016 ~NAV-017 | `med-stepper` already covers the core of PrimeNG Stepper: a wizard with Next/Back, a `linear` mode, a two-way `active... |
 | 99 | 2026-12-02 | enhance-steps-parity | menus-and-navigation | +NAV-037 ~NAV-015 | `med-steps` already matches PrimeNG Steps on the core: a two-way `activeIndex`, `readonly`, `aria-current="step"`, a ... |
+| 100 | 2026-12-02 | enhance-speed-dial-parity | buttons-and-actions | +BTN-015 ~BTN-009 ~BTN-010 ~BTN-012 | `med-speed-dial` already covers the core of PrimeNG SpeedDial: linear, circle, semi-circle and quarter-circle layouts... |

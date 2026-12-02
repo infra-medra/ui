@@ -1,0 +1,4 @@
+An action with `routerLink` navigates through the Angular Router, using the same integration as the
+menus: add `provideMedraMenuRouterLinks()` from `@medra.dev/ui/router` to the app providers after
+`provideRouter(...)`. An action with `url` is a plain link with its `target`. Both still run
+`command`, emit `itemSelect` and close the dial, and an item with `visible: false` is not shown.

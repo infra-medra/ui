@@ -1,0 +1,2 @@
+Bind `items` and listen to `itemSelect`. The dial opens upwards by default, and `[(visible)]` keeps
+its open state in sync if you need to open or close it from outside.

@@ -11,7 +11,7 @@ export class SpeedDialBasicDemo {
 
   protected readonly items: MenuItem[] = [
     { label: 'Share', icon: 'arrow-up-tray' },
-    { label: 'Copy link', icon: 'document-duplicate' },
+    { label: 'Copy link', icon: 'link' },
     { label: 'Delete', icon: 'trash' },
   ];
 

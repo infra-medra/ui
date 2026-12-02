@@ -1,0 +1,2 @@
+Actions only show an icon. `tooltipPosition` (`top`, `bottom`, `left` or `right`) shows each
+action's label in a tooltip on hover and focus, so the name is visible as well as announced.

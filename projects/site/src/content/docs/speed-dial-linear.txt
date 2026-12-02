@@ -1,0 +1,2 @@
+`direction` sets which way a linear dial opens: `up`, `down`, `left` or `right`. The first item is
+always closest to the main button.
