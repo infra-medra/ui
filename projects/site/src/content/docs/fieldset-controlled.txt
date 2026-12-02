@@ -1,0 +1,2 @@
+Bind `[(collapsed)]` to drive the fieldset from outside and to follow the user's own toggles.
+`beforeToggle` and `afterToggle` fire only for a toggle the user makes in the fieldset.

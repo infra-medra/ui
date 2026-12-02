@@ -1,0 +1,10 @@
+<med-fieldset legend="Contact preferences" toggleable class="max-w-sm">
+  <div class="flex flex-col gap-2">
+    @for (channel of channels; track channel) {
+      <label class="flex items-center gap-2 text-sm text-surface-900 dark:text-surface-50">
+        <med-checkbox [(ngModel)]="selected[channel]" />
+        {{ channel }}
+      </label>
+    }
+  </div>
+</med-fieldset>

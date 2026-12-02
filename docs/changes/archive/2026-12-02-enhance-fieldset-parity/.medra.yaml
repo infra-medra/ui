@@ -1,0 +1,118 @@
+change: enhance-fieldset-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: b708386
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T16:50:52Z
+    hash: cf431fb4e4f3bdbd8b6c1b928ffd0413fd6a9790032e3361618c9045dd0c0856
+    note: User approved the Fieldset parity proposal in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T18:02:48Z
+    hash: ebaa2bf7035d306e03ba25e5fc9f6ecb61e8816c2ee8cb19bd99821b3fe9ff93
+    note: User re-approved the plan after adding the verify r1 task T005
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T18:02:49Z
+    hash: 0a405ab728127d1a5e794c5a844cc2b4be54c49ca7fef46d38f15adade0b3a28
+    note: User re-approved the tasks after adding the verify r1 task T005
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T18:17:31Z
+    hash: dda4609f8cee593fd1988d8db79749205654f5f776ba2c00cd4aaff996624a03
+    note: User approved verify after reviewer r2 pass; full site E2E green
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/fieldset/fieldset-legend.spec.ts: 3804c2adc4a976b717089680c4fb63a710e68a06ad74922481f9b9ea201de3af
+  T002:
+    e2e/site/fieldset-docs.spec.ts: 315761bb4f2124a03565977931245e7b2b8a8b51234c4d138c214b766a90e4a8
+test_snapshots:
+  3804c2adc4a976b717089680c4fb63a710e68a06ad74922481f9b9ea201de3af: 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
+  315761bb4f2124a03565977931245e7b2b8a8b51234c4d138c214b766a90e4a8: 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
+last_task_done_at: 2026-12-02T18:07:56.698Z
+suite:
+  at: 2026-12-02T18:17:28Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 57feecdf71db490c3179c0e2d781e28cfc38e019497e15a40fb6d4fb48242510
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/fieldset-parity.md: dbb50af904ca28d073d13b21e07716ddc40b0d8dbb530e032b1fb753cd5a0437
+      e2e/site/fieldset-docs.spec.ts: 6fa7db0b47d61b65158f4271d31e15e64ea7da0bfab0e272c4716f5391fc4abc
+      projects/medra/ui/src/lib/fieldset/fieldset-legend.spec.ts: 3804c2adc4a976b717089680c4fb63a710e68a06ad74922481f9b9ea201de3af
+      projects/medra/ui/src/lib/fieldset/fieldset.component.ts: 57adc31f23f1cb5f09cfa2df403fe71dd68332301e954cbc8d48acd7e0fd23dd
+      projects/site/src/app/pages/docs/components/demos/fieldset-accessibility.demo.html: 31c851565f604dfbde3844a8e5eeb1125b3e6c06db7dcf336222a33fb7612c1d
+      projects/site/src/app/pages/docs/components/demos/fieldset-accessibility.demo.ts: d0eb6571b6d0c5133bfbfb5cdf290e513a7e49d70f01a4ecd25b9a9dcd562d3c
+      projects/site/src/app/pages/docs/components/demos/fieldset-basic.demo.html: b542922baa904b486ebfc488e70450fe1d9ac8fa16ea78e2189dcbf22e108ef1
+      projects/site/src/app/pages/docs/components/demos/fieldset-basic.demo.ts: 3971a73994a1461b37851a0f735f6903f6339dfe8d985b438fd9589b4dc9d792
+      projects/site/src/app/pages/docs/components/demos/fieldset-controlled.demo.html: f3a4c7ecdcac391039799f9f963a1d8c8b2bc94b086914d5631b67e8c6a4017e
+      projects/site/src/app/pages/docs/components/demos/fieldset-controlled.demo.ts: 55632b4cf6405a04b623c84213ca400c383f719fc6d68db5f5acd58bf532822f
+      projects/site/src/app/pages/docs/components/demos/fieldset-disabled.demo.html: 23dbf8794cd08600005d808f2845e6de6654e8e26946ee211f8efb712ca49932
+      projects/site/src/app/pages/docs/components/demos/fieldset-disabled.demo.ts: 273fc6ecd5f95d850bea214c6ac7fd28e843137dc7b53cd1c647db8ca350ec39
+      projects/site/src/app/pages/docs/components/demos/fieldset-indicator.demo.html: 7efa7809c339b075c50905314662c6d8e088859f31489591180188d3572e33ef
+      projects/site/src/app/pages/docs/components/demos/fieldset-indicator.demo.ts: 8bddf1e233d79c70a8497c277e4e89f8e48469a2ecedf10c78cac43403f37b7e
+      projects/site/src/app/pages/docs/components/demos/fieldset-rich-legend.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/fieldset-rich-legend.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/fieldset-template.demo.html: eedb0822bd5c330f260392604b89554a9a9cb6b102f4f3d2f9aed3632bc97387
+      projects/site/src/app/pages/docs/components/demos/fieldset-template.demo.ts: d44d86aeeff23b0b21d3186aad687776fb70d36c821fbe1002762f526b265b60
+      projects/site/src/app/pages/docs/components/demos/fieldset-toggleable.demo.html: bdfecea2bec4ee7384b3dcb9917a97fa4032abca3c1c6ec424846919bfd37579
+      projects/site/src/app/pages/docs/components/demos/fieldset-toggleable.demo.ts: 8b5d3599179d2f88461861cc5abdb0ae8a6509525e1ca4804d8f39c2a787098e
+      projects/site/src/app/pages/docs/components/fieldset.page.ts: 6b9dcd6eb731fc80e3363b17e70708954d3f0cd19741740e126b40515d60b8d5
+      projects/site/src/content/docs/fieldset-accessibility.txt: 1c795725b2aea61a212ae8a4022eeaa6cb4e7f0d887f28d692b91e01dd9762c7
+      projects/site/src/content/docs/fieldset-basic.txt: fdbccf51ba0c7866f09c1ec4355300170b63ed733d8a7825e6d663c8897c7dc2
+      projects/site/src/content/docs/fieldset-controlled.txt: 995d633c13bc10da8a0396253c128347271065eec4653bd4c94abac7f05ae9ad
+      projects/site/src/content/docs/fieldset-disabled.txt: 1b99ee2ddf8c1343a668cb5983b22d3c747b62e68a3c360c97967b36ff8313db
+      projects/site/src/content/docs/fieldset-indicator.txt: 6d94c259d70e9aaae40c55318c5cc4bee6282e5cc1830891896f314c3952f092
+      projects/site/src/content/docs/fieldset-intro.txt: aeff2df4feb71e0f320a4fa4ecbbd8f72035b218241e70f257190f3443411f80
+      projects/site/src/content/docs/fieldset-rich-legend.txt: deleted
+      projects/site/src/content/docs/fieldset-template.txt: f65fab49141149e9a8e181f7b789868101b458f575c13ff41b8026293d208b99
+      projects/site/src/content/docs/fieldset-toggleable.txt: d86ac2d5951afbcb0d8e9d10a42570b9183e877faa4f18711abce4cf6774ebce
+    "2":
+      .changeset/fieldset-parity.md: dbb50af904ca28d073d13b21e07716ddc40b0d8dbb530e032b1fb753cd5a0437
+      e2e/site/fieldset-docs.spec.ts: 315761bb4f2124a03565977931245e7b2b8a8b51234c4d138c214b766a90e4a8
+      projects/medra/ui/src/lib/fieldset/fieldset-legend.spec.ts: 3804c2adc4a976b717089680c4fb63a710e68a06ad74922481f9b9ea201de3af
+      projects/medra/ui/src/lib/fieldset/fieldset.component.ts: 0fb0508552d8ed739a689c53d339cba2b05da114ae6efecd1c7ccaa4e31f80c9
+      projects/site/src/app/pages/docs/components/demos/fieldset-accessibility.demo.html: 31c851565f604dfbde3844a8e5eeb1125b3e6c06db7dcf336222a33fb7612c1d
+      projects/site/src/app/pages/docs/components/demos/fieldset-accessibility.demo.ts: d0eb6571b6d0c5133bfbfb5cdf290e513a7e49d70f01a4ecd25b9a9dcd562d3c
+      projects/site/src/app/pages/docs/components/demos/fieldset-basic.demo.html: b542922baa904b486ebfc488e70450fe1d9ac8fa16ea78e2189dcbf22e108ef1
+      projects/site/src/app/pages/docs/components/demos/fieldset-basic.demo.ts: 3971a73994a1461b37851a0f735f6903f6339dfe8d985b438fd9589b4dc9d792
+      projects/site/src/app/pages/docs/components/demos/fieldset-controlled.demo.html: f3a4c7ecdcac391039799f9f963a1d8c8b2bc94b086914d5631b67e8c6a4017e
+      projects/site/src/app/pages/docs/components/demos/fieldset-controlled.demo.ts: 55632b4cf6405a04b623c84213ca400c383f719fc6d68db5f5acd58bf532822f
+      projects/site/src/app/pages/docs/components/demos/fieldset-disabled.demo.html: 12f57aea8f20ce13e89017e584387a0b3f4f6764d6a4ebad4e99efc21d78eee2
+      projects/site/src/app/pages/docs/components/demos/fieldset-disabled.demo.ts: 273fc6ecd5f95d850bea214c6ac7fd28e843137dc7b53cd1c647db8ca350ec39
+      projects/site/src/app/pages/docs/components/demos/fieldset-indicator.demo.html: 7efa7809c339b075c50905314662c6d8e088859f31489591180188d3572e33ef
+      projects/site/src/app/pages/docs/components/demos/fieldset-indicator.demo.ts: 8bddf1e233d79c70a8497c277e4e89f8e48469a2ecedf10c78cac43403f37b7e
+      projects/site/src/app/pages/docs/components/demos/fieldset-rich-legend.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/fieldset-rich-legend.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/fieldset-template.demo.html: eedb0822bd5c330f260392604b89554a9a9cb6b102f4f3d2f9aed3632bc97387
+      projects/site/src/app/pages/docs/components/demos/fieldset-template.demo.ts: d44d86aeeff23b0b21d3186aad687776fb70d36c821fbe1002762f526b265b60
+      projects/site/src/app/pages/docs/components/demos/fieldset-toggleable.demo.html: bdfecea2bec4ee7384b3dcb9917a97fa4032abca3c1c6ec424846919bfd37579
+      projects/site/src/app/pages/docs/components/demos/fieldset-toggleable.demo.ts: 8b5d3599179d2f88461861cc5abdb0ae8a6509525e1ca4804d8f39c2a787098e
+      projects/site/src/app/pages/docs/components/fieldset.page.ts: 6b9dcd6eb731fc80e3363b17e70708954d3f0cd19741740e126b40515d60b8d5
+      projects/site/src/content/docs/fieldset-accessibility.txt: 1c795725b2aea61a212ae8a4022eeaa6cb4e7f0d887f28d692b91e01dd9762c7
+      projects/site/src/content/docs/fieldset-basic.txt: fdbccf51ba0c7866f09c1ec4355300170b63ed733d8a7825e6d663c8897c7dc2
+      projects/site/src/content/docs/fieldset-controlled.txt: 995d633c13bc10da8a0396253c128347271065eec4653bd4c94abac7f05ae9ad
+      projects/site/src/content/docs/fieldset-disabled.txt: 1b99ee2ddf8c1343a668cb5983b22d3c747b62e68a3c360c97967b36ff8313db
+      projects/site/src/content/docs/fieldset-indicator.txt: 6d94c259d70e9aaae40c55318c5cc4bee6282e5cc1830891896f314c3952f092
+      projects/site/src/content/docs/fieldset-intro.txt: aeff2df4feb71e0f320a4fa4ecbbd8f72035b218241e70f257190f3443411f80
+      projects/site/src/content/docs/fieldset-rich-legend.txt: deleted
+      projects/site/src/content/docs/fieldset-template.txt: f65fab49141149e9a8e181f7b789868101b458f575c13ff41b8026293d208b99
+      projects/site/src/content/docs/fieldset-toggleable.txt: d86ac2d5951afbcb0d8e9d10a42570b9183e877faa4f18711abce4cf6774ebce
+archived:
+  at: 2026-12-02
+  sequence: 105

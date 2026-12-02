@@ -1,0 +1,37 @@
+<div class="flex max-w-sm flex-col gap-3">
+  <div class="flex gap-2">
+    <button
+      medButton
+      size="sm"
+      type="button"
+      [severity]="collapsed() ? 'primary' : 'secondary'"
+      (click)="collapsed.set(false)"
+    >
+      Open
+    </button>
+    <button
+      medButton
+      size="sm"
+      type="button"
+      [severity]="collapsed() ? 'secondary' : 'primary'"
+      (click)="collapsed.set(true)"
+    >
+      Close
+    </button>
+  </div>
+  <med-fieldset legend="Delivery notes" toggleable [(collapsed)]="collapsed">
+    <div class="flex flex-col gap-1.5">
+      <label for="fieldset-notes" class="text-sm font-medium text-surface-700 dark:text-surface-200"
+        >Notes for the driver</label
+      >
+      <textarea medTextarea id="fieldset-notes" rows="3"></textarea>
+    </div>
+  </med-fieldset>
+  <p
+    data-testid="fieldset-status"
+    aria-live="polite"
+    class="text-sm text-surface-500 dark:text-surface-400"
+  >
+    {{ collapsed() ? 'Fieldset is closed' : 'Fieldset is open' }}
+  </p>
+</div>
