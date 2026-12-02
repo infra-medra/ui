@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, input, model, signal, viewChildren } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, input, model, signal, viewChildren } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
 import { CONNECTOR_CLASS, StepState, stepCircleVariants } from './steps.styles';
-import { StepItem } from './steps.types';
+import { StepItem, StepTemplateContext } from './steps.types';
 
 /**
  * Steps primitive (Tier 3): a horizontal progress/nav indicator — numbered
@@ -31,13 +32,18 @@ import { StepItem } from './steps.types';
  * opposed to free navigation between already-known steps. Stepper reuses
  * this component unchanged for its own header row (`readonly` there tracks
  * its own `linear` input) rather than a second parallel step-indicator.
+ *
+ * **`stepTemplate`** replaces each step's circle and label, in interactive and plain steps alike,
+ * with the item, its `index`, its `state` and `disabled` in the context; the step's button or span,
+ * `aria-current`, the roving tabindex and the connector stay. An item's **`controls`** id is rendered
+ * as `aria-controls` on its interactive step, which Stepper uses to point each step at its panel.
  */
 @Component({
   selector: 'med-steps',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
-  imports: [IconComponent],
+  imports: [IconComponent, NgTemplateOutlet],
   template: `
     <nav [attr.aria-label]="ariaLabel()">
       <ol [class]="listClass()" [attr.role]="readonly() ? null : 'toolbar'" [attr.aria-label]="readonly() ? null : ariaLabel()">
@@ -49,30 +55,17 @@ import { StepItem } from './steps.types';
                 type="button"
                 class="flex items-center gap-2"
                 [attr.aria-current]="i === activeIndex() ? 'step' : null"
+                [attr.aria-controls]="item.controls ?? null"
                 [tabIndex]="tabIndexFor(i)"
                 (click)="activeIndex.set(i)"
                 (focus)="onFocus(i)"
                 (keydown)="onKeydown($event, i)"
               >
-                <span [class]="circleClass(i)">
-                  @if (stateOf(i) === 'completed') {
-                    <med-icon name="check" variant="mini" class="size-4" />
-                  } @else {
-                    {{ i + 1 }}
-                  }
-                </span>
-                <span [class]="labelClass(i)">{{ item.label }}</span>
+                <ng-container *ngTemplateOutlet="stepContent; context: { item, i }" />
               </button>
             } @else {
               <span [class]="readonlyItemClass(item.disabled)" [attr.aria-current]="i === activeIndex() ? 'step' : null">
-                <span [class]="circleClass(i)">
-                  @if (stateOf(i) === 'completed') {
-                    <med-icon name="check" variant="mini" class="size-4" />
-                  } @else {
-                    {{ i + 1 }}
-                  }
-                </span>
-                <span [class]="labelClass(i)">{{ item.label }}</span>
+                <ng-container *ngTemplateOutlet="stepContent; context: { item, i }" />
               </span>
             }
             @if (!last) {
@@ -82,6 +75,20 @@ import { StepItem } from './steps.types';
         }
       </ol>
     </nav>
+    <ng-template #stepContent let-item="item" let-i="i">
+      @if (stepTemplate(); as template) {
+        <ng-container *ngTemplateOutlet="template; context: templateContext(item, i)" />
+      } @else {
+        <span [class]="circleClass(i)">
+          @if (stateOf(i) === 'completed') {
+            <med-icon name="check" variant="mini" class="size-4" />
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+        <span [class]="labelClass(i)">{{ item.label }}</span>
+      }
+    </ng-template>
   `,
 })
 export class StepsComponent {
@@ -90,6 +97,8 @@ export class StepsComponent {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input('Progress');
   readonly class = input('', { alias: 'class' });
+  /** Replaces each step's circle and label; the step's button or span, `aria-current` and connector stay. Default: `null`. */
+  readonly stepTemplate = input<TemplateRef<StepTemplateContext> | null>(null);
 
   /** ARIA APG toolbar pattern: one tab stop for the whole `role="toolbar"`, Arrow keys roving-focus between enabled steps (Wave 2 fix — previously every enabled step was independently tabbable). */
   private readonly rovingIndex = signal(0);
@@ -97,6 +106,10 @@ export class StepsComponent {
   private readonly stepButtons = viewChildren<ElementRef<HTMLButtonElement>>('stepButton');
 
   protected readonly listClass = computed(() => mergeClasses('flex items-center', this.class()));
+
+  protected templateContext(item: StepItem, index: number): StepTemplateContext {
+    return { $implicit: item, index, state: this.stateOf(index), disabled: !!item.disabled };
+  }
 
   private enabledIndexes(): number[] {
     return this.items()

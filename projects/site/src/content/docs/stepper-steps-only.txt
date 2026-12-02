@@ -1,0 +1,3 @@
+When only the progress indicator is needed, use [Steps](/docs/components/steps) on its own:
+`<med-steps>` takes an array of items and a two-way `activeIndex`, with no panels. Set `readonly`
+for a status display that cannot be clicked.

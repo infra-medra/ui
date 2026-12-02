@@ -99,3 +99,4 @@
 | 95 | 2026-12-01 | enhance-block-ui-parity | overlays | +OVL-036 ~OVL-022 | `med-block-ui` blocks the content it wraps (the content becomes `inert` under a mask with a spinner or a custom templ... |
 | 96 | 2026-12-01 | enhance-breadcrumb-parity | menus-and-navigation | +NAV-034 ~NAV-013 ~NAV-014 | `med-breadcrumb` already covers PrimeNG Breadcrumb's model, home item, item and separator templates and item click ev... |
 | 97 | 2026-12-01 | enhance-context-menu-parity | menus-and-navigation | +NAV-035 ~NAV-009 | `[medContextMenu]` already covers most of PrimeNG ContextMenu: - opening at the cursor on right-click, from the keybo... |
+| 98 | 2026-12-01 | enhance-stepper-parity | menus-and-navigation | +NAV-036 ~NAV-015 ~NAV-016 ~NAV-017 | `med-stepper` already covers the core of PrimeNG Stepper: a wizard with Next/Back, a `linear` mode, a two-way `active... |

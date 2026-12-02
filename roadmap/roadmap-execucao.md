@@ -94,3 +94,11 @@ componentes da biblioteca usam `ring-(--focus-ring-width)`; os que passam essas 
 `mergeClasses` junto de uma cor de anel provavelmente têm o mesmo problema. Fazer uma mudança
 própria que audite todos, troque para `ring-(length:--focus-ring-width)` e cubra com um E2E que
 meça o `box-shadow` calculado em foco por teclado — um teste unitário de classes não pega isso.
+
+### Pendência: Stepper vertical com o painel embaixo de cada passo (registrado em 2026-12-01)
+Na paridade do Stepper, o modo vertical continuou com uma área de conteúdo única ao lado da
+coluna de passos. O PrimeNG também oferece o layout em que o conteúdo de cada passo aparece logo
+abaixo do próprio passo (o `StepItem`), como um acordeão. Aqui todos os `<med-step-panel>` são
+projetados numa só área, então esse layout exige uma API nova de autoria (por exemplo um
+`<med-step-item>` que agrupe cabeçalho e painel, ou painéis em `ng-template`). Avaliar numa
+mudança própria, mantendo o modo atual como padrão.

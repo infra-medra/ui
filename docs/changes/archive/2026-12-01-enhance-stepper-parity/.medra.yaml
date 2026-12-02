@@ -1,0 +1,142 @@
+change: enhance-stepper-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: bcc1912
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T00:28:56Z
+    hash: 9605309b8bb2bbb99a20bf5428ece3346be93d90362cd2e168d8d7d259460cc1
+    note: User approved Stepper parity proposal
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T01:00:59Z
+    hash: f94c29bd25fe613e7937c51ce056ab460c8de7353e08308b91e21ce848141688
+    note: Re-approved after verify r1 fixes (focus ring wording, review cases)
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T01:00:59Z
+    hash: b356a4f77b200942c37571b763a577d430a2658f9736bad972508c3a4d4c4c86
+    note: Re-approved with characterization task T009
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T01:26:48Z
+    hash: 248c541a7fdb61bfaab996875e9a3f837b70346a2e23811bbd169d4f80435b03
+    note: User approved verify after reviewer r2 pass and full site E2E (424 passed)
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-02T00:49:35Z
+    recorded_at: 2026-12-02T00:49:35.133Z
+    hash: 93d3c16a6741bc6022e7e867320549559e660d02c3d72216fea2acb44da93431
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-02T01:12:07Z
+    recorded_at: 2026-12-02T01:12:07.161Z
+    hash: a63871a9488dfc164a105ea6fac0cd27e58da3a923918b8a10805ddac929cee8
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/steps/steps-parity.spec.ts: fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2
+  T002:
+    projects/medra/ui/src/lib/stepper/stepper-parity.spec.ts: e4a4cdf72300e2173ada943861b5b0b182e68982a5188d757901f7ebda58c672
+  T003:
+    projects/medra/ui/src/lib/stepper/stepper-vertical-parity.spec.ts: d963e9456e19618d5374f9869b0dfd9a87968dc79931c450cbf22013dae246ee
+  T004:
+    e2e/site/stepper-docs.spec.ts: 28de2a148f8688eabfedf531fd9307a994f900a4adfa9dac1f0030d2e9bf9c72
+test_snapshots:
+  fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2: H4sIAAAAAAAAA81WS2/bOBC+61fMag+iAFtOWuxFjpKmQRYN+sBiE+zFMFBaGttEKVIlR0mMrP/7gpRkS3ba7bY97CEIPRzO45uZTyPKShuCJ7jSZaUVKoItLI0uIXrF1aqW3ExybTCaBuJI9XfxSLXBEdyhpddYPP90QmhJqFXfxC1hZY9dJhPrLpK8uzl8c0NYHmnTpkIbTYMg18oS3Nxdv79Nd+qzOWQwewLJFyhTiK64oWgEuVZktLQpRBVXKMc8gu0I9nq3a1FVLuyh+A++KV1gIyiE5QuJRQpkahxqXWm1FKaMYDufBsGrXabsKQCwxFXBpVbYPB0FAE2WNoXZEJq5uyQsK8kJU/gYAACclViMfe4wE4SlnWeh/x/CjPGcxD3eqAIf43kW9n6GMDPIC63kZp6F3TGEmTN11/qYZ2FtsfsFF+AvKwkpqFrKECbnTQxqNe7igl87JYk0dpE0B+c0C0Xj20ksccIs9P8aSQdiFnansLEPcGYrriCX3NoszGtLuvRJh+dPT+CNwnabujNhmXjkW4G33547s7Ddnk2cxTb8SS9+J/o4CrZx4L3BG21p35yuZB7dg57yfTYNAHoQQwYnTtSBCxksubToZH1Yd+JtECxrlZPQyiNt2bIZqvRozM5q9UnpB3Uep/Dm7v27a4muE2dzH6FBqo2CS2P4JnHzwTpLieIuvlYduO2/jpPPNZrNLUrMSZtLKVkkRRTHw9Aa+O/wkb4xQGbJCLWCv6FWBS6FwiIeRjrINk5KXjEmRQzZOUgxjIpFSa/+UXyRED7SlVaEii4SMqJkbcQF2tyIBbLIzxFU3AjaRCNg3rLzv0/KICdkuZvVVW3wIgW21pbSYQP4h/daFPEzKQ80G/sADQ+1qUHW0WPSONyTwdDNtHvbRpPsCrijwxvluCPHVre7L5Awp6s1Vyu0rL1sYW51nGwbBACTCbyyOSpuhIYPl3+NT05/S25PfY+zaC9IXSvphz/Fak1Q6nu0sNR5bYE00BpB4SP5GsKDoLWuqRkD7pgeBA0QP0akhX6fsyVY1ERaWch+ShM31nwjOxet8dnJPPFpsGN5IWzFKV9f37vaKHyAt7hZaG6KRhJ9wk2hH1TkiP4TblKI9hBFI1jUi4VE23I65K5Q0nFP94GIv6Vs+FhhTqzQee1SSxpy2SVK+jWyLujT+fDRF/sl6X8UGhsn/uk2nn65KV4cNsWLFDj0PxZgsJI8Rwt4j2az7wffIo40Rw1Tj1pO5qrYM/JS8tW39Ykfy54agBMkQ+I9nfbvhmzrCtBcb4eQPUNssUPo+nPNJZu1FqOT1K0NqQNWImGRevqORt39adqtC2kT1KHCi7RdHNK6ynXpFF1Me4WXabsz7BX6JrpKL7UB1qAkBejlAY3GO4Da/I6p1O0OIvej4TvhQy1l13xfeZYY7Zi8GC9rKZ97u+3D+j1jy6IZN4KP89oYVOTWBKzC+QHdO8fuyIViPdijf2/nl4ft/DIFrnyX7rZBEAUsMNclWmiC6S6007QgFKFpStx0u/vK/9/Iri1Cj9tWSJdERixqQhYNMutqyXZ78LNWEitFjuw0Tvyos1bu0/6lOSdrbr/ipXXj2r5fLFcS7hemsd+Ymr1WCktgUBVorCeT3a5JWv8QafRWsz0r/DfS+PE6JaTf8Ht8h2pF65aLv5OTnuebHiE9yyc/jZIcNO7vH4PJysBJDgAA
+  e4a4cdf72300e2173ada943861b5b0b182e68982a5188d757901f7ebda58c672: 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
+  d963e9456e19618d5374f9869b0dfd9a87968dc79931c450cbf22013dae246ee: H4sIAAAAAAAAA8VX3U/bSBB/z18x5MV2ZRzgHk4KOJS2nKiuV1UH7UsUqWt7kqzY7Lq744So4n8/7a6dxCFA4L4eEM54vn+zv/HyWak0wU94r2alkigJ7mGs1QyCt0xOKsF0L1cag9MOf6D6G7+jSmMMN2joHRa7TXuEhricbLq4Jiy/MIniYdikZwjLw9K+TfLm9bZxifox0xJ1y67zdqUZ/uwAGGKyYEJJ7APpCuMOgPdt+jDcdh7vyHVkTQhnpWCEffjeAQA4m2FxWMcHpTlKYsSVTLtz1MRzJrowDFlOfI4fZYF30SjtbvzsDpybDUe+ByBYhiLtXuS5qiR1B/UD5EoSSjrrtfWfcfNFqzEX2IVhwQ3LBBajtFt64Yda0h3UWq+NwZYztKnWD6908yfOOS66A///aSdraYnair7HnfuokwtmDHyrAbhShtZTY2dho/+QwtFpB2CrF5DCmAmDp537TmdcydxiClopCsd+/PsPDsRZJW+lWshB1Iermz8+XQqcNRE1UqUl1LaJZDaBRoGZTX0XsvfmDdxMEabICtSAtaYaA7J8CrbiGLKKSElQGkrBuARTMhkDt5ICdQJveuvUrcWVc2ZeXMFwtFnDhdZsmdijF272I0p+VKiX1ygwJ6UvhAgDyeYgeBBFyYyVYSh4BOkABG+rnm2EGoSBryqGvslViTBwZfWlojBhmVGiIoyC6CBqQ1NqNPtUFsMtLvtgSHM5ifowV7xw1YWFyiubQuKnYzc4UVJwUzLKp5dzyywSF/A7LjPFdOElwS0uC7WQQQw/bSwLU5YJNDXtQM5kjsJOmZfAfRTZCWxmo0DCnN5PmZygCbfKJJZdkyr3xFBWswz1K+FzsLxzYKzBsYh6gIIockfQQ9uA5hGufybEsvqQpSkcwTlw6MPhcWM55oJQh6E34nCQpvatq7hAk2ueYRjU1AwNn0LJNKdlEEPo7Gxtq/7kGhlhmCs55pNK43kfwqky1N/NBs6BHYFoRyN3Wvh4YGnJUIMZpM0uTHwC69WzO+xp46POMmlgWK+wj9JurBxr3Uenw75ss4uV3Xc6AL0evDU5Sqa5gs8X3w6Pjn9Nro/t4qMwWAv6kAue33I5AZoi0JTrwhFGQz9mqhZm451j4BYADxtSI1FnGO7gn2h4MmqOV2vOosTlE+5Tug8754ZnwoZ92XivB7u9XSxljbkswhCFq/EARTLlRYGyjot3JeYU1oHPE8I7eu9X1XlCms/CKEpIvcMw2FqHgfNwH50+DtHJNkQnfVuYWnxQCxnDpSyAyWItgpmaI4xVXhlQc7svpN9itiIDC05TWGhWxu5RVQS57WIDuNXaD013lvwRt0/Jw61pGS1qYSO4IUjhCTQ8rSgRRAet5lrLZIJ0QaR5VhGGgVYCg1VnSSmRMR1Ez5kxzdnhxtfZ2kXDKoHHo0naD76BdNfibIerVYfHo4TY5DObYeP7+svF56DViyHzX3ExxFD6sYhBuw+dEaRN1Jb7bcZ3mV/+qJgIh0ejJuvab+JmoDkbrZ0YQ7Cal62G7d58dRV1mm2LWrgi+Fr3qK3VJLWl5Sj+uQqv2Bw/oZzQNNxSf5Qpk82v7HVCO1txKYuXNMFD1Dbwsmda8H/U9iqYa6z2AvC/rXHFlZYRr9QMHduZmu5IOQobc22oRXtrhvxaOvJb6Qpm6EXLa39KaLjgZPT0SbRlvASdxq878I9i/rV8jc9fRv8gPra/Ws3dZmEZGFKlvXlrMsDIdd87+Rs7p315O4n2GMaaLk9G2+kyaK7DfmYMsaUBtnGfAlWR4QW63G9Y5u9W/962LNYvd34yHY/aCNfqT62ebdUpMxurkVjGbS9XK9Hde1eNsn9/AR9OzmcuEgAA
+  28de2a148f8688eabfedf531fd9307a994f900a4adfa9dac1f0030d2e9bf9c72: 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
+last_task_done_at: 2026-12-02T01:09:12.472Z
+suite:
+  at: 2026-12-02T01:26:45Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 0799dadfd36471f0380ffc17f08a4255ee6b02fcc25e01316baf1edc5f29dfd7
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/stepper-parity.md: 994abedc9bcc03b3dfa6cff9726bc68021ac41dedfbf8ae3d75153e922c24365
+      e2e/site/stepper-docs.spec.ts: 28de2a148f8688eabfedf531fd9307a994f900a4adfa9dac1f0030d2e9bf9c72
+      projects/medra/ui/src/lib/stepper/step-panel.component.ts: 4ebf119fd7ccc26fa24cb00dbeeadf281694445bad1c55aaaca881faa952e1c0
+      projects/medra/ui/src/lib/stepper/stepper-parity.spec.ts: e4a4cdf72300e2173ada943861b5b0b182e68982a5188d757901f7ebda58c672
+      projects/medra/ui/src/lib/stepper/stepper-vertical-parity.spec.ts: d963e9456e19618d5374f9869b0dfd9a87968dc79931c450cbf22013dae246ee
+      projects/medra/ui/src/lib/stepper/stepper.component.ts: 855cec882fe2312ffdbe4b53565b612c1e78a4756508a608ce521bd2a45d8aa9
+      projects/medra/ui/src/lib/steps/steps-parity.spec.ts: fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2
+      projects/medra/ui/src/lib/steps/steps.component.ts: 0790b005dc1a5d532812cc2e7b26a4bfd6f6abbc81235835c45b9f42291df4f5
+      projects/medra/ui/src/lib/steps/steps.types.ts: 95b521cc6867edc46f5d979a447b5bd175cffed32a33280079a5cf7cd9bd3277
+      projects/site/src/app/pages/docs/components/demos/stepper-accessibility.demo.html: 25f21d193d2491d5f000488682881813eb9bbf562f1523830b1820cea97a99fe
+      projects/site/src/app/pages/docs/components/demos/stepper-accessibility.demo.ts: c4fa6a9528a9ee88662784ecb7a0a24b6538025ce69b12294db1a0140fd283dc
+      projects/site/src/app/pages/docs/components/demos/stepper-basic.demo.html: 809ae3157a144c79304502af2e9796c8867d74cb07a8bd92f6cce571194813c1
+      projects/site/src/app/pages/docs/components/demos/stepper-linear.demo.html: 757ec178b554b956262ebe9a5f45857ba44e294c3b7304dd9aad50c4d0f7a64c
+      projects/site/src/app/pages/docs/components/demos/stepper-linear.demo.ts: 54de4083e9d7e60d4216c9d7905092aa421c8f269e519ad10861aec0b12350e4
+      projects/site/src/app/pages/docs/components/demos/stepper-navigation.demo.html: 75a1da373fee95bec865964bec79d7d3e9ad5f94d35ef2a6cf7455798b966040
+      projects/site/src/app/pages/docs/components/demos/stepper-navigation.demo.ts: 696febc553fbb50501bf47cb8a1711e6d45ac9c2990307507b15363951e04310
+      projects/site/src/app/pages/docs/components/demos/stepper-steps-only.demo.html: 1d0a593986dec6fb70f00d1ea27ba02313846bf1b4db35a1a8a8e55b95436c92
+      projects/site/src/app/pages/docs/components/demos/stepper-steps-only.demo.ts: 87a6c28d58d9f6b10f23693c9b8d1f5349cf05f45dca866b5bb84c7d48c4baeb
+      projects/site/src/app/pages/docs/components/demos/stepper-template.demo.html: 3f52b28a4affa9528d704efe253d3171d6ec277c3da4377b2718e04c776ee907
+      projects/site/src/app/pages/docs/components/demos/stepper-template.demo.ts: 3563cb5138daadc0fc405cfff4da012ea8ff53615d5d77d1583884b72e62981c
+      projects/site/src/app/pages/docs/components/demos/stepper-vertical.demo.html: c6c2892f07326ff24e58e300a44fcd99e4f90e39f56dd0bc12004b23c5cdfb30
+      projects/site/src/app/pages/docs/components/stepper.page.ts: d803004ca8580f29a5725347b94d87abdd33b95f9427ed3462b261dbf7672368
+      projects/site/src/content/docs/stepper-accessibility.txt: e90b3f4d367159ecf532279627eb08423b7f0e69e70745ec3f1fcc7173c0c630
+      projects/site/src/content/docs/stepper-basic.txt: cd515449ff9869de83aae52cfbb4cffa6b230fe835d568d04794e9470ef31a50
+      projects/site/src/content/docs/stepper-intro.txt: e560ff40b7f60956b0b8339b0bee69891845729eb907aedba2b3cde6f39cfd67
+      projects/site/src/content/docs/stepper-linear.txt: a8e9e4a3b155442838b91377af8135ca0c05ab32bc886058c4e7cac21fb313c7
+      projects/site/src/content/docs/stepper-navigation.txt: d53b488327acc0e927b8bb8e2bdba66977df014b749fb38ff5409e90924474eb
+      projects/site/src/content/docs/stepper-steps-only.txt: 5bdf99040ab73fe91a3a2aed54cef865afe782643e2f5af8d2b16f1c09ff56f4
+      projects/site/src/content/docs/stepper-template.txt: 0beae19a6bf5c1f5ba55f9556df014473861702e945ccbf224a2f53781e65361
+      projects/site/src/content/docs/stepper-vertical.txt: b390e7ab9cb647e8061293f6f26d609d3511162082ee07ca04015e7bd793a083
+      roadmap/roadmap-execucao.md: f8958af385a751659d1c640672f9d26469937b6e1188b92247dce00a56432310
+    "2":
+      .changeset/stepper-parity.md: 994abedc9bcc03b3dfa6cff9726bc68021ac41dedfbf8ae3d75153e922c24365
+      e2e/site/stepper-docs.spec.ts: 28de2a148f8688eabfedf531fd9307a994f900a4adfa9dac1f0030d2e9bf9c72
+      e2e/site/stepper-review.spec.ts: c925decd7a6bd21a1e9e2b5445f06e0b4a703c7df6f04d01a694ddd136355b87
+      projects/medra/ui/src/lib/stepper/step-panel.component.ts: 4ebf119fd7ccc26fa24cb00dbeeadf281694445bad1c55aaaca881faa952e1c0
+      projects/medra/ui/src/lib/stepper/stepper-parity.spec.ts: e4a4cdf72300e2173ada943861b5b0b182e68982a5188d757901f7ebda58c672
+      projects/medra/ui/src/lib/stepper/stepper-review.spec.ts: 22ccafc7438dcedc2a47eeed28b09f45db88c42d32079e723ff9678880616832
+      projects/medra/ui/src/lib/stepper/stepper-vertical-parity.spec.ts: d963e9456e19618d5374f9869b0dfd9a87968dc79931c450cbf22013dae246ee
+      projects/medra/ui/src/lib/stepper/stepper.component.ts: 86fe45d9f462a02c2b1278f8caa2c9d79b70203a0f85375e27b4b741604bd06f
+      projects/medra/ui/src/lib/steps/steps-parity.spec.ts: fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2
+      projects/medra/ui/src/lib/steps/steps.component.ts: 0790b005dc1a5d532812cc2e7b26a4bfd6f6abbc81235835c45b9f42291df4f5
+      projects/medra/ui/src/lib/steps/steps.types.ts: 95b521cc6867edc46f5d979a447b5bd175cffed32a33280079a5cf7cd9bd3277
+      projects/site/src/app/pages/docs/components/demos/stepper-accessibility.demo.html: 25f21d193d2491d5f000488682881813eb9bbf562f1523830b1820cea97a99fe
+      projects/site/src/app/pages/docs/components/demos/stepper-accessibility.demo.ts: c4fa6a9528a9ee88662784ecb7a0a24b6538025ce69b12294db1a0140fd283dc
+      projects/site/src/app/pages/docs/components/demos/stepper-basic.demo.html: 809ae3157a144c79304502af2e9796c8867d74cb07a8bd92f6cce571194813c1
+      projects/site/src/app/pages/docs/components/demos/stepper-linear.demo.html: 757ec178b554b956262ebe9a5f45857ba44e294c3b7304dd9aad50c4d0f7a64c
+      projects/site/src/app/pages/docs/components/demos/stepper-linear.demo.ts: 54de4083e9d7e60d4216c9d7905092aa421c8f269e519ad10861aec0b12350e4
+      projects/site/src/app/pages/docs/components/demos/stepper-navigation.demo.html: 75a1da373fee95bec865964bec79d7d3e9ad5f94d35ef2a6cf7455798b966040
+      projects/site/src/app/pages/docs/components/demos/stepper-navigation.demo.ts: 696febc553fbb50501bf47cb8a1711e6d45ac9c2990307507b15363951e04310
+      projects/site/src/app/pages/docs/components/demos/stepper-steps-only.demo.html: 1d0a593986dec6fb70f00d1ea27ba02313846bf1b4db35a1a8a8e55b95436c92
+      projects/site/src/app/pages/docs/components/demos/stepper-steps-only.demo.ts: 87a6c28d58d9f6b10f23693c9b8d1f5349cf05f45dca866b5bb84c7d48c4baeb
+      projects/site/src/app/pages/docs/components/demos/stepper-template.demo.html: 3f52b28a4affa9528d704efe253d3171d6ec277c3da4377b2718e04c776ee907
+      projects/site/src/app/pages/docs/components/demos/stepper-template.demo.ts: 3563cb5138daadc0fc405cfff4da012ea8ff53615d5d77d1583884b72e62981c
+      projects/site/src/app/pages/docs/components/demos/stepper-vertical.demo.html: c6c2892f07326ff24e58e300a44fcd99e4f90e39f56dd0bc12004b23c5cdfb30
+      projects/site/src/app/pages/docs/components/stepper.page.ts: d803004ca8580f29a5725347b94d87abdd33b95f9427ed3462b261dbf7672368
+      projects/site/src/content/docs/stepper-accessibility.txt: e90b3f4d367159ecf532279627eb08423b7f0e69e70745ec3f1fcc7173c0c630
+      projects/site/src/content/docs/stepper-basic.txt: cd515449ff9869de83aae52cfbb4cffa6b230fe835d568d04794e9470ef31a50
+      projects/site/src/content/docs/stepper-intro.txt: e560ff40b7f60956b0b8339b0bee69891845729eb907aedba2b3cde6f39cfd67
+      projects/site/src/content/docs/stepper-linear.txt: a8e9e4a3b155442838b91377af8135ca0c05ab32bc886058c4e7cac21fb313c7
+      projects/site/src/content/docs/stepper-navigation.txt: d53b488327acc0e927b8bb8e2bdba66977df014b749fb38ff5409e90924474eb
+      projects/site/src/content/docs/stepper-steps-only.txt: 5bdf99040ab73fe91a3a2aed54cef865afe782643e2f5af8d2b16f1c09ff56f4
+      projects/site/src/content/docs/stepper-template.txt: 0beae19a6bf5c1f5ba55f9556df014473861702e945ccbf224a2f53781e65361
+      projects/site/src/content/docs/stepper-vertical.txt: b390e7ab9cb647e8061293f6f26d609d3511162082ee07ca04015e7bd793a083
+      roadmap/roadmap-execucao.md: f8958af385a751659d1c640672f9d26469937b6e1188b92247dce00a56432310
+archived:
+  at: 2026-12-01
+  sequence: 98
