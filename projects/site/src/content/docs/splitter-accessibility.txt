@@ -1,0 +1,5 @@
+Each gutter is a `separator` following the WAI-ARIA Window Splitter pattern. Its `aria-orientation`
+is that of the bar itself, `vertical` between side-by-side panels; `aria-valuenow` is the size of
+the panel before it, which `aria-controls` points to, and `ariaLabel` names it. Tab reaches the
+gutter, the arrow keys move it by `step` percent (5 here), and Home and End move it to the panel's
+limits. `disabled` on the splitter or a gutter takes it out of the Tab order.

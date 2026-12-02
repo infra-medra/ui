@@ -1,0 +1,2 @@
+`[sizes]` sets the starting split, one percentage per panel. Bind `[(sizes)]` to read the sizes back
+as the user changes them.

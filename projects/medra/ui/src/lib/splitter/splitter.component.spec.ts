@@ -116,7 +116,7 @@ describe('SplitterComponent', () => {
     const fixture = create((host) => (host.sizes = [30, 70]));
     const g = gutter(fixture);
     expect(g.getAttribute('role')).toBe('separator');
-    expect(g.getAttribute('aria-orientation')).toBe('horizontal');
+    expect(g.getAttribute('aria-orientation')).toBe('vertical');
     expect(g.getAttribute('aria-valuenow')).toBe('30');
   });
 
@@ -177,13 +177,13 @@ describe('SplitterComponent', () => {
     expect(fixture.componentInstance.sizes).toEqual([49, 51]);
   });
 
-  it('vertical orientation uses ArrowUp/ArrowDown and reports aria-orientation="vertical"', () => {
+  it('vertical orientation uses ArrowUp/ArrowDown and reports aria-orientation="horizontal"', () => {
     const fixture = create((host) => {
       host.orientation = 'vertical';
       host.sizes = [50, 50];
     });
     const g = gutter(fixture);
-    expect(g.getAttribute('aria-orientation')).toBe('vertical');
+    expect(g.getAttribute('aria-orientation')).toBe('horizontal');
 
     keydown(g, 'ArrowDown');
     fixture.detectChanges();

@@ -107,3 +107,4 @@
 | 103 | 2026-12-02 | enhance-card-parity | content-containers | +CNT-103 ~CNT-001 | `med-card` already covers the core of PrimeNG Card: `title` and `subtitle` inputs, a padded body for default content,... |
 | 104 | 2026-12-02 | enhance-panel-parity | content-containers | +CNT-104 ~CNT-002 ~CNT-003 | `med-panel` already covers the core of PrimeNG Panel: a `header`, projected content, `toggleable` with a two-way `col... |
 | 105 | 2026-12-02 | enhance-fieldset-parity | content-containers | +CNT-105 ~CNT-004 | `med-fieldset` already covers the core of PrimeNG Fieldset: a native `<fieldset>` and `<legend>`, a `legend` string o... |
+| 106 | 2026-12-02 | enhance-splitter-parity | content-containers | +CNT-106 ~CNT-010 ~CNT-011 ~CNT-012 | `med-splitter` already covers the core of PrimeNG Splitter: projected `med-splitter-panel`s separated by consumer-pla... |

@@ -1,0 +1,3 @@
+`stateKey` saves the sizes at the end of each drag and restores them when the splitter is created,
+in `sessionStorage` by default or in `localStorage` with `stateStorage="local"`. Drag the gutter and
+reload the page: the split stays where you left it.

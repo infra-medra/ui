@@ -1,0 +1,2 @@
+`minSize` and `maxSize` on a panel, in percent, stop every drag and key at those limits. This first
+panel stays between 20% and 60% of the width.

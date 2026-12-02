@@ -1,9 +1,23 @@
-<med-splitter class="h-56 max-w-lg rounded-lg border border-surface-200 dark:border-surface-700">
-  <med-splitter-panel [minSize]="10" [maxSize]="40" collapsible class="flex items-center justify-center bg-surface-50 dark:bg-surface-900">
-    <p class="text-sm text-surface-500 dark:text-surface-400">Sidebar (max 40%, double-click gutter to collapse)</p>
+<med-splitter
+  [sizes]="[30, 70]"
+  class="h-56 max-w-lg rounded-lg border border-surface-200 dark:border-surface-700"
+  (panelCollapse)="collapsed.set($event.collapsed)"
+>
+  <med-splitter-panel
+    collapsible
+    class="flex items-center justify-center bg-surface-50 dark:bg-surface-900"
+  >
+    <p class="text-sm text-surface-500 dark:text-surface-400">Sidebar</p>
   </med-splitter-panel>
-  <med-splitter-gutter />
-  <med-splitter-panel [minSize]="20" class="flex items-center justify-center">
-    <p class="text-sm text-surface-500 dark:text-surface-400">Main content</p>
+  <med-splitter-gutter ariaLabel="Resize sidebar" />
+  <med-splitter-panel class="flex items-center justify-center">
+    <p class="text-sm text-surface-500 dark:text-surface-400">Double-click the bar</p>
   </med-splitter-panel>
 </med-splitter>
+<p
+  data-testid="splitter-collapse-status"
+  aria-live="polite"
+  class="mt-3 text-sm text-surface-500 dark:text-surface-400"
+>
+  {{ collapsed() ? 'Sidebar collapsed' : 'Sidebar expanded' }}
+</p>

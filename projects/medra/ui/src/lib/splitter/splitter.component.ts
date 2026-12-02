@@ -1,5 +1,19 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, PLATFORM_ID, computed, contentChildren, effect, inject, input, model, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  PLATFORM_ID,
+  booleanAttribute,
+  computed,
+  contentChildren,
+  effect,
+  inject,
+  input,
+  model,
+  numberAttribute,
+  output,
+} from '@angular/core';
 import { mergeClasses } from '../utils/merge-classes';
 import { SplitterGutterComponent } from './splitter-gutter.component';
 import { SplitterPanelComponent } from './splitter-panel.component';
@@ -17,6 +31,23 @@ export interface SplitterResizeEndEvent {
   readonly sizes: readonly number[];
 }
 
+/** Payload of `resizeMove`: the panel sizes, in percent, after a drag move or a gutter key. */
+export interface SplitterResizeMoveEvent {
+  readonly sizes: readonly number[];
+}
+
+/** Payload of `panelCollapse`: the panel's index and whether it is now collapsed. */
+export interface SplitterPanelCollapseEvent {
+  readonly index: number;
+  readonly collapsed: boolean;
+}
+
+/** `step` falls back to 1 for anything but a positive, finite number. */
+function toStep(value: unknown): number {
+  const step = numberAttribute(value, 1);
+  return Number.isFinite(step) && step > 0 ? step : 1;
+}
+
 interface DragState {
   readonly gutterIndex: number;
   readonly startPointerPos: number;
@@ -24,43 +55,40 @@ interface DragState {
   readonly containerSize: number;
 }
 
-/** Keyboard step size, in percentage points, per Arrow key press. */
-const KEYBOARD_STEP = 1;
-
 /**
- * Splitter primitive (Tier 3, last item — completes Tier 3). Resizable
- * panes, content-projected: `<med-splitter><med-splitter-panel>A</med-splitter-panel>
- * <med-splitter-gutter/><med-splitter-panel>B</med-splitter-panel></med-splitter>`.
+ * Splitter primitive (Tier 3): resizable panels. Panels and gutters are both
+ * declared in the consumer's template, alternating:
+ * `<med-splitter><med-splitter-panel>A</med-splitter-panel><med-splitter-gutter />
+ * <med-splitter-panel>B</med-splitter-panel></med-splitter>`. Gutters are not
+ * inserted automatically, since a generated element cannot be spliced between
+ * projected children.
  *
- * **Gutters are explicit, consumer-authored elements, not auto-inserted
- * between panels** —, this
- * library's Panel/Tab/AccordionTab precedent is always "children declared
- * directly in the consumer's template", and there's no way to splice a
- * generated element *between* projected `<ng-content>` children without
- * DOM-manipulation tricks. The consumer is trusted to alternate panel/
- * gutter/panel correctly, same trust boundary Tabs/Accordion already place
- * on their own content-child ordering.
+ * **Layout and sizes**: the host is the flex container (`flex-row` or `flex-col`
+ * per `orientation`), so the consumer sizes it (e.g. `class="h-96"`). `sizes`
+ * holds one percentage per panel; leave it `null` for an equal split. It is a
+ * two-way `model()` that follows every drag, key and collapse. Each panel's
+ * `minSize` and `maxSize` clamp every change.
  *
- * `sizes` (percentages per panel, summing to ~100) is a `model()` — set it
- * for a custom initial split (`[sizes]="[30, 70]"`), or leave it `null` for
- * an equal split; either way it stays in sync as the consumer's own
- * two-way-bound state once the user drags a gutter, the same "read the
- * current layout back out" contract `AccordionComponent`'s `activeIndex`
- * already established.
+ * **Gutters**: each gutter is a WAI-ARIA Window Splitter `separator`: its
+ * `aria-orientation` is that of the separator line (`vertical` between
+ * side-by-side panels), `aria-valuenow` is the size of the panel before it, and
+ * `aria-controls` references that panel. The arrow keys of the layout's axis move
+ * it by `step` percent, Home and End move it to that panel's limits, and a
+ * double-click collapses a `collapsible` neighbor to 0% and restores it.
+ * `disabled` here, or on a gutter, takes gutters out of the Tab order and makes
+ * them ignore input.
  *
- * The host itself is the flex container (`flex-row`/`flex-col` per
- * `orientation`) — **the consumer must size it** (e.g. `class="h-96"`),
- * same contract `ScrollPanel` already places on its own container: there's
- * no sane default height/width for an arbitrary pane layout to fall back to.
+ * **Events and state**: `resizeStart` and `resizeEnd` bracket a pointer drag,
+ * `resizeMove` emits the sizes after every drag move or key that changes them,
+ * and `panelCollapse` reports each collapse and restore. With `stateKey`, the
+ * sizes are saved to `sessionStorage` (or `localStorage` with
+ * `stateStorage="local"`) at the end of a drag and restored on creation.
  *
- * **Scope cut for v1**: no nested/recursive splitters, no drag-to-resize
- * persistence to storage — both layer on top of `sizes` being a plain
- * `readonly number[]` without an API change.
- *
- * **`maxSize`/`collapsible`** live on `SplitterPanelComponent` itself — see its own doc.
- * Collapsing/restoring goes through `toggleCollapse()` here (not the gutter) for the same reason
- * `startResize`/`continueResize`/ `endResize` do: the percentage math and both neighboring panels'
- * state live on the parent, the gutter only forwards the raw interaction.
+ * **Nesting**: a `med-splitter` can sit inside a `med-splitter-panel` of another
+ * one, usually with the other `orientation`. Each gutter reaches the nearest
+ * splitter through dependency injection and each splitter only queries its own
+ * direct panels and gutters, so every level sizes, resizes and persists its own
+ * panels independently.
  */
 @Component({
   selector: 'med-splitter',
@@ -75,14 +103,29 @@ export class SplitterComponent implements SplitterHost {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
 
+  /** `horizontal` lays panels side by side; `vertical` stacks them. */
   readonly orientation = input<SplitterOrientation>('horizontal');
+  /** One percentage per panel; `null` splits them equally. */
   readonly sizes = model<readonly number[] | null>(null);
+  /** Storage key under which the sizes are saved and restored. */
   readonly stateKey = input<string | null>(null);
+  /** Where `stateKey` saves the sizes: `sessionStorage` or `localStorage`. */
   readonly stateStorage = input<SplitterStateStorage>('session');
+  /** Classes merged into the splitter host. */
   readonly class = input('', { alias: 'class' });
+  /** Percentage an arrow key moves a gutter. */
+  readonly step = input(1, { transform: toStep });
+  /** Disables every gutter: no focus, drag, keys or double-click. */
+  readonly disabled = input(false, { transform: booleanAttribute });
 
+  /** Emits when a pointer drag on a gutter starts. */
   readonly resizeStart = output<SplitterResizeStartEvent>();
+  /** Emits the final sizes when a pointer drag ends. */
   readonly resizeEnd = output<SplitterResizeEndEvent>();
+  /** Emits the sizes each time a drag move or a gutter key changes them. */
+  readonly resizeMove = output<SplitterResizeMoveEvent>();
+  /** Emits when a gutter double-click collapses or restores a `collapsible` panel. */
+  readonly panelCollapse = output<SplitterPanelCollapseEvent>();
 
   protected readonly panels = contentChildren(SplitterPanelComponent);
   protected readonly gutters = contentChildren(SplitterGutterComponent);
@@ -93,7 +136,11 @@ export class SplitterComponent implements SplitterHost {
   private restoredKey: string | null = null;
 
   protected readonly hostClass = computed(() =>
-    mergeClasses('flex overflow-hidden', this.orientation() === 'horizontal' ? 'flex-row' : 'flex-col', this.class()),
+    mergeClasses(
+      'flex overflow-hidden',
+      this.orientation() === 'horizontal' ? 'flex-row' : 'flex-col',
+      this.class(),
+    ),
   );
 
   /** Falls back to an equal split whenever `sizes()` is unset or its length doesn't match the current panel count. */
@@ -126,9 +173,13 @@ export class SplitterComponent implements SplitterHost {
     effect(() => {
       const sizes = this.resolvedSizes();
       const orientation = this.orientation();
+      const disabled = this.disabled();
+      const panels = this.panels();
       this.gutters().forEach((gutter, i) => {
         gutter.orientation.set(orientation);
         gutter.valueNow.set(sizes[i] ?? 0);
+        gutter.controls.set(panels[i]?.id() ?? null);
+        gutter.hostDisabled.set(disabled);
       });
     });
   }
@@ -178,11 +229,29 @@ export class SplitterComponent implements SplitterHost {
     if (gutterIndex === -1) {
       return;
     }
-    this.applyDelta(gutterIndex, this.resolvedSizes(), deltaPercent * KEYBOARD_STEP);
+    this.applyDelta(gutterIndex, this.resolvedSizes(), deltaPercent * this.step());
   }
 
-  /** Moves `deltaPercent` from the panel after the gutter to the panel before it (or back, if negative), clamped so neither crosses its own `minSize`/`maxSize`. */
-  private applyDelta(gutterIndex: number, baseSizes: readonly number[], deltaPercent: number): void {
+  jumpResize(gutter: SplitterGutterLike, edge: 'min' | 'max'): void {
+    const gutterIndex = this.gutters().indexOf(gutter as SplitterGutterComponent);
+    if (gutterIndex === -1) {
+      return;
+    }
+    // A full-width delta, clamped by `applyDelta` to the first limit either panel reaches.
+    this.applyDelta(gutterIndex, this.resolvedSizes(), edge === 'min' ? -100 : 100);
+  }
+
+  /**
+   * Moves `deltaPercent` from the panel after the gutter to the panel before it (or back, if
+   * negative), clamped so a move never takes either panel past its `minSize`/`maxSize`. A panel
+   * already outside its limits, such as one collapsed to 0%, is left there rather than pushed back
+   * inside. Sets and emits the new sizes only when they differ from the current ones.
+   */
+  private applyDelta(
+    gutterIndex: number,
+    baseSizes: readonly number[],
+    deltaPercent: number,
+  ): void {
     const panels = this.panels();
     const before = baseSizes[gutterIndex];
     const after = baseSizes[gutterIndex + 1];
@@ -193,13 +262,22 @@ export class SplitterComponent implements SplitterHost {
     const beforeMax = panels[gutterIndex]?.maxSize() ?? 100;
     const afterMin = panels[gutterIndex + 1]?.minSize() ?? 0;
     const afterMax = panels[gutterIndex + 1]?.maxSize() ?? 100;
-    const deltaLowerBound = Math.max(beforeMin - before, after - afterMax);
-    const deltaUpperBound = Math.min(after - afterMin, beforeMax - before);
+    // The bounds never cross 0, so a panel already outside its limits (e.g. collapsed to 0%)
+    // is not pushed back inside them by a move in the other direction.
+    const deltaLowerBound = Math.min(0, Math.max(beforeMin - before, after - afterMax));
+    const deltaUpperBound = Math.max(0, Math.min(after - afterMin, beforeMax - before));
     const clampedDelta = Math.max(deltaLowerBound, Math.min(deltaUpperBound, deltaPercent));
-    if (clampedDelta === 0) {
+    const next = baseSizes.map((size, i) =>
+      i === gutterIndex ? size + clampedDelta : i === gutterIndex + 1 ? size - clampedDelta : size,
+    );
+    // Compared with the current sizes, not `baseSizes` (a drag's start sizes), so moves held past
+    // a limit emit nothing and a drag back to its start pixel restores the start sizes.
+    const current = this.resolvedSizes();
+    if (next.every((size, i) => size === current[i])) {
       return;
     }
-    this.sizes.set(baseSizes.map((size, i) => (i === gutterIndex ? size + clampedDelta : i === gutterIndex + 1 ? size - clampedDelta : size)));
+    this.sizes.set(next);
+    this.resizeMove.emit({ sizes: next });
   }
 
   toggleCollapse(gutter: SplitterGutterLike): void {
@@ -223,15 +301,29 @@ export class SplitterComponent implements SplitterHost {
 
     if (currentSize > 0) {
       this.collapsedSizes.set(panelIndex, currentSize);
-      this.sizes.set(sizes.map((size, i) => (i === panelIndex ? 0 : i === neighborIndex ? size + currentSize : size)));
+      this.sizes.set(
+        sizes.map((size, i) =>
+          i === panelIndex ? 0 : i === neighborIndex ? size + currentSize : size,
+        ),
+      );
+      this.panelCollapse.emit({ index: panelIndex, collapsed: true });
       return;
     }
 
     const restoreSize = this.collapsedSizes.get(panelIndex) ?? panels[panelIndex]?.minSize() ?? 0;
-    this.collapsedSizes.delete(panelIndex);
     const neighborMin = panels[neighborIndex]?.minSize() ?? 0;
     const takeable = Math.max(0, Math.min(restoreSize, (sizes[neighborIndex] ?? 0) - neighborMin));
-    this.sizes.set(sizes.map((size, i) => (i === panelIndex ? takeable : i === neighborIndex ? size - takeable : size)));
+    if (takeable === 0) {
+      // No room to restore: the panel stays collapsed and keeps the size to restore later.
+      return;
+    }
+    this.sizes.set(
+      sizes.map((size, i) =>
+        i === panelIndex ? takeable : i === neighborIndex ? size - takeable : size,
+      ),
+    );
+    this.collapsedSizes.delete(panelIndex);
+    this.panelCollapse.emit({ index: panelIndex, collapsed: false });
   }
 
   private pointerPosition(event: PointerEvent): number {
@@ -264,7 +356,10 @@ export class SplitterComponent implements SplitterHost {
         return null;
       }
       const parsed: unknown = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+      if (
+        Array.isArray(parsed) &&
+        parsed.every((n) => typeof n === 'number' && Number.isFinite(n))
+      ) {
         return parsed;
       }
     } catch {
