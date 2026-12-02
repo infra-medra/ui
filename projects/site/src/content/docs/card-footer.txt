@@ -1,0 +1,2 @@
+The footer is the usual home for a card's actions. Lay its content out with your own classes, here a
+price on one side and the main action on the other.

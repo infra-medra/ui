@@ -109,3 +109,17 @@ toolbar, porque o `role="toolbar"` no `<ol>` deixa os itens sem lista pai (regra
 axe). A coluna vertical do `med-stepper` tem a mesma estrutura (`<ol role="toolbar">` com `<li>`)
 e o mesmo problema. Aplicar a mesma correção numa mudança própria; o teste travado do NAV-017.S2
 verifica só o papel do `<ol>`, então a correção não deve exigir editar teste travado.
+
+### Pendência: contraste da paleta de severidades (registrado em 2026-12-02)
+Na revisão da paridade do Card, o revisor mediu contraste abaixo de 4,5:1 em cores padrão da
+biblioteca: texto branco sobre o teal dos botões `primary` (cerca de 2,5:1), sobre o laranja do
+Avatar `warn` e sobre o verde e o azul das Tags `success` e `info` em texto pequeno, além do anel
+de foco da severidade `secondary` (cerca de 2,6:1). A demo Advanced do Card contornou isso com
+classes próprias. Fazer uma mudança própria que audite as severidades de Button, Avatar, Tag,
+Badge e afins nos temas claro e escuro, ajuste os tons ou a cor do texto para no mínimo 4,5:1
+(3:1 para anéis de foco e bordas) e cubra com uma verificação automatizada de contraste.
+Na mesma revisão apareceram dois problemas do Tag: o `class` passado ao `med-tag` também é
+aplicado ao próprio elemento host (um fundo no `class` aparece atrás dos cantos arredondados), e as
+cores de hover e de active da severidade ignoram um fundo sobrescrito, derrubando o contraste nesses
+estados. A demo Advanced do Card contorna os dois com `rounded-md` e classes `hover:` e `active:`
+próprias; corrigir no Tag na mesma mudança.

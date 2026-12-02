@@ -6,9 +6,11 @@ import { Directive } from '@angular/core';
  * `<div medCardSubtitle>`). Deliberately trivial — the same attribute
  * selector is used both to route `<ng-content select="...">` and, via
  * `contentChild()` in `CardComponent`, to detect whether a slot was
- * actually provided (so the footer's border/padding isn't drawn for a
- * footer-less card, and the plain-string `title()`/`subtitle()` fallback
- * doesn't double-render alongside a rich slot).
+ * actually provided: the header and footer regions are rendered only when
+ * their slot is, and the plain-string `title()`/`subtitle()` fallback doesn't
+ * double-render alongside a rich slot. Only the card's own children count, so
+ * a nested card's slots don't affect it. Import each directive wherever its
+ * attribute is used, or that content is not shown.
  */
 @Directive({ selector: '[medCardHeader]', standalone: true })
 export class CardHeaderDirective {}

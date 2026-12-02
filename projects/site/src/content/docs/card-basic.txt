@@ -1,0 +1,3 @@
+Set `title` and `subtitle`, put your content inside the card, and mark a closing note with
+`medCardFooter`. The footer region draws a divider above it; a card without footer content has no
+footer at all.

@@ -104,3 +104,4 @@
 | 100 | 2026-12-02 | enhance-speed-dial-parity | buttons-and-actions | +BTN-015 ~BTN-009 ~BTN-010 ~BTN-012 | `med-speed-dial` already covers the core of PrimeNG SpeedDial: linear, circle, semi-circle and quarter-circle layouts... |
 | 101 | 2026-12-02 | enhance-dock-parity | menus-and-navigation | +NAV-038 +NAV-039 ~NAV-020 | `med-dock` already covers the core of PrimeNG Dock: a row of `MenuItem` launchers that magnify on hover and keyboard ... |
 | 102 | 2026-12-02 | enhance-toolbar-parity | buttons-and-actions | +BTN-016 ~BTN-013 ~BTN-014 | `med-toolbar` already covers the core of PrimeNG Toolbar: start, centre and end regions filled by content projection,... |
+| 103 | 2026-12-02 | enhance-card-parity | content-containers | +CNT-103 ~CNT-001 | `med-card` already covers the core of PrimeNG Card: `title` and `subtitle` inputs, a padded body for default content,... |

@@ -1,0 +1,61 @@
+<med-card class="max-w-sm" headerClass="relative" bodyClass="pt-12">
+  <div medCardHeader>
+    <div
+      data-testid="card-banner"
+      class="h-36 bg-gradient-to-br from-brand-300 via-brand-500 to-brand-700 dark:from-brand-700 dark:via-brand-800 dark:to-brand-900"
+    ></div>
+    <div
+      data-testid="card-avatar"
+      class="absolute -bottom-8 left-4 rounded-full ring-4 ring-surface-0 dark:ring-surface-800"
+    >
+      <med-avatar label="Harbor Bakery" size="xl" severity="warn" class="text-surface-950" />
+    </div>
+  </div>
+  <h3 medCardTitle class="text-lg font-semibold text-surface-900 dark:text-surface-50">
+    Harbor Bakery
+  </h3>
+  <div medCardSubtitle class="mt-2 flex gap-2">
+    <med-tag
+      severity="success"
+      value="Open now"
+      class="rounded-md bg-success-700 hover:bg-success-700 active:bg-success-700 dark:bg-success-700 dark:hover:bg-success-700 dark:active:bg-success-700"
+    />
+    <med-tag
+      severity="info"
+      value="Organic"
+      class="rounded-md bg-info-700 hover:bg-info-700 active:bg-info-700 dark:bg-info-700 dark:hover:bg-info-700 dark:active:bg-info-700"
+    />
+  </div>
+  <div class="flex flex-col gap-3">
+    <p>Sourdough, pastries and coffee baked every morning a few steps from the river.</p>
+    <p class="flex items-center gap-2">
+      <med-icon name="star" variant="mini" class="size-4 text-warn-500" />
+      4.8 (120 reviews)
+    </p>
+    <p class="flex items-center gap-2">
+      <med-icon
+        name="map-pin"
+        variant="mini"
+        class="size-4 text-surface-500 dark:text-surface-400"
+      />
+      Ribeira, Porto
+    </p>
+  </div>
+  <div medCardFooter class="flex gap-2">
+    <button
+      medButton
+      variant="outlined"
+      severity="secondary"
+      size="sm"
+      type="button"
+      class="flex-1"
+    >
+      <med-icon name="phone" variant="mini" class="size-4" />
+      Call
+    </button>
+    <button medButton size="sm" type="button" class="flex-1">
+      <med-icon name="globe-alt" variant="mini" class="size-4" />
+      Website
+    </button>
+  </div>
+</med-card>

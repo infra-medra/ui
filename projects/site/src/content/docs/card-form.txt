@@ -1,0 +1,3 @@
+A card can hold a whole form. The fields sit in the body and the actions in the footer; the submit
+button reaches the form through its `form` attribute, so Enter in a field and the button both sign
+in.
