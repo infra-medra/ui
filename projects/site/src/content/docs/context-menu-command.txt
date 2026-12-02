@@ -1,0 +1,7 @@
+One menu can serve a whole list: give each row a `contextmenu` handler that calls `show(event)` on
+the directive, exported as `medContextMenu`, and remember which row was clicked. `shown` and
+`hidden` are emitted each time the menu opens and closes, whatever closed it, so the row highlight
+is cleared on `hidden`. Call `show()` before setting the highlight: it closes a menu that is still
+open, and that menu's `hidden` would otherwise clear the row just highlighted. The rows are
+focusable too, and Shift+F10 or the ContextMenu key calls `show()` with the focused row as the
+anchor.

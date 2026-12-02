@@ -1,10 +1,19 @@
-<div class="flex flex-col gap-3">
-  <div
-    [medContextMenu]="items"
-    global
-    class="flex h-20 max-w-lg items-center justify-center rounded-lg border border-dashed border-surface-300 text-sm text-surface-500 select-none dark:border-surface-600 dark:text-surface-400"
+<div class="flex flex-col items-start gap-3">
+  <button
+    medButton
+    type="button"
+    severity="secondary"
+    variant="outlined"
+    (click)="enabled.set(!enabled())"
   >
-    global — right-click here, or anywhere else on this page
-  </div>
-  <p class="text-sm text-surface-500 dark:text-surface-400">{{ lastAction() }}</p>
+    {{ enabled() ? 'Disable page-wide menu' : 'Enable page-wide menu' }}
+  </button>
+  <p
+    [medContextMenu]="items"
+    [global]="enabled()"
+    class="text-sm text-surface-600 dark:text-surface-300"
+  >
+    {{ enabled() ? 'Right-click anywhere on this page.' : 'The page-wide menu is off.' }} Last
+    action: {{ lastAction() }}
+  </p>
 </div>

@@ -1,0 +1,3 @@
+Items with `routerLink` navigate through the Angular Router once the app providers include
+`provideMedraMenuRouterLinks()` from `@medra.dev/ui/router`, as in the other menus. Items with `url`
+are plain links, with `target` when given.

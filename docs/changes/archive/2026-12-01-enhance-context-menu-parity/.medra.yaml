@@ -1,0 +1,145 @@
+change: enhance-context-menu-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 690e09f
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T23:19:40Z
+    hash: e0bbd9be3c4e81b05b4709d5484351ca57bf691bcc74cf88766888e630bf2e1c
+    note: User approved the context menu proposal
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T23:51:40Z
+    hash: 22aafd6853e5bb0270546e555d6174f8a082b5f4f75131f608e40b74862c97f9
+    note: Re-approved after verify r1 fixes (D-03, F-04, F-05 wording)
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T23:51:40Z
+    hash: 803567d6ed42303c8f33d5cb4f8bd38bc6e0a5ae136b999d69e4e42b482ccce5
+    note: Re-approved with T005/T006 for verify r1 findings
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T00:15:59Z
+    hash: 2c2a7f7cd138aff2e6a380c15f19417a4f8b3f939944fc351a049a81c6f47c84
+    note: User approved verify after reviewer r2 pass and full site E2E (one known flaky TOC test passed on rerun)
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T23:44:17Z
+    recorded_at: 2026-12-01T23:44:17.504Z
+    hash: 79a5f63443980397969be63954fa12fbf3cd1114f0be244079ce77494acb2d25
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-02T00:00:58Z
+    recorded_at: 2026-12-02T00:00:58.422Z
+    hash: e7af383c23923b8abeb4ac1f95696269f410a7c75a8bd42eacdc19ea0947a746
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/context-menu/context-menu-parity.spec.ts: 3f87f44b754374fb8b6902d453460ace2a81c3276001656af4ba46340556c0ca
+  T002:
+    e2e/site/context-menu-docs.spec.ts: 8f6068bc3a3ea688cd472a3d2d4ea44df764a4d656851bdb24c8f8704a43bb01
+  T005:
+    e2e/site/context-menu-command.spec.ts: f8e4352fd919c62d429cb1398adb4d8f097613a7fc02bb13d6481412252a977a
+    projects/medra/ui/src/lib/context-menu/context-menu-parity.spec.ts: 3f87f44b754374fb8b6902d453460ace2a81c3276001656af4ba46340556c0ca
+    projects/medra/ui/src/lib/context-menu/context-menu-review.spec.ts: b66a3398fdb7e39c23d267da3b9eb830e2650d11c37bc54d389e61688c4a666c
+test_snapshots:
+  3f87f44b754374fb8b6902d453460ace2a81c3276001656af4ba46340556c0ca: H4sIAAAAAAAAA8VYbW/bOBL+7l8x6/sgCWvLTrtb4JQ4bZpN0WKbu0MTLO5gGFhaGttEaFJLUnGN1P99QVLvlhM37e59SCxRw+HwmZlnhqTrVEgND3Ap1qngyPUAfqO4uVxRlsAOFlKswXtD+DJjRI5iIdE77dG9We/oZ51JHMAtKv0WD0wdaVSa8mVdxb/vUTKyvRZJxrBjWnI3Ek6kuTDX+FlfI89+oRJjTe+ryeEodp+Ha+RZmBQCdQW3FCUmZn65h2p+ONL2s51ffw7jQrhb1weN62PU6G2Kyjvt9WLBlYYPt1fXN1FLz3QGE5j2AB6AkTmyCLybFZHoDYBqXKsIptWXS5FugVF+58FuUJtxtSaUebCbwW7QUPUJOVmjVwwrTIkkWsgItMywLf0LMtRm5ZgRpSLwLLoJ4UuUw1fjsdUzO+313pRo+g89AKUJTwgTHJ1eo9XBZszvcuLMiGhcp4xojOD3HgDAWULv7QM4AyZ9TeQSdT8f1GROeYKfJ/1xMTRdY1LTP5v0LWjl57j6ZsC+zVecTfqZwuINXluob1MGEfCMsa7pF5KSjwan2aRPiudHBRkmb7d1aTtQTPHVSmx4MOnb30uRcQ0TqL38CCel7IomCRph91BI199K8fN80ie6XOlhzGh8B2t0AI8Seu++n/HlsMAf/lFsn6Eemmf7sCLqJpubQJ70q+d+of9MpYQXjoozpcXazu2fPzxYPEMbVrDbfXl4gEoB7HZnIzM3N2RUs8QM/T7o7YKe1QvvhdJV4ppQe1PSlt8VVwHUPPFD1EkgpyY6XWp1pKJNUiNSD5AJLAhTdmbpzQiUlpQv4YuNGZjYn4aIdfhhuYbnx2ak6d7xaW/3lbnWwXftVDtbYzKssRRMLRhl6sA0FWmWziZ9u+c+jM7rLnEr7DvmSUR3vd4i47GmgoPLa3/hykm0V2DOMn7HxYafBxG8v73+eMVwXSwkUWeSQzE55MQ4tZAgqj4hCP/IUG5vkGGshfS90K3sBS3BpnnSpM6lyRzf+LmuMIJrkSm8ui/McdSO9n0CHDc1Ad/Lo9Hg7BnCnmfzOUOVuw5iwmNkZM6wHGEUuf5vBCfj4uV/5gV2gQkQZGFCVUp0vHIr2IXtpxwXO9Dczh1uE7Hh7b0MgHKqI/gVt3NBZGIVfuDUbPJe0MRub29Bs8PGDN/L9R+3wTAMzbKwC4KmlSnhyJTf9Ph0Vvf5hZRkG5qy6ycizoxA08EXjPleGCd3w7yZGBoHEMpRwlQKhpO+5bCZ115dio1vLWhBxOqpfjgaa5ZZLXtmndUmnvtezRjLmcagcEF54vvIApicG+BN5FgC4/p1SHnMsgSVby0Kgh+s/QmqWNI5+l6N6SAlkuqtNwDfqjJ2znEhJF6ReOVXg1D0cWEs+IIuM4m3rnVzfZr/UKOWRgc3aFLzoIsWZnnMmv+GFRca5Z4BX+1HLwgXItdTQSVxLe7RD+oLlr6NJRKNfrnH1xH4K6F01NyE1WUCP+ggpIZkYbzL/ZyIYFKhaReseLu5zGkxN7cmLKmsbDs/cEPzMeayxfcENcb6cmUaMuXnH/MIzGXs/s3uRyN4o2LkRFIB/7r4bTge/zO8ObFM7XvVQAQ3K7rQP747GYNh5hXCQsSZwgQwj3ORIlf2S85jdQe2McjBzo1rEr1xXZyVlhe81BIyNHKH2wi8dydjbwDK2PerGXA96zGg4OcUY+0XnBKEWrwn9/gR+VKv/JN6mHQD9aIN1IsINlSvgAtX6gZAXJ3IWyyG5B4dSq4iWbDAVurjILMxacXsU2iXMYeDWVDFTK3W1KpUC8GvQMgqCxNckIzp/0j7ionB6y36tgE4CtHx04i+bCP6MgJcU61cHwSCx2gi0EQbEJ7kzVA5HjOhjkSyyIzvAdDB3Ayr9i2H6+TYmbU2L586dshVOVHgPB3Pqny4UjFJzWnu21Ng/P/Y5RF591M7Sn6KbE7ZU0l5YJHIE5QKqO135NaU7wEod8Aww7ZWJgOXstXZ43mJ2DwJGBIKvjnCautLIUw61zx+2vr6SWwMEdSaDDPaUTK72oqGtwptrWh42S0Vrklar7LtZrp26vOC181+RUu69gMbdld/ZIT50/zc6K43vhgYvUEx5u4pvljCqUbdfURjdNZOFGNrlSEXUoqNPfl+lyx50SBelc33PVG67WT2HIfkOv8apMvrojaw9r5oD9cnUvPndmr+HEHXvQcYV7pKaEPbbH7QKWnPxyAxZSRGBVR35ifLRQ8naHnghgl47yhDILbzU97hRC20FhLF+1FhMh3PwiXqC60lnWcafc+YMLQ6vCBnu5YlrWX2+bKGUGiLnf+kaXWewAVK5HE3Tg+555+A67RTzLlpAt6CMhzmssMVksRd8poZu4NAV4aVzihHvhlshsl8WyHeaeBhrSuiHndh1QA9mhmv2pnxKgLCXc1ytyZUwRrlEhMQXJsOUpmSBYKz7d/Y0jxeb0ry3+SkWtwHB6HdxEeqbCG/dEcxf+92uF1ESj35LXRDDxf6SV056AZaAgpjwZNGz+3ax7xPXAhpOUewxO3NNpGutyy+mcuLo/vx7wL5d+lBHz3GPKeHe/GdejjjmZyqGs74GwE+bPtBPv22tv8ISBKBCrjQthIWbWmecM9rQZ9T4b4GxUePHX9RU9Um5JPnELKBu7pzLg8GTfbVQjwB+6Gbm45rreOJ1np98syb6tZ15d59dYtpXZP1LMY2SJq/PwGTdWJcJR4AAA==
+  8f6068bc3a3ea688cd472a3d2d4ea44df764a4d656851bdb24c8f8704a43bb01: H4sIAAAAAAAAA8VYX2/jNhJ/z6eYywWQjNiyk3aBwoEPTdK0Z2A3BZJ0X7LBhZbGEhGaVMlRbJ/X3/1AUrIlx1673W3vIYhMzgyHM7/5w+GTXGmCBeAsx5jaQGgIljDWagLBj7lg86nmaUZduxFcHB3FShqC+5vrh+Gvt/8Z/nQPA3g8Aghwxia5wM6IGR4H7fqSKUYTlEVzMRVqxERzLVaTCZNJc5FwkgtG2FzVqiDUzTUWx2gMH3HBaR60j54ujo6s3lFhMFzAK8epvW4fFjDlCWV9ODv/odeGDO0V+/BDrwdLWLYqtgRNrPkIw+BaScIZfUBZQKJiAzlLMWhD2ILBv2BxBNDtwo8mRsk0V3B7+bHT++5ddH92BM6kYbBe6gO+op5DqTUYjIkrCdyARhZnbCQQppwyyLUy2AYGU6VfuEwhwYkCJhNgEKsEYSRU/BK0gZm5jCFcOLVguVIKwLsLtVba9MGQ5jJ9fLI+e7pwBJYjUjIM7Iejs9dCrZ0QzxjlhcnsWjRBY1iKrdYGsz1GCWeRiUlr5wPwsVuLaJ6jNddgAIE/Bz5/hu7tL713vcde593T52yeaGZN0eWRM5pjwxmFrVZrJQ8aStVILkqCpfvvvGg/2JRx8pqmilQYdK0Du7Ga5EqiJPvpnNvxGLXgYJx+k8RFHwKJ5KyfCAyc0LVMHzOhF410Nb9TAsMgQ5ZwmTpJkk2wD3X4BG0Q+IqiD2ewbLUiUlf4kRs+EhhWKnunkYpv2SsMvO5CxYyUDgPJXh+Z5qwj2AjF4PhXCZRxj8jjp6DUcKw0hF4OT0CN6xG7tuXbe1THPGfn/zxZ8GT5/FZHz+uFCy5fYFDquuZmj5nG8cng2As5fnpe8TXOtOw75Hs6SxDFgscvmzs1ra2Ef7NX/O3ufShxCneY3szy8NkffvLc2s26+8JD+bHMF9XJS++dbheGkrSCU1ASfZD6SIQcdRXOFzD0udVTrcO1ThTtQNPK2SzPO+6AoFVd8loVksKaOyOBMqUMTuFsJzwbAq0uHZ86/ojUwyDlCYwoUhgATyKNuWAxhqskHbQhCA5xiFd1HZqdk4UVu+zYLPi8oflZ00deC8v1Jn6iOHnpqFfUgs2dfMYlanjUSuDg2LL4KKp8fWXrWR9UjtIAI6AMIVdcEmqXinUhjVuMM2VQAiecRDUlXD18o8Wbyzkyd7XKODX2B6ZTJBj4Xz7ZPKChYeJSr5NCjiZoQKDGHJlYKyGGkpTF9XB8i5hgEjYPUzMYQPiWeaQKaZPalZqFrdY/6jzOFjCABcz6VkA0g1P4vteGuf85h1M478HyYjMbT1RhsIxtJySatb20aG5z56ggUrIPgWtAdiRfa7vtSFhD4Kp+K7sQjbk2FLa2X6uU/IFRFrGRCUsR0Qw6pXqzMkW8R2MeMibD8+9bX+adr3jnO3lr+tWqif1tIVUvJ3doP6xFmqlxj2V628i+gChDjAqzzhEPts5Wh9ci5N63d31gINEQJr7ClSHjWklOtkBplPQmPsrmcH+ElISNGPFXKXe+HBelqb4aV1tgtMdd9xnT3luZzTsHeut8F1kkKQvP9p56rfK5K5/Btj5jIxZfcD5STCdRrtGYMLgxMcsx+HOEXwRgBZpfXPvfBzUew2gOCY5ZIegClIwRzJRTnGECStr21zmq4/wHTM6nGWos0cWpjiX/ptgPJU+3BUlf08t9LcCa4elVrOvixdZVuZHurWCV7kx5gg6Vu9LC//NqWxuTQzKdA7F71HxLJH9DF/zEzV4fVJC/9q/bvusWapjGBLSa2vdfxtNM2A1MoLAPEEfq0mMslEFTB3v5WN6P9pJwS3Nhjx1UgprpszCoO1pNg1Y05oJQhwvImLE1oA/BpWRwr4r/sk0IaDX9S8Ci1bSiuiTSfFQQhkHCiHVqRrO9JeniL0lc21WSiv6sWoeb6pBI+cBeEFgy4XJPX1Ba8tp3vr6mXzq+GlQfyplLH+LCkCvgOAGHKkl+OMHAZEpTXFA5kRixJMU6QKvBzX6EVpRbMnK19XcW9zcJqjrWWqFTXdtFhmsAmg3SNWlxersTWVskOstt9lnf/SEQV467rI/A+nCf8TGd/nzWq94vDi6JQ9QFeHbQSIW2nZqKi0aGaczT9nuxQb4l2zj5q6dMg/rwJ01NSOS+D6gBKytsdcpmYVyNgaoUr+JiYmHP3Jvd/M1VqCSr3dsf/rNd8A+4yvl3biZq+3A/HX1vhzMuciV75SkjNEB2gKgoQ70eZEaNkmA59zvb020JWL/xTcL1kLw3lIaYEG5uCGnBk33vos2BUfeTGwh+6qZIxGVqnz2aMPnU5TXRJ93KzqUYP4S0gm5+L5gIH5/cYfYC9u9/OYLiiVkXAAA=
+  f8e4352fd919c62d429cb1398adb4d8f097613a7fc02bb13d6481412252a977a: H4sIAAAAAAAAA+1TTW8TMRC991eMerEjstuUUxVURFsJUYlyoIUL4uDYk6wV27OyZ7sNq/x3ZG9amoIKBw4cOKz2682b5zdvrG8pMgyAdy1qngJjYtjCMpIH8aZ1atNHu2r4KP8Qrw4O8r3uEsoBbi32uXwOA/TWcDOH45cnsyk0mEvmcDKbwRa2k/syg0lHu0ApLigw3vEVhg40ea+CAYOexBTkBE5fw3AARYsUpX2lndVrG1bADUJSHiFSD9xbjbBGbBNYhsauGpfhaCAzZqzSbClAYuscqLZ1FhMwgWUxBZU2QYMcoFUrhO1DZwDVK8vlc70iJimODOl0pMm3FDBwfixHqDyGTkyzBcryp8DWzUEE5J7i2hqHohiQOTWFxJDxcDpSO9KKKUpRa7Ou6BajU5sqMysbMMKXSA5PD3PJ4VexR5OP/5RFtW31WFa1s7Yq1k7qFfL55gYTXxopuoSxitSLSb20jjHKARqVbvCO5yDOgoJr6r6pH/JHSyL1ddKRnLsMTJ8t9pfLD4gGjcxz3geWqckBFh0zhTmMw3xKOWZPZsWTmumdusUL6gLL4586/1XCHSxSf486Y4520TFKYRSr6lGgxBQExw7F/ilzj9HXj+RQivxuGX1JRFAe5yCu1BpBGW9DFro7w58Jnj0j+GKMSR6YFGeFvqC3o8Jxe64bu+QXb49nQAEULEl3CU1JD7UYUtmREsklReBGFZ//r8Yzq3Eeu0Dw3vrdbjyJaLF4f7xFyho3C1LR1G3ElB5NRvzz2fXoFxh/E95fpfJqLHyIZb6+A8Kh0pxzBgAA
+  b66a3398fdb7e39c23d267da3b9eb830e2650d11c37bc54d389e61688c4a666c: H4sIAAAAAAAAA81YW2/bNhR+968404ukTpHTYX1RLPeSZm2BBgMWo9gQGChNHdtEKNIjKcdGkP8+kCJlOXazbkiwAYkjk+f6navC6pVUBu7gXNYrKVCYDDRbCMLhHuZK1hC/IWLRcKKGVCqMzwbsgOUXtjGNwgwmqM07rI6zDg1qw8SiL+LXNSpOtpeyajgeYatuhrIl2VcsDG7MJYrmPVNIDVvvmPMhba9PahRNXgWCvoAJQ4WV5f9ksN6x5kPjbhxr/zk32xXq+GwwoFJoA58mF5dXxQM511Mo4foOOJkhLyD+DQWpMYb7DHaH75GjsYfTs8HgTQdhcjcA0IaIinApsACjGswGAK3NuoDrY15PLYnBesWJwQK+DgAA3rA5JCuF2spNU7hzpwCjiq2BcqJ1GS2lNhFc11j1xE7LiBmsdQTXCy5nhE/LqH2IIFmyqkKRllH7cC4bYXKNJul9T1L4EV6m0fij1GY0rNh67HTfu89RTZgIBsjGaFZhNA7GrcLNiiiyUGS1jMZXssbbJSoE5BpBCjBLhBVZ4Gi46jj1ehF4GZUigjXD23dyU0ancAov7U80HlGmKEegmzJ6FQHduj+qjH6OYDgeDfV60QocDa2Z9vlrNrhPB04yWIe6YDlEHVJHU8Alx9kAoMUOSpgTrtGeKCSVFHwLPjxQ+mpLbLzTPZIerjuy0/RscD8YzBtBDZMC/mxQbUcTwI1BUWm44FijMONk3tZkcVClo0bcCHkrxhlo5EiNVAVoo5hYpAVMnG8KTaMEBCG5IDbZvGwgGj5OLj/7r2nubLjyspIgNLV0k31rV0Qg10la9AVcT/s63ypFtrmtx6SStLEE+wrecp7EOa1uTnxnOLH1TphABddKciwjW7HRNE4fYFXLRmNiq9BrzsCWdfA+g1ljjBRQwmlawKWlvliHcLd1j+s2aAJvewSJFWOLfNbMZhy1r16gRFDkZMaxO7HB0FiF763GDChnKMzvBbwKz38U8AruXUYgzyumV8TQZavOWeGTxYHmDpyzwxcv4K3NIQ6KLZbmhHJGbwpYSSYMqkreWm1tyVuYMltRbVkZRRhnYgGk2TiuHF4Md+g5cef2vA9hWsBasspBFPDNIO6pizP4ydnau+4ZcOw6GODv9t3iODdwzCvnyBHDLcO/sfvAaGdSa0+Fmio2wyTutU9QaDsPzNkGdZxBkkI5dhpmOJcKLwhdJrtDCOMyp1LM2aJROGknZDsOk7te898blNl+O5r6PLGfAwAyN6gOdP3jYorTfC69HOROEvJcYS3XmKR9hR3SVCExmHTuvC4gsYOm2LfXybLop0e60x5lML4tPt+NoNwB5xTuhui+mrPA663Ju35GA80nYWcuRU8b7is0SM35kogF6sRf+lrzNM5/6/0uFXy779Ud+Cnn6ssisZcVdoYksTZkq0GuULSRO16LGRBRAQE75xV44W3dalLb+dj2ZsqlRg3soaZDDH2wXIAcoXvKu5nlBpJ3PXB3oxlKP3l6fbybORnEeUcZtzniANx1kO66U/Ao9AC4WSE1SRggaW7kR7LGzygWZpm83CnZVfsT6zj1dPdBlw3e0YBwspWNgd1YMkti4Jbofmpg9cyxcsvW34XJ5+fxIFkJzxif706gZ4zf9xWfDSwRcPXlQ6izZ4mY31BDzK6+fDgGjF1xPenxsLV3Txe4AFoH3a7jtSvqAzC6cWBh/Swp4Y8so/vtvj+VH3j1eLa43vpEidL5vEsTpgFrZgxWPk2IcPs/MA10KfUBBt9MiM6GA3AeJINyL49Q9hfiYPD16fRgjO9DE/c2YWuo24bzORNVGOZemdsu7QLj9hhhXudMUN5UqJPw/ppmnjb9IZjYbkWtice2picr1o7um5M733v9tGLe4V7aPhrEMJ/DuvlUMfzPu9wzAXcbXhZswdnsr1AbJbdYPSF43zbZvzW7fzu4d+r/HWjtp/39C6kuaMxaEwAA
+last_task_done_at: 2026-12-01T23:57:33.269Z
+suite:
+  at: 2026-12-02T00:15:56Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: f370ed2347346d081c714e4f1f6d4143ef52bbeeb597edef35291a3b2b57b7d4
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/context-menu-parity.md: 23c46371dbb5ad243a6eaced9e7f901bc7641a3ef5744a978ea120746877782f
+      e2e/site/context-menu-docs.spec.ts: 8f6068bc3a3ea688cd472a3d2d4ea44df764a4d656851bdb24c8f8704a43bb01
+      projects/medra/ui/src/lib/context-menu/context-menu-parity.spec.ts: 3f87f44b754374fb8b6902d453460ace2a81c3276001656af4ba46340556c0ca
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.ts: d2d071b2e6261c3e867d0baed3ea1fb61f6782ad03bcca1dfe5c22e7dccea2ed
+      projects/medra/ui/src/lib/tiered-menu/tiered-menu-panel.component.ts: 3da38edbd76aab1483a6db89f2bb04eac73b33c3d5714590ab02e472d6213fb0
+      projects/medra/ui/src/lib/tiered-menu/tiered-menu.types.ts: 93818daf7630af53e66cafafe5aea5a45a1c9631797d37bdc9005ee7e75cf65f
+      projects/site/src/app/pages/docs/components/context-menu.page.ts: 53fbe6d04a9130b8929347e51e2e8bdc19f4521dc0e02ee62215f7184d68d3d7
+      projects/site/src/app/pages/docs/components/demos/context-menu-accessibility.demo.html: 435aa67991846311cdcb614b758f346fa146a630d29354f0c5d13925bda6d914
+      projects/site/src/app/pages/docs/components/demos/context-menu-accessibility.demo.ts: 07ca852e273a8aae0051b74b2c2ea3686e2590d26afaee9c3e913631990360c0
+      projects/site/src/app/pages/docs/components/demos/context-menu-basic.demo.html: 8ec9cb852a2dda24ee85b773e5ed066b8108f9fb7c2ff1136caa82eb1e5341ef
+      projects/site/src/app/pages/docs/components/demos/context-menu-basic.demo.ts: d631a97fe5475200ee65f2ee9450669518862739edc97e26a97e884a504b74ea
+      projects/site/src/app/pages/docs/components/demos/context-menu-command.demo.html: 45e23f46907414e792542fbfbce123f3753cc107d6f8968bf0234d09710bdf6b
+      projects/site/src/app/pages/docs/components/demos/context-menu-command.demo.ts: 5d222020e7cb4f03d3673e1cdf669d3bc0cc0582505cff0e1c9d342f00978cc1
+      projects/site/src/app/pages/docs/components/demos/context-menu-global.demo.html: c08d8bbc863aed2ebe0efe448ba5c93960fb4d911123823e34f105bf552d5613
+      projects/site/src/app/pages/docs/components/demos/context-menu-global.demo.ts: 457efa37bedea317a98a08a0d17a301076e44eff06ae91eff8ba2ab74261d67b
+      projects/site/src/app/pages/docs/components/demos/context-menu-nested.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/context-menu-nested.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/context-menu-router.demo.html: c013375e64af9d34834e4487f98dff3bccc89745f38d323514b970a2bbda6e50
+      projects/site/src/app/pages/docs/components/demos/context-menu-router.demo.ts: 9ed12e15311cedd6100f34e6a4eee672d516664ba1bc817e381fc3e4ddf6f92f
+      projects/site/src/app/pages/docs/components/demos/context-menu-submenu.demo.html: 675d232434156209fe2834d47a63b56463b5090fe8d05e76f3d2625b7612454f
+      projects/site/src/app/pages/docs/components/demos/context-menu-submenu.demo.ts: 54945d3ad238d5a4d1c4d290c3997bc3b1955ee6c82c6163f58b53b999d6d3df
+      projects/site/src/app/pages/docs/components/demos/context-menu-template.demo.html: 03fc9b5bfcd67842f1b937ba072eb6aa080cd9210e495f283de19cf376c6f9ad
+      projects/site/src/app/pages/docs/components/demos/context-menu-template.demo.ts: 228a9ae05528a3a058758e4112ef490e8cd70b22ad1cec9d5bef122ee6a6f744
+      projects/site/src/content/docs/context-menu-accessibility.txt: 89051b21310553fc0ef2d125de27b7bf3625afe9eead915c2f21ceae616d78c8
+      projects/site/src/content/docs/context-menu-basic.txt: 277b3a120fb11427e32f503a6617c330558b654a9c53a24783f68298146543de
+      projects/site/src/content/docs/context-menu-command.txt: 0ce8ad88e378b536dd7e9a6184fe8f6d61d05df5390a7e9e0859d3b130f8cdd9
+      projects/site/src/content/docs/context-menu-global.txt: 49e96b63878e5e214fff9a4507b305521d05f8db52c46b4aa314aa70127d7fab
+      projects/site/src/content/docs/context-menu-intro.txt: 2cf156b7249dc521b545ad13f25f44448e714815b0bde19e744e54947b044011
+      projects/site/src/content/docs/context-menu-nested.txt: deleted
+      projects/site/src/content/docs/context-menu-router.txt: 17be923b03eb1853079f0cb6ba572e7e6e8094bdd7bc6b33b00cf61ca25a50be
+      projects/site/src/content/docs/context-menu-submenu.txt: bfd48f2c8f27259cdba2c50c28bd0262ee13cd1ea834eca363523e875efb584c
+      projects/site/src/content/docs/context-menu-template.txt: 136ac11f27483a6a1c67ffc66dc94e7de98ff16208719b3ed55ad9f4982f5741
+    "2":
+      .changeset/context-menu-parity.md: 23c46371dbb5ad243a6eaced9e7f901bc7641a3ef5744a978ea120746877782f
+      e2e/site/context-menu-command.spec.ts: f8e4352fd919c62d429cb1398adb4d8f097613a7fc02bb13d6481412252a977a
+      e2e/site/context-menu-docs.spec.ts: 8f6068bc3a3ea688cd472a3d2d4ea44df764a4d656851bdb24c8f8704a43bb01
+      projects/medra/ui/src/lib/context-menu/context-menu-parity.spec.ts: 3f87f44b754374fb8b6902d453460ace2a81c3276001656af4ba46340556c0ca
+      projects/medra/ui/src/lib/context-menu/context-menu-review.spec.ts: b66a3398fdb7e39c23d267da3b9eb830e2650d11c37bc54d389e61688c4a666c
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.ts: dfbf1608c83974774c918fdea259b4fb7754b9dcfd5ff23d669f20545b774945
+      projects/medra/ui/src/lib/overlay/overlay.service.ts: 6f0ec27fee206e5b34e8e878abe2ab6737653ce46b46a563c8b75b5a1b00cc9f
+      projects/medra/ui/src/lib/tiered-menu/tiered-menu-panel.component.ts: 3da38edbd76aab1483a6db89f2bb04eac73b33c3d5714590ab02e472d6213fb0
+      projects/medra/ui/src/lib/tiered-menu/tiered-menu.types.ts: 93818daf7630af53e66cafafe5aea5a45a1c9631797d37bdc9005ee7e75cf65f
+      projects/site/src/app/pages/docs/components/context-menu.page.ts: 53fbe6d04a9130b8929347e51e2e8bdc19f4521dc0e02ee62215f7184d68d3d7
+      projects/site/src/app/pages/docs/components/demos/context-menu-accessibility.demo.html: 435aa67991846311cdcb614b758f346fa146a630d29354f0c5d13925bda6d914
+      projects/site/src/app/pages/docs/components/demos/context-menu-accessibility.demo.ts: 07ca852e273a8aae0051b74b2c2ea3686e2590d26afaee9c3e913631990360c0
+      projects/site/src/app/pages/docs/components/demos/context-menu-basic.demo.html: 8ec9cb852a2dda24ee85b773e5ed066b8108f9fb7c2ff1136caa82eb1e5341ef
+      projects/site/src/app/pages/docs/components/demos/context-menu-basic.demo.ts: d631a97fe5475200ee65f2ee9450669518862739edc97e26a97e884a504b74ea
+      projects/site/src/app/pages/docs/components/demos/context-menu-command.demo.html: df8d6659552d656926fa256b4a809c7c72aebaa9d868162f751b40d68c8970a0
+      projects/site/src/app/pages/docs/components/demos/context-menu-command.demo.ts: c1de61d0455e21270f009b6bf08ab4c8301e28711f0b1d08dd2255f64bd1ee1d
+      projects/site/src/app/pages/docs/components/demos/context-menu-global.demo.html: c08d8bbc863aed2ebe0efe448ba5c93960fb4d911123823e34f105bf552d5613
+      projects/site/src/app/pages/docs/components/demos/context-menu-global.demo.ts: 457efa37bedea317a98a08a0d17a301076e44eff06ae91eff8ba2ab74261d67b
+      projects/site/src/app/pages/docs/components/demos/context-menu-nested.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/context-menu-nested.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/context-menu-router.demo.html: c013375e64af9d34834e4487f98dff3bccc89745f38d323514b970a2bbda6e50
+      projects/site/src/app/pages/docs/components/demos/context-menu-router.demo.ts: 9ed12e15311cedd6100f34e6a4eee672d516664ba1bc817e381fc3e4ddf6f92f
+      projects/site/src/app/pages/docs/components/demos/context-menu-submenu.demo.html: 675d232434156209fe2834d47a63b56463b5090fe8d05e76f3d2625b7612454f
+      projects/site/src/app/pages/docs/components/demos/context-menu-submenu.demo.ts: 54945d3ad238d5a4d1c4d290c3997bc3b1955ee6c82c6163f58b53b999d6d3df
+      projects/site/src/app/pages/docs/components/demos/context-menu-template.demo.html: 03fc9b5bfcd67842f1b937ba072eb6aa080cd9210e495f283de19cf376c6f9ad
+      projects/site/src/app/pages/docs/components/demos/context-menu-template.demo.ts: 228a9ae05528a3a058758e4112ef490e8cd70b22ad1cec9d5bef122ee6a6f744
+      projects/site/src/content/docs/context-menu-accessibility.txt: 61ad6c4e1b1864e7f6f0b86cd2f212c0972a49df6513d9d984b2b1b58bba1c6e
+      projects/site/src/content/docs/context-menu-basic.txt: 277b3a120fb11427e32f503a6617c330558b654a9c53a24783f68298146543de
+      projects/site/src/content/docs/context-menu-command.txt: 939408509f5a8e681123a465c31bf34548dc4dd5095df808e0c6884535ef7880
+      projects/site/src/content/docs/context-menu-global.txt: 49e96b63878e5e214fff9a4507b305521d05f8db52c46b4aa314aa70127d7fab
+      projects/site/src/content/docs/context-menu-intro.txt: 2cf156b7249dc521b545ad13f25f44448e714815b0bde19e744e54947b044011
+      projects/site/src/content/docs/context-menu-nested.txt: deleted
+      projects/site/src/content/docs/context-menu-router.txt: 17be923b03eb1853079f0cb6ba572e7e6e8094bdd7bc6b33b00cf61ca25a50be
+      projects/site/src/content/docs/context-menu-submenu.txt: bfd48f2c8f27259cdba2c50c28bd0262ee13cd1ea834eca363523e875efb584c
+      projects/site/src/content/docs/context-menu-template.txt: 136ac11f27483a6a1c67ffc66dc94e7de98ff16208719b3ed55ad9f4982f5741
+archived:
+  at: 2026-12-01
+  sequence: 97

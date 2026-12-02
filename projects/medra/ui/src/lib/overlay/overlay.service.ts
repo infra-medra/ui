@@ -98,6 +98,13 @@ export interface ConnectedOverlayOpenOptions extends OverlayOpenOptions {
    * panel it just opened, closing it again within the same gesture.
    */
   exclusionElement?: HTMLElement;
+  /**
+   * Returns `true` for an outside click, auxclick or contextmenu event that should not close the
+   * panel. Checked after `exclusionElement`. A page-wide context menu uses it to ignore the opening
+   * right-click's own trailing `auxclick` without excluding the clicked element for as long as the
+   * panel stays open.
+   */
+  ignoreOutsideEvent?: (event: MouseEvent) => boolean;
 }
 
 export interface OverlayHandle<T, TResult = unknown> {
@@ -386,7 +393,10 @@ export class OverlayService {
       // are actually on the origin itself.
       overlayRef
         .outsidePointerEvents()
-        .pipe(filter((event) => !origin || !origin.contains(event.target as Node | null)))
+        .pipe(
+          filter((event) => !origin || !origin.contains(event.target as Node | null)),
+          filter((event) => !(options as ConnectedOverlayOpenOptions).ignoreOutsideEvent?.(event)),
+        )
         .subscribe(() => close());
     }
 

@@ -1,0 +1,6 @@
+The menu is a `role="menu"` list named by `contextMenuAriaLabel`, or by the element that
+`contextMenuAriaLabelledBy` points to. On a focusable element, the ContextMenu key and Shift+F10 open
+it next to the element. Inside, the arrow keys move between items and in and out of submenus, Home
+and End jump to the first and last item, typing jumps to a matching item, Enter or Space activates
+it. Escape closes the current level: on the top-level menu it also returns focus to where it was,
+while in a submenu ArrowLeft is the key that goes back to the parent item.

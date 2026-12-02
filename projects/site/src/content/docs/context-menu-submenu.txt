@@ -1,0 +1,2 @@
+Items with their own `items` open a submenu, to any depth, using the same cascading panel as
+TieredMenu. A submenu opens on hover or with ArrowRight, and ArrowLeft closes it again.

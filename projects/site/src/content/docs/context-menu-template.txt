@@ -1,0 +1,4 @@
+`contextMenuItemTemplate` replaces the icon, label and badge of each item, in submenus too. Its
+context gives the item as the implicit variable and `hasSubmenu`. The row keeps its menu item role,
+its link and its keyboard handling. Here the template adds a keyboard shortcut, read from an
+app-level field next to the item's own.

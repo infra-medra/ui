@@ -1,8 +1,5 @@
-ContextMenu is an attribute directive — `[medContextMenu]="items"` on any host element — not a
-declared component like Menu, since right-click doesn't need a template reference to toggle from; it
-reacts to the browser's own `contextmenu` event on whatever element it decorates. It calls
-`event.preventDefault()` to suppress the native menu, but only once there are items and the directive
-isn't `contextMenuDisabled` — otherwise the native menu still shows through. Right-clicking again,
-anywhere, always closes whatever instance is open and opens a fresh one at the new cursor position —
-unlike a click-to-toggle trigger, a second right-click is never "close what I just opened." The
-`ContextMenu` key and Shift+F10 open the menu anchored to the host element itself, for keyboard users.
+ContextMenu opens a menu at the pointer when its target is right-clicked, replacing the browser's own
+menu. It is an attribute directive, `[medContextMenu]="items"`, placed on the element it belongs to,
+such as an image, a card or a list row. It also opens from the keyboard and with a long press on
+touch screens. DataTable and Tree have their own context menu integration, described on their
+[DataTable](/docs/components/data-table) and [Tree](/docs/components/tree) pages.

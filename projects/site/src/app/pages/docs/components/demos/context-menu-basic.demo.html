@@ -1,9 +1,12 @@
 <div class="flex flex-col gap-3">
   <div
+    data-testid="context-target"
     [medContextMenu]="items"
-    class="flex h-32 max-w-lg items-center justify-center rounded-lg border border-dashed border-surface-300 text-sm text-surface-500 select-none dark:border-surface-600 dark:text-surface-400"
+    class="flex h-24 max-w-lg items-center justify-center rounded-lg border border-dashed border-surface-300 text-sm text-surface-500 select-none dark:border-surface-600 dark:text-surface-400"
   >
-    Right-click (or press the Menu key) inside this box
+    Right-click this file
   </div>
-  <p class="text-sm text-surface-500 dark:text-surface-400">{{ lastAction() }}</p>
+  <p class="text-sm text-surface-600 dark:text-surface-300">
+    Last action: <span data-testid="context-status">{{ lastAction() }}</span>
+  </p>
 </div>
