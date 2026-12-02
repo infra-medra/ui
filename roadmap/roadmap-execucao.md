@@ -122,4 +122,5 @@ Na mesma revisão apareceram dois problemas do Tag: o `class` passado ao `med-ta
 aplicado ao próprio elemento host (um fundo no `class` aparece atrás dos cantos arredondados), e as
 cores de hover e de active da severidade ignoram um fundo sobrescrito, derrubando o contraste nesses
 estados. A demo Advanced do Card contorna os dois com `rounded-md` e classes `hover:` e `active:`
-próprias; corrigir no Tag na mesma mudança.
+próprias; corrigir no Tag na mesma mudança. Na paridade do Panel, as iniciais do Avatar `secondary`
+ficaram em cerca de 2,6:1 no tema escuro (demo Template do Panel); incluir na mesma auditoria.

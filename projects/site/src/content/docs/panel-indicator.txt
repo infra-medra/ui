@@ -1,0 +1,3 @@
+An `<ng-template #toggleIcon let-collapsed>` replaces the default chevron inside the toggle button.
+It receives the `collapsed` state, so you can show a different icon for each state, like the plus
+and minus here. The button keeps its own accessible name and `aria-expanded`.

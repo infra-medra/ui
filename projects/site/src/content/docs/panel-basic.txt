@@ -1,0 +1,2 @@
+Set `header` and put your content inside the panel. The header renders as an `h3`; without
+`toggleable` the panel has no toggle button and always shows its content.

@@ -68,6 +68,7 @@ export * from './lib/card/card.component';
 export * from './lib/card/card.directives';
 
 export * from './lib/panel/panel.component';
+export * from './lib/panel/panel.directives';
 
 export * from './lib/tooltip/tooltip.directive';
 

@@ -1,0 +1,40 @@
+<div class="flex max-w-sm flex-col gap-3">
+  <div class="flex gap-2">
+    <button
+      medButton
+      size="sm"
+      type="button"
+      [severity]="collapsed() ? 'primary' : 'secondary'"
+      (click)="collapsed.set(false)"
+    >
+      Open
+    </button>
+    <button
+      medButton
+      size="sm"
+      type="button"
+      [severity]="collapsed() ? 'secondary' : 'primary'"
+      (click)="collapsed.set(true)"
+    >
+      Close
+    </button>
+  </div>
+  <med-panel
+    header="Delivery window"
+    toggleable
+    [(collapsed)]="collapsed"
+    (afterToggle)="lastPanelToggle.set($event ? 'closed' : 'opened')"
+  >
+    <p>Tuesday between 9:00 and 13:00. We will text you when the driver is ten minutes away.</p>
+  </med-panel>
+  <p
+    data-testid="panel-status"
+    aria-live="polite"
+    class="text-sm text-surface-500 dark:text-surface-400"
+  >
+    {{ collapsed() ? 'Panel is closed' : 'Panel is open' }}
+  </p>
+  <p class="text-sm text-surface-500 dark:text-surface-400">
+    Last toggle from the panel itself: {{ lastPanelToggle() ?? 'none yet' }}
+  </p>
+</div>

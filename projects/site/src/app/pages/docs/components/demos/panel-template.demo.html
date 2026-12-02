@@ -1,0 +1,57 @@
+<med-panel toggleable class="max-w-md" headerClass="py-2">
+  <div medPanelHeader class="flex items-center gap-3">
+    <med-avatar label="Amy Rivera" shape="circle" aria-hidden="true" />
+    <span class="font-semibold text-surface-900 dark:text-surface-50">Amy Rivera</span>
+  </div>
+  <button
+    medPanelIcons
+    medButton
+    variant="text"
+    severity="secondary"
+    iconOnly
+    type="button"
+    aria-label="Settings"
+    class="size-7 p-1"
+    (click)="status.set('Settings opened')"
+  >
+    <med-icon name="cog-6-tooth" class="size-4" />
+  </button>
+  <p>
+    Product designer on the checkout team. Currently working on the new delivery tracking screens
+    and the saved addresses flow.
+  </p>
+  <div medPanelFooter class="flex flex-1 items-center justify-between">
+    <div class="flex gap-1">
+      <button
+        medButton
+        variant="text"
+        severity="secondary"
+        iconOnly
+        type="button"
+        aria-label="Message"
+        class="size-7 p-1"
+      >
+        <med-icon name="envelope" variant="mini" class="size-4" />
+      </button>
+      <button
+        medButton
+        variant="text"
+        severity="secondary"
+        iconOnly
+        type="button"
+        aria-label="Follow"
+        class="size-7 p-1"
+      >
+        <med-icon name="user" variant="mini" class="size-4" />
+      </button>
+    </div>
+    <span class="text-xs text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
+  </div>
+</med-panel>
+<p
+  data-testid="panel-status"
+  aria-live="polite"
+  class="mt-3 text-sm text-surface-500 dark:text-surface-400"
+>
+  {{ status() }}
+</p>

@@ -1,0 +1,127 @@
+change: enhance-panel-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: cc0c470
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T15:51:49Z
+    hash: 11fbd8c0d2a85253ed917042fa1801277977b436f05949c586d93b939f5ab142
+    note: User approved the Panel parity proposal in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T16:24:52Z
+    hash: f186cf7569182af6f765d79a62cc410e3db4bce7fc8a096b093ec1a32244f30a
+    note: User re-approved the plan after adding the verify r1 review tasks T007-T008
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T16:24:52Z
+    hash: 0188536ea2d2abb2b3ccd0160b73b092a01fa06fc0b301adde1f22e30f97893d
+    note: User re-approved the tasks after adding the verify r1 review tasks T007-T008
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T16:38:38Z
+    hash: fa56cbc6770bcb3d1003cb951a3f51153bf7370b9dd76200c7458c0a3de425bb
+    note: User approved verify after reviewer r2 pass; full site E2E green
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/panel/panel-collapse.spec.ts: 6e9603a673c2f8ff3ba8f445cdfc9d67384941569d0a3745d3c09406b724bcac
+  T002:
+    projects/medra/ui/src/lib/panel/panel-layout.spec.ts: e349c8ccb6aa8a913bd7858318078f43ac68e8e25fd3250684e7d13e7e2e92ab
+  T003:
+    e2e/site/panel-docs.spec.ts: c3c0d31bc2a0493271a6b35e5b6cef62196101a0c96b493344a9590b73fe9e24
+  T007:
+    projects/medra/ui/src/lib/panel/panel-layout.spec.ts: e349c8ccb6aa8a913bd7858318078f43ac68e8e25fd3250684e7d13e7e2e92ab
+    projects/medra/ui/src/lib/panel/panel-review.spec.ts: e0c6ef1700c45919fa4ca8ded300354d3923ec55e8d3ae336bc739fa26ae6675
+test_snapshots:
+  6e9603a673c2f8ff3ba8f445cdfc9d67384941569d0a3745d3c09406b724bcac: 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
+  e349c8ccb6aa8a913bd7858318078f43ac68e8e25fd3250684e7d13e7e2e92ab: H4sIAAAAAAAAA81Y62/aShb/zl9xyl2t7S6YtEl7JQK0SdpuIqVJ1LC6HxDbDvYB+9bMcGfGSVGV/301Dz9jCKT3w0aqVGZ83r/zmBMvV4xL+AlnbLliFKnsgIgXlCTwAHPOluC8J3SRJoT3AsbROW7Fj0g+xT9kyrEDYxTyFMNm0p5EIWO6KLO4IRSTnE9O5/dW6sIPspsSTQsM1SfGJPIPMcdAxnfYyc7PkYRN5xcBo6J0XJcVZlfCOW611McSbi+vx18vPt9cfxnfwhAmGa/CWftK3aT89LjVep+zdZWVQhIakoRR7IPkqSY2ThD9imbqQuJylRCJffjWAgAYLDHsasMg0qoN2zcJian91QbJFosEySxBmLgBSxKyEhh602E7/9EeaVYAgzC+gyWGJUshSIgQwzaPg6hreY4GYkXo6GS5HvT0/2AgJGd0MfqDxxL5oGd/DnphfJczn6VSMprz1x4DuV7hsG2u2pkwgVIBSHRJIGN17gZJHHz3hm1zIGAI2f/+Ba9y/QFuLWUms2c45zqsRqcsXA96K3My6OXuUwffOq0Hr6WVgC9xEBkXnDMhC+iqiHEkIaPJGnIXwtBmkzsniUDvuAVQ6Hpw3HrYL+yTKvymO4b+goZxQCSrxD03ni66GQ/4zdyrIECCsptbUvhSRzkLSZxzHv38WbL7HThBwgSGDvTBYSukDjw8WFzkUShJfkYoxrmqtVDs6dTdc8nqaG2/j2XUnetMbtubzOGfKqeFzyufnRk2q3X3KPsyYFQildmN7B5kN0aOvfgzFTKer7tIw+x+YxLr+03ereW2UTuzz4jsLgn/rrL7xOC2lLy12FSgV/IRS2XmptxBV8xa1B6VdNoSbKPa83LuodWap1SrDxxpiHwwHrkRE7IPFO/B9WA4grHXf9TSBuORlmLawdwcwjBrdH7AkUgssKZ46iS3n/ohSgzkWUToAoWrrzjKlNPsi6p2hp+OhdukTjX999OtSlvRMu+zX3DuC5QXdJVK1zHBcjrgnGOSMOdXLOOMSdfeNBiW0u+U3dOR14fz8efLjwkuiwiXufqUqI6ZfUBE+XstsvfyJYwjBA0jR4BI+ZwEKvEjBLR09xETCEEUJyFHCoSjvjYWA2f3Hf3b5iMQGurfBrM+vOwVlln+rpZXUX+zMWbkmMdcSHt7plRpMqfAhtHlGXL+SpGvbzHBQDI+KH06cp1JHP532M7TrmuldNtTx3tRVUA5RzVRd6v4ybSswAnnZO2rScutK3KSJDVdolcdiF53IDrsQHTUgehNB6K3jmdSOEQR8HiGrnNTam6QkDVLpdOxWaxk93rwXgRICY8ZnF2NuwcHh/7tK1XzpesUB31Q5cmWZz5sx4EaKnQ1UcG2g4m5FhUJj7OukrnH+pMnsqvoCk5HN6V9yHRWKn2dGtWjtNS35ezzqmFwnejQ8V74K8KRZmh84evJqm5JQ84D4I8VBjn3Qu0LqrpuoE5sZXY9z5fsFPPCXPJkYJj2YcZYgoROpmrgnm5wyWPevkhnFh/uHUlS1LGyXP1VKiJ7bLXe6hETeeWVvd1gJSpDP/6VksSdqNBO9UcPxuRmeL6uw/O1haeK8g1T468kXLY1NA0IMoTGAlYJCTCEGc5ZtZRJ/CH/X6BrLVHQ1bY8id2SX3eOFxHiMhbSV4WMxFS4DuMh8q4utk6GwFzprTE5rMfk0MZEROzePoQ0lmvNQ0WEzES5c2SdRMg4SewUUq8ptaFV/TUNrupv64tAz5zFENvwIDiPwxBpGyaFIdNhW5uSDZQAo8EqG+NmLFzng2DDtGZpRt+M+Aevlc/JYGQ1vpkeWo2ANN5xNxJWkZG3pQpEdKDPyR1eIl3IyD3YBieVJGcmQJ5PmfQlOzPwcR2jhbMHGv2StxzvXZW7Rp+jXFhjmbX3qhV+pMXX6uYTsD2qw/aoD+qhniMUdbkQOWpjutBApWRpTzkuYkaPM4rszSpiWa4xtgwp0pABZdKePFFwbHw3PKWtWwyRge1wW7muDRE5JvX8UnBSaTmsDmveDhNYI9IM9XaEmdFrG7LKCxmnYjXPPQPDHWY4v7SFya3OkXpflMKC76M6mIlOyAyTBMPTteoM5ZHT8xcoT6Tk8SyV6DqEx6SbfT5b1wUXjIyoMU9ltHYrwmQsE9zFxG+//eNnwfDhW02W5rODmSXRBtFbZJ/qnlJycm37VIOXTYXd+ZmeNdFeVJpzlojp1ugZuQ2Rsx+be918CccPLEiVqBsmYnXuGg09+CdcsRD9D9dn//n88Wr89eb69mJ8cX319dP15eX1HxdX/64HTAvJuP99c6EtKtaeV78+TjZUU4vc51TRN/Uq+qYPpLIgy7dmlYIaRHjHGdVVkWOAaqVcbCd2K40bVluV5LHD39O18VnIMx89am35vm9DY9ObPm8HTqpMm/eLIb1KkyTHmiXZG2vPVNpuKp+GxNs6JN72S2sBmLMkYfeiPO91bCc1sxAKWCJfYKe2UIAoDlHAfYR0X6Q07MUqKFHjql3rPauL+qUtZ63k2d3eL3Mv9oNaQEnCRC9i1DjVsZ5Sr8LSTiFr54WVnp8tdbxaL88ekxYrW0mrnf2wPvzdN74z1CL38QNjF7JDZ0sp20j3Y6s45TV7mRXDkqmPv22WIbsHT8hoptuqmt2i1dO0sm9W5GZeKmrDYxZNsmfmvdfw1tuFurRaf5pBY1vZBLI8VTbi7HVVSIWo4ZFRNbNSQHdamKB0G97uW3t5g9m7vaR/r1fO3/vlN7N6L1OIDmG2hhDnJE3MyzmrqOazS7zDZP9lxvZ3or8kK9eNNMvIl2RxRZbolfY3zvmhM92J1eRgWm4v73zJ42U+pRRL9F12JVWLj/YI0vPtPPqb7TSYUP/+B3ZZX0hnIAAA
+  c3c0d31bc2a0493271a6b35e5b6cef62196101a0c96b493344a9590b73fe9e24: H4sIAAAAAAAAA9VYbW/bNhD+7l9xyAJQRmXLyVqgUOChbVqsBoZkS9J+CYyFls4SEZrUSDqOkfq/DyQlS7ZlJ92KAfsQxKCOz9099yqxWSGVgSfAxwITE4JBbWAFUyVnQN4VnC4XimW5iewDctbpJFJoA9efzm9Glxd/jj5ewxBuOwAEH+ms4NibUM0SEjaPjMwyjnTCcfM8kcIoyTmmm+dMpCyhRqotGJwVnJotEJokqDWbMM7MkoSd8VmnY43tzzUGT/DAcGF9jOEJFiw1eQwnp28HIeRo/Yrh7WAAK1h1q2sp6kSxCQbkdyqQQyoTDQXNkIQQdGH4Czx1AKII3ukEBVVMwvnFTe9k8Lp/fdIBx2BA6qMY8AHVEkp7QWNimBTANCikSW5pgQUzORRKagyBwkKqeyYySHEmgYoUKCQyRZhwmdyTEKheigQCawc40ywhq7VtAD5IqJRUOgZtFBPZ7dhGany2vtSXIiD2h5Oz3qFSDsRf7Bdznduz/gy1phl2u1uXrRrJHTEznTX0A7CpO+ubZYGWteEQiNcD375BdPHr4M3gdtB7M/6WL1NFLSMR6zvu3DV8NEG3213jwYZRDZGzUmDl/rsw2h90QZnxlmbSyIBENo5RImeFFCiMjgobXRLatKDMfBGG8RiIQOPYTzkSh1aD+RIJPCaaD8sryTEgOdKUicwhCTrDGHzikBA4PiCP4QRW3W7fyA/4lWk24RhUVvo4GZlc0AcYenO5dKkfEEEfbqlitMfpBPnw6FKAyZnPxaMxKW2bSgWBx2EpyGmzNGv6dj2o1Nzlpz8dP7F0dbdro7/rwTkT9zAsba1v09tc4fR4eORBjsZ363sbOu31Pfhezgr0E86S++0nDastwmf6gF+ufgsELuAKs0+PRXDnlR/fdfdf3e/wSHwte0SleeWjE0Uwsg0KXoEU6MvT1yAUqKpCPoORb6Jeqi7UplB/Tx6tg02LoucUkG7l5LmcCxM0wtnnKDKTwys42ZuYG4DWlp5vGt+D+rKU8gKazzMYAkv7CgtOEwzWjZmEQMhLAuJ8tyXTO36yeKuebXx3Wyaf7ATng500MVDQhhqWgMPwrVRI8EMHJnNjKv69yW5A7VRbbYR77kwgbTS7x880gEuV2tjPZzOqlnUj+LmtETyvwLuwHcJB1USiCG7WAzYGkyNYk1BBIjmnhUbthgg+FlSk2gnYyYvC9De6UIVxgJtaaIOgMhdyVhRMZN4a1ywq6RrLO+MbWzn/9Zh0+1OmtGnlo4HSIEVhxqRokn5dqocUDWVck8Nst8O2BLMNd7NT/WBzP7M0RdEKvklxlRDvjVFsMjcYEMerj7TdqoBMKbdN5f/h+fZ8jCI4X++IMci50SytalqDLFC41E64bc02sV2aNtO63jEPpHUt1FL39cOWomy4dW6NIKFd9BITg1FzPMxXO/AuXx+RM7dCLphI5eJFibKNfYPajFK771l/bcOc67qj3Nhdqtx3mfZ0pv+MhcsCxX9KwqFW+q9YsNlFGpk4qt5KYij4XMMiZxzXPTYNYcbE+rgqwWYqrl9rDmTiWmb/AFqLtPlU37c2khdw9EI451zbDKoBt5B2MqTiJAbXlA7nxfeb9UPcrFnbM2nLd1C7diiW5OWotW9t5dCl/vXO5NRAKlGDkFXLDcuXuamUBtXG8C1hD43eUqRl8BZKTpmfuKXQwVqK3s+WcGWriUZ73nE84KHp2aJotxlcozFMZM8Ojg2wlxRpBeyKdLtVvdiJPeqtgi9FSg2mcAq5nCsNNJMtWVZlxfvmNwiXGo5zR0MKk2VjKatywK2EvddQjt1mMmx80TiQERty+/tFtYA3pQ/32gtp2NQWhPWhUDhFhSJBF8bQwT1P6nNaW9aNP+YMjee73plf79fpTkt1/uuAFfn015zy4HbsjLLZbf/+BmhKLr3oEgAA
+  e0c6ef1700c45919fa4ca8ded300354d3923ec55e8d3ae336bc739fa26ae6675: H4sIAAAAAAAAA5VTwW7bMAy9+yu47CAHSOx7EqdFiwEtsHUD1ltRoIrMJsIU0pPotEOQfx8sJ66TBit2sAFKfI/vkZRdV+wFtnDN64oJSWAHz57XoC41LWunfW7Yo5om9pB6j0GusDyfmAsGsbTsA35oQve+QJZXzUVmDjdqmiSXXV66TQCCaCq1Y8IJiK9xlAC0vGECD8fEj82l4LpyWnACTwkAwGyN5TjWAeN0CMWAa0E/gBXqEn0x+N6GwsulQ71wOI+4c0hL1EfetuF7JMCMluODEvjcZtwaJnAoY8PO6Spg+ZYPMAuVpqNCY0ulNVrYD+bbLXQouABlHAcsFUxAcYWkYLeb5Q1DT0Le09A7ruZRNyy4/DPLq85t3tltj04OnkbJbphEfXCHQbC871zdcJC38W53SVJiMN4uMFVxROBxY/EFjA4Y1AjSIRRzaOZrJVWaIM4E2mb/QqwCWAnALwRmhRvPBC8rJNBAsfQ+c6UD6KP2Hvwe1QAwTEHg2b5K7RGKwwZnxqMWfNu4fxobTiPXniUrUdDI9UrTEkO6v2wLeWaBosskLXaDXxyum/boADf3377uwz6sbUIR4dnvGv2fn+jQCPtZDzFPVTeYLELU8FOfJi7P/9FESKQ5ldP2Aoo2OkN3VYswdaT7bVKTYLhCmENpN91/EXMftLd6bJjEswuPahQxBw/4WqGRtFf8uGgr2xomNRxmxJIJX+Fd7dxhBh8zZCfvq2Hqs5w2s2tCjD5ugjpv9MRij/pjgReZ4KtcM0mziVFt2j796Ho3nCbN9xcYJhavzwUAAA==
+last_task_done_at: 2026-12-02T16:30:15.121Z
+suite:
+  at: 2026-12-02T16:38:33Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 4bb2cc6ce4bab3125c6745bfa7d7f0d7e268d6c16331ca8461df4bcfae14e696
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/panel-parity.md: e8efdba94e50928bd9b95fe8285c878a8f922fc9626bf857f0ea1a1ae391e26d
+      e2e/site/panel-docs.spec.ts: c3c0d31bc2a0493271a6b35e5b6cef62196101a0c96b493344a9590b73fe9e24
+      projects/medra/ui/src/lib/panel/panel-collapse.spec.ts: 6e9603a673c2f8ff3ba8f445cdfc9d67384941569d0a3745d3c09406b724bcac
+      projects/medra/ui/src/lib/panel/panel-layout.spec.ts: e349c8ccb6aa8a913bd7858318078f43ac68e8e25fd3250684e7d13e7e2e92ab
+      projects/medra/ui/src/lib/panel/panel.component.ts: df28bcfa9c3b31e241e5fba77923357b72185c1b71fb04a0bbd262ffec2bc19e
+      projects/medra/ui/src/lib/panel/panel.directives.ts: 04ced3b6728a865325d956a76c92a6074fd9870942d90efce15969f11696fcf2
+      projects/medra/ui/src/public-api.ts: fad3410e3b333ebc3db0a90f6e85ab31a6f5d64aa68ecc4856ef9b498a6c1e2a
+      projects/site/src/app/pages/docs/components/demos/panel-accessibility.demo.html: f4cffb7fa699a7ecdfac0bd4d54f10634e964821c878617bb6fa6f7109547a8e
+      projects/site/src/app/pages/docs/components/demos/panel-accessibility.demo.ts: 58bf364a3c359a2437d16b15f5c6bae5b9680868173b9c3852ed150918ea847b
+      projects/site/src/app/pages/docs/components/demos/panel-basic.demo.html: 559ba048bba770e6e2953a9d318b2b5721e46dbc4be5ce9a54fe7261c0453aa9
+      projects/site/src/app/pages/docs/components/demos/panel-basic.demo.ts: 803c1d83b07aa3a429049e80cc05f88c1d81b945725126df006d2fa7c1a79dd5
+      projects/site/src/app/pages/docs/components/demos/panel-controlled.demo.html: 1724d27cccb7548cdfb2e39af86fb7c93cd5a0f6813b197b6b33e001634170cf
+      projects/site/src/app/pages/docs/components/demos/panel-controlled.demo.ts: 02622e1426b8a70369dc2d77d466662605ad850af9c22174cb839421904effc0
+      projects/site/src/app/pages/docs/components/demos/panel-indicator.demo.html: 2059a0c2af408ca57247c3877a6a0b8c99b083d666245a1cb49a32ff2c138988
+      projects/site/src/app/pages/docs/components/demos/panel-indicator.demo.ts: d3f529458a3dbe7701302fe4a9b69db9ecd95363d799c399b78ee04d5e4cafd7
+      projects/site/src/app/pages/docs/components/demos/panel-template.demo.html: 7ce644310744f4a34f17372156068f74b0cebfbf718739fbc6c11af02201df41
+      projects/site/src/app/pages/docs/components/demos/panel-template.demo.ts: d88193f802f3ab0c75f84fd85c7cc2e7d99a6093cd334247721fdcd9e1f7fa3b
+      projects/site/src/app/pages/docs/components/demos/panel-toggleable.demo.html: 19f8c526e0abaf8e5e683df61d0e6167e8536d35f4c98eadeadb1c19fef82b62
+      projects/site/src/app/pages/docs/components/demos/panel-toggleable.demo.ts: cf29c2ca1280f71aae39bdf06ba47edc3220dc7d72f6542ae69c72841d031867
+      projects/site/src/app/pages/docs/components/demos/panel-toggler.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/panel-toggler.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/panel.page.ts: 8ff9b63aaa940616c8852a12f2131234604ca9ed1015980ef74bade3708f6996
+      projects/site/src/content/docs/panel-accessibility.txt: fcaeb238a05ca44ba0a6be2b5f10b8d92665bfb91620af7656cb18a0b5c091e1
+      projects/site/src/content/docs/panel-basic.txt: ae64632a4eb741768fb936c39f756d130d11dd9ef2a59368f53ae950f2d49a13
+      projects/site/src/content/docs/panel-controlled.txt: ebcd63684ddb377d5ed75abba490443eeddd7775c5095e41744c4c5b1ab86ff4
+      projects/site/src/content/docs/panel-indicator.txt: 033b36da3042b52bd05cc3a673abb1f5cc51e4446f79e6aadccb7c9a9aaebb7d
+      projects/site/src/content/docs/panel-intro.txt: 966cc9730c5691c8330cac284dd631f61d3a5148ae1848b0f06f2466109f354f
+      projects/site/src/content/docs/panel-template.txt: 88b8528d7f3f47506a22136abacdaccc48077f5463866f0bf6e8dc33ce3516fa
+      projects/site/src/content/docs/panel-toggleable.txt: 65eeee24d31fff0f9df7246544845c81fa7e4726a6881d14eb4f65254bfc336d
+      projects/site/src/content/docs/panel-toggler.txt: deleted
+    "2":
+      .changeset/panel-parity.md: e8efdba94e50928bd9b95fe8285c878a8f922fc9626bf857f0ea1a1ae391e26d
+      e2e/site/panel-docs.spec.ts: c3c0d31bc2a0493271a6b35e5b6cef62196101a0c96b493344a9590b73fe9e24
+      projects/medra/ui/src/lib/panel/panel-collapse.spec.ts: 6e9603a673c2f8ff3ba8f445cdfc9d67384941569d0a3745d3c09406b724bcac
+      projects/medra/ui/src/lib/panel/panel-layout.spec.ts: e349c8ccb6aa8a913bd7858318078f43ac68e8e25fd3250684e7d13e7e2e92ab
+      projects/medra/ui/src/lib/panel/panel-review.spec.ts: e0c6ef1700c45919fa4ca8ded300354d3923ec55e8d3ae336bc739fa26ae6675
+      projects/medra/ui/src/lib/panel/panel.component.ts: 31b797fe37613122ec130e99ccb43f6498cddab3210d51a0427a7ac56d42c378
+      projects/medra/ui/src/lib/panel/panel.directives.ts: 04ced3b6728a865325d956a76c92a6074fd9870942d90efce15969f11696fcf2
+      projects/medra/ui/src/public-api.ts: fad3410e3b333ebc3db0a90f6e85ab31a6f5d64aa68ecc4856ef9b498a6c1e2a
+      projects/site/src/app/pages/docs/components/demos/panel-accessibility.demo.html: f4cffb7fa699a7ecdfac0bd4d54f10634e964821c878617bb6fa6f7109547a8e
+      projects/site/src/app/pages/docs/components/demos/panel-accessibility.demo.ts: 58bf364a3c359a2437d16b15f5c6bae5b9680868173b9c3852ed150918ea847b
+      projects/site/src/app/pages/docs/components/demos/panel-basic.demo.html: 559ba048bba770e6e2953a9d318b2b5721e46dbc4be5ce9a54fe7261c0453aa9
+      projects/site/src/app/pages/docs/components/demos/panel-basic.demo.ts: 803c1d83b07aa3a429049e80cc05f88c1d81b945725126df006d2fa7c1a79dd5
+      projects/site/src/app/pages/docs/components/demos/panel-controlled.demo.html: f4d43651df15a90fe74dba4a996233589833ac90ee2317cf04dac20f77f58391
+      projects/site/src/app/pages/docs/components/demos/panel-controlled.demo.ts: 080094686dd0da31ed3a251c9362828da8c799c5ff585e764a0e68d3c904770b
+      projects/site/src/app/pages/docs/components/demos/panel-indicator.demo.html: 2059a0c2af408ca57247c3877a6a0b8c99b083d666245a1cb49a32ff2c138988
+      projects/site/src/app/pages/docs/components/demos/panel-indicator.demo.ts: d3f529458a3dbe7701302fe4a9b69db9ecd95363d799c399b78ee04d5e4cafd7
+      projects/site/src/app/pages/docs/components/demos/panel-template.demo.html: 9ad5ba29ebab6cc671f969be9ae9d53266869bbd85a95030917b2b0a57a26910
+      projects/site/src/app/pages/docs/components/demos/panel-template.demo.ts: d88193f802f3ab0c75f84fd85c7cc2e7d99a6093cd334247721fdcd9e1f7fa3b
+      projects/site/src/app/pages/docs/components/demos/panel-toggleable.demo.html: 19f8c526e0abaf8e5e683df61d0e6167e8536d35f4c98eadeadb1c19fef82b62
+      projects/site/src/app/pages/docs/components/demos/panel-toggleable.demo.ts: cf29c2ca1280f71aae39bdf06ba47edc3220dc7d72f6542ae69c72841d031867
+      projects/site/src/app/pages/docs/components/demos/panel-toggler.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/panel-toggler.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/panel.page.ts: 8ff9b63aaa940616c8852a12f2131234604ca9ed1015980ef74bade3708f6996
+      projects/site/src/content/docs/panel-accessibility.txt: fcaeb238a05ca44ba0a6be2b5f10b8d92665bfb91620af7656cb18a0b5c091e1
+      projects/site/src/content/docs/panel-basic.txt: ae64632a4eb741768fb936c39f756d130d11dd9ef2a59368f53ae950f2d49a13
+      projects/site/src/content/docs/panel-controlled.txt: 71b6125ae311dd7bfc8111f2c5a4a631a49389415e8a9f21cc495474c16b6a16
+      projects/site/src/content/docs/panel-indicator.txt: 033b36da3042b52bd05cc3a673abb1f5cc51e4446f79e6aadccb7c9a9aaebb7d
+      projects/site/src/content/docs/panel-intro.txt: 966cc9730c5691c8330cac284dd631f61d3a5148ae1848b0f06f2466109f354f
+      projects/site/src/content/docs/panel-template.txt: e48cd3b24f09f7c7768d7325a61113df1cd5cd2ec1f144acf6b8b3c704cebf70
+      projects/site/src/content/docs/panel-toggleable.txt: 65eeee24d31fff0f9df7246544845c81fa7e4726a6881d14eb4f65254bfc336d
+      projects/site/src/content/docs/panel-toggler.txt: deleted
+      roadmap/roadmap-execucao.md: 7d4af36a53daf5a694852221b3d0c960e498eeef4160e5454a31302a3a585f64
+archived:
+  at: 2026-12-02
+  sequence: 104

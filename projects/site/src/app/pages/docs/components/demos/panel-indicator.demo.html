@@ -1,0 +1,12 @@
+<med-panel header="Return policy" toggleable [collapsed]="true" class="max-w-sm">
+  <ng-template #toggleIcon let-collapsed>
+    @if (collapsed) {
+      <med-icon data-testid="panel-indicator-plus" name="plus" variant="mini" class="size-4" />
+    } @else {
+      <med-icon data-testid="panel-indicator-minus" name="minus" variant="mini" class="size-4" />
+    }
+  </ng-template>
+  <p>
+    Unworn items can be returned within 30 days for a full refund, with free pickup from your door.
+  </p>
+</med-panel>

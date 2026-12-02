@@ -1,0 +1,6 @@
+`medPanelHeader` replaces the `header` text with your own markup, `medPanelIcons` adds actions to the
+header before the toggle button, and `medPanelFooter` adds a footer under the content. A click on a
+header action never toggles the panel. `headerClass`, `contentClass` and `footerClass` merge classes
+into each region. The footer region is a row, so make your footer element a flex row that fills it
+(`flex flex-1 justify-between`) to spread the actions and the note. The avatar is hidden from
+assistive technology, since the name next to it already names the panel.
