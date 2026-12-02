@@ -1,0 +1,5 @@
+The scrollbar reads two custom properties: `--med-scrollbar-thumb` for the thumb color and
+`--med-scrollbar-size` for its thickness. Set them with a `style`, which wins in both modes, or with classes. The thumb has its own
+dark-mode default, so a thumb class needs a `dark:` partner: here the thumb uses the brand color,
+with a lighter shade in dark mode, and is a little thicker. Firefox only supports thin and
+regular widths, so the size applies to Chromium and Safari.

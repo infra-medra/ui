@@ -1,0 +1,2 @@
+Give the panel a height and put your content inside. When the content is taller, the panel scrolls
+and shows a thin scrollbar that follows the theme.
