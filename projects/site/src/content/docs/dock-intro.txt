@@ -1,7 +1,4 @@
-Dock is a macOS-style row of icon launchers that magnify near the pointer. Magnification is
-index-distance based rather than pixel-distance: each button reports its own index on `pointerenter`,
-and every button scales off `|its index - hovered index|` through a small discrete falloff table — a
-simpler approximation than a continuous, physically-accurate wave, with no `getBoundingClientRect()`
-or container-wide `pointermove` listener needed. `items` reuses the same `MenuItem` shape as
-Menu/SplitButton/ContextMenu. The whole row is a single `role="toolbar"` with roving tabindex —
-one shared Tab stop, ArrowLeft/Right (or Up/Down) move between items, Home/End jump to the ends.
+Dock is a bar of app launchers that stands against an edge of the screen. The item under the pointer,
+or with keyboard focus, grows and its neighbors grow a little less, like a desktop dock. `items` takes
+the same `MenuItem` shape as the menus: `label`, `icon`, `command`, `disabled`, `visible`, `url`,
+`target` and `routerLink`. Each item shows its label in a tooltip.

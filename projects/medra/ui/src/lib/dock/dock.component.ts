@@ -1,9 +1,32 @@
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, computed, contentChild, input, signal, viewChildren } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  TemplateRef,
+  computed,
+  contentChild,
+  inject,
+  input,
+  output,
+  signal,
+  viewChildren,
+} from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
+import { InactiveLinkScopeDirective } from '../menu/inactive-link-scope.directive';
+import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
 import { MenuItem } from '../menu/menu.types';
-import { TooltipDirective } from '../tooltip/tooltip.directive';
+import { TooltipDirective, TooltipPosition } from '../tooltip/tooltip.directive';
 import { mergeClasses } from '../utils/merge-classes';
+
+/** The screen edge a dock stands against: `bottom` and `top` lay the items out in a row, `left` and `right` in a column. */
+export type DockPosition = 'bottom' | 'top' | 'left' | 'right';
+
+/** Context of the `#item` template: the item (`let-menuItem`) and its index among the rendered items (`let-i="index"`). */
+export interface DockItemTemplateContext {
+  $implicit: MenuItem;
+  index: number;
+}
 
 /** Discrete magnify falloff by index-distance from the hovered item — center item largest, immediate neighbors smaller, then back to rest-scale. */
 function scaleForDistance(distance: number): number {
@@ -19,32 +42,68 @@ function scaleForDistance(distance: number): number {
   return 1;
 }
 
+/** Row or column layout, with the items aligned to the edge the dock stands against so they grow away from it. */
+const POSITION_LAYOUT_CLASS: Record<DockPosition, string> = {
+  bottom: 'items-end',
+  top: 'items-start',
+  left: 'flex-col items-start',
+  right: 'flex-col items-end',
+};
+
+/** Transform origin of each item: magnification grows away from the dock's edge. */
+const POSITION_ORIGIN_CLASS: Record<DockPosition, string> = {
+  bottom: 'origin-bottom',
+  top: 'origin-top',
+  left: 'origin-left',
+  right: 'origin-right',
+};
+
+/** Default tooltip side: away from the dock's edge, so the label is never hidden behind it. */
+const POSITION_TOOLTIP_SIDE: Record<DockPosition, TooltipPosition> = {
+  bottom: 'top',
+  top: 'bottom',
+  left: 'right',
+  right: 'left',
+};
+
 /**
- * Dock primitive (Tier 4): a macOS-style row of icon launchers that
- * magnify near the pointer (`items`, reusing `MenuItem` — same
- * label/icon/command/disabled shape Menu/SplitButton/ContextMenu already
- * share, rather than a parallel `DockItem` type).
+ * Dock primitive (Tier 4): a macOS-style bar of launchers that magnify near
+ * the pointer. `items` reuses `MenuItem` — the same label/icon/command/disabled
+ * shape Menu, SplitButton and ContextMenu share.
+ *
+ * **Positions.** `position` names the screen edge the dock stands against:
+ * `bottom` (default) and `top` lay the items out in a row
+ * (`aria-orientation="horizontal"`), `left` and `right` stack them in a column
+ * (`aria-orientation="vertical"`). Items stay aligned to that edge and grow
+ * away from it.
  *
  * **Magnification is index-distance-based, not pixel-distance/Gaussian**:
- * each button tracks its own `pointerenter` and reports its index as
- * "hovered" up to the shared `hoveredIndex` signal; every button then scales
- * off `|its index - hoveredIndex|` through a small discrete falloff table.
- * The classic macOS dock effect is computed from real cursor-to-icon pixel
- * distance for a continuous, physically-accurate wave — this is a simpler
- * approximation that needs no `getBoundingClientRect()` calls or pointermove
- * listener on the whole container, and reads just as "a dock" at normal
- * icon counts and spacing.
+ * each item reports its index as "hovered" on `pointerenter` (or keyboard
+ * focus), and every item scales off `|its index - hoveredIndex|` through a
+ * small discrete falloff table. The classic macOS effect follows the real
+ * cursor distance for a continuous wave — this approximation needs no
+ * `getBoundingClientRect()` calls or container-wide `pointermove` listener,
+ * and reads just as "a dock" at normal icon counts and spacing.
  *
- * Each item's hover-revealed label reuses `TooltipDirective`
- * (`medTooltip`) rather than a bespoke label popup — same accessible name
- * either way, one less thing this component has to implement itself.
+ * **Items.** An item with `routerLink` renders as a Router link (through
+ * `provideMedraMenuRouterLinks()`, never marked as the current page), an item
+ * with `url` as an `<a href>`; both carry `target` only when the item has one
+ * and run the item's `command` on click. Any other item, and a disabled link
+ * item, is a `<button>` (disabled when the item is). Items with
+ * `visible: false` are not rendered.
  *
- * **Scope cut for v1**: horizontal orientation only (`position`: `'bottom'`
- * or `'top'`, matching whichever screen edge the dock sits against) — no
- * vertical (`'left'`/`'right'`) dock, which would need the magnify
- * transform axis and every layout class flipped; same kind of "cut a
- * second axis for v1" scope decision `SliderComponent` already made for its
- * own orientation.
+ * **Tooltips.** Each item shows its label in a `medTooltip`, on the side away
+ * from the dock's edge (`top` for a bottom dock, `bottom` for a top dock,
+ * `right` for a left dock, `left` for a right dock); `tooltipPosition`
+ * overrides that side.
+ *
+ * **Accessibility.** The host is a `role="toolbar"` named by `ariaLabel`, or by
+ * the element `ariaLabelledBy` references (then without `aria-label`). It has a
+ * single Tab stop (APG roving tabindex): the arrow keys move between enabled
+ * items with wrap in any orientation, Home/End jump to the ends, Enter and
+ * Space activate an item, links included. `dockFocus` emits when focus enters
+ * the dock from outside and `dockBlur` when it leaves, not on moves between
+ * items.
  *
  * **The host itself is the dock pill** (no separate wrapper `<div>`):
  * Angular applies a consumer's *static* `class="..."` attribute to a
@@ -52,63 +111,149 @@ function scaleForDistance(distance: number): number {
  * with its own aliased `class` input — see `ScrollPanel`'s own doc for the
  * full reasoning, and why folding the visible box into the host is the fix.
  *
- * **`#item`** : a named `TemplateRef<{ $implicit: MenuItem }>` slot, replacing each item's entire
- * rendered content — not just the icon — when projected. Same named-`contentChild` idiom
- * `#previousicon`/`#nexticon`/`#removeicon` already use on Carousel/Chip this same wave, just with
- * a context this time (those two are `void`).
+ * **`#item`**: a named `TemplateRef<DockItemTemplateContext>` slot that
+ * replaces each item's default icon, receiving the item (`let-menuItem`) and
+ * its index (`let-i="index"`). The button or link around it stays the dock's.
  */
 @Component({
   selector: 'med-dock',
   standalone: true,
-  imports: [IconComponent, TooltipDirective, NgTemplateOutlet],
+  imports: [
+    IconComponent,
+    TooltipDirective,
+    NgTemplateOutlet,
+    InactiveLinkScopeDirective,
+    MenuRouterLinkDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'listClass()', role: 'toolbar', '[attr.aria-label]': 'ariaLabel()', '(pointerleave)': 'onLeave()' },
+  host: {
+    '[class]': 'listClass()',
+    role: 'toolbar',
+    '[attr.aria-orientation]': 'orientation()',
+    '[attr.aria-label]': 'ariaLabelledBy() ? null : ariaLabel()',
+    '[attr.aria-labelledby]': 'ariaLabelledBy()',
+    '(pointerleave)': 'onLeave()',
+    '(focusin)': 'onFocusIn($event)',
+    '(focusout)': 'onFocusOut($event)',
+  },
   template: `
-    @for (item of items(); track item; let i = $index) {
-      <button
-        #itemButton
-        type="button"
-        [class]="itemClass()"
-        [style.transform]="'scale(' + scaleFor(i) + ')'"
-        [disabled]="item.disabled ?? false"
-        [tabIndex]="tabIndexFor(item, i)"
-        [attr.aria-label]="item.label"
-        [medTooltip]="item.label ?? ''"
-        [tooltipDisabled]="!item.label"
-        (pointerenter)="hoveredIndex.set(i)"
-        (focus)="onFocus(i)"
-        (blur)="onBlur()"
-        (click)="onActivate(item)"
-        (keydown)="onKeydown($event, i)"
-      >
-        @if (itemTemplate(); as tpl) {
-          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: item }" />
-        } @else {
-          <med-icon [name]="item.icon ?? ''" class="size-6" />
-        }
-      </button>
+    @for (item of visibleItems(); track $index; let i = $index) {
+      @if (item.routerLink !== undefined && !item.disabled) {
+        <a
+          #itemButton
+          medInactiveLinkScope
+          [medMenuRouterLink]="item"
+          [attr.target]="item.target ?? null"
+          [class]="itemClass()"
+          [style.transform]="'scale(' + scaleFor(i) + ')'"
+          [tabIndex]="tabIndexFor(item, i)"
+          [attr.aria-label]="item.label"
+          [medTooltip]="item.label ?? ''"
+          [tooltipPosition]="tooltipSide()"
+          [tooltipDisabled]="!item.label"
+          (pointerenter)="hoveredIndex.set(i)"
+          (focus)="onFocus(i)"
+          (blur)="onBlur()"
+          (click)="onActivate(item)"
+          (keydown)="onKeydown($event, i)"
+        >
+          <ng-container *ngTemplateOutlet="itemContent; context: { $implicit: item, index: i }" />
+        </a>
+      } @else if (item.url && !item.disabled) {
+        <a
+          #itemButton
+          [href]="item.url"
+          [attr.target]="item.target ?? null"
+          [class]="itemClass()"
+          [style.transform]="'scale(' + scaleFor(i) + ')'"
+          [tabIndex]="tabIndexFor(item, i)"
+          [attr.aria-label]="item.label"
+          [medTooltip]="item.label ?? ''"
+          [tooltipPosition]="tooltipSide()"
+          [tooltipDisabled]="!item.label"
+          (pointerenter)="hoveredIndex.set(i)"
+          (focus)="onFocus(i)"
+          (blur)="onBlur()"
+          (click)="onActivate(item)"
+          (keydown)="onKeydown($event, i)"
+        >
+          <ng-container *ngTemplateOutlet="itemContent; context: { $implicit: item, index: i }" />
+        </a>
+      } @else {
+        <button
+          #itemButton
+          type="button"
+          [class]="itemClass()"
+          [style.transform]="'scale(' + scaleFor(i) + ')'"
+          [disabled]="item.disabled ?? false"
+          [tabIndex]="tabIndexFor(item, i)"
+          [attr.aria-label]="item.label"
+          [medTooltip]="item.label ?? ''"
+          [tooltipPosition]="tooltipSide()"
+          [tooltipDisabled]="!item.label"
+          (pointerenter)="hoveredIndex.set(i)"
+          (focus)="onFocus(i)"
+          (blur)="onBlur()"
+          (click)="onActivate(item)"
+          (keydown)="onKeydown($event, i)"
+        >
+          <ng-container *ngTemplateOutlet="itemContent; context: { $implicit: item, index: i }" />
+        </button>
+      }
     }
+    <ng-template #itemContent let-item let-index="index">
+      @if (itemTemplate(); as tpl) {
+        <ng-container *ngTemplateOutlet="tpl; context: { $implicit: item, index }" />
+      } @else {
+        <med-icon [name]="item.icon ?? ''" class="size-6" />
+      }
+    </ng-template>
   `,
 })
 export class DockComponent {
   readonly items = input<readonly MenuItem[]>([]);
-  readonly position = input<'bottom' | 'top'>('bottom');
+  /** Screen edge the dock stands against: `bottom` (default) and `top` lay the items out in a row, `left` and `right` in a column. */
+  readonly position = input<DockPosition>('bottom');
   /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly ariaLabel = input('Dock');
+  /** Id of an element that names the toolbar; when set, it replaces `ariaLabel`. */
+  readonly ariaLabelledBy = input<string | null>(null);
+  /** Side of each item's tooltip; `null` (default) opens it away from the dock's edge. */
+  readonly tooltipPosition = input<TooltipPosition | null>(null);
   readonly class = input('', { alias: 'class' });
 
-  protected readonly itemTemplate = contentChild('item', { read: TemplateRef });
+  /** Emits when focus enters the dock from outside it. */
+  readonly dockFocus = output<FocusEvent>();
+  /** Emits when focus leaves the dock. */
+  readonly dockBlur = output<FocusEvent>();
+
+  protected readonly itemTemplate = contentChild<TemplateRef<DockItemTemplateContext>>('item');
 
   protected readonly hoveredIndex = signal<number | null>(null);
 
-  /** ARIA APG toolbar pattern: one tab stop for the whole `role="toolbar"`, Arrow keys roving-focus between items (Wave 2 fix — previously every button was independently tabbable). */
+  /** ARIA APG toolbar pattern: one tab stop for the whole `role="toolbar"`, Arrow keys roving-focus between items. */
   private readonly rovingIndex = signal(0);
 
-  private readonly itemButtons = viewChildren<ElementRef<HTMLButtonElement>>('itemButton');
+  private readonly itemButtons = viewChildren<ElementRef<HTMLElement>>('itemButton');
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  protected readonly visibleItems = computed(() =>
+    this.items().filter((item) => item.visible !== false),
+  );
+
+  protected readonly orientation = computed(() =>
+    this.position() === 'left' || this.position() === 'right' ? 'vertical' : 'horizontal',
+  );
+
+  protected readonly tooltipSide = computed(
+    () => this.tooltipPosition() ?? POSITION_TOOLTIP_SIDE[this.position()],
+  );
 
   protected readonly listClass = computed(() =>
     mergeClasses(
-      'inline-flex items-end gap-1 rounded-2xl border border-surface-200 bg-surface-0/80 p-2 shadow-overlay-lg backdrop-blur-sm dark:border-surface-700 dark:bg-surface-800/80',
+      'inline-flex gap-1 rounded-2xl border border-surface-200 bg-surface-0/80 p-2 shadow-overlay-lg backdrop-blur-sm dark:border-surface-700 dark:bg-surface-800/80',
+      POSITION_LAYOUT_CLASS[this.position()],
       this.class(),
     ),
   );
@@ -119,7 +264,7 @@ export class DockComponent {
       'hover:bg-surface-100 dark:hover:bg-surface-700',
       'focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-offset-(--focus-ring-offset) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400',
       'disabled:pointer-events-none disabled:opacity-(--opacity-disabled)',
-      this.position() === 'bottom' ? 'origin-bottom' : 'origin-top',
+      POSITION_ORIGIN_CLASS[this.position()],
     ),
   );
 
@@ -138,9 +283,23 @@ export class DockComponent {
     this.rovingIndex.set(index);
   }
 
-  /** Same magnify-reset as pointer leave, but for keyboard focus moving off an item — keeps the two input modalities visually consistent (Wave 2 fix). */
+  /** Same magnify-reset as pointer leave, but for keyboard focus moving off an item — keeps the two input modalities visually consistent. */
   protected onBlur(): void {
     this.hoveredIndex.set(null);
+  }
+
+  /** `focusin` bubbles from every item; only a focus coming from outside the dock is a `dockFocus`. */
+  protected onFocusIn(event: FocusEvent): void {
+    if (!this.contains(event.relatedTarget)) {
+      this.dockFocus.emit(event);
+    }
+  }
+
+  /** `focusout` bubbles from every item; only a focus going outside the dock is a `dockBlur`. */
+  protected onFocusOut(event: FocusEvent): void {
+    if (!this.contains(event.relatedTarget)) {
+      this.dockBlur.emit(event);
+    }
   }
 
   protected onActivate(item: MenuItem): void {
@@ -160,7 +319,7 @@ export class DockComponent {
 
   /** Falls back to the first enabled item if the last-focused one became disabled (e.g. `items` changed under the toolbar). */
   private effectiveRovingIndex(): number {
-    const items = this.items();
+    const items = this.visibleItems();
     const current = this.rovingIndex();
     if (items[current] && !items[current].disabled) {
       return current;
@@ -170,7 +329,14 @@ export class DockComponent {
   }
 
   protected onKeydown(event: KeyboardEvent, currentIndex: number): void {
-    const items = this.items();
+    if (event.key === ' ' && event.currentTarget instanceof HTMLAnchorElement) {
+      // A link has no native Space activation; give link items the same keys as button items.
+      event.preventDefault();
+      event.currentTarget.click();
+      return;
+    }
+
+    const items = this.visibleItems();
     const enabled = items.map((it, i) => (it.disabled ? -1 : i)).filter((i) => i !== -1);
     if (enabled.length === 0) {
       return;
@@ -203,5 +369,9 @@ export class DockComponent {
       this.rovingIndex.set(targetIndex);
       this.itemButtons()[targetIndex]?.nativeElement.focus();
     }
+  }
+
+  private contains(target: EventTarget | null): boolean {
+    return target instanceof Node && this.host.contains(target);
   }
 }

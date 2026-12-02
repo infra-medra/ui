@@ -1,0 +1,4 @@
+`position` names the edge the dock stands against: `bottom` (the default), `top`, `left` or `right`.
+The items stay aligned to that edge and grow away from it, and each tooltip opens on the side away
+from the edge; set `tooltipPosition` to choose the side yourself. The dock only lays out its own
+items, so place it on the page with your own classes. Clicking an item runs its `command`.

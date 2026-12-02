@@ -1,18 +1,37 @@
-import { Component, signal } from '@angular/core';
-import { DockComponent, type MenuItem } from '@medra.dev/ui';
+import { Component, computed, signal } from '@angular/core';
+import { ButtonDirective, DockComponent, type DockPosition, type MenuItem } from '@medra.dev/ui';
+
+const PLACEMENT: Record<DockPosition, string> = {
+  bottom: 'absolute bottom-3 left-1/2 -translate-x-1/2',
+  top: 'absolute top-3 left-1/2 -translate-x-1/2',
+  left: 'absolute left-3 top-1/2 -translate-y-1/2',
+  right: 'absolute right-3 top-1/2 -translate-y-1/2',
+};
 
 @Component({
   selector: 'app-dock-basic-demo',
-  imports: [DockComponent],
+  imports: [ButtonDirective, DockComponent],
   templateUrl: './dock-basic.demo.html',
 })
 export class DockBasicDemo {
-  protected readonly lastAction = signal('No action yet.');
+  protected readonly positions: { label: string; value: DockPosition }[] = [
+    { label: 'Bottom', value: 'bottom' },
+    { label: 'Top', value: 'top' },
+    { label: 'Left', value: 'left' },
+    { label: 'Right', value: 'right' },
+  ];
+  protected readonly position = signal<DockPosition>('bottom');
+  protected readonly placement = computed(() => PLACEMENT[this.position()]);
+  protected readonly lastAction = signal('No app opened yet.');
 
   protected readonly items: MenuItem[] = [
     { label: 'Mail', icon: 'envelope', command: () => this.lastAction.set('Opened: Mail') },
     { label: 'Calendar', icon: 'calendar', command: () => this.lastAction.set('Opened: Calendar') },
     { label: 'Photos', icon: 'photo', command: () => this.lastAction.set('Opened: Photos') },
-    { label: 'Settings', icon: 'cog-6-tooth', command: () => this.lastAction.set('Opened: Settings') },
+    {
+      label: 'Settings',
+      icon: 'cog-6-tooth',
+      command: () => this.lastAction.set('Opened: Settings'),
+    },
   ];
 }

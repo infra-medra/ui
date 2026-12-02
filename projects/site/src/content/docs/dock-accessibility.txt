@@ -1,0 +1,6 @@
+The dock is a `toolbar` named by `ariaLabel` (default `Dock`), or by the element whose id you pass to
+`ariaLabelledBy`, with `aria-orientation` set from `position`. Each item is a button or a link named
+by its label. The toolbar is a single Tab stop: ArrowRight and ArrowDown move to the next enabled
+item, ArrowLeft and ArrowUp to the previous one, both wrapping around, Home and End jump to the ends,
+and Enter or Space opens the focused item. `dockFocus` emits when focus enters the dock from outside
+and `dockBlur` when it leaves, not when it moves between items.

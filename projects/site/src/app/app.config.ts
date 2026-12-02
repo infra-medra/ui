@@ -65,6 +65,10 @@ export const appConfig: ApplicationConfig = {
         creditCard: heroOutlineIcons.creditCard,
         arrowsPointingIn: heroOutlineIcons.arrowsPointingIn,
         arrowsPointingOut: heroOutlineIcons.arrowsPointingOut,
+        home: heroOutlineIcons.home,
+        folder: heroOutlineIcons.folder,
+        trash: heroOutlineIcons.trash,
+        documentText: heroOutlineIcons.documentText,
       },
       solid: {
         check: heroSolidIcons.check,
