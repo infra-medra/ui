@@ -1,0 +1,2 @@
+Set `orientation` to `vertical` to separate items in a row. A vertical divider takes the height
+of its container, so give the row a height or let the divider stretch as a flex item.

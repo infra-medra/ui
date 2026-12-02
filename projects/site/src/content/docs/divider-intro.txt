@@ -1,5 +1,3 @@
-Divider is a simple separator line — the host element itself is the line, no wrapping markup.
-`orientation` (`horizontal`/`vertical`) picks which way it runs; a vertical divider needs an
-explicit height from its container (a flex row with items stretched, or an explicit `class="h-6"`)
-since there's no intrinsic height to fall back to. There's no inline label for v1 — common in
-other libraries, but not needed yet, and can be added later without breaking this API.
+Divider separates content with a horizontal or vertical line. It can also hold a short label,
+with the line running on both sides of it. The divider adds no margin of its own, so space it with
+a class such as `my-4`.

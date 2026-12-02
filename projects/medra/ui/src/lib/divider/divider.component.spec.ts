@@ -28,20 +28,21 @@ describe('DividerComponent', () => {
     const fixture = TestBed.createComponent(HostComponent);
     Object.assign(fixture.componentInstance, overrides);
     fixture.detectChanges();
-    return { divider: fixture.nativeElement.querySelector('med-divider') as HTMLElement };
+    const divider = fixture.nativeElement.querySelector('med-divider') as HTMLElement;
+    return { divider, line: divider.querySelector('[data-segment="leading"]') as HTMLElement };
   }
 
   it('is a horizontal full-width line by default', () => {
-    const { divider } = createHost();
+    const { divider, line } = createHost();
     expect(divider.className).toContain('w-full');
-    expect(divider.className).toContain('h-px');
+    expect(line.className).toContain('h-px');
     expect(divider.getAttribute('aria-orientation')).toBe('horizontal');
   });
 
   it('becomes a vertical full-height line when orientation is vertical', () => {
-    const { divider } = createHost({ orientation: 'vertical' });
+    const { divider, line } = createHost({ orientation: 'vertical' });
     expect(divider.className).toContain('h-full');
-    expect(divider.className).toContain('w-px');
+    expect(line.className).toContain('w-px');
     expect(divider.getAttribute('aria-orientation')).toBe('vertical');
   });
 
@@ -51,36 +52,36 @@ describe('DividerComponent', () => {
   });
 
   it('merges a consumer class override', () => {
-    const { divider } = createHost({ extraClass: 'bg-danger-500' });
-    expect(divider.className).toContain('bg-danger-500');
+    const { divider } = createHost({ extraClass: 'my-4' });
+    expect(divider.className).toContain('my-4');
   });
 
   describe('type', () => {
     it('solid (default) keeps the filled-background line, no border', () => {
-      const { divider } = createHost();
-      expect(divider.className).toContain('bg-surface-200');
-      expect(divider.className).not.toContain('border-t');
-      expect(divider.className).not.toContain('border-dashed');
+      const { line } = createHost();
+      expect(line.className).toContain('bg-[var(--med-divider-color,var(--color-surface-200))]');
+      expect(line.className).not.toContain('border-t');
+      expect(line.className).not.toContain('border-dashed');
     });
 
     it('dashed switches to a border-based line (horizontal)', () => {
-      const { divider } = createHost({ type: 'dashed' });
-      expect(divider.className).toContain('border-t');
-      expect(divider.className).toContain('border-dashed');
-      expect(divider.className).not.toContain('bg-surface-200');
+      const { line } = createHost({ type: 'dashed' });
+      expect(line.className).toContain('border-t');
+      expect(line.className).toContain('border-dashed');
+      expect(line.className).not.toContain('bg-[var(');
     });
 
     it('dotted switches to a border-based line (horizontal)', () => {
-      const { divider } = createHost({ type: 'dotted' });
-      expect(divider.className).toContain('border-t');
-      expect(divider.className).toContain('border-dotted');
+      const { line } = createHost({ type: 'dotted' });
+      expect(line.className).toContain('border-t');
+      expect(line.className).toContain('border-dotted');
     });
 
     it('dashed uses border-l for a vertical divider, not border-t', () => {
-      const { divider } = createHost({ type: 'dashed', orientation: 'vertical' });
-      expect(divider.className).toContain('border-l');
-      expect(divider.className).toContain('border-dashed');
-      expect(divider.className).not.toContain('border-t');
+      const { line } = createHost({ type: 'dashed', orientation: 'vertical' });
+      expect(line.className).toContain('border-l');
+      expect(line.className).toContain('border-dashed');
+      expect(line.className).not.toContain('border-t');
     });
   });
 
@@ -95,21 +96,30 @@ describe('DividerComponent', () => {
     }
 
     it('projects inline content and aligns start/center/end', () => {
+      const segments = (el: HTMLElement) => [
+        el.querySelector('[data-segment="leading"]')!.className,
+        el.querySelector('[data-segment="trailing"]')!.className,
+      ];
       const start = createAligned('start');
       expect(start.textContent?.trim()).toBe('OR');
-      expect(start.className).toContain('justify-start');
+      expect(segments(start)[0]).toContain('flex-none');
+      expect(segments(start)[1]).toContain('flex-1');
 
       const center = createAligned('center');
-      expect(center.className).toContain('justify-center');
+      expect(segments(center)[0]).toContain('flex-1');
+      expect(segments(center)[1]).toContain('flex-1');
 
       const end = createAligned('end');
-      expect(end.className).toContain('justify-end');
+      expect(segments(end)[0]).toContain('flex-1');
+      expect(segments(end)[1]).toContain('flex-none');
     });
 
     it('supports vertical alignment with start/center/end', () => {
       const endVertical = createAligned('end', 'vertical');
       expect(endVertical.className).toContain('flex-col');
-      expect(endVertical.className).toContain('justify-end');
+      const trailing = endVertical.querySelector('[data-segment="trailing"]')!.className;
+      expect(trailing).toContain('flex-none');
+      expect(trailing).toContain('h-4');
     });
   });
 });

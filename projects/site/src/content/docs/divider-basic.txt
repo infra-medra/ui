@@ -1,0 +1,2 @@
+Place a divider between blocks of content. A horizontal divider spans the width of its
+container.

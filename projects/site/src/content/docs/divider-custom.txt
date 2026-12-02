@@ -1,0 +1,2 @@
+The line reads its color from the `--med-divider-color` custom property. Set it once, with a class or
+a `style`, and the line uses it in light and dark mode. `contentClass` styles the label.
