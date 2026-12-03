@@ -1,0 +1,26 @@
+<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2">
+    <button medButton variant="outlined" size="sm" type="button" (click)="page.set(0)">
+      Go to first
+    </button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="page.set(2)">
+      Go to last
+    </button>
+    <p class="text-sm text-surface-600 dark:text-surface-300">Showing page {{ page() + 1 }} of 3</p>
+  </div>
+  <med-carousel [value]="products" [numVisible]="2" [(page)]="page" ariaLabel="Controlled products">
+    <ng-template #item let-product>
+      <div
+        class="mx-2 flex h-full flex-col gap-1 rounded-lg border border-surface-200 p-4 dark:border-surface-700"
+      >
+        <span class="text-xs font-medium text-brand-600 dark:text-brand-400">{{
+          product.category
+        }}</span>
+        <span class="font-display text-base text-surface-900 dark:text-surface-50">{{
+          product.name
+        }}</span>
+        <span class="text-sm text-surface-500 dark:text-surface-400">{{ product.price }}</span>
+      </div>
+    </ng-template>
+  </med-carousel>
+</div>

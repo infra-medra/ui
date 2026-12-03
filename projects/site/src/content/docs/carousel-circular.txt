@@ -1,0 +1,2 @@
+With `circular`, next on the last page goes to the first and previous on the first page goes to the
+last, so both buttons are always shown. Without it, each button is hidden at its edge.

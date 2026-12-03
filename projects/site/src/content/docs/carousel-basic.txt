@@ -1,0 +1,5 @@
+Pass the items to `value` and render each one with an `<ng-template #item let-product>`; the template
+also receives the item's position as `index`. `numVisible` sets how many items show at a time, and each
+page moves by `numScroll` items, which defaults to `numVisible`. The last page is always full, so it
+can overlap the page before it. Swipe with a finger or drag with the mouse to change page; the click
+that ends a swipe is ignored, so it does not activate an item.

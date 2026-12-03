@@ -130,3 +130,17 @@ cores de hover e de active da severidade ignoram um fundo sobrescrito, derruband
 estados. A demo Advanced do Card contorna os dois com `rounded-md` e classes `hover:` e `active:`
 próprias; corrigir no Tag na mesma mudança. Na paridade do Panel, as iniciais do Avatar `secondary`
 ficaram em cerca de 2,6:1 no tema escuro (demo Template do Panel); incluir na mesma auditoria.
+
+### Futuro: API de composição do Carousel (registrado em 2026-12-02)
+Na paridade do Carousel, a API clássica (`value` com o template `#item`) foi mantida. O PrimeNG
+também oferece uma API de composição, em que cada slide é um elemento próprio no template (algo
+como `<med-carousel-item>`), útil para slides de conteúdo heterogêneo sem montar um array. Avaliar
+numa mudança própria, junto com o arraste que acompanha o ponteiro (hoje o swipe só decide a página
+ao soltar), mantendo a API clássica como está.
+
+### Pendência: página sem exemplos do SITE-021.S4 (registrado em 2026-12-02)
+O teste SITE-021.S4 (`e2e/site/component-toc.spec.ts`) precisa de uma página de componente sem
+exemplos no índice "On this page". Na paridade do Carousel ele passou a usar
+`/docs/components/meter-group`, a última da fila de paridade. Quando o Meter Group ganhar suas
+seções, o teste vai quebrar de novo: trocar por uma rota de teste própria ou por outro jeito de
+verificar o índice sem exemplos, em vez de depender de uma página real.

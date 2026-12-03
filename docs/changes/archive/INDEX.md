@@ -111,3 +111,4 @@
 | 107 | 2026-12-02 | enhance-scroll-panel-parity | data-display | +DAT-094 ~DAT-023 | `med-scroll-panel` already covers the core of PrimeNG ScrollPanel with a different technique: the host is a keyboard-... |
 | 108 | 2026-12-02 | enhance-divider-parity | content-containers | +CNT-107 ~CNT-009 | `med-divider` covers PrimeNG Divider's orientation and line types, but its content mode is broken: with `align` set, ... |
 | 109 | 2026-12-02 | enhance-inplace-parity | content-containers | +CNT-108 ~CNT-013 | `med-inplace` covers PrimeNG Inplace's toggle between a display button and its content, `closable`, `disabled`, `prev... |
+| 110 | 2026-12-03 | enhance-carousel-parity | content-containers | +CNT-109 ~CNT-014 ~CNT-015 | `med-carousel` covers PrimeNG Carousel's classic API: `value`, `numVisible`, `numScroll`, `responsiveOptions`, `circu... |
