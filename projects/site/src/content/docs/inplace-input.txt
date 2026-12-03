@@ -1,0 +1,2 @@
+A `#content` template receives `closeCallback` in its context. Call it from your own controls, such as a
+Done button, to close the inplace; the event you pass reaches the `deactivate` output.

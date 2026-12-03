@@ -110,3 +110,4 @@
 | 106 | 2026-12-02 | enhance-splitter-parity | content-containers | +CNT-106 ~CNT-010 ~CNT-011 ~CNT-012 | `med-splitter` already covers the core of PrimeNG Splitter: projected `med-splitter-panel`s separated by consumer-pla... |
 | 107 | 2026-12-02 | enhance-scroll-panel-parity | data-display | +DAT-094 ~DAT-023 | `med-scroll-panel` already covers the core of PrimeNG ScrollPanel with a different technique: the host is a keyboard-... |
 | 108 | 2026-12-02 | enhance-divider-parity | content-containers | +CNT-107 ~CNT-009 | `med-divider` covers PrimeNG Divider's orientation and line types, but its content mode is broken: with `align` set, ... |
+| 109 | 2026-12-02 | enhance-inplace-parity | content-containers | +CNT-108 ~CNT-013 | `med-inplace` covers PrimeNG Inplace's toggle between a display button and its content, `closable`, `disabled`, `prev... |

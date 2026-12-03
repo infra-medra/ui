@@ -94,6 +94,12 @@ componentes da biblioteca usam `ring-(--focus-ring-width)`; os que passam essas 
 `mergeClasses` junto de uma cor de anel provavelmente têm o mesmo problema. Fazer uma mudança
 própria que audite todos, troque para `ring-(length:--focus-ring-width)` e cubra com um E2E que
 meça o `box-shadow` calculado em foco por teclado — um teste unitário de classes não pega isso.
+Na paridade do Inplace apareceu um problema irmão: cerca de 22 usos de
+`focus-visible:ring-offset-(--focus-ring-offset)` sem tipo compilam para uma *cor* de offset, não
+uma largura, então nenhum desenha offset. Ao tipar como `ring-offset-(length:--focus-ring-offset)`,
+o offset passa a existir com a cor padrão branca e cria uma faixa clara em volta do anel no modo
+escuro. O Inplace removeu o offset. Na mesma auditoria, decidir se o offset deve existir; se sim,
+tipar a largura e definir a cor do offset com a superfície nos dois temas.
 
 ### Pendência: Stepper vertical com o painel embaixo de cada passo (registrado em 2026-12-01)
 Na paridade do Stepper, o modo vertical continuou com uma área de conteúdo única ao lado da

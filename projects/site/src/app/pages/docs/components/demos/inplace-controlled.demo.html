@@ -1,0 +1,28 @@
+<div class="flex max-w-xs flex-col gap-3">
+  <div class="flex gap-2">
+    <button
+      medButton
+      variant="outlined"
+      size="sm"
+      type="button"
+      (click)="ip.active() ? ip.close() : ip.open()"
+    >
+      {{ ip.active() ? 'Cancel' : 'Edit name' }}
+    </button>
+    @if (ip.active()) {
+      <button medButton size="sm" type="button" (click)="save(ip)">Save</button>
+    }
+  </div>
+  <med-inplace #ip preventClick (activate)="draft.set(name())">
+    <span medInplaceDisplay class="text-sm text-surface-700 dark:text-surface-200">{{
+      name()
+    }}</span>
+    <input
+      medInplaceContent
+      medInputText
+      aria-label="Name"
+      [ngModel]="draft()"
+      (ngModelChange)="draft.set($event)"
+    />
+  </med-inplace>
+</div>

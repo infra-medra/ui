@@ -1,0 +1,5 @@
+`open()` and `close()` open and close the inplace from code, here through a template reference. Read
+`active()`, or bind `[(active)]`, to follow its state. Opening copies the name into a draft; Save
+writes the draft back and Cancel closes without it. `preventClick` stops the display from opening it,
+so only the outside button does; the display stays a focusable button, so make the outside control
+the obvious way in.

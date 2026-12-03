@@ -1,0 +1,3 @@
+A `#content` template is only rendered on the first activation, and stays rendered after that. Load
+its data in the `activate` output, and nothing is fetched until the user opens it. Here the content
+is a status region, so the orders are announced once they load.

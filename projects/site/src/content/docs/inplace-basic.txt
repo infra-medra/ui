@@ -1,0 +1,4 @@
+Mark the display content with `medInplaceDisplay` and the content with `medInplaceContent`. `closable`
+adds a close button. Projected content stays in the page while closed, so the input keeps its value,
+and the display shows the edited name once it closes. Its `displayAriaLabel` says what the button
+does and still includes the name it shows.
