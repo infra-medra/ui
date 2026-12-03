@@ -1,0 +1,3 @@
+Set `beforeSrc` and `afterSrc`, and size the component with `class`. Click anywhere on the image to move
+the divider there, or drag it; the click also focuses the handle, so the arrow keys can take over.
+On touch screens a vertical swipe still scrolls the page.

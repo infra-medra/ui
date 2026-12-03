@@ -113,3 +113,4 @@
 | 109 | 2026-12-02 | enhance-inplace-parity | content-containers | +CNT-108 ~CNT-013 | `med-inplace` covers PrimeNG Inplace's toggle between a display button and its content, `closable`, `disabled`, `prev... |
 | 110 | 2026-12-03 | enhance-carousel-parity | content-containers | +CNT-109 ~CNT-014 ~CNT-015 | `med-carousel` covers PrimeNG Carousel's classic API: `value`, `numVisible`, `numScroll`, `responsiveOptions`, `circu... |
 | 111 | 2026-12-03 | enhance-image-parity | content-containers | +CNT-110 ~CNT-019 ~CNT-020 | `med-image` covers PrimeNG Image's core: `src`, `alt`, `width`, `height`, `srcSet`, `sizes`, `preview` with zoom, rot... |
+| 112 | 2026-12-03 | enhance-image-compare-parity | content-containers | +CNT-111 ~CNT-021 | `med-image-compare` covers PrimeNG ImageCompare's core: two stacked images with a draggable divider, a keyboard slide... |

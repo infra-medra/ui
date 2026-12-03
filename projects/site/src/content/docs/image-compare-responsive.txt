@@ -1,0 +1,2 @@
+The component takes its size from `class`, so responsive classes work as on any element. This one is
+small on narrow screens and fills the column from the `md` breakpoint.

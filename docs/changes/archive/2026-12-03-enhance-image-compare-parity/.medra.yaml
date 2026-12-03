@@ -1,0 +1,121 @@
+change: enhance-image-compare-parity
+created: 2026-12-03
+track: full
+phase: archived
+diff_base: 7d0fe1b
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T10:12:43Z
+    hash: 71e94f423beb222fa986b960e4f12c99301f9268e6efeb6bc318913f57833d93
+    note: Re-approved by user in conversation after review r2 fix
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T10:12:43Z
+    hash: bf735a1ff730781b1721f77785eaea4fd7942ab7d29bba150afc5b10ea4e9b7e
+    note: Re-approved by user in conversation after review r2 fix
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T10:58:05Z
+    hash: 9947be5f3d18c6e07724561d5e67a91a2bb050f0c272dc7ff14c34dd72167bb1
+    note: Re-approved by user in conversation for the touch E2E poll fix
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T11:11:29Z
+    hash: 364df3090a75657b461a34e9e9f8e6afd713bad8b7b3045cb6f00ac1855e48eb
+    note: Approved by user in conversation
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/image-compare/image-compare-parity.spec.ts: d64b642bafd5a0e33deea656e06d851c7c19ae3fed4ebc3eb82b8a91b1373459
+  T002:
+    e2e/site/image-compare-docs.spec.ts: 94234ef085e59415c22d0dbc15af7d5ed51c77d7cbce0defd04b29b67d9ff3f6
+  T005:
+    projects/medra/ui/src/lib/image-compare/image-compare-parity.spec.ts: d64b642bafd5a0e33deea656e06d851c7c19ae3fed4ebc3eb82b8a91b1373459
+    projects/medra/ui/src/lib/image-compare/image-compare-touch.spec.ts: a11aaa8cfffc4422a8c0b66c3bb1404ee29d829f2771e94aa5a1314eb4de01f2
+  T008:
+    e2e/site/image-compare-touch.spec.ts: 2ff953c0c38109828c96bb27900267d4ed64f8c571bad995b68d0e18f7a5dfb7
+    projects/medra/ui/src/lib/image-compare/image-compare-parity.spec.ts: d64b642bafd5a0e33deea656e06d851c7c19ae3fed4ebc3eb82b8a91b1373459
+    projects/medra/ui/src/lib/image-compare/image-compare-touch.spec.ts: a11aaa8cfffc4422a8c0b66c3bb1404ee29d829f2771e94aa5a1314eb4de01f2
+test_snapshots:
+  a11aaa8cfffc4422a8c0b66c3bb1404ee29d829f2771e94aa5a1314eb4de01f2: H4sIAAAAAAAAA71W227jNhB911fM5kUSoMiX1t1CjtM0wRabot0Um6DoIgiwNDW2mMqkSo7ipK7/vSB1sRy7Weeh+2CAnDlzPxxZLAqlCVZwoRaFkigJ1jDTagH+GZPzMme6x5VGf+yJHehP4pFKjRHcoKFzTPeb9ggNCTnvurhcsDlaP0zjbuS4J6z+mFeAmDcIf+x5Zy0+WHkAhphMWa4kJkC6xMgDqMKYBG73xrmzGMJFkTPCBD6fLDA93oroAQBMcaY0Xms+OepV5/i+mB85HZsR6krljhvNbVAoI0goGd5Njpqz1fVOP0feOvR4zoyBG1Xy7L0ytCnfltMYwARG/bG39rxZKbmTaJQp6iBMdgZwsuvs1HnjShqCWYWCSTOnmGtktGlIsGsfjj1oDOMUCTldZEzO0QROpZFKLRvEdqIGqSxsnquNj8OSdp6VogTe3/z6y7scFyjJCk0uUtTPxOu9NTZtGrc66xEmEDTlSEbiAWs3wEzXaxj/VaJ+usYcOSl90lGdBm7A/g5bfMun8I0NeI+GYlM8XcnARo3AnyOdq1KmQs4vcoGSPiInP4wXiv/50TXxd5aX6LgMkOOMEuhH7rIUKWUJDPv1XYt5Rp07qaLFThWRWiQwaJQZVuhW8Nhin9oTqZ+vrz4kEIQwOYVgtQ6tfN2d8KppbQRVRc0o7O2lZvm3WuU4OarwR3d++AbW20Qhy4CAngpMwJAWch4Bd036IwFZLqaoG8GnjaBQQhLqy7QRhQn8VsnePTTvqM7+anqPnGJmjJjLQOISHMTFjGAF03I6zdHUqwM4kxxzNs3rZQLrMIJqMnVeUefyqbq0+Wxdb1xVvivRr7pqqdZN1DUjRcO1mGLgu10FNaegNqxHY3OodtA7xrOgnleqeGmbHTP+34yGf0CWeR7+EE/zUgdhOPbsMurBmeEomRYKLj7cHPeHg/h6MLDbkwK/I0mAVcnAkgkyMFMaGGRKi7+VJJbDQj0gOCGxos4SBDm5AcoQUvFgObBVjUvhR3hATYKzvA6RI2uM2k3IZAozxUsDpeRuB6URoHtRsBSUOfRUq6VB7Zt6hnE1J/f+2xiTZjWNnbaRx47KqTAFI57VBHHU9Othpmop/Qi+7Ucw7EcwCJ97eGFTviaObZmNM4zg7VeIM/iuH8H3ewN90UXV5pedvJgtPhbIKdgBtx/7S2m/7Rzj9oMakzrHYNTf9rD/FYSxVFQZtCGqVVQ9gJp/HR5XDNywtiUgKVhmWJFamA0fa1zGZJpjl3Adp88ot9EcTDq7wGFkmRfuOjmkw3vgh/f4NQk3rLLJjoZfN+G3o8NI4cCdAC0lXltsWXyp1Mp1vXW7nKuIRhkjyMWMjNtiqnQb0y61+3JRvEBBa4Npl2927z4jGrHiYIYNa4J9E3aMDxlUF3c4pQ5KzbV3OIxgNPi/ExsMXkEd67nDGftXyf7+BSHtG9VHDQAA
+  d64b642bafd5a0e33deea656e06d851c7c19ae3fed4ebc3eb82b8a91b1373459: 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
+  94234ef085e59415c22d0dbc15af7d5ed51c77d7cbce0defd04b29b67d9ff3f6: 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
+  2ff953c0c38109828c96bb27900267d4ed64f8c571bad995b68d0e18f7a5dfb7: H4sIAAAAAAAAA51UTW/bRhC9+1e8nrisKUpykkNlKEgc9MNA4kPr9r7ijsWFyR1idyhKEPTfg+WHK7nuJQdB4uy+x3nz3sjWDXvBEbRvqJAMQkFwwpPnGsmnptKHztttKfN4kNxeXcXvvA2kjthZ6iJ8hSM6a6Rc4f3yJkNJEbHCL8sPOGUodXjktihXEN9SBhu+8cZWNDzjlE6shkLh7YZUcl/rLaHgutGeIBGdZFAp1h9xvALmc3wKBTntLePLw+NscbPM/1our9ALUMlZbQUN0Q1q3lGAlARjd9aQh3YGFempXGpnKsITF20gk2TQ4eAKqCOa2M3p5e2A7rSVvpxvWVglc8NFmMeG2ZGTMLdRwWxUkGRxQtrK305stULiSDr2z9ZUlPQDiKQFuyDY6GALrAfyigst7FWim2Z2QTnr780M1Zxc4D2zYD3Q/IuvyVziJ9CgJILyUHiuqnsn/I+l7v7pgciQURfs44wm/i3J3eFPrkgloYozvaQdQqUGUJoL/6F39FnE200rpBLtrZ7tdNWS4y7JkHxYRIKeYT7HF26d9NbUHC3hzvVPG89dIA+q20oLBegniXZGmzMEHiyEDShKKp7JgF11GG9ZyV9bSLEFLaTUmcWT4g5rdNYZ7qADWvfsYhs6xJ0Z3m++Td2FFVxbb8jjdDuSdPl/b2GNxXRuuGhrcpJrY37dkZOvNgg5ip5NgJfov0V2fZ31ezQO/lWYeI811JnJG26dsW57x3uVpj/dvp5Fv2uh8EQuF92oDe/zPa4jU97vOH7GIr/J+sJhPBgWHnPcTO6d+z8qzRuuKjXuVC/noZ/V2N0Qkpio/w1ImqYTl/AdfaUQHkvt1LvFKHrM2w/w9oS/e9JCvudcLt5I8oWSXsNYwasgvZQxSlU/EKH0DbezF+Z0+nkxk3MJbyk428U7+m34pxs2PAYnfr4D7vqO+BIGAAA=
+last_task_done_at: 2026-12-03T11:00:37.748Z
+suite:
+  at: 2026-12-03T11:11:25Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 49cbc108dc8e600a39ae7286a83eecda5a25e11f9c23fffee7dfdd0f70a095b8
+handoff_snapshots:
+  check:
+    "3":
+      .changeset/image-compare-parity.md: fbcb044320ec88e4b518dce30e9f84563da2b69310acf39454b7742feef92265
+      e2e/site/image-compare-docs.spec.ts: 94234ef085e59415c22d0dbc15af7d5ed51c77d7cbce0defd04b29b67d9ff3f6
+      e2e/site/image-compare-touch.spec.ts: 32320b769c7b422e55cbfb290f39de3e50bc19bc67c0e398acb19031c2b55b67
+      projects/medra/ui/src/lib/image-compare/image-compare-parity.spec.ts: d64b642bafd5a0e33deea656e06d851c7c19ae3fed4ebc3eb82b8a91b1373459
+      projects/medra/ui/src/lib/image-compare/image-compare-touch.spec.ts: a11aaa8cfffc4422a8c0b66c3bb1404ee29d829f2771e94aa5a1314eb4de01f2
+      projects/medra/ui/src/lib/image-compare/image-compare.component.ts: 6215ffa3c89baf74aaade67b7e5ed22bbe9cb11fe61616dc30e948ac1ebc59a9
+      projects/site/src/app/pages/docs/components/demos/image-compare-accessibility.demo.html: 927306891af7499cc76899fe8e235e20badb08ecfb9de60097e1565454d516cc
+      projects/site/src/app/pages/docs/components/demos/image-compare-accessibility.demo.ts: e56f2613acfbe8db59cd15ac4613739050840c80560fe5433a09e36430b9fe8e
+      projects/site/src/app/pages/docs/components/demos/image-compare-basic.demo.html: 55903ece158fd6c3b2287e19a9fe33d0420daa9697274f159f2982dc19d8d8de
+      projects/site/src/app/pages/docs/components/demos/image-compare-basic.demo.ts: 68671817e7efd979850ac7be09af5ada46b69890cebc01d4ea348c544a217447
+      projects/site/src/app/pages/docs/components/demos/image-compare-controlled.demo.html: 6da61b98108dcde6290eca79b4e17e8f8fc301fd89adb87b829ff1b0cb99ac34
+      projects/site/src/app/pages/docs/components/demos/image-compare-controlled.demo.ts: af55b4bf180f429ce2ffd0064ab0e95ff6dfe7ede782677dd21369452cd46020
+      projects/site/src/app/pages/docs/components/demos/image-compare-disabled.demo.html: c910f49794f1d983c6fffb9de8cbcb5d5c034dbcefc80b27832f99c145be6eaa
+      projects/site/src/app/pages/docs/components/demos/image-compare-disabled.demo.ts: ed1405d050a02fe91e3e3869ff5251697ba45e4a3baa53e49833410bb3bc6b3c
+      projects/site/src/app/pages/docs/components/demos/image-compare-responsive.demo.html: c3966feedbe34c648ef51f74aa1c0a92be81420c064dc7e01da24891e5df248f
+      projects/site/src/app/pages/docs/components/demos/image-compare-responsive.demo.ts: b33c6eb317dae65549607f234dee0eb431259584fb6dc21778c1a99a409f2ca8
+      projects/site/src/app/pages/docs/components/demos/image-compare-scenes.ts: 27aa9ea6e943277bc5fce91cbfee64301fc9764b045534eca109a23da48206c6
+      projects/site/src/app/pages/docs/components/demos/image-compare-templates.demo.html: db49f22abb7ae7d0691b67f3b9016f738dfdf5d53f3d8f7fac6ef6e37f305ff8
+      projects/site/src/app/pages/docs/components/demos/image-compare-templates.demo.ts: 5e839e5753f6e5fc4ea2c364d31edb6510fa139849a164b1d296974be83059bd
+      projects/site/src/app/pages/docs/components/image-compare.page.ts: ed994aa10721937c06ad053f9ec4c94a5f1564db6a517799915c09230aa9c14e
+      projects/site/src/content/docs/image-compare-accessibility.txt: 84ef4c556f347c6a701f4b4a7365b33c4d49e5bcb48ec64b8409c6a4a2de91b3
+      projects/site/src/content/docs/image-compare-basic.txt: dec363bccb63bfafad6b2e479a55694f184f2794488b1b9d31deae5702fc9a9d
+      projects/site/src/content/docs/image-compare-controlled.txt: 774a237f4913fd2fd0a7ff2a610f1142e39bcf9c15806f24d22dae44bdc25b5b
+      projects/site/src/content/docs/image-compare-disabled.txt: 9ca3558d7192b86334f033aaeeecc33826f59032585ebd99ae19a6fb74273f81
+      projects/site/src/content/docs/image-compare-intro.txt: 240a0ae5c552bae658204f2949899df8d50206bf6d8dd76e71cf02e89d440665
+      projects/site/src/content/docs/image-compare-responsive.txt: 7bc222acf92919f3d9c0c06b0c0f89a2bbb2f4e06a02ebed1ddb7a722e8970e8
+      projects/site/src/content/docs/image-compare-templates.txt: 3f8e1ff70bb32abc5e9e5d02c2e450b95d3fd142e8048505f887117e087b5b90
+    "4":
+      .changeset/image-compare-parity.md: fbcb044320ec88e4b518dce30e9f84563da2b69310acf39454b7742feef92265
+      e2e/site/image-compare-docs.spec.ts: 94234ef085e59415c22d0dbc15af7d5ed51c77d7cbce0defd04b29b67d9ff3f6
+      e2e/site/image-compare-touch.spec.ts: 2ff953c0c38109828c96bb27900267d4ed64f8c571bad995b68d0e18f7a5dfb7
+      projects/medra/ui/src/lib/image-compare/image-compare-parity.spec.ts: d64b642bafd5a0e33deea656e06d851c7c19ae3fed4ebc3eb82b8a91b1373459
+      projects/medra/ui/src/lib/image-compare/image-compare-touch.spec.ts: a11aaa8cfffc4422a8c0b66c3bb1404ee29d829f2771e94aa5a1314eb4de01f2
+      projects/medra/ui/src/lib/image-compare/image-compare.component.ts: 6215ffa3c89baf74aaade67b7e5ed22bbe9cb11fe61616dc30e948ac1ebc59a9
+      projects/site/src/app/pages/docs/components/demos/image-compare-accessibility.demo.html: 927306891af7499cc76899fe8e235e20badb08ecfb9de60097e1565454d516cc
+      projects/site/src/app/pages/docs/components/demos/image-compare-accessibility.demo.ts: e56f2613acfbe8db59cd15ac4613739050840c80560fe5433a09e36430b9fe8e
+      projects/site/src/app/pages/docs/components/demos/image-compare-basic.demo.html: 55903ece158fd6c3b2287e19a9fe33d0420daa9697274f159f2982dc19d8d8de
+      projects/site/src/app/pages/docs/components/demos/image-compare-basic.demo.ts: 68671817e7efd979850ac7be09af5ada46b69890cebc01d4ea348c544a217447
+      projects/site/src/app/pages/docs/components/demos/image-compare-controlled.demo.html: 6da61b98108dcde6290eca79b4e17e8f8fc301fd89adb87b829ff1b0cb99ac34
+      projects/site/src/app/pages/docs/components/demos/image-compare-controlled.demo.ts: af55b4bf180f429ce2ffd0064ab0e95ff6dfe7ede782677dd21369452cd46020
+      projects/site/src/app/pages/docs/components/demos/image-compare-disabled.demo.html: c910f49794f1d983c6fffb9de8cbcb5d5c034dbcefc80b27832f99c145be6eaa
+      projects/site/src/app/pages/docs/components/demos/image-compare-disabled.demo.ts: ed1405d050a02fe91e3e3869ff5251697ba45e4a3baa53e49833410bb3bc6b3c
+      projects/site/src/app/pages/docs/components/demos/image-compare-responsive.demo.html: c3966feedbe34c648ef51f74aa1c0a92be81420c064dc7e01da24891e5df248f
+      projects/site/src/app/pages/docs/components/demos/image-compare-responsive.demo.ts: b33c6eb317dae65549607f234dee0eb431259584fb6dc21778c1a99a409f2ca8
+      projects/site/src/app/pages/docs/components/demos/image-compare-scenes.ts: 27aa9ea6e943277bc5fce91cbfee64301fc9764b045534eca109a23da48206c6
+      projects/site/src/app/pages/docs/components/demos/image-compare-templates.demo.html: db49f22abb7ae7d0691b67f3b9016f738dfdf5d53f3d8f7fac6ef6e37f305ff8
+      projects/site/src/app/pages/docs/components/demos/image-compare-templates.demo.ts: 5e839e5753f6e5fc4ea2c364d31edb6510fa139849a164b1d296974be83059bd
+      projects/site/src/app/pages/docs/components/image-compare.page.ts: ed994aa10721937c06ad053f9ec4c94a5f1564db6a517799915c09230aa9c14e
+      projects/site/src/content/docs/image-compare-accessibility.txt: 84ef4c556f347c6a701f4b4a7365b33c4d49e5bcb48ec64b8409c6a4a2de91b3
+      projects/site/src/content/docs/image-compare-basic.txt: dec363bccb63bfafad6b2e479a55694f184f2794488b1b9d31deae5702fc9a9d
+      projects/site/src/content/docs/image-compare-controlled.txt: 774a237f4913fd2fd0a7ff2a610f1142e39bcf9c15806f24d22dae44bdc25b5b
+      projects/site/src/content/docs/image-compare-disabled.txt: 9ca3558d7192b86334f033aaeeecc33826f59032585ebd99ae19a6fb74273f81
+      projects/site/src/content/docs/image-compare-intro.txt: 240a0ae5c552bae658204f2949899df8d50206bf6d8dd76e71cf02e89d440665
+      projects/site/src/content/docs/image-compare-responsive.txt: 7bc222acf92919f3d9c0c06b0c0f89a2bbb2f4e06a02ebed1ddb7a722e8970e8
+      projects/site/src/content/docs/image-compare-templates.txt: 3f8e1ff70bb32abc5e9e5d02c2e450b95d3fd142e8048505f887117e087b5b90
+archived:
+  at: 2026-12-03
+  sequence: 112

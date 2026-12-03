@@ -1,0 +1,20 @@
+<med-image-compare
+  class="h-64 w-full max-w-xl rounded-lg"
+  beforeAlt="Empty living room"
+  afterAlt="Furnished living room"
+>
+  <ng-template #before>
+    <img [src]="beforeSrc" alt="" draggable="false" class="block h-full w-full object-cover" />
+    <span
+      class="absolute top-3 left-3 rounded-md bg-surface-950/75 px-2 py-1 text-xs font-medium text-white"
+      >Before</span
+    >
+  </ng-template>
+  <ng-template #after>
+    <img [src]="afterSrc" alt="" draggable="false" class="block h-full w-full object-cover" />
+    <span
+      class="absolute top-3 right-3 rounded-md bg-surface-950/75 px-2 py-1 text-xs font-medium text-white"
+      >After</span
+    >
+  </ng-template>
+</med-image-compare>
