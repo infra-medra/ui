@@ -112,3 +112,4 @@
 | 108 | 2026-12-02 | enhance-divider-parity | content-containers | +CNT-107 ~CNT-009 | `med-divider` covers PrimeNG Divider's orientation and line types, but its content mode is broken: with `align` set, ... |
 | 109 | 2026-12-02 | enhance-inplace-parity | content-containers | +CNT-108 ~CNT-013 | `med-inplace` covers PrimeNG Inplace's toggle between a display button and its content, `closable`, `disabled`, `prev... |
 | 110 | 2026-12-03 | enhance-carousel-parity | content-containers | +CNT-109 ~CNT-014 ~CNT-015 | `med-carousel` covers PrimeNG Carousel's classic API: `value`, `numVisible`, `numScroll`, `responsiveOptions`, `circu... |
+| 111 | 2026-12-03 | enhance-image-parity | content-containers | +CNT-110 ~CNT-019 ~CNT-020 | `med-image` covers PrimeNG Image's core: `src`, `alt`, `width`, `height`, `srcSet`, `sizes`, `preview` with zoom, rot... |

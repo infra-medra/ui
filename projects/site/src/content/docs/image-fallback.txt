@@ -1,0 +1,3 @@
+When an image fails to load, `imageError` emits the native event and a panel with a photo icon takes
+its place, keeping the component's rounding and the `imageClass` styling. The icon is named "Image failed to load" followed by the
+`alt`, so screen reader users still learn what is missing. A new `src` tries again.

@@ -1,0 +1,4 @@
+With `preview`, the image becomes a button that opens it in a full-screen dialog. Its toolbar rotates
+the image by 90 degrees and zooms it from 1x to 3x. Focus moves to the close button when it opens, and
+Escape, the backdrop or the close button close it and return focus to the image. `opened` and
+`closed` emit as it opens and closes.

@@ -1,0 +1,3 @@
+`previewImageSrc` shows a different file in the preview, so the page can load a small thumbnail and
+the dialog a larger image. `previewImageSrcSet` and `previewImageSizes` do the same for responsive
+sources.
