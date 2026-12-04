@@ -50,13 +50,18 @@ export const MED_ICONS = new InjectionToken<IconSet[]>('MED_ICONS');
 
 /**
  * Registers icons for use via `<med-icon name="..." variant="...">`.
- * Accepts Heroicons strings, Font Awesome icon definitions, and custom icon objects.
+ * Accepts SVG strings, Font Awesome icon definitions, and `CustomIconData` objects.
+ * Note: CSS font icons (such as Font Awesome classes like `fa-solid fa-check`) work out of
+ * the box without registration; `provideIcons()` overrides CSS font class detection when
+ * a matching icon name is registered.
  * Typical usage:
  * ```ts
- * import { heroOutlineIcons, provideIcons } from '@medra.dev/ui';
- * providers: [provideIcons({ outline: { academicCap: heroOutlineIcons.academicCap } })]
+ * import { CustomIconData, provideIcons } from '@medra.dev/ui';
  *
- * // Font Awesome usage:
+ * const customLogo: CustomIconData = { viewBox: '0 0 24 24', markup: '<path d="..."/>' };
+ * providers: [provideIcons({ outline: { logo: customLogo } })]
+ *
+ * // Font Awesome SVG definition usage:
  * import { faCoffee } from '@fortawesome/free-solid-svg-icons';
  * providers: [provideIcons({ solid: { coffee: faCoffee } })]
  * ```

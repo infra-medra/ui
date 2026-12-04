@@ -63,6 +63,7 @@ test.describe('Timeline docs page', () => {
 
     // Horizontal: the events sit side by side on one row.
     const horizontal = page.locator('app-timeline-horizontal-demo');
+    await horizontal.scrollIntoViewIfNeeded();
     await expect(horizontal.locator('med-timeline')).toHaveCount(3);
     for (const index of [0, 1, 2]) {
       const row = horizontal.locator('med-timeline').nth(index).locator('ol > li');

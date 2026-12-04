@@ -99,9 +99,9 @@ function connectorClass(first: boolean, last: boolean): string {
             @if (checkboxIconTemplate(); as checkboxIconTpl) {
               <ng-container [ngTemplateOutlet]="checkboxIconTpl" [ngTemplateOutletContext]="checkboxIconContext()" />
             } @else if (isSelected()) {
-              <med-icon name="check" variant="solid" class="size-3" />
+              <med-icon name="fa-solid fa-check" class="size-3" />
             } @else if (isIndeterminate()) {
-              <med-icon name="minus" variant="solid" class="size-3" />
+              <med-icon name="fa-solid fa-minus" class="size-3" />
             }
           </span>
         }
@@ -128,7 +128,7 @@ function connectorClass(first: boolean, last: boolean): string {
                 @if (togglerIconTemplate(); as togglerTpl) {
                   <ng-container [ngTemplateOutlet]="togglerTpl" [ngTemplateOutletContext]="{ $implicit: expanded() }" />
                 } @else {
-                  <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="expanded() ? '' : '-rotate-90'" />
+                  <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="expanded() ? '' : '-rotate-90'" />
                 }
               </button>
             }

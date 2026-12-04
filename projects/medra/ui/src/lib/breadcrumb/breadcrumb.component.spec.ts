@@ -70,7 +70,7 @@ describe('BreadcrumbComponent', () => {
 
   it('draws a separator icon between items but not after the last one', () => {
     const fixture = create();
-    const separators = (fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="chevron-right"]');
+    const separators = (fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="fa-solid fa-chevron-right"]');
     expect(separators.length).toBe(ITEMS.length - 1);
   });
 
@@ -122,7 +122,7 @@ describe('BreadcrumbComponent', () => {
 
     it('does not leave a dangling separator when the item right after it is hidden', () => {
       const fixture = create(WITH_HIDDEN);
-      const separators = (fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="chevron-right"]');
+      const separators = (fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="fa-solid fa-chevron-right"]');
       expect(separators.length).toBe(1); // just between A and C
     });
   });
@@ -133,7 +133,7 @@ describe('BreadcrumbComponent', () => {
       expect((fixture.nativeElement as HTMLElement).querySelectorAll('li').length).toBe(ITEMS.length);
     });
 
-    it('renders a leading icon-only link, defaulting to the "home" icon', () => {
+    it('renders a leading icon-only link, defaulting to the "fa-solid fa-house" icon', () => {
       const fixture = create();
       fixture.componentRef.setInput('home', { url: '/' } satisfies BreadcrumbHomeItem);
       fixture.detectChanges();
@@ -143,11 +143,11 @@ describe('BreadcrumbComponent', () => {
       const homeLi = items[0];
       expect(homeLi.querySelector('a')?.getAttribute('href')).toBe('/');
       const homeIcon = fixture.debugElement.query(By.directive(IconComponent)).componentInstance as IconComponent;
-      expect(homeIcon.name()).toBe('home');
+      expect(homeIcon.name()).toBe('fa-solid fa-house');
       expect(homeLi.textContent?.trim()).toBe(''); // no label given
     });
 
-    it('a custom icon overrides the "home" default, and a label renders alongside it', () => {
+    it('a custom icon overrides the "fa-solid fa-house" default, and a label renders alongside it', () => {
       const fixture = create();
       fixture.componentRef.setInput('home', { url: '/', icon: 'building-office', label: 'Company' } satisfies BreadcrumbHomeItem);
       fixture.detectChanges();
@@ -182,7 +182,7 @@ describe('BreadcrumbComponent', () => {
       fixture.componentRef.setInput('home', { url: '/' } satisfies BreadcrumbHomeItem);
       fixture.detectChanges();
 
-      const separators = (fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="chevron-right"]');
+      const separators = (fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="fa-solid fa-chevron-right"]');
       expect(separators.length).toBe(ITEMS.length); // one between home+first, plus the usual ITEMS.length - 1
     });
 
@@ -191,7 +191,7 @@ describe('BreadcrumbComponent', () => {
       fixture.componentRef.setInput('home', { url: '/' } satisfies BreadcrumbHomeItem);
       fixture.detectChanges();
 
-      expect((fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="chevron-right"]').length).toBe(0);
+      expect((fixture.nativeElement as HTMLElement).querySelectorAll('med-icon[name="fa-solid fa-chevron-right"]').length).toBe(0);
     });
 
     it('clicking home emits itemSelect with the home item', () => {
@@ -258,7 +258,7 @@ describe('BreadcrumbComponent (itemTemplate / separatorTemplate)', () => {
   // @scenario UI-007.S1
   it('separatorTemplate replaces the default chevron icon', () => {
     const fixture = createHost();
-    expect(fixture.nativeElement.querySelector('med-icon[name="chevron-right"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-chevron-right"]')).toBeNull();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('.custom-separator')).toHaveLength(1); // between A and B
   });
 });

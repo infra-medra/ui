@@ -8,11 +8,11 @@ import { SpeedDialComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class SpeedDialCircleDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Share', icon: 'arrow-up-tray' },
-    { label: 'Copy link', icon: 'link' },
-    { label: 'Email', icon: 'envelope' },
-    { label: 'Export', icon: 'arrow-down-tray' },
-    { label: 'Tag', icon: 'tag' },
-    { label: 'Delete', icon: 'trash' },
+    { label: 'Share', icon: 'fa-solid fa-upload' },
+    { label: 'Copy link', icon: 'fa-solid fa-link' },
+    { label: 'Email', icon: 'fa-solid fa-envelope' },
+    { label: 'Export', icon: 'fa-solid fa-download' },
+    { label: 'Tag', icon: 'fa-solid fa-tag' },
+    { label: 'Delete', icon: 'fa-solid fa-trash' },
   ];
 }

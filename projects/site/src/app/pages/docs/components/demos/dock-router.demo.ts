@@ -8,8 +8,8 @@ import { DockComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class DockRouterDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Steps docs', icon: 'document-text', routerLink: '/docs/components/steps' },
-    { label: 'SpeedDial docs', icon: 'star', routerLink: '/docs/components/speed-dial' },
-    { label: 'Angular docs', icon: 'home', url: 'https://angular.dev', target: '_blank' },
+    { label: 'Steps docs', icon: 'fa-solid fa-file-lines', routerLink: '/docs/components/steps' },
+    { label: 'SpeedDial docs', icon: 'fa-solid fa-star', routerLink: '/docs/components/speed-dial' },
+    { label: 'Angular docs', icon: 'fa-solid fa-house', url: 'https://angular.dev', target: '_blank' },
   ];
 }

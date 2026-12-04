@@ -3,7 +3,7 @@ import { MenuItem } from '../menu/menu.types';
 /** Same shape as `MenuItem`, but `items` can nest arbitrarily deep — unlike `MenubarItem`, which is deliberately capped at one dropdown level. */
 export interface TieredMenuItem extends MenuItem {
   readonly items?: readonly TieredMenuItem[];
-  /** Classes merged onto the item's row, replacing conflicting defaults (for example `text-danger-600` for a destructive action). */
+  /** Classes merged onto the item's row, replacing conflicting defaults (for example `text-danger-700` for a destructive action). */
   readonly class?: string;
 }
 

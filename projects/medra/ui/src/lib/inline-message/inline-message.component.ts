@@ -13,10 +13,10 @@ import { mergeClasses } from '../utils/merge-classes';
 
 /** Text color per severity: there is no card background, so the severity tone goes on the text itself. */
 const TEXT_CLASS: Record<MessageSeverity, string> = {
-  info: 'text-info-600 dark:text-info-400',
-  success: 'text-success-600 dark:text-success-400',
-  warn: 'text-warn-600 dark:text-warn-400',
-  danger: 'text-danger-600 dark:text-danger-400',
+  info: 'text-info-700 dark:text-info-400',
+  success: 'text-success-700 dark:text-success-400',
+  warn: 'text-warn-700 dark:text-warn-400',
+  danger: 'text-danger-700 dark:text-danger-400',
   secondary: 'text-surface-600 dark:text-surface-400',
   contrast: 'text-surface-900 dark:text-surface-0',
 };

@@ -1,0 +1,1 @@
+Control badge dimensions with `size` (`sm`, `default`, `lg`, `xl`) to match surrounding typography or controls.

@@ -8,7 +8,7 @@ import { ButtonSeverity, FILLED_SEVERITY_CLASSES } from '../button/button.styles
  * color classes (`FILLED_SEVERITY_CLASSES`) — same solid look, just on a
  * non-interactive `<span>` instead of a `<button>`.
  *
- * `icon` is a leading Heroicons name, same convention `ChipComponent.icon` already uses. **No
+ * `icon` is a leading Font Awesome class or registered icon name, same convention `ChipComponent.icon` already uses. **No
  * `iconTemplate` slot**: a custom icon is already what `<ng-content>` is for (project any custom
  * icon markup directly instead of/alongside the label), so a second projection mechanism would just
  * duplicate it, same reasoning already documented for `ButtonDirective`'s dropped `badge` input.

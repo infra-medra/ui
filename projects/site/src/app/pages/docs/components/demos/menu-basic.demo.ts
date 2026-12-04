@@ -10,9 +10,9 @@ export class MenuBasicDemo {
   protected readonly lastAction = signal('No action yet.');
 
   protected readonly items: MenuItem[] = [
-    { label: 'New file', icon: 'document-plus', command: () => this.lastAction.set('Selected: New file') },
-    { label: 'Rename', icon: 'pencil', command: () => this.lastAction.set('Selected: Rename') },
+    { label: 'New file', icon: 'fa-solid fa-file-circle-plus', command: () => this.lastAction.set('Selected: New file') },
+    { label: 'Rename', icon: 'fa-solid fa-pencil', command: () => this.lastAction.set('Selected: Rename') },
     { separator: true },
-    { label: 'Delete', icon: 'trash', command: () => this.lastAction.set('Selected: Delete') },
+    { label: 'Delete', icon: 'fa-solid fa-trash', command: () => this.lastAction.set('Selected: Delete') },
   ];
 }

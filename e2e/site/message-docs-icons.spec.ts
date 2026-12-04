@@ -17,7 +17,7 @@ test.describe('Message docs page icons', () => {
 
     await expect(page.locator('med-message').first()).toBeVisible();
 
-    const icons = page.locator('med-message svg');
+    const icons = page.locator('med-message med-icon i');
     expect(await icons.count()).toBeGreaterThan(0);
     await expect(page.locator('med-message svg rect[stroke-dasharray]')).toHaveCount(0);
     expect(iconWarnings).toEqual([]);

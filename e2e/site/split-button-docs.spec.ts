@@ -68,6 +68,19 @@ test.describe('SplitButton docs page', () => {
     await page.keyboard.press('Escape');
     await expect(a11yToggle).toHaveAttribute('aria-expanded', 'false');
 
+    // Dropdown icon uses inline-flex and proportional 16px sizing (ICO-001)
+    const toggleIconMetrics = await page
+      .locator('app-split-button-basic-demo button[aria-haspopup="menu"] med-icon i')
+      .evaluate((el) => {
+        const s = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return { display: s.display, fontSize: s.fontSize, width: r.width, height: r.height };
+      });
+    expect(['flex', 'inline-flex']).toContain(toggleIconMetrics.display);
+    expect(toggleIconMetrics.fontSize).toBe('16px');
+    expect(Math.round(toggleIconMetrics.width)).toBe(16);
+    expect(Math.round(toggleIconMetrics.height)).toBe(16);
+
     expect(errors).toEqual([]);
   });
 });

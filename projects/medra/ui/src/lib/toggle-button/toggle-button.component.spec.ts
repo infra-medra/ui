@@ -155,7 +155,7 @@ describe('ToggleButtonComponent', () => {
 
     button.click();
     fixture.detectChanges();
-    expect(button.className).toContain('bg-brand-500');
+    expect(button.className).toContain('bg-brand-700');
   });
 
   it('merges a consumer class override', () => {

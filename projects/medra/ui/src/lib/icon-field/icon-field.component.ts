@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
  * IconField primitive (Tier 3): a plain positioning wrapper —
- * `<med-icon-field><med-icon name="magnifying-glass" medIconFieldIcon />
+ * `<med-icon-field><med-icon name="fa-solid fa-magnifying-glass" medIconFieldIcon />
  * <input medInputText class="pl-9" /></med-icon-field>`. Like
  * `InputGroupComponent`, it doesn't reach into the projected `<input>` to
  * add the padding that keeps typed text clear of the overlaid icon — the

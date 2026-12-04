@@ -132,7 +132,7 @@ const MIN_HEIGHT_PX = 160;
               [attr.aria-label]="maximized() ? restoreLabel : maximizeLabel"
               (click)="toggleMaximize()"
             >
-              <med-icon [name]="maximized() ? 'arrows-pointing-in' : 'arrows-pointing-out'" />
+              <med-icon [name]="maximized() ? 'fa-solid fa-compress' : 'fa-solid fa-expand'" />
             </button>
           }
           @if (closable) {
@@ -146,7 +146,7 @@ const MIN_HEIGHT_PX = 160;
               [attr.aria-label]="closeLabel"
               (click)="dialogRef.close()"
             >
-              <med-icon name="x-mark" />
+              <med-icon name="fa-solid fa-xmark" />
             </button>
           }
         </div>
@@ -171,7 +171,7 @@ const MIN_HEIGHT_PX = 160;
         [attr.aria-label]="closeLabel"
         (click)="dialogRef.close()"
       >
-        <med-icon name="x-mark" />
+        <med-icon name="fa-solid fa-xmark" />
       </button>
     }
     <div class="flex-1 overflow-auto p-4" [class.pr-10]="!showHeaderBar && closable">
@@ -191,7 +191,7 @@ const MIN_HEIGHT_PX = 160;
         (pointerup)="onResizeEnd()"
         (pointercancel)="onResizeEnd()"
       >
-        <med-icon name="arrows-up-down" variant="mini" class="pointer-events-none size-3 rotate-45 text-surface-400 dark:text-surface-500" />
+        <med-icon name="fa-solid fa-arrows-up-down" class="pointer-events-none size-3 rotate-45 text-surface-400 dark:text-surface-500" />
       </div>
     }
   `,

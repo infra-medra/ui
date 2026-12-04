@@ -1,3 +1,3 @@
 ## Custom remove icon
 
-`#removeicon` replaces the default `x-mark` on the remove button; it takes no context.
+`#removeicon` replaces the default `fa-solid fa-xmark` on the remove button; it takes no context.

@@ -482,6 +482,38 @@ describe('TreeComponent Wave 2 (draggableNodes/droppableNodes, propagateSelectio
     expect(fixture.componentInstance.selection).toEqual([HIERARCHY[0]]);
   });
 
+  it('sets aria-checked="mixed" on parent when only one child is selected in checkbox mode', () => {
+    const fixture = TestBed.createComponent(Wave2TreeHostComponent);
+    fixture.detectChanges();
+
+    const rows = Array.from(fixture.nativeElement.querySelectorAll('[role="treeitem"]')) as HTMLElement[];
+    const childA = rows.find((r) => r.textContent?.includes('Child A'))!;
+    childA.click();
+    fixture.detectChanges();
+
+    const parentRow = rows.find((r) => r.textContent?.includes('Parent'))!;
+    expect(parentRow.getAttribute('aria-checked')).toBe('mixed');
+    const indicatorBox = parentRow.querySelector('span[aria-hidden="true"]') as HTMLElement;
+    expect(indicatorBox.classList.contains('bg-brand-100')).toBe(true);
+    expect(indicatorBox.querySelector('span.h-0\\.5.w-2')).not.toBeNull();
+  });
+
+  it('computes aria-checked="mixed" and indeterminate box classes for virtualScroll checkbox mode', () => {
+    const fixture = TestBed.createComponent(TreeComponent);
+    fixture.componentRef.setInput('value', NODES);
+    fixture.componentRef.setInput('virtualScroll', true);
+    fixture.componentRef.setInput('selectionMode', 'checkbox');
+    fixture.componentRef.setInput('selection', [NODES[0].children![0]]);
+    fixture.detectChanges();
+
+    const tree = fixture.componentInstance as unknown as {
+      ariaCheckedFor(node: TreeNode): string;
+      flatCheckboxBoxClass(node: TreeNode): string;
+    };
+    expect(tree.ariaCheckedFor(NODES[0])).toBe('mixed');
+    expect(tree.flatCheckboxBoxClass(NODES[0])).toContain('bg-brand-100');
+  });
+
   it('marks nodes draggable and emits nodeDrop on drag-and-drop', () => {
     const fixture = TestBed.createComponent(Wave2TreeHostComponent);
     fixture.detectChanges();
@@ -580,7 +612,7 @@ describe('TreeComponent Wave 2 (draggableNodes/droppableNodes, propagateSelectio
       const fixture = TestBed.createComponent(HostComponent);
       fixture.detectChanges();
       expect(fixture.nativeElement.querySelector('[data-testid="custom-toggler"]')?.textContent).toContain('OPEN');
-      expect(fixture.nativeElement.querySelector('med-icon[name="chevron-down"]')).toBeNull();
+      expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-chevron-down"]')).toBeNull();
 
       (fixture.nativeElement.querySelector('button[aria-label="Collapse"]') as HTMLButtonElement).click();
       fixture.detectChanges();

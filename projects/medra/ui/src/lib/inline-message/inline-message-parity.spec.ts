@@ -59,8 +59,8 @@ describe('InlineMessageComponent parity', () => {
     const iconName = (host: HTMLElement) =>
       (fixture.debugElement.queryAll(By.directive(IconComponent)).find((de) => host.contains(de.nativeElement))!.componentInstance as IconComponent).name();
 
-    expect(iconName(secondary)).toBe('chat-bubble-left-ellipsis');
-    expect(iconName(contrast)).toBe('megaphone');
+    expect(iconName(secondary)).toBe('fa-solid fa-comment-dots');
+    expect(iconName(contrast)).toBe('fa-solid fa-bullhorn');
     const colors = hosts.map(textColorClass);
     expect(colors[4]).toBeDefined();
     expect(colors[5]).toBeDefined();

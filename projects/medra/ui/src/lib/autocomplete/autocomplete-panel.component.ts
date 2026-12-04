@@ -104,7 +104,7 @@ const NEAR_END_ROWS = 10;
           <span class="flex-1 truncate">{{ option.label }}</span>
         }
         @if (isSelected(option)) {
-          <med-icon name="check" variant="mini" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
+          <med-icon name="fa-solid fa-check" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
         }
       </div>
     </ng-template>

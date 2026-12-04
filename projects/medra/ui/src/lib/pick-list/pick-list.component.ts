@@ -102,16 +102,16 @@ type ListKey = 'source' | 'target';
     @if (showSourceControls()) {
     <div class="flex flex-row items-center justify-center gap-2 py-2 md:flex-col md:py-0">
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveTopLabel(), sourceHeader())" [disabled]="!canMoveUp('source')" (click)="moveTopIn('source')">
-        @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-up" variant="mini" class="size-4" /> }
+        @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-up" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveUpLabel(), sourceHeader())" [disabled]="!canMoveUp('source')" (click)="moveUpIn('source')">
-        @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-up" variant="mini" class="size-4" /> }
+        @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-up" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveDownLabel(), sourceHeader())" [disabled]="!canMoveDown('source')" (click)="moveDownIn('source')">
-        @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-down" variant="mini" class="size-4" /> }
+        @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-down" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveBottomLabel(), sourceHeader())" [disabled]="!canMoveDown('source')" (click)="moveBottomIn('source')">
-        @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-down" variant="mini" class="size-4" /> }
+        @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-down" class="size-4" /> }
       </button>
     </div>
     }
@@ -133,9 +133,9 @@ type ListKey = 'source' | 'target';
           >
             <span [class]="checkboxClass(selectAllState('source') !== 'false')" aria-hidden="true">
               @if (selectAllState('source') === 'true') {
-                <med-icon name="check" variant="mini" class="size-2.5" />
+                <med-icon name="fa-solid fa-check" class="size-2.5" />
               } @else if (selectAllState('source') === 'mixed') {
-                <med-icon name="minus" variant="mini" class="size-2.5" />
+                <med-icon name="fa-solid fa-minus" class="size-2.5" />
               }
             </span>
           </span>
@@ -195,7 +195,7 @@ type ListKey = 'source' | 'target';
             @if (showCheckbox()) {
               <span data-pick-list-indicator aria-hidden="true" [attr.data-checked]="isSelected('source', item)" [class]="checkboxClass(isSelected('source', item))">
                 @if (isSelected('source', item)) {
-                  <med-icon name="check" variant="mini" class="size-2.5" />
+                  <med-icon name="fa-solid fa-check" class="size-2.5" />
                 }
               </span>
             }
@@ -219,16 +219,16 @@ type ListKey = 'source' | 'target';
 
     <div class="flex flex-row items-center justify-center gap-2 py-2 md:flex-col md:py-0">
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveAllToTargetLabel()" [disabled]="disabled() || filteredSource().length === 0" (click)="transferToTarget(filteredSource(), true)">
-        @if (moveAllToTargetIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-right" variant="mini" class="size-4" /> }
+        @if (moveAllToTargetIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-right" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveToTargetLabel()" [disabled]="disabled() || sourceSelection().length === 0" (click)="transferToTarget(sourceSelection(), false)">
-        @if (moveToTargetIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-right" variant="mini" class="size-4" /> }
+        @if (moveToTargetIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-right" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveToSourceLabel()" [disabled]="disabled() || targetSelection().length === 0" (click)="transferToSource(targetSelection(), false)">
-        @if (moveToSourceIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-left" variant="mini" class="size-4" /> }
+        @if (moveToSourceIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-left" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveAllToSourceLabel()" [disabled]="disabled() || filteredTarget().length === 0" (click)="transferToSource(filteredTarget(), true)">
-        @if (moveAllToSourceIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-left" variant="mini" class="size-4" /> }
+        @if (moveAllToSourceIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-left" class="size-4" /> }
       </button>
     </div>
 
@@ -249,9 +249,9 @@ type ListKey = 'source' | 'target';
           >
             <span [class]="checkboxClass(selectAllState('target') !== 'false')" aria-hidden="true">
               @if (selectAllState('target') === 'true') {
-                <med-icon name="check" variant="mini" class="size-2.5" />
+                <med-icon name="fa-solid fa-check" class="size-2.5" />
               } @else if (selectAllState('target') === 'mixed') {
-                <med-icon name="minus" variant="mini" class="size-2.5" />
+                <med-icon name="fa-solid fa-minus" class="size-2.5" />
               }
             </span>
           </span>
@@ -311,7 +311,7 @@ type ListKey = 'source' | 'target';
             @if (showCheckbox()) {
               <span data-pick-list-indicator aria-hidden="true" [attr.data-checked]="isSelected('target', item)" [class]="checkboxClass(isSelected('target', item))">
                 @if (isSelected('target', item)) {
-                  <med-icon name="check" variant="mini" class="size-2.5" />
+                  <med-icon name="fa-solid fa-check" class="size-2.5" />
                 }
               </span>
             }
@@ -336,16 +336,16 @@ type ListKey = 'source' | 'target';
     @if (showTargetControls()) {
     <div class="flex flex-row items-center justify-center gap-2 py-2 md:flex-col md:py-0">
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveTopLabel(), targetHeader())" [disabled]="!canMoveUp('target')" (click)="moveTopIn('target')">
-        @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-up" variant="mini" class="size-4" /> }
+        @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-up" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveUpLabel(), targetHeader())" [disabled]="!canMoveUp('target')" (click)="moveUpIn('target')">
-        @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-up" variant="mini" class="size-4" /> }
+        @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-up" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveDownLabel(), targetHeader())" [disabled]="!canMoveDown('target')" (click)="moveDownIn('target')">
-        @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-down" variant="mini" class="size-4" /> }
+        @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-down" class="size-4" /> }
       </button>
       <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="reorderLabel(moveBottomLabel(), targetHeader())" [disabled]="!canMoveDown('target')" (click)="moveBottomIn('target')">
-        @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-down" variant="mini" class="size-4" /> }
+        @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-down" class="size-4" /> }
       </button>
     </div>
     }

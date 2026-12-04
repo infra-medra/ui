@@ -98,7 +98,7 @@ test.describe('Tree docs page', () => {
     const toggleDemo = page.locator('app-tree-toggle-indicator-demo');
     await expect(toggleDemo.locator('[data-testid="toggle-indicator"]').first()).toBeVisible();
     await expect(toggleDemo.locator('[data-testid="virtual-toggle-indicator"]').first()).toBeVisible();
-    await expect(toggleDemo.locator('med-icon[name="chevron-down"]')).toHaveCount(0);
+    await expect(toggleDemo.locator('med-icon i.fa-chevron-down')).toHaveCount(0);
     await toggleDemo.locator('button[aria-label="Collapse"]').first().click();
     await expect(toggleDemo.locator('med-tree').first().getByRole('treeitem', { name: 'Figma' })).toBeHidden();
 

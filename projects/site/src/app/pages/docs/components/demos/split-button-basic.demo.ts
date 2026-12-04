@@ -10,10 +10,10 @@ export class SplitButtonBasicDemo {
   protected readonly lastAction = signal('No action yet.');
 
   protected readonly items: MenuItem[] = [
-    { label: 'Save as draft', icon: 'document-duplicate' },
-    { label: 'Save and close', icon: 'arrow-down-tray' },
+    { label: 'Save as draft', icon: 'fa-regular fa-copy' },
+    { label: 'Save and close', icon: 'fa-solid fa-download' },
     { separator: true },
-    { label: 'Discard', icon: 'trash' },
+    { label: 'Discard', icon: 'fa-solid fa-trash' },
   ];
 
   protected onSave(): void {

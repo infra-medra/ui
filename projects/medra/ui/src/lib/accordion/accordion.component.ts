@@ -52,8 +52,8 @@ export class AccordionComponent implements AccordionHost {
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly activeIndex = model<number | readonly number[] | null>(null);
   readonly class = input('', { alias: 'class' });
-  readonly expandIcon = input('chevron-down');
-  readonly collapseIcon = input('chevron-down');
+  readonly expandIcon = input('fa-solid fa-chevron-down');
+  readonly collapseIcon = input('fa-solid fa-chevron-down');
   readonly opened = output<number>();
   readonly closed = output<number>();
 

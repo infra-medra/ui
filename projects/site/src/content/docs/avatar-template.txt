@@ -1,0 +1,3 @@
+Project an `<ng-template #content>` inside `med-avatar` to render custom markup such as a tier
+badge, monogram, or custom glyph. When present, `#content` takes precedence over `image`, `label`,
+and `icon`.

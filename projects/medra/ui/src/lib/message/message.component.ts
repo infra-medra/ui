@@ -91,8 +91,8 @@ export class MessageComponent {
   readonly size = input<MessageSize>('default');
   /** `default` filled card, `outlined` colored border and text, or `simple` colored text with no box. Default: `'default'`. */
   readonly variant = input<MessageVariant>('default');
-  /** Icon name for the close button. Default: `'x-mark'`. */
-  readonly closeIcon = input('x-mark');
+  /** Icon name for the close button. Default: `'fa-solid fa-xmark'`. */
+  readonly closeIcon = input('fa-solid fa-xmark');
   /** Milliseconds until this message auto-emits `(closed)`; `null` (default) never auto-closes. */
   readonly life = input<number | null>(null);
 

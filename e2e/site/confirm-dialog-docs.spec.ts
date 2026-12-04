@@ -93,8 +93,8 @@ test.describe('ConfirmDialog docs page', () => {
     await template.getByRole('button', { name: 'Publish release' }).click();
     await expect(dialog).toBeVisible();
     await expect(dialog.getByTestId('confirm-template-message')).toBeVisible();
-    await expect(dialog.getByRole('button', { name: 'Publish' }).locator('med-icon[data-icon="check"]')).toBeVisible();
-    await expect(dialog.getByRole('button', { name: 'Not yet' }).locator('med-icon[data-icon="x-mark"]')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Publish' }).locator('med-icon i.fa-check')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Not yet' }).locator('med-icon i.fa-xmark')).toBeVisible();
     await closeWithEscape(page);
 
     // Headless: closes from its own button.

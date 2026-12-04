@@ -1,0 +1,1 @@
+`size` defaults to `'sm'` so the overlay fits icon-scale targets, and also supports `'default'`, `'lg'`, and `'xl'` for larger wrapped elements.

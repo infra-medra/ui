@@ -378,8 +378,8 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
       expect(prevBtn.className).toContain('-translate-y-1/2');
       expect(prevBtn.className).toContain('group-hover:opacity-100');
       expect(prevBtn.className).toContain('group-focus-within:opacity-100');
-      expect(prevBtn.querySelector('med-icon')?.getAttribute('variant')).toBe('outline');
-      expect(nextBtn.querySelector('med-icon')?.getAttribute('variant')).toBe('outline');
+      expect(prevBtn.querySelector('med-icon')?.getAttribute('name')).toBe('fa-solid fa-chevron-left');
+      expect(nextBtn.querySelector('med-icon')?.getAttribute('name')).toBe('fa-solid fa-chevron-right');
     });
 
     it('[CNT-101.S1] supports changeItemOnIndicatorHover, title caption overlay, and itemClick', () => {
@@ -440,6 +440,18 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
       expect(fixture.nativeElement.querySelectorAll('[data-testid="custom-thumb"]')).toHaveLength(2);
       expect(fixture.nativeElement.querySelector('[data-testid="custom-caption"]')?.textContent).toContain('Caption 1');
       expect(fixture.nativeElement.querySelector('[data-testid="custom-footer"]')?.textContent).toContain('Footer');
+    });
+
+    it('uses box-content on the horizontal thumbnail strip so p-1 does not cause horizontal overflow', () => {
+      const fixture = TestBed.createComponent(GalleriaComponent);
+      fixture.componentRef.setInput('items', [{ src: '/a.jpg' }, { src: '/b.jpg' }]);
+      fixture.detectChanges();
+      const tablist = fixture.nativeElement.querySelector('[role="tablist"]') as HTMLElement;
+      expect(tablist.classList.contains('box-content')).toBe(true);
+      const stageImg = fixture.nativeElement.querySelector('[data-slot="galleria-item"] img') as HTMLImageElement;
+      expect(stageImg.classList.contains('h-full')).toBe(true);
+      expect(stageImg.classList.contains('w-full')).toBe(true);
+      expect(stageImg.classList.contains('object-cover')).toBe(true);
     });
   });
 });

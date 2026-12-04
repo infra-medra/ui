@@ -126,8 +126,8 @@ describe('Breadcrumb parity', () => {
     const items = listItems(fixture);
     expect(items).toHaveLength(1);
     expect(items[0].querySelector('a')?.getAttribute('href')).toBe('/');
-    expect((fixture.nativeElement as HTMLElement).querySelector('[aria-hidden="true"] med-icon[name="chevron-right"]')).toBeNull();
-    expect((fixture.nativeElement as HTMLElement).querySelector('med-icon[name="chevron-right"]')).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('[aria-hidden="true"] med-icon[name="fa-solid fa-chevron-right"]')).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('med-icon[name="fa-solid fa-chevron-right"]')).toBeNull();
   });
 
   // @scenario NAV-014.S2
@@ -150,7 +150,7 @@ describe('Breadcrumb parity', () => {
 
   it('wraps the default chevron separator in an aria-hidden element', () => {
     const fixture = plain([{ label: 'Projects', url: '/projects' }, { label: 'Atlas' }]);
-    const chevron = (fixture.nativeElement as HTMLElement).querySelector('med-icon[name="chevron-right"]')!;
+    const chevron = (fixture.nativeElement as HTMLElement).querySelector('med-icon[name="fa-solid fa-chevron-right"]')!;
     expect(chevron.parentElement?.getAttribute('aria-hidden')).toBe('true');
   });
 

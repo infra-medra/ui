@@ -10,9 +10,9 @@ export class SpeedDialBasicDemo {
   protected readonly lastAction = signal('No action yet.');
 
   protected readonly items: MenuItem[] = [
-    { label: 'Share', icon: 'arrow-up-tray' },
-    { label: 'Copy link', icon: 'link' },
-    { label: 'Delete', icon: 'trash' },
+    { label: 'Share', icon: 'fa-solid fa-upload' },
+    { label: 'Copy link', icon: 'fa-solid fa-link' },
+    { label: 'Delete', icon: 'fa-solid fa-trash' },
   ];
 
   protected onSelect(item: MenuItem): void {

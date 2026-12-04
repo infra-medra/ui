@@ -289,7 +289,7 @@ export class DataViewComponent<T> {
   readonly filterPlaceholder = input('Search');
   readonly trackBy = input<(item: T, index: number) => unknown>((_item, index) => index);
   readonly loading = input(false, { transform: booleanAttribute });
-  readonly loadingIcon = input('arrow-path');
+  readonly loadingIcon = input('fa-solid fa-arrows-rotate');
   /** `value()` becomes "current page only, already filtered/sorted server-side" — see class doc. */
   readonly lazy = input(false, { transform: booleanAttribute });
   readonly lazyLoadOnInit = input(true, { transform: booleanAttribute });

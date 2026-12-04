@@ -8,8 +8,8 @@ import { SpeedDialComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class SpeedDialAccessibilityDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Edit', icon: 'pencil' },
-    { label: 'Duplicate', icon: 'document-duplicate' },
-    { label: 'Delete', icon: 'trash' },
+    { label: 'Edit', icon: 'fa-solid fa-pencil' },
+    { label: 'Duplicate', icon: 'fa-regular fa-copy' },
+    { label: 'Delete', icon: 'fa-solid fa-trash' },
   ];
 }

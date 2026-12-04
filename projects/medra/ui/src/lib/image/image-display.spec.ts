@@ -91,9 +91,9 @@ describe('Image display', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.errors).toEqual([error]);
     expect(img(fixture)).toBeNull();
-    const svg = fallbackIcon(fixture)!.querySelector('svg')!;
-    expect(svg.getAttribute('role')).toBe('img');
-    expect(svg.getAttribute('aria-label')).toBe('Image failed to load: Logo');
+    const iconEl = fallbackIcon(fixture)!.querySelector('i')!;
+    expect(iconEl.getAttribute('role')).toBe('img');
+    expect(iconEl.getAttribute('aria-label')).toBe('Image failed to load: Logo');
   });
 
   // @scenario CNT-019.S3

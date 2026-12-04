@@ -32,7 +32,7 @@ describe('CheckboxComponent', () => {
     toggle(input, true);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('med-icon[name="check"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-check"]')).not.toBeNull();
   });
 
   describe('binary false handling (regression)', () => {
@@ -100,8 +100,8 @@ describe('CheckboxComponent', () => {
     fixture.detectChanges();
 
     expect(input.indeterminate).toBe(true);
-    expect(fixture.nativeElement.querySelector('med-icon[name="minus"]')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('med-icon[name="check"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-minus"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-check"]')).toBeNull();
   });
 
   it('disables the native input via the disabled input', () => {
@@ -139,7 +139,7 @@ describe('CheckboxComponent', () => {
 
     expect(input.checked).toBe(true);
     expect(onChange).toHaveBeenCalledWith(true);
-    expect(fixture.nativeElement.querySelector('med-icon[name="check"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-check"]')).not.toBeNull();
   });
 
   it.each([
@@ -153,6 +153,28 @@ describe('CheckboxComponent', () => {
 
     const box = fixture.nativeElement.querySelector('span[aria-hidden="true"]') as HTMLElement;
     expect(box.className).toContain(expectedClass);
+  });
+
+  it.each([
+    ['sm', 'size-2.5', 'text-[10px]'],
+    ['default', 'size-3', 'text-xs'],
+    ['lg', 'size-3.5', 'text-sm'],
+  ] as const)('applies proportional icon size classes (%s -> %s %s) for checked and indeterminate icons', (size, sizeClass, textClass) => {
+    const fixture = TestBed.createComponent(CheckboxComponent);
+    fixture.componentRef.setInput('size', size);
+    fixture.componentInstance.writeValue(true);
+    fixture.detectChanges();
+
+    const checkedIcon = fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-check"] i') as HTMLElement;
+    expect(checkedIcon.classList.contains(sizeClass)).toBe(true);
+    expect(checkedIcon.classList.contains(textClass)).toBe(true);
+
+    fixture.componentRef.setInput('indeterminate', true);
+    fixture.detectChanges();
+
+    const indeterminateIcon = fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-minus"] i') as HTMLElement;
+    expect(indeterminateIcon.classList.contains(sizeClass)).toBe(true);
+    expect(indeterminateIcon.classList.contains(textClass)).toBe(true);
   });
 
   it('merges a consumer class override onto the decorative box', () => {

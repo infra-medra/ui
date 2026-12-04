@@ -56,7 +56,7 @@ test.describe('Breadcrumb docs page', () => {
     const homeLink = home.locator('li').first().locator('a');
     await expect(homeLink).toHaveAttribute('aria-label', 'Home');
     await expect(homeLink).toHaveText('');
-    await expect(homeLink.locator('svg')).toHaveCount(1);
+    await expect(homeLink.locator('med-icon i')).toHaveCount(1);
 
     // Separator: every "/" is hidden from assistive technology.
     const separator = page.locator('app-breadcrumb-separator-demo');

@@ -141,4 +141,27 @@ describe('StepsComponent', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.activeIndex()).toBe(0);
   });
+
+  it('keeps <ol> as flex when class="block max-w-lg" is passed to med-steps', () => {
+    const fixture = create();
+    fixture.componentRef.setInput('class', 'block max-w-lg');
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    const ol = fixture.nativeElement.querySelector('ol') as HTMLElement;
+    expect(host.classList.contains('block')).toBe(true);
+    expect(ol.classList.contains('max-w-lg')).toBe(true);
+    expect(ol.classList.contains('flex')).toBe(true);
+    expect(ol.classList.contains('block')).toBe(false);
+  });
+
+  it('preserves inline-block and sm:block when stripping standalone block', () => {
+    const fixture = create();
+    fixture.componentRef.setInput('class', 'block inline-block sm:block max-w-lg');
+    fixture.detectChanges();
+    const ol = fixture.nativeElement.querySelector('ol') as HTMLElement;
+    expect(ol.classList.contains('block')).toBe(false);
+    expect(ol.classList.contains('inline-block')).toBe(true);
+    expect(ol.classList.contains('sm:block')).toBe(true);
+    expect(ol.classList.contains('max-w-lg')).toBe(true);
+  });
 });

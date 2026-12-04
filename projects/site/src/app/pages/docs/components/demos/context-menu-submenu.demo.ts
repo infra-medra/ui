@@ -10,15 +10,15 @@ export class ContextMenuSubmenuDemo {
   protected readonly items: TieredMenuItem[] = [
     {
       label: 'Share',
-      icon: 'link',
+      icon: 'fa-solid fa-link',
       items: [
         { label: 'Copy link' },
-        { label: 'Email', icon: 'envelope' },
-        { label: 'Export', icon: 'arrow-down-tray', items: [{ label: 'PDF' }, { label: 'PNG' }] },
+        { label: 'Email', icon: 'fa-solid fa-envelope' },
+        { label: 'Export', icon: 'fa-solid fa-download', items: [{ label: 'PDF' }, { label: 'PNG' }] },
       ],
     },
-    { label: 'Rename', icon: 'pencil' },
+    { label: 'Rename', icon: 'fa-solid fa-pencil' },
     { separator: true },
-    { label: 'Delete', icon: 'trash', class: 'text-danger-600 dark:text-danger-400' },
+    { label: 'Delete', icon: 'fa-solid fa-trash', class: 'text-danger-600 dark:text-danger-400' },
   ];
 }

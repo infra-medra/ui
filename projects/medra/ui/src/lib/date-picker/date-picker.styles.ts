@@ -38,7 +38,7 @@ export const dayCellVariants = cva(
       // since both are real, simultaneously-present classes and nothing
       // dedupes them here, see the `active` ring-color comment above).
       selected: {
-        true: 'bg-brand-600 text-white',
+        true: 'bg-brand-700 text-white',
         false: '',
       },
       inRange: {
@@ -46,11 +46,11 @@ export const dayCellVariants = cva(
         false: '',
       },
       rangeStart: {
-        true: 'rounded-r-none bg-brand-600 text-white dark:bg-brand-500',
+        true: 'rounded-r-none bg-brand-700 text-white',
         false: '',
       },
       rangeEnd: {
-        true: 'rounded-l-none bg-brand-600 text-white dark:bg-brand-500',
+        true: 'rounded-l-none bg-brand-700 text-white',
         false: '',
       },
       outsideMonth: {
@@ -77,9 +77,9 @@ export const dayCellVariants = cva(
       // a fill re-asserts its own fill color on hover instead of letting the
       // gray default win.
       { selected: false, rangeStart: false, rangeEnd: false, inRange: false, class: 'hover:bg-surface-100 dark:hover:bg-surface-700' },
-      { selected: true, class: 'hover:bg-brand-600 dark:hover:bg-brand-500' },
-      { rangeStart: true, class: 'hover:bg-brand-600 dark:hover:bg-brand-500' },
-      { rangeEnd: true, class: 'hover:bg-brand-600 dark:hover:bg-brand-500' },
+      { selected: true, class: 'hover:bg-brand-700' },
+      { rangeStart: true, class: 'hover:bg-brand-700' },
+      { rangeEnd: true, class: 'hover:bg-brand-700' },
       { inRange: true, class: 'hover:bg-brand-50 dark:hover:bg-brand-500/10' },
     ],
     defaultVariants: {
@@ -111,7 +111,7 @@ export const monthCellVariants = cva(
         false: '',
       },
       selected: {
-        true: 'bg-brand-600 text-white hover:bg-brand-600 dark:bg-brand-500',
+        true: 'bg-brand-700 text-white hover:bg-brand-700',
         false: 'hover:bg-surface-100 dark:hover:bg-surface-700',
       },
       disabled: {

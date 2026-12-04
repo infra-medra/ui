@@ -116,6 +116,37 @@ test.describe('Checkbox documentation page (CKB-001.S1)', () => {
     await expect(reactiveDemo).toContainText('Value: true');
     await expect(reactiveDemo).toContainText('valid');
 
+    // Sizes demo: checked icons scale proportionally inside sm/default/lg boxes
+    const sizesDemo = page.locator('app-checkbox-sizes-demo');
+    await sizesDemo.scrollIntoViewIfNeeded();
+    const sizeBoxes = sizesDemo.locator('input[type="checkbox"]');
+    for (let i = 0; i < 3; i++) {
+      const input = sizeBoxes.nth(i);
+      if (!(await input.isChecked())) {
+        await input.check();
+      }
+    }
+    const sizeMetrics = await sizesDemo.locator('med-checkbox').evaluateAll((hosts) =>
+      hosts.map((host) => {
+        const box = host.querySelector('span[aria-hidden="true"]') as HTMLElement;
+        const icon = host.querySelector('med-icon i') as HTMLElement;
+        const boxRect = box.getBoundingClientRect();
+        const iconRect = icon.getBoundingClientRect();
+        return {
+          fontSize: parseFloat(getComputedStyle(icon).fontSize),
+          iconWidth: iconRect.width,
+          boxWidth: boxRect.width,
+        };
+      }),
+    );
+    expect(sizeMetrics).toHaveLength(3);
+    expect(sizeMetrics[0].fontSize).toBe(10);
+    expect(sizeMetrics[1].fontSize).toBe(12);
+    expect(sizeMetrics[2].fontSize).toBe(14);
+    for (const m of sizeMetrics) {
+      expect(m.iconWidth).toBeLessThan(m.boxWidth);
+    }
+
     expect(errors).toEqual([]);
   });
 });

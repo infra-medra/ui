@@ -1,0 +1,1 @@
+Wrap `med-avatar` children inside `<med-avatar-group>` to stack them into a compact, overlapping facepile.

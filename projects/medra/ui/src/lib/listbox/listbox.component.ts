@@ -98,9 +98,9 @@ let nextListboxId = 0;
         >
           <span [class]="checkboxClass(toggleAllState() === 'true')" aria-hidden="true">
             @if (toggleAllState() === 'true') {
-              <med-icon name="check" variant="mini" class="size-2.5" />
+              <med-icon name="fa-solid fa-check" class="size-2.5" />
             } @else if (toggleAllState() === 'mixed') {
-              <med-icon name="minus" variant="mini" class="size-2.5" />
+              <med-icon name="fa-solid fa-minus" class="size-2.5" />
             }
           </span>
           <span>{{ toggleAllLabel() }}</span>
@@ -133,17 +133,17 @@ let nextListboxId = 0;
               @if (multiple()) {
                 <span [class]="checkboxClass(isSelected(option.value))" aria-hidden="true">
                   @if (isSelected(option.value)) {
-                    <med-icon name="check" variant="mini" class="size-2.5" />
+                    <med-icon name="fa-solid fa-check" class="size-2.5" />
                   }
                 </span>
                 <span class="flex-1 truncate">{{ option.label }}</span>
               } @else {
                 <span class="flex-1 truncate">{{ option.label }}</span>
                 @if (isSelected(option.value)) {
-                  <med-icon data-testid="listbox-checkmark" name="check" variant="mini" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
+                  <med-icon data-testid="listbox-checkmark" name="fa-solid fa-check" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
                 }
               }
-              <med-icon cdkDragHandle name="bars-3" variant="mini" class="size-4 shrink-0 cursor-grab text-surface-300 dark:text-surface-600" />
+              <med-icon cdkDragHandle name="fa-solid fa-bars" class="size-4 shrink-0 cursor-grab text-surface-300 dark:text-surface-600" />
             </div>
           }
         </div>

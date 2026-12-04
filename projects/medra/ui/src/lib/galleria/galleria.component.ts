@@ -56,18 +56,18 @@ function parseBreakpointPx(breakpoint: string): number {
             @if (itemTemplate(); as tpl) {
               <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: item }" />
             } @else {
-              <med-image [src]="item.src" [alt]="item.alt ?? ''" preview class="h-full w-full object-cover" />
+              <med-image [src]="item.src" [alt]="item.alt ?? ''" preview class="block h-full w-full" imageClass="h-full w-full object-cover" />
             }
           </div>
         }
         @if (showItemNavigators() && items().length > 1 && canPrev()) {
           <button type="button" [attr.aria-label]="previousLabel()" [class]="navigatorBtnClass('left')" (click)="prev()">
-            <med-icon name="chevron-left" variant="outline" class="size-5" />
+            <med-icon name="fa-solid fa-chevron-left" class="size-5" />
           </button>
         }
         @if (showItemNavigators() && items().length > 1 && canNext()) {
           <button type="button" [attr.aria-label]="nextLabel()" [class]="navigatorBtnClass('right')" (click)="next()">
-            <med-icon name="chevron-right" variant="outline" class="size-5" />
+            <med-icon name="fa-solid fa-chevron-right" class="size-5" />
           </button>
         }
         @if (activeItem(); as item) {
@@ -110,7 +110,7 @@ function parseBreakpointPx(breakpoint: string): number {
             class="absolute right-3 bottom-3 z-10 flex size-8 items-center justify-center rounded-full bg-surface-950/55 text-white shadow-md ring-1 ring-white/20 backdrop-blur-md transition-all hover:bg-surface-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             (click)="toggleAutoplay()"
           >
-            <med-icon [name]="paused() ? 'play' : 'pause'" variant="mini" class="size-4" />
+            <med-icon [name]="paused() ? 'fa-solid fa-play' : 'fa-solid fa-pause'" variant="mini" class="size-4" />
           </button>
         }
       </div>
@@ -148,7 +148,7 @@ function parseBreakpointPx(breakpoint: string): number {
                   <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: item }" />
                 } @else if (thumbFailed(item)) {
                   <span class="flex h-full w-full items-center justify-center bg-surface-100 dark:bg-surface-800">
-                    <med-icon name="photo" variant="outline" class="size-5 text-surface-400 dark:text-surface-500" />
+                    <med-icon name="fa-regular fa-image" class="size-5 text-surface-400 dark:text-surface-500" />
                   </span>
                 } @else {
                   <img [src]="item.thumbnailSrc ?? item.src" [alt]="item.alt ?? ''" class="h-full w-full object-cover" (error)="onThumbError(item)" />
@@ -174,7 +174,7 @@ function parseBreakpointPx(breakpoint: string): number {
             class="mb-4 flex size-10 items-center justify-center self-end rounded-full bg-surface-900/70 text-white ring-1 ring-white/20 backdrop-blur-md transition-all hover:bg-surface-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             (click)="visible.set(false)"
           >
-            <med-icon name="x-mark" variant="mini" class="size-5" />
+            <med-icon name="fa-solid fa-xmark" class="size-5" />
           </button>
           <div class="flex h-[75vh] w-full max-w-4xl flex-col gap-3">
             <ng-container [ngTemplateOutlet]="galleriaStage" />
@@ -281,7 +281,7 @@ export class GalleriaComponent {
   protected readonly thumbnailStripClass = computed(() => {
     const vertical = this.isVerticalThumbnails();
     const order = this.thumbnailsPosition() === 'top' || this.thumbnailsPosition() === 'left' ? 'order-first' : '';
-    return mergeClasses('flex shrink-0 gap-2', vertical ? 'flex-col overflow-y-auto' : 'flex-row overflow-x-auto', order);
+    return mergeClasses('box-content flex shrink-0 gap-2 p-1', vertical ? 'flex-col overflow-y-auto' : 'flex-row overflow-x-auto', order);
   });
 
   protected readonly thumbnailStripStyle = computed(() => {

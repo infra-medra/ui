@@ -122,7 +122,7 @@ const SUBMENU_POSITIONS: ConnectedPosition[] = [
               }
             }
             @if (hasChildren(item)) {
-              <med-icon name="chevron-right" variant="mini" class="size-3.5 shrink-0" />
+              <med-icon name="fa-solid fa-chevron-right" class="size-3.5 shrink-0" />
             }
           </li>
         }

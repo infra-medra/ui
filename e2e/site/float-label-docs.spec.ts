@@ -42,6 +42,45 @@ test.describe('FloatLabel docs page', () => {
     await expect(page.locator('app-float-label-accessibility-demo label[for="fl-a11y"]')).toBeVisible();
     await expect(page.locator('app-float-label-accessibility-demo input#fl-a11y')).toBeVisible();
 
+    // Real-browser FloatLabel variant="over" and variant="in" proportional clearances
+    const overInput = page.locator('app-float-label-variants-demo input#fl-over');
+    const overLabel = page.locator('app-float-label-variants-demo label[for="fl-over"]');
+    await overInput.focus();
+    await expect(overLabel).toBeVisible();
+    await expect
+      .poll(async () =>
+        overInput.evaluate((input) => {
+          const label = document.querySelector('label[for="fl-over"]')!;
+          return input.getBoundingClientRect().top - label.getBoundingClientRect().bottom;
+        }),
+      )
+      .toBeGreaterThanOrEqual(1);
+    const overGap = await overInput.evaluate((input) => {
+      const label = document.querySelector('label[for="fl-over"]')!;
+      return input.getBoundingClientRect().top - label.getBoundingClientRect().bottom;
+    });
+    expect(overGap).toBeLessThanOrEqual(8);
+
+    const inInput = page.locator('app-float-label-variants-demo input#fl-in');
+    await inInput.focus();
+    await expect
+      .poll(async () =>
+        inInput.evaluate((input) => {
+          const label = document.querySelector('label[for="fl-in"]')!;
+          return label.getBoundingClientRect().top - input.getBoundingClientRect().top;
+        }),
+      )
+      .toBeLessThanOrEqual(10);
+    const inOffsets = await inInput.evaluate((input) => {
+      const label = document.querySelector('label[for="fl-in"]')!;
+      const ir = input.getBoundingClientRect();
+      const lr = label.getBoundingClientRect();
+      return { topOffset: lr.top - ir.top, insideBottom: ir.bottom - lr.bottom };
+    });
+    expect(inOffsets.topOffset).toBeGreaterThanOrEqual(3);
+    expect(inOffsets.topOffset).toBeLessThanOrEqual(10);
+    expect(inOffsets.insideBottom).toBeGreaterThan(15);
+
     expect(errors).toEqual([]);
   });
 });

@@ -74,8 +74,8 @@ test.describe('ConfirmPopup docs page', () => {
     await template.getByRole('button', { name: 'Publish draft' }).click();
     await expect(popup).toBeVisible();
     await expect(popup.getByTestId('confirm-popup-template-content')).toBeVisible();
-    await expect(popup.getByRole('button', { name: 'Publish' }).locator('med-icon[data-icon="check"]')).toBeVisible();
-    await expect(popup.getByRole('button', { name: 'Not yet' }).locator('med-icon[data-icon="x-mark"]')).toBeVisible();
+    await expect(popup.getByRole('button', { name: 'Publish' }).locator('med-icon i.fa-check')).toBeVisible();
+    await expect(popup.getByRole('button', { name: 'Not yet' }).locator('med-icon i.fa-xmark')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(popup).toHaveCount(0);
 

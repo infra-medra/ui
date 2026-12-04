@@ -1,0 +1,16 @@
+<div class="flex flex-wrap items-center gap-3">
+  <med-tag severity="success">
+    <span data-testid="custom-status-dot" class="size-2 rounded-full bg-current" aria-hidden="true"></span>
+    <span>Live</span>
+  </med-tag>
+  <med-tag severity="secondary" [pill]="true">
+    <med-icon name="fa-solid fa-tag" class="size-3.5 shrink-0" />
+    <span>Release</span>
+    <span
+      data-testid="custom-version-badge"
+      class="rounded bg-black/10 px-1 text-[10px] font-bold dark:bg-white/15"
+    >
+      v2.4
+    </span>
+  </med-tag>
+</div>

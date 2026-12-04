@@ -97,7 +97,7 @@ export interface InplaceContentTemplateContext {
           [attr.aria-label]="closeLabel()"
           (click)="close($event)"
         >
-          <med-icon name="x-mark" variant="mini" />
+          <med-icon name="fa-solid fa-xmark" />
         </button>
       }
     </div>

@@ -18,7 +18,7 @@ export class ToastMultipleDemo {
         severity: 'success',
         summary: 'Step 3 of 3',
         detail: 'Ready to share.',
-        icon: 'star',
+        icon: 'fa-solid fa-star',
       },
     ]);
   }

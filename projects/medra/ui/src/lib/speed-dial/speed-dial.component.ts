@@ -225,7 +225,7 @@ export class SpeedDialComponent {
   readonly items = input<readonly MenuItem[]>([]);
   readonly direction = input<SpeedDialDirection>('up');
   readonly severity = input<ButtonSeverity>('primary');
-  readonly icon = input('plus');
+  readonly icon = input('fa-solid fa-plus');
   readonly disabled = input(false, { transform: booleanAttribute });
   /** A dark backdrop behind the open dial, closing it on click. */
   readonly mask = input(false, { transform: booleanAttribute });

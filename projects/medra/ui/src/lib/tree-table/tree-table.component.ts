@@ -210,7 +210,7 @@ const DEFAULT_GRID_COLUMN_WIDTH = 'minmax(120px, 1fr)';
                           [attr.aria-label]="isExpanded(row.node) ? collapseLabel() : expandLabel()"
                           (click)="$event.stopPropagation(); toggleExpanded(row.node)"
                         >
-                          <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="isExpanded(row.node) ? '' : '-rotate-90'" />
+                          <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="isExpanded(row.node) ? '' : '-rotate-90'" />
                         </button>
                       } @else {
                         <span class="size-4 shrink-0"></span>
@@ -222,7 +222,7 @@ const DEFAULT_GRID_COLUMN_WIDTH = 'minmax(120px, 1fr)';
                           [class]="isSelected(row.node) ? 'border-brand-600 bg-brand-600 text-white' : isPartiallySelected(row.node) ? 'border-brand-600 bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300' : 'border-surface-300 bg-surface-0 dark:border-surface-600 dark:bg-surface-900'"
                         >
                           @if (isSelected(row.node)) {
-                            <med-icon name="check" variant="mini" class="size-3" />
+                            <med-icon name="fa-solid fa-check" class="size-3" />
                           } @else if (isPartiallySelected(row.node)) {
                             <span class="h-0.5 w-2 rounded-full bg-current"></span>
                           }
@@ -301,7 +301,7 @@ const DEFAULT_GRID_COLUMN_WIDTH = 'minmax(120px, 1fr)';
                               [attr.aria-label]="isExpanded(row.node) ? collapseLabel() : expandLabel()"
                               (click)="$event.stopPropagation(); toggleExpanded(row.node)"
                             >
-                              <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="isExpanded(row.node) ? '' : '-rotate-90'" />
+                              <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="isExpanded(row.node) ? '' : '-rotate-90'" />
                             </button>
                           } @else {
                             <span class="size-4 shrink-0"></span>
@@ -313,7 +313,7 @@ const DEFAULT_GRID_COLUMN_WIDTH = 'minmax(120px, 1fr)';
                               [class]="isSelected(row.node) ? 'border-brand-600 bg-brand-600 text-white' : isPartiallySelected(row.node) ? 'border-brand-600 bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300' : 'border-surface-300 bg-surface-0 dark:border-surface-600 dark:bg-surface-900'"
                             >
                               @if (isSelected(row.node)) {
-                                <med-icon name="check" variant="mini" class="size-3" />
+                                <med-icon name="fa-solid fa-check" class="size-3" />
                               } @else if (isPartiallySelected(row.node)) {
                                 <span class="h-0.5 w-2 rounded-full bg-current"></span>
                               }

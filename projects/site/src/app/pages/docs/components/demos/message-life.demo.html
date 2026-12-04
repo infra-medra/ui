@@ -9,7 +9,7 @@
     Show for 2 seconds
   </button>
   @if (visible()) {
-    <med-message severity="success" icon="check" [life]="2000" (closed)="visible.set(false)"
+    <med-message severity="success" icon="fa-solid fa-check" [life]="2000" (closed)="visible.set(false)"
       >Link copied to the clipboard.</med-message
     >
   }

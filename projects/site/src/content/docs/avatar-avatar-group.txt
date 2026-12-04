@@ -1,0 +1,3 @@
+Wrap multiple `med-avatar` elements in `med-avatar-group` to overlap them into a stacked
+facepile. Add a ring utility class per avatar when you want a cutout border between items, and a
+trailing `label="+N"` avatar for overflow counts.

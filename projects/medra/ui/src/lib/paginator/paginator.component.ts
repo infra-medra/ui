@@ -134,7 +134,7 @@ const SHOW_ALL = 'all' as const;
               (focus)="onFocus(firstButtonSlot())"
               (keydown)="onKeydown($event, firstButtonSlot())"
             >
-              <med-icon [name]="firstPageIcon()" variant="mini" />
+              <med-icon [name]="firstPageIcon()" variant="mini" class="size-4" />
             </button>
           </li>
         }
@@ -153,7 +153,7 @@ const SHOW_ALL = 'all' as const;
             (focus)="onFocus(prevButtonSlot())"
             (keydown)="onKeydown($event, prevButtonSlot())"
           >
-            <med-icon [name]="previousPageIcon()" variant="mini" />
+            <med-icon [name]="previousPageIcon()" variant="mini" class="size-4" />
           </button>
         </li>
         @for (page of renderedPages(); track page; let i = $index) {
@@ -163,6 +163,7 @@ const SHOW_ALL = 'all' as const;
               medButton
               type="button"
               size="sm"
+              class="transition-none"
               [variant]="page === currentPage() ? 'filled' : 'text'"
               [severity]="page === currentPage() ? 'primary' : 'secondary'"
               [attr.aria-current]="page === currentPage() ? 'page' : null"
@@ -191,7 +192,7 @@ const SHOW_ALL = 'all' as const;
             (focus)="onFocus(nextButtonSlot())"
             (keydown)="onKeydown($event, nextButtonSlot())"
           >
-            <med-icon [name]="nextPageIcon()" variant="mini" />
+            <med-icon [name]="nextPageIcon()" variant="mini" class="size-4" />
           </button>
         </li>
         @if (showFirstLastIcon()) {
@@ -210,7 +211,7 @@ const SHOW_ALL = 'all' as const;
               (focus)="onFocus(lastButtonSlot())"
               (keydown)="onKeydown($event, lastButtonSlot())"
             >
-              <med-icon [name]="lastPageIcon()" variant="mini" />
+              <med-icon [name]="lastPageIcon()" variant="mini" class="size-4" />
             </button>
           </li>
         }
@@ -321,15 +322,15 @@ export class PaginatorComponent {
   readonly first = model(0);
 
   /** Icon name of the First button. */
-  readonly firstPageIcon = input('chevron-double-left');
+  readonly firstPageIcon = input('fa-solid fa-angles-left');
   /** Icon name of the Previous button. */
-  readonly previousPageIcon = input('chevron-left');
+  readonly previousPageIcon = input('fa-solid fa-chevron-left');
   /** Icon name of the Next button. */
-  readonly nextPageIcon = input('chevron-right');
+  readonly nextPageIcon = input('fa-solid fa-chevron-right');
   /** Icon name of the Last button. */
-  readonly lastPageIcon = input('chevron-double-right');
+  readonly lastPageIcon = input('fa-solid fa-angles-right');
   /** Icon name of the page-size and jump-to-page dropdown triggers. */
-  readonly dropdownIcon = input('chevron-down');
+  readonly dropdownIcon = input('fa-solid fa-chevron-down');
   /** Largest height of the dropdowns' option list, as a pixel length such as `'160px'`; `null` (default) keeps the Select default. */
   readonly dropdownScrollHeight = input<string | null>(null);
   /** Where the dropdown panels are attached: `'body'` (default), `'self'`, or an element. */

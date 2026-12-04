@@ -32,7 +32,7 @@ export class IconFieldIconDirective {
 
   protected readonly hostClass = computed(() =>
     mergeClasses(
-      'pointer-events-none absolute top-1/2 -translate-y-1/2 text-surface-400 dark:text-surface-500',
+      'pointer-events-none absolute top-1/2 -translate-y-1/2 text-surface-400 dark:text-surface-500 [--icon-size:1rem]',
       this.position() === 'right' ? 'right-3' : 'left-3',
       this.class(),
     ),

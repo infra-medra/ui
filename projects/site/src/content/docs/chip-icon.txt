@@ -1,0 +1,1 @@
+Pass a registered `mini` icon name to `icon` and add `removable` with `(removed)` to let users dismiss chips interactively.

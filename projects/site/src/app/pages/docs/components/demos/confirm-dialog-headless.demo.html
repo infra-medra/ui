@@ -5,7 +5,7 @@
 
 <ng-template #headlessTpl let-data let-onAccept="onAccept" let-onReject="onReject">
   <div class="flex flex-col items-center gap-3 text-center">
-    <med-icon name="star" variant="solid" class="size-10 text-yellow-500" />
+    <med-icon name="fa-solid fa-star" class="size-10 text-yellow-500" />
     <p class="text-sm font-semibold text-surface-900 dark:text-surface-50">{{ data.message }}</p>
     <div class="flex gap-2">
       <button medButton type="button" variant="outlined" (click)="onReject()">Maybe later</button>

@@ -19,48 +19,55 @@ export type ButtonSize = 'sm' | 'default' | 'lg';
  * strings (not built via template-literal interpolation) because Tailwind's
  * scanner only picks up utility classes it can find as literal text in the
  * source — interpolated class names like `bg-${token}-500` are invisible to it.
+ *
+ * Contrast (WCAG 2.1 AA, 4.5:1 for normal text): white text needs a `700` fill or darker on
+ * every severity ramp — `500` and `600` fall to 2.2–4.8:1. Hover and active only move darker,
+ * so every interactive state keeps the ratio, in both color schemes. Colored labels on a light
+ * surface (outlined, text, link) use `700` for the same reason; the dark scheme keeps `400`,
+ * which clears 5.3:1 on the dark surfaces and the hover tint. The pressed tint is stronger, so
+ * outlined and text labels shift to `800` (light) and `300` (dark) while active.
  */
 export const FILLED_SEVERITY_CLASSES: Record<ButtonSeverity, string> = {
-  primary: 'bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 dark:active:bg-brand-400',
+  primary: 'bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900',
   secondary: 'bg-surface-100 text-surface-900 hover:bg-surface-200 active:bg-surface-300 dark:bg-surface-800 dark:text-surface-50 dark:hover:bg-surface-700 dark:active:bg-surface-600',
-  info: 'bg-info-500 text-white hover:bg-info-600 active:bg-info-700 dark:bg-info-600 dark:hover:bg-info-500 dark:active:bg-info-400',
-  success: 'bg-success-500 text-white hover:bg-success-600 active:bg-success-700 dark:bg-success-600 dark:hover:bg-success-500 dark:active:bg-success-400',
-  warn: 'bg-warn-500 text-white hover:bg-warn-600 active:bg-warn-700 dark:bg-warn-600 dark:hover:bg-warn-500 dark:active:bg-warn-400',
-  help: 'bg-help-500 text-white hover:bg-help-600 active:bg-help-700 dark:bg-help-600 dark:hover:bg-help-500 dark:active:bg-help-400',
-  danger: 'bg-danger-500 text-white hover:bg-danger-600 active:bg-danger-700 dark:bg-danger-600 dark:hover:bg-danger-500 dark:active:bg-danger-400',
+  info: 'bg-info-700 text-white hover:bg-info-800 active:bg-info-900',
+  success: 'bg-success-700 text-white hover:bg-success-800 active:bg-success-900',
+  warn: 'bg-warn-700 text-white hover:bg-warn-800 active:bg-warn-900',
+  help: 'bg-help-700 text-white hover:bg-help-800 active:bg-help-900',
+  danger: 'bg-danger-700 text-white hover:bg-danger-800 active:bg-danger-900',
   contrast: 'bg-surface-950 text-surface-0 hover:bg-surface-800 active:bg-surface-700 dark:bg-surface-0 dark:text-surface-950 dark:hover:bg-surface-100 dark:active:bg-surface-200',
 };
 
 const OUTLINED: Record<ButtonSeverity, string> = {
-  primary: 'border border-brand-500 text-brand-600 hover:bg-brand-50 active:bg-brand-100 dark:text-brand-400 dark:border-brand-400 dark:hover:bg-brand-950 dark:active:bg-brand-900',
+  primary: 'border border-brand-500 text-brand-700 hover:bg-brand-50 active:bg-brand-100 active:text-brand-800 dark:text-brand-400 dark:border-brand-400 dark:hover:bg-brand-950 dark:active:bg-brand-900 dark:active:text-brand-300',
   secondary: 'border border-surface-300 text-surface-900 hover:bg-surface-50 active:bg-surface-100 dark:border-surface-600 dark:text-surface-50 dark:hover:bg-surface-800 dark:active:bg-surface-700',
-  info: 'border border-info-500 text-info-600 hover:bg-info-50 active:bg-info-100 dark:text-info-400 dark:border-info-400 dark:hover:bg-info-950 dark:active:bg-info-900',
-  success: 'border border-success-500 text-success-600 hover:bg-success-50 active:bg-success-100 dark:text-success-400 dark:border-success-400 dark:hover:bg-success-950 dark:active:bg-success-900',
-  warn: 'border border-warn-500 text-warn-600 hover:bg-warn-50 active:bg-warn-100 dark:text-warn-400 dark:border-warn-400 dark:hover:bg-warn-950 dark:active:bg-warn-900',
-  help: 'border border-help-500 text-help-600 hover:bg-help-50 active:bg-help-100 dark:text-help-400 dark:border-help-400 dark:hover:bg-help-950 dark:active:bg-help-900',
-  danger: 'border border-danger-500 text-danger-600 hover:bg-danger-50 active:bg-danger-100 dark:text-danger-400 dark:border-danger-400 dark:hover:bg-danger-950 dark:active:bg-danger-900',
+  info: 'border border-info-500 text-info-700 hover:bg-info-50 active:bg-info-100 active:text-info-800 dark:text-info-400 dark:border-info-400 dark:hover:bg-info-950 dark:active:bg-info-900 dark:active:text-info-300',
+  success: 'border border-success-500 text-success-700 hover:bg-success-50 active:bg-success-100 active:text-success-800 dark:text-success-400 dark:border-success-400 dark:hover:bg-success-950 dark:active:bg-success-900 dark:active:text-success-300',
+  warn: 'border border-warn-500 text-warn-700 hover:bg-warn-50 active:bg-warn-100 active:text-warn-800 dark:text-warn-400 dark:border-warn-400 dark:hover:bg-warn-950 dark:active:bg-warn-900 dark:active:text-warn-300',
+  help: 'border border-help-500 text-help-700 hover:bg-help-50 active:bg-help-100 active:text-help-800 dark:text-help-400 dark:border-help-400 dark:hover:bg-help-950 dark:active:bg-help-900 dark:active:text-help-300',
+  danger: 'border border-danger-500 text-danger-700 hover:bg-danger-50 active:bg-danger-100 active:text-danger-800 dark:text-danger-400 dark:border-danger-400 dark:hover:bg-danger-950 dark:active:bg-danger-900 dark:active:text-danger-300',
   contrast: 'border border-surface-950 text-surface-950 hover:bg-surface-100 active:bg-surface-200 dark:border-surface-0 dark:text-surface-0 dark:hover:bg-surface-900 dark:active:bg-surface-800',
 };
 
 const TEXT: Record<ButtonSeverity, string> = {
-  primary: 'text-brand-600 hover:bg-brand-50 active:bg-brand-100 dark:text-brand-400 dark:hover:bg-brand-950 dark:active:bg-brand-900',
+  primary: 'text-brand-700 hover:bg-brand-50 active:bg-brand-100 active:text-brand-800 dark:text-brand-400 dark:hover:bg-brand-950 dark:active:bg-brand-900 dark:active:text-brand-300',
   secondary: 'text-surface-900 hover:bg-surface-100 active:bg-surface-200 dark:text-surface-50 dark:hover:bg-surface-800 dark:active:bg-surface-700',
-  info: 'text-info-600 hover:bg-info-50 active:bg-info-100 dark:text-info-400 dark:hover:bg-info-950 dark:active:bg-info-900',
-  success: 'text-success-600 hover:bg-success-50 active:bg-success-100 dark:text-success-400 dark:hover:bg-success-950 dark:active:bg-success-900',
-  warn: 'text-warn-600 hover:bg-warn-50 active:bg-warn-100 dark:text-warn-400 dark:hover:bg-warn-950 dark:active:bg-warn-900',
-  help: 'text-help-600 hover:bg-help-50 active:bg-help-100 dark:text-help-400 dark:hover:bg-help-950 dark:active:bg-help-900',
-  danger: 'text-danger-600 hover:bg-danger-50 active:bg-danger-100 dark:text-danger-400 dark:hover:bg-danger-950 dark:active:bg-danger-900',
+  info: 'text-info-700 hover:bg-info-50 active:bg-info-100 active:text-info-800 dark:text-info-400 dark:hover:bg-info-950 dark:active:bg-info-900 dark:active:text-info-300',
+  success: 'text-success-700 hover:bg-success-50 active:bg-success-100 active:text-success-800 dark:text-success-400 dark:hover:bg-success-950 dark:active:bg-success-900 dark:active:text-success-300',
+  warn: 'text-warn-700 hover:bg-warn-50 active:bg-warn-100 active:text-warn-800 dark:text-warn-400 dark:hover:bg-warn-950 dark:active:bg-warn-900 dark:active:text-warn-300',
+  help: 'text-help-700 hover:bg-help-50 active:bg-help-100 active:text-help-800 dark:text-help-400 dark:hover:bg-help-950 dark:active:bg-help-900 dark:active:text-help-300',
+  danger: 'text-danger-700 hover:bg-danger-50 active:bg-danger-100 active:text-danger-800 dark:text-danger-400 dark:hover:bg-danger-950 dark:active:bg-danger-900 dark:active:text-danger-300',
   contrast: 'text-surface-950 hover:bg-surface-100 active:bg-surface-200 dark:text-surface-0 dark:hover:bg-surface-900 dark:active:bg-surface-800',
 };
 
 const LINK: Record<ButtonSeverity, string> = {
-  primary: 'text-brand-600 underline-offset-4 hover:underline dark:text-brand-400',
+  primary: 'text-brand-700 underline-offset-4 hover:underline dark:text-brand-400',
   secondary: 'text-surface-900 underline-offset-4 hover:underline dark:text-surface-50',
-  info: 'text-info-600 underline-offset-4 hover:underline dark:text-info-400',
-  success: 'text-success-600 underline-offset-4 hover:underline dark:text-success-400',
-  warn: 'text-warn-600 underline-offset-4 hover:underline dark:text-warn-400',
-  help: 'text-help-600 underline-offset-4 hover:underline dark:text-help-400',
-  danger: 'text-danger-600 underline-offset-4 hover:underline dark:text-danger-400',
+  info: 'text-info-700 underline-offset-4 hover:underline dark:text-info-400',
+  success: 'text-success-700 underline-offset-4 hover:underline dark:text-success-400',
+  warn: 'text-warn-700 underline-offset-4 hover:underline dark:text-warn-400',
+  help: 'text-help-700 underline-offset-4 hover:underline dark:text-help-400',
+  danger: 'text-danger-700 underline-offset-4 hover:underline dark:text-danger-400',
   contrast: 'text-surface-950 underline-offset-4 hover:underline dark:text-surface-0',
 };
 
@@ -98,6 +105,23 @@ export const SOLID_SEVERITY_BG: Record<ButtonSeverity, string> = {
   help: 'bg-help-500 dark:bg-help-400',
   danger: 'bg-danger-500 dark:bg-danger-400',
   contrast: 'bg-surface-950 dark:bg-surface-0',
+};
+
+/**
+ * Solid background plus a text color that keeps WCAG AA 4.5:1 on it, for non-interactive
+ * labels that carry text on a severity fill (Avatar initials, Button's badge). Kept apart from
+ * `SOLID_SEVERITY_BG`, which also paints text-less fills (ProgressBar, MeterGroup) and stays
+ * at the lighter `500`.
+ */
+export const SOLID_SEVERITY_LABEL_CLASSES: Record<ButtonSeverity, string> = {
+  primary: 'bg-brand-700 text-white',
+  secondary: 'bg-surface-500 text-white dark:bg-surface-400 dark:text-surface-950',
+  info: 'bg-info-700 text-white',
+  success: 'bg-success-700 text-white',
+  warn: 'bg-warn-700 text-white',
+  help: 'bg-help-700 text-white',
+  danger: 'bg-danger-700 text-white',
+  contrast: 'bg-surface-950 text-surface-0 dark:bg-surface-0 dark:text-surface-950',
 };
 
 /**
@@ -173,9 +197,9 @@ export const buttonVariants = cva(
        * mobile touch targets.
        */
       size: {
-        sm: 'text-sm px-3 py-1.5 rounded-sm',
-        default: 'text-base px-4 py-2.5 rounded-md',
-        lg: 'text-lg px-5 py-2.5 rounded-lg',
+        sm: 'text-sm px-3 py-1.5 rounded-sm [--icon-size:0.875rem]',
+        default: 'text-base px-4 py-2.5 rounded-md [--icon-size:1rem]',
+        lg: 'text-lg px-5 py-2.5 rounded-lg [--icon-size:1.25rem]',
       },
       pill: {
         true: 'rounded-full',

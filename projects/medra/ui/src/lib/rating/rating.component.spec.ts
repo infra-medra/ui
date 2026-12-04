@@ -21,8 +21,8 @@ function starVariants(fixture: ComponentFixture<unknown>): string[] {
   return fixture.debugElement
     .queryAll(By.directive(IconComponent))
     .map((el) => el.componentInstance as IconComponent)
-    .filter((icon) => icon.name() === 'star')
-    .map((icon) => icon.variant());
+    .filter((icon) => icon.name() === 'fa-solid fa-star' || icon.name() === 'fa-regular fa-star')
+    .map((icon) => (icon.name().startsWith('fa-solid') ? 'solid' : 'outline'));
 }
 
 describe('RatingComponent (interactive, default cancel=true)', () => {
@@ -287,9 +287,14 @@ describe('RatingComponent (allowHalf)', () => {
     const starIcons = fixture.debugElement
       .queryAll(By.directive(IconComponent))
       .map((el) => el.componentInstance as IconComponent)
-      .filter((icon) => icon.name() === 'star');
+      .filter((icon) => icon.name() === 'fa-solid fa-star' || icon.name() === 'fa-regular fa-star');
     // stars 1-3 solid (full), star 4 renders TWO icons (outline base + solid overlay, the half), star 5 outline (empty)
-    expect(starIcons.map((icon) => icon.variant())).toEqual(['solid', 'solid', 'solid', 'outline', 'solid', 'outline']);
+    expect(starIcons.map((icon) => (icon.name().startsWith('fa-solid') ? 'solid' : 'outline'))).toEqual(['solid', 'solid', 'solid', 'outline', 'solid', 'outline']);
+
+    const halfOverlay = buttons(fixture)[4].querySelector('span.w-1\\/2') as HTMLElement;
+    expect(halfOverlay).not.toBeNull();
+    expect(halfOverlay.classList.contains('inline-flex')).toBe(true);
+    expect(halfOverlay.classList.contains('items-center')).toBe(true);
   });
 
   it('a half value marks the owning star (not any other) as aria-checked, with a fractional aria-label', () => {
@@ -333,8 +338,8 @@ describe('RatingComponent (allowHalf)', () => {
     const starIcons = fixture.debugElement
       .queryAll(By.directive(IconComponent))
       .map((el) => el.componentInstance as IconComponent)
-      .filter((icon) => icon.name() === 'star');
-    expect(starIcons.map((icon) => icon.variant())).toEqual(['solid', 'solid', 'solid', 'outline', 'solid', 'outline']);
+      .filter((icon) => icon.name() === 'fa-solid fa-star' || icon.name() === 'fa-regular fa-star');
+    expect(starIcons.map((icon) => (icon.name().startsWith('fa-solid') ? 'solid' : 'outline'))).toEqual(['solid', 'solid', 'solid', 'outline', 'solid', 'outline']);
     expect(group(fixture).getAttribute('aria-label')).toBe('3.5 out of 5 stars');
   });
 

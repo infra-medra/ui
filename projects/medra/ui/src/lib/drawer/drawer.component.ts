@@ -161,7 +161,7 @@ const EXIT_TRANSITION_MS = 200;
                   @if (closeIconTemplate(); as icon) {
                     <ng-container [ngTemplateOutlet]="icon" />
                   } @else {
-                    <med-icon name="x-mark" />
+                    <med-icon name="fa-solid fa-xmark" />
                   }
                 </button>
               }

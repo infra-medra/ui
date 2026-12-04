@@ -186,7 +186,7 @@ const TRAILING_PADDING_WITH_DROPDOWN_REM: Record<InputTextSize, string> = { sm: 
           [attr.aria-label]="clearLabel()"
           (click)="clear($event)"
         >
-          <med-icon name="x-mark" variant="mini" class="size-3.5" />
+          <med-icon name="fa-solid fa-xmark" class="size-3.5" />
         </button>
       }
       @if (dropdown()) {
@@ -197,7 +197,7 @@ const TRAILING_PADDING_WITH_DROPDOWN_REM: Record<InputTextSize, string> = { sm: 
           [attr.aria-label]="dropdownAriaLabel()"
           (click)="onDropdownClick($event)"
         >
-          <med-icon name="chevron-down" variant="mini" class="size-4" />
+          <med-icon name="fa-solid fa-chevron-down" class="size-4" />
         </button>
       }
     </span>

@@ -123,34 +123,34 @@ type HeadingBlock = 'p' | 'h1' | 'h2' | 'h3';
       <span class="mx-1 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
 
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [class]="toolbarButtonClass(activeBold())" [disabled]="isDisabled()" [tabIndex]="tabIndexFor(0)" [attr.aria-pressed]="activeBold()" [attr.aria-label]="boldLabel()" (click)="exec('bold')" (focus)="rovingIndex.set(0)" (keydown)="onToolbarKeydown($event, 0)">
-        <med-icon name="bold" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-bold" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [class]="toolbarButtonClass(activeItalic())" [disabled]="isDisabled()" [tabIndex]="tabIndexFor(1)" [attr.aria-pressed]="activeItalic()" [attr.aria-label]="italicLabel()" (click)="exec('italic')" (focus)="rovingIndex.set(1)" (keydown)="onToolbarKeydown($event, 1)">
-        <med-icon name="italic" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-italic" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [class]="toolbarButtonClass(activeUnderline())" [disabled]="isDisabled()" [tabIndex]="tabIndexFor(2)" [attr.aria-pressed]="activeUnderline()" [attr.aria-label]="underlineLabel()" (click)="exec('underline')" (focus)="rovingIndex.set(2)" (keydown)="onToolbarKeydown($event, 2)">
-        <med-icon name="underline" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-underline" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(3)" [attr.aria-label]="linkButtonLabel()" (click)="openLinkPanel()" (focus)="rovingIndex.set(3)" (keydown)="onToolbarKeydown($event, 3)">
-        <med-icon name="link" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-link" class="size-4" />
       </button>
 
       <span class="mx-1 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
 
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(4)" [attr.aria-label]="bulletListLabel()" (click)="exec('insertUnorderedList')" (focus)="rovingIndex.set(4)" (keydown)="onToolbarKeydown($event, 4)">
-        <med-icon name="list-bullet" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-list-ul" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(5)" [attr.aria-label]="numberedListLabel()" (click)="exec('insertOrderedList')" (focus)="rovingIndex.set(5)" (keydown)="onToolbarKeydown($event, 5)">
-        <med-icon name="numbered-list" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-list-ol" class="size-4" />
       </button>
 
       <span class="mx-1 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
 
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(6)" [attr.aria-label]="undoLabel()" (click)="exec('undo')" (focus)="rovingIndex.set(6)" (keydown)="onToolbarKeydown($event, 6)">
-        <med-icon name="arrow-uturn-left" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-rotate-left" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(7)" [attr.aria-label]="redoLabel()" (click)="exec('redo')" (focus)="rovingIndex.set(7)" (keydown)="onToolbarKeydown($event, 7)">
-        <med-icon name="arrow-uturn-right" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-rotate-right" class="size-4" />
       </button>
     </div>
 

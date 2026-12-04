@@ -15,12 +15,12 @@ export class ConfirmDialogTemplateDemo {
     this.confirmDialog.confirm({
       header: 'Publish v2.4.0',
       message: 'Publish to all customers',
-      icon: 'rocket-launch',
+      icon: 'fa-solid fa-rocket',
       messageTemplate: this.messageTpl(),
       acceptLabel: 'Publish',
-      acceptIcon: 'check',
+      acceptIcon: 'fa-solid fa-check',
       rejectLabel: 'Not yet',
-      rejectIcon: 'x-mark',
+      rejectIcon: 'fa-solid fa-xmark',
     });
   }
 }

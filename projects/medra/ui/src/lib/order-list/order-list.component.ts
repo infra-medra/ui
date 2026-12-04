@@ -75,16 +75,16 @@ import { OrderListFilterEvent, OrderListFilterOptions, OrderListFilterTemplateCo
     <ng-template #controls>
       <div class="flex flex-row items-center justify-center gap-2 md:flex-col md:justify-start">
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveTopLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveTop()">
-          @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-up" variant="mini" class="size-4" /> }
+          @if (moveTopIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-up" class="size-4" /> }
         </button>
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveUpLabel()" [disabled]="!canMoveUp() || disabled()" (click)="moveUp()">
-          @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-up" variant="mini" class="size-4" /> }
+          @if (moveUpIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-up" class="size-4" /> }
         </button>
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveDownLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveDown()">
-          @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-down" variant="mini" class="size-4" /> }
+          @if (moveDownIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-chevron-down" class="size-4" /> }
         </button>
         <button medButton type="button" variant="outlined" severity="secondary" iconOnly class="size-8 p-1.5" [attr.aria-label]="moveBottomLabel()" [disabled]="!canMoveDown() || disabled()" (click)="moveBottom()">
-          @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="chevron-double-down" variant="mini" class="size-4" /> }
+          @if (moveBottomIconTemplate(); as icon) { <ng-container [ngTemplateOutlet]="icon" /> } @else { <med-icon name="fa-solid fa-angles-down" class="size-4" /> }
         </button>
       </div>
     </ng-template>
@@ -111,9 +111,9 @@ import { OrderListFilterEvent, OrderListFilterOptions, OrderListFilterTemplateCo
             >
               <span [class]="checkboxClass(selectAllState() !== 'false')" aria-hidden="true">
                 @if (selectAllState() === 'true') {
-                  <med-icon name="check" variant="mini" class="size-2.5" />
+                  <med-icon name="fa-solid fa-check" class="size-2.5" />
                 } @else if (selectAllState() === 'mixed') {
-                  <med-icon name="minus" variant="mini" class="size-2.5" />
+                  <med-icon name="fa-solid fa-minus" class="size-2.5" />
                 }
               </span>
             </span>
@@ -172,15 +172,17 @@ import { OrderListFilterEvent, OrderListFilterOptions, OrderListFilterTemplateCo
             @if (showCheckbox()) {
               <span data-order-list-indicator aria-hidden="true" [attr.data-checked]="isSelected(item)" [class]="checkboxClass(isSelected(item))">
                 @if (isSelected(item)) {
-                  <med-icon name="check" variant="mini" class="size-2.5" />
+                  <med-icon name="fa-solid fa-check" class="size-2.5" />
                 }
               </span>
             }
-            @if (itemTemplate(); as itemTpl) {
-              <ng-container [ngTemplateOutlet]="itemTpl" [ngTemplateOutletContext]="itemContext(item, i)" />
-            } @else {
-              {{ item }}
-            }
+            <div class="min-w-0 flex-1">
+              @if (itemTemplate(); as itemTpl) {
+                <ng-container [ngTemplateOutlet]="itemTpl" [ngTemplateOutletContext]="itemContext(item, i)" />
+              } @else {
+                {{ item }}
+              }
+            </div>
           </li>
         } @empty {
           <li class="px-3 py-6 text-center text-sm text-surface-400 dark:text-surface-500">
@@ -337,7 +339,7 @@ export class OrderListComponent<T> {
   private readonly draggedIndex = signal<number | null>(null);
   private readonly dragOverIndex = signal<number | null>(null);
 
-  protected readonly hostClass = computed(() => mergeClasses('flex flex-row gap-2 md:items-start', this.class()));
+  protected readonly hostClass = computed(() => mergeClasses('flex flex-row gap-3 md:items-start', this.class()));
   protected readonly listWrapperClass = computed(() =>
     mergeClasses(
       'overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700',
@@ -447,7 +449,7 @@ export class OrderListComponent<T> {
 
   protected itemClass(selected: boolean, disabled: boolean, index: number): string {
     return mergeClasses(
-      'select-none rounded-sm px-3 py-2 text-sm text-surface-900 transition-colors duration-(--transition-duration-base) dark:text-surface-50',
+      'flex items-center gap-2.5 select-none rounded-sm px-3 py-2 text-sm text-surface-900 transition-colors duration-(--transition-duration-base) dark:text-surface-50',
       disabled && !this.disabled() ? 'cursor-not-allowed opacity-(--opacity-disabled)' : 'cursor-pointer',
       this.stripedRows() && index % 2 === 1 && !selected ? 'bg-surface-50 dark:bg-surface-800/40' : '',
       selected ? 'bg-brand-50 dark:bg-brand-500/10' : disabled ? '' : 'hover:bg-surface-50 dark:hover:bg-surface-800/50',

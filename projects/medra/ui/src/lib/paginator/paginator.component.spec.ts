@@ -582,10 +582,10 @@ describe('PaginatorComponent parity features', () => {
       const fixture = create(35, 10);
       fixture.componentRef.setInput('showFirstLastIcon', true);
       fixture.detectChanges();
-      expect(iconIn(fixture, 'First page')).toBe('chevron-double-left');
-      expect(iconIn(fixture, 'Previous page')).toBe('chevron-left');
-      expect(iconIn(fixture, 'Next page')).toBe('chevron-right');
-      expect(iconIn(fixture, 'Last page')).toBe('chevron-double-right');
+      expect(iconIn(fixture, 'First page')).toBe('fa-solid fa-angles-left');
+      expect(iconIn(fixture, 'Previous page')).toBe('fa-solid fa-chevron-left');
+      expect(iconIn(fixture, 'Next page')).toBe('fa-solid fa-chevron-right');
+      expect(iconIn(fixture, 'Last page')).toBe('fa-solid fa-angles-right');
 
       fixture.componentRef.setInput('firstPageIcon', 'backward');
       fixture.componentRef.setInput('previousPageIcon', 'arrow-left');
@@ -704,7 +704,7 @@ describe('PaginatorComponent parity features', () => {
       const trigger = fixture.debugElement.query(By.css('med-select [role="combobox"]'));
       const icons = trigger.queryAll(By.directive(IconComponent)).map((d) => (d.componentInstance as IconComponent).name());
       expect(icons).toContain('chevron-up-down');
-      expect(icons).not.toContain('chevron-down');
+      expect(icons).not.toContain('fa-solid fa-chevron-down');
 
       await openDropdown(fixture, 'Rows per page');
       const viewport = document.querySelector('[role="listbox"] cdk-virtual-scroll-viewport') as HTMLElement;
@@ -725,6 +725,23 @@ describe('PaginatorComponent parity features', () => {
       await settle(selfFixture);
       await openDropdown(selfFixture, 'Rows per page');
       expect(selfFixture.nativeElement.querySelector('[role="listbox"]')).not.toBeNull();
+    });
+
+    it('applies transition-none to page-number buttons', () => {
+      const fixture = create(35, 10);
+      const pageButton = fixture.nativeElement.querySelector('button[aria-current="page"]') as HTMLButtonElement;
+      expect(pageButton.classList.contains('transition-none')).toBe(true);
+    });
+
+    it('renders size-4 navigation icons on first, prev, next, and last buttons [ICO-004.S1]', () => {
+      const fixture = create(35, 10);
+      fixture.componentRef.setInput('showFirstLastIcon', true);
+      fixture.detectChanges();
+      for (const label of ['First page', 'Previous page', 'Next page', 'Last page']) {
+        const icon = fixture.nativeElement.querySelector(`button[aria-label="${label}"] med-icon i`) as HTMLElement;
+        expect(icon).not.toBeNull();
+        expect(icon.classList.contains('size-4')).toBe(true);
+      }
     });
   });
 });

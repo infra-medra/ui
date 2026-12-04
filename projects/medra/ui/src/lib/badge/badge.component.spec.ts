@@ -31,8 +31,8 @@ describe('BadgeComponent', () => {
   });
 
   it.each([
-    ['primary', 'bg-brand-500'],
-    ['danger', 'bg-danger-500'],
+    ['primary', 'bg-brand-700'],
+    ['danger', 'bg-danger-700'],
   ] as const)('severity=%s applies %s', (severity, expectedClass) => {
     const { badge } = createHost({ severity });
     expect(badge.className).toContain(expectedClass);

@@ -123,6 +123,27 @@ test.describe('DataTable frozen rows', () => {
 
     expect(Math.abs(await verticalGap(frozenRow, wrapper, 'bottom'))).toBeLessThanOrEqual(2);
   });
+
+  test('top frozen row sits flush below a multi-row thead with opaque cells when scrolled', async ({ page }) => {
+    await page.goto(PAGE);
+    const demo = page.locator('app-data-table-responsive-stack-demo');
+    await expect(demo).toBeAttached();
+    await demo.scrollIntoViewIfNeeded();
+    const table = demo.locator('med-data-table').nth(1);
+    const wrapper = table.locator('[data-med-scroll-viewport]').first();
+    const thead = table.locator('thead').first();
+    const frozenBody = table.locator('tbody').first();
+    const frozenRow = frozenBody.locator('tr').first();
+
+    await wrapper.evaluate((el) => (el.scrollTop = 100));
+
+    const theadBox = (await thead.boundingBox())!;
+    const frozenBox = (await frozenRow.boundingBox())!;
+    expect(Math.abs(frozenBox.y - (theadBox.y + theadBox.height))).toBeLessThanOrEqual(1);
+
+    const cellBg = await frozenRow.locator('td').nth(1).evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(cellBg).not.toBe('rgba(0, 0, 0, 0)');
+  });
 });
 
 test.describe('DataTable horizontal and flexible scroll', () => {

@@ -1,0 +1,1 @@
+Omit `value` and project custom HTML or components inside `<med-tag>` to build rich status indicators, badges, or compound labels.

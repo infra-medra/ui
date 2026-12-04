@@ -98,7 +98,7 @@ describe('ImageComponent', () => {
     nativeImg(fixture).dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
-    const icon = fixture.nativeElement.querySelector('med-icon svg') as SVGElement;
+    const icon = fixture.nativeElement.querySelector('med-icon i') as HTMLElement;
     expect(icon.getAttribute('role')).toBe('img');
     expect(icon.getAttribute('aria-label')).toBe('Image failed to load: A photo');
     expect(icon.hasAttribute('aria-hidden')).toBe(false);
@@ -111,7 +111,7 @@ describe('ImageComponent', () => {
     nativeImg(fixture).dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
-    const icon = fixture.nativeElement.querySelector('med-icon svg') as SVGElement;
+    const icon = fixture.nativeElement.querySelector('med-icon i') as HTMLElement;
     expect(icon.getAttribute('aria-hidden')).toBe('true');
     expect(icon.hasAttribute('aria-label')).toBe(false);
   });
@@ -285,5 +285,13 @@ describe('ImageComponent', () => {
 
     fixture.destroy();
     expect(previewImg()).toBeNull();
+  });
+
+  it('gives the preview button size-full so sized parents stretch the trigger', () => {
+    const fixture = create();
+    fixture.componentRef.setInput('preview', true);
+    fixture.detectChanges();
+    const btn = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(btn.classList.contains('size-full')).toBe(true);
   });
 });

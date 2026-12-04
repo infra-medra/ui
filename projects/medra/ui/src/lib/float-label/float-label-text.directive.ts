@@ -16,8 +16,8 @@ export type FloatLabelVariant = 'on' | 'in' | 'over';
  */
 const FLOATING_CLASS: Record<FloatLabelVariant, string> = {
   on: 'top-0 -translate-y-1/2 origin-top-left scale-75 bg-surface-0 px-1 text-xs text-surface-500 dark:bg-surface-900 dark:text-surface-400',
-  over: '-top-6 translate-y-0 origin-top-left scale-75 bg-transparent px-0 text-xs text-surface-500 dark:text-surface-500',
-  in: 'top-2.5 -translate-y-1/2 origin-top-left scale-75 bg-transparent px-0 text-xs text-surface-500 dark:text-surface-500',
+  over: '-top-4 translate-y-0 origin-top-left scale-75 bg-transparent px-0 text-xs text-surface-500 dark:text-surface-400',
+  in: 'top-1.5 translate-y-0 origin-top-left scale-75 bg-transparent px-0 text-xs text-surface-500 dark:text-surface-400',
 };
 
 /**

@@ -44,7 +44,7 @@ test.describe('InlineMessage docs page', () => {
 
     // Icon: a custom icon and an icon template.
     const icon = page.locator('app-inline-message-icon-demo');
-    await expect(icon.getByTestId('inline-custom-icon').locator('svg')).toHaveCount(1);
+    await expect(icon.getByTestId('inline-custom-icon').locator('med-icon i')).toHaveCount(1);
     await expect(icon.getByTestId('inline-icon-template')).toBeVisible();
 
     // Sizes: three text sizes.
@@ -57,6 +57,7 @@ test.describe('InlineMessage docs page', () => {
 
     // Form: a long error wraps under its field.
     const form = page.locator('app-inline-message-form-demo');
+    await form.scrollIntoViewIfNeeded();
     const field = form.getByTestId('inline-form-field');
     const error = form.getByTestId('inline-form-error');
     await expect(field).toHaveAttribute('aria-describedby', (await error.getAttribute('id'))!);

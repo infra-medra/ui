@@ -111,7 +111,7 @@ function findPath<T>(
             @if (clearIconTemplate(); as tpl) {
               <ng-container [ngTemplateOutlet]="tpl" />
             } @else {
-              <med-icon name="x-mark" variant="mini" class="size-3.5" />
+              <med-icon name="fa-solid fa-xmark" class="size-3.5" />
             }
           </button>
         }
@@ -124,7 +124,7 @@ function findPath<T>(
         } @else if (triggerIconTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" />
         } @else {
-          <med-icon name="chevron-down" variant="mini" class="size-4 text-surface-400" />
+          <med-icon name="fa-solid fa-chevron-down" class="size-4 text-surface-400" />
         }
       </span>
     </div>

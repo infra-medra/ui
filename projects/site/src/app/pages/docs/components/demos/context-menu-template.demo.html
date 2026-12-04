@@ -9,7 +9,7 @@
 
 <ng-template #itemTemplate let-item>
   @if (item.icon) {
-    <med-icon [name]="item.icon" variant="mini" class="size-4 shrink-0" />
+    <med-icon [name]="item.icon" class="size-4 shrink-0" />
   }
   <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
   @if (item.badge) {

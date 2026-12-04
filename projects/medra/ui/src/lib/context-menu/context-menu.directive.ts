@@ -112,7 +112,7 @@ const CONTEXT_MENU_POSITIONS: ConnectedPosition[] = [
  * latter wins. Submenus are named by their parent item.
  *
  * **`class`** on a `TieredMenuItem` is merged onto its row through `mergeClasses`, for example
- * `text-danger-600 dark:text-danger-400` on a destructive action.
+ * `text-danger-700 dark:text-danger-400` on a destructive action.
  */
 @Directive({
   selector: '[medContextMenu]',

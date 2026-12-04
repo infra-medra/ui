@@ -6,62 +6,133 @@ import { ProseComponent } from '../../../shared/prose';
 import { CodeBlockComponent } from '../../../shared/code-block';
 import type { ApiEntry } from '../../../shared/api-entry';
 import { ChipBasicDemo } from './demos/chip-basic.demo';
-import { ChipRemoveIconDemo } from './demos/chip-remove-icon.demo';
-import { ChipBrokenImageDemo } from './demos/chip-broken-image.demo';
+import { ChipIconDemo } from './demos/chip-icon.demo';
+import { ChipImageDemo } from './demos/chip-image.demo';
+import { ChipTemplateDemo } from './demos/chip-template.demo';
+import { ChipAccessibilityDemo } from './demos/chip-accessibility.demo';
 
-import chipBasicCode from './demos/chip-basic.demo.html?raw';
-import chipRemoveIconCode from './demos/chip-remove-icon.demo.html?raw';
-import chipBrokenImageCode from './demos/chip-broken-image.demo.html?raw';
+import basicCode from './demos/chip-basic.demo.html?raw';
+import iconCode from './demos/chip-icon.demo.html?raw';
+import imageCode from './demos/chip-image.demo.html?raw';
+import templateCode from './demos/chip-template.demo.html?raw';
+import accessibilityCode from './demos/chip-accessibility.demo.html?raw';
 import apiEntries from '../../../../content/api/chip.json';
 import introContent from '../../../../content/docs/chip-intro.txt?raw';
-import removeIconContent from '../../../../content/docs/chip-remove-icon.txt?raw';
-import brokenImageContent from '../../../../content/docs/chip-broken-image.txt?raw';
+import basicContent from '../../../../content/docs/chip-basic.txt?raw';
+import iconContent from '../../../../content/docs/chip-icon.txt?raw';
+import imageContent from '../../../../content/docs/chip-image.txt?raw';
+import templateContent from '../../../../content/docs/chip-template.txt?raw';
+import accessibilityContent from '../../../../content/docs/chip-accessibility.txt?raw';
 
 const IMPORT_CODE = `import { ChipComponent } from '@medra.dev/ui';`;
+
+const EXAMPLES = [
+  { id: 'example-basic', label: 'Basic' },
+  { id: 'example-icon', label: 'Icon' },
+  { id: 'example-image', label: 'Image' },
+  { id: 'example-template', label: 'Template' },
+  { id: 'example-accessibility', label: 'Accessibility' },
+];
 
 export const routeMeta: RouteMeta = {
   title: 'Chip — MedraUi',
   meta: [
     {
       name: 'description',
-      content: 'Chip component docs: an entity pill with optional icon/image lead and a removable close button, with a live example and the full API reference.',
+      content: 'Chip component docs: entity pills, leading icons, images with fallback, custom remove templates, and accessibility guidance.',
     },
   ],
 };
 
 @Component({
   selector: 'app-docs-chip',
-  imports: [ComponentDocComponent, ProseComponent, ApiTableComponent, CodeBlockComponent, ChipBasicDemo, ChipRemoveIconDemo, ChipBrokenImageDemo],
+  imports: [
+    ComponentDocComponent,
+    ProseComponent,
+    ApiTableComponent,
+    CodeBlockComponent,
+    ChipBasicDemo,
+    ChipIconDemo,
+    ChipImageDemo,
+    ChipTemplateDemo,
+    ChipAccessibilityDemo,
+  ],
   template: `
-    <app-component-doc title="Chip" slug="chip">
-    <app-prose class="mt-4 block" [content]="introContent" />
+    <app-component-doc title="Chip" slug="chip" [examples]="examples">
+      <app-prose class="mt-4 block" [content]="introContent" />
 
-    <h2 class="mt-8 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Import</h2>
-    <app-code-block [code]="importCode" />
-    <div class="mt-4"><app-chip-basic-demo /></div>
-    <div class="mt-3"><app-code-block [code]="chipBasicCode" /></div>
+      <h2 class="mt-8 mb-3 font-display text-lg font-medium text-surface-900 dark:text-surface-50">
+        Import
+      </h2>
+      <app-code-block [code]="importCode" />
 
-    <app-prose class="mt-10 block" [content]="removeIconContent" />
-    <div class="mt-4"><app-chip-remove-icon-demo /></div>
-    <div class="mt-3"><app-code-block [code]="chipRemoveIconCode" /></div>
+      <h2
+        id="example-basic"
+        class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50"
+      >
+        Basic
+      </h2>
+      <app-prose class="block" [content]="basicContent" />
+      <div class="mt-4"><app-chip-basic-demo /></div>
+      <div class="mt-3"><app-code-block [code]="basicCode" /></div>
 
-    <app-prose class="mt-10 block" [content]="brokenImageContent" />
-    <div class="mt-4">
-      <app-chip-broken-image-demo />
-      <div class="mt-3"><app-code-block [code]="chipBrokenImageCode" /></div>
-    </div>
+      <h2
+        id="example-icon"
+        class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50"
+      >
+        Icon
+      </h2>
+      <app-prose class="block" [content]="iconContent" />
+      <div class="mt-4"><app-chip-icon-demo /></div>
+      <div class="mt-3"><app-code-block [code]="iconCode" /></div>
 
-    <app-api-table api [entries]="apiEntries" />
+      <h2
+        id="example-image"
+        class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50"
+      >
+        Image
+      </h2>
+      <app-prose class="block" [content]="imageContent" />
+      <div class="mt-4"><app-chip-image-demo /></div>
+      <div class="mt-3"><app-code-block [code]="imageCode" /></div>
+
+      <h2
+        id="example-template"
+        class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50"
+      >
+        Template
+      </h2>
+      <app-prose class="block" [content]="templateContent" />
+      <div class="mt-4"><app-chip-template-demo /></div>
+      <div class="mt-3"><app-code-block [code]="templateCode" /></div>
+
+      <h2
+        id="example-accessibility"
+        class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50"
+      >
+        Accessibility
+      </h2>
+      <app-prose class="block" [content]="accessibilityContent" />
+      <div class="mt-4"><app-chip-accessibility-demo /></div>
+      <div class="mt-3"><app-code-block [code]="accessibilityCode" /></div>
+
+      <app-api-table api [entries]="apiEntries" />
     </app-component-doc>
   `,
 })
 export default class DocsChip {
+  protected readonly examples = EXAMPLES;
   protected readonly introContent = introContent;
   protected readonly importCode = IMPORT_CODE;
-  protected readonly removeIconContent = removeIconContent;
-  protected readonly brokenImageContent = brokenImageContent;
   protected readonly apiEntries = apiEntries as ApiEntry[];
-  protected readonly chipBasicCode = chipBasicCode;
-  protected readonly chipRemoveIconCode = chipRemoveIconCode;
-  protected readonly chipBrokenImageCode = chipBrokenImageCode;
+  protected readonly basicContent = basicContent;
+  protected readonly basicCode = basicCode;
+  protected readonly iconContent = iconContent;
+  protected readonly iconCode = iconCode;
+  protected readonly imageContent = imageContent;
+  protected readonly imageCode = imageCode;
+  protected readonly templateContent = templateContent;
+  protected readonly templateCode = templateCode;
+  protected readonly accessibilityContent = accessibilityContent;
+  protected readonly accessibilityCode = accessibilityCode;
 }

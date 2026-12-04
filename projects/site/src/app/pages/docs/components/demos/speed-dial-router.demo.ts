@@ -8,7 +8,7 @@ import { SpeedDialComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class SpeedDialRouterDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Steps docs', icon: 'document-text', routerLink: '/docs/components/steps' },
-    { label: 'Stepper docs', icon: 'document-text', routerLink: '/docs/components/stepper' },
+    { label: 'Steps docs', icon: 'fa-solid fa-file-lines', routerLink: '/docs/components/steps' },
+    { label: 'Stepper docs', icon: 'fa-solid fa-file-lines', routerLink: '/docs/components/stepper' },
   ];
 }

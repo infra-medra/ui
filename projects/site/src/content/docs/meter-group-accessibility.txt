@@ -1,0 +1,1 @@
+The visual meter bar carries `aria-hidden="true"` because relative segment widths are not perceivable non-visually, while the legend `<ul>` provides the accessible text summary — even when `[showLegend]="false"` hides it visually via `sr-only`.

@@ -1,0 +1,1 @@
+Display a short entity label using the `label` input or by projecting content between `<med-chip>` tags.

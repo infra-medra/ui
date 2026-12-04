@@ -92,10 +92,10 @@ export type TreeSelectValue = TreeNode | readonly TreeNode[] | null;
             [attr.aria-label]="clearLabel()"
             (click)="clear($event)"
           >
-            <med-icon name="x-mark" variant="mini" class="size-3.5" />
+            <med-icon name="fa-solid fa-xmark" class="size-3.5" />
           </button>
         }
-        <med-icon name="chevron-down" variant="mini" class="size-4 text-surface-400" />
+        <med-icon name="fa-solid fa-chevron-down" class="size-4 text-surface-400" />
       </span>
     </div>
   `,

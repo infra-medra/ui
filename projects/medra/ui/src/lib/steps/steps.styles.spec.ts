@@ -2,13 +2,13 @@ import { CONNECTOR_CLASS, stepCircleVariants } from './steps.styles';
 
 describe('stepCircleVariants', () => {
   it('completed: filled brand background', () => {
-    expect(stepCircleVariants({ state: 'completed' })).toContain('bg-brand-500');
+    expect(stepCircleVariants({ state: 'completed' })).toContain('bg-brand-700');
   });
 
   it('active: brand border, no fill', () => {
     const classes = stepCircleVariants({ state: 'active' });
     expect(classes).toContain('border-brand-500');
-    expect(classes).not.toContain('bg-brand-500');
+    expect(classes).not.toContain('bg-brand-700');
   });
 
   it('upcoming: neutral surface border', () => {

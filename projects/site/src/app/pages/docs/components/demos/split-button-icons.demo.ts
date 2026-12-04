@@ -8,7 +8,7 @@ import { SplitButtonComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class SplitButtonIconsDemo {
   protected readonly items: readonly MenuItem[] = [
-    { label: 'Update', icon: 'pencil' },
-    { label: 'Delete', icon: 'trash' },
+    { label: 'Update', icon: 'fa-solid fa-pencil' },
+    { label: 'Delete', icon: 'fa-solid fa-trash' },
   ];
 }

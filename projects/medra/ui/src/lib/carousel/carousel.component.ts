@@ -47,7 +47,7 @@ const SWIPE_THRESHOLD_PX = 50;
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400';
 
-const NAV_BUTTON = `absolute z-10 flex rounded-full bg-surface-0/90 p-1.5 text-surface-700 shadow-overlay-sm hover:bg-surface-100 dark:bg-surface-900/90 dark:text-surface-200 dark:hover:bg-surface-800 ${FOCUS_RING}`;
+const NAV_BUTTON = `flex size-9 items-center justify-center rounded-full border border-surface-200 bg-surface-0 text-surface-700 shadow-xs transition-colors hover:bg-surface-100 hover:text-surface-900 dark:border-surface-700 dark:bg-surface-900 dark:text-surface-200 dark:hover:bg-surface-800 dark:hover:text-surface-50 ${FOCUS_RING}`;
 
 function parseBreakpointPx(breakpoint: string): number {
   return parseInt(breakpoint, 10);
@@ -121,7 +121,31 @@ function fill(template: string, values: Record<string, number>): string {
         </div>
       }
 
-      <div class="relative">
+      <div [class]="isVertical() ? 'flex flex-col items-center gap-2' : 'flex items-center gap-2'">
+        @if (showNavigators()) {
+          <div [class]="isVertical() ? 'flex h-9 flex-none items-center justify-center' : 'flex w-9 flex-none items-center justify-center'">
+            @if (canPrev()) {
+              <button
+                #prevButton
+                type="button"
+                [attr.aria-label]="previousLabel()"
+                [class]="prevButtonClass()"
+                (click)="prev()"
+              >
+                @if (previousIconTemplate(); as tpl) {
+                  <ng-container [ngTemplateOutlet]="tpl" />
+                } @else {
+                  <med-icon
+                    [name]="isVertical() ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-left'"
+                    variant="mini"
+                    class="size-4"
+                  />
+                }
+              </button>
+            }
+          </div>
+        }
+
         <div
           #viewport
           [class]="contentClasses()"
@@ -150,43 +174,28 @@ function fill(template: string, values: Record<string, number>): string {
           </div>
         </div>
 
-        @if (showNavigators() && canPrev()) {
-          <button
-            #prevButton
-            type="button"
-            [attr.aria-label]="previousLabel()"
-            [class]="prevButtonClass()"
-            (click)="prev()"
-          >
-            @if (previousIconTemplate(); as tpl) {
-              <ng-container [ngTemplateOutlet]="tpl" />
-            } @else {
-              <med-icon
-                [name]="isVertical() ? 'chevron-up' : 'chevron-left'"
-                variant="mini"
-                class="size-4"
-              />
+        @if (showNavigators()) {
+          <div [class]="isVertical() ? 'flex h-9 flex-none items-center justify-center' : 'flex w-9 flex-none items-center justify-center'">
+            @if (canNext()) {
+              <button
+                #nextButton
+                type="button"
+                [attr.aria-label]="nextLabel()"
+                [class]="nextButtonClass()"
+                (click)="next()"
+              >
+                @if (nextIconTemplate(); as tpl) {
+                  <ng-container [ngTemplateOutlet]="tpl" />
+                } @else {
+                  <med-icon
+                    [name]="isVertical() ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"
+                    variant="mini"
+                    class="size-4"
+                  />
+                }
+              </button>
             }
-          </button>
-        }
-        @if (showNavigators() && canNext()) {
-          <button
-            #nextButton
-            type="button"
-            [attr.aria-label]="nextLabel()"
-            [class]="nextButtonClass()"
-            (click)="next()"
-          >
-            @if (nextIconTemplate(); as tpl) {
-              <ng-container [ngTemplateOutlet]="tpl" />
-            } @else {
-              <med-icon
-                [name]="isVertical() ? 'chevron-down' : 'chevron-right'"
-                variant="mini"
-                class="size-4"
-              />
-            }
-          </button>
+          </div>
         }
       </div>
 
@@ -216,7 +225,7 @@ function fill(template: string, values: Record<string, number>): string {
             [class]="toggleClass"
             (click)="toggleAutoplay()"
           >
-            <med-icon [name]="paused() ? 'play' : 'pause'" variant="mini" class="size-4" />
+            <med-icon [name]="paused() ? 'fa-solid fa-play' : 'fa-solid fa-pause'" variant="mini" class="size-4" />
           </button>
         }
       </div>
@@ -354,7 +363,10 @@ export class CarouselComponent<T> {
 
   protected readonly itemFlexBasis = computed(() => `0 0 ${100 / this.effectiveNumVisible()}%`);
   protected readonly contentClasses = computed(() =>
-    mergeClasses('overflow-hidden', this.contentClass()),
+    mergeClasses(
+      this.isVertical() ? 'w-full overflow-hidden' : 'min-w-0 flex-1 overflow-hidden',
+      this.contentClass(),
+    ),
   );
   protected readonly trackClass = computed(() =>
     mergeClasses(
@@ -366,18 +378,8 @@ export class CarouselComponent<T> {
     const offset = (this.shownFirstIndex() * 100) / this.effectiveNumVisible();
     return this.isVertical() ? `translateY(-${offset}%)` : `translateX(-${offset}%)`;
   });
-  protected readonly prevButtonClass = computed(() =>
-    mergeClasses(
-      NAV_BUTTON,
-      this.isVertical() ? 'top-2 left-1/2 -translate-x-1/2' : 'top-1/2 left-2 -translate-y-1/2',
-    ),
-  );
-  protected readonly nextButtonClass = computed(() =>
-    mergeClasses(
-      NAV_BUTTON,
-      this.isVertical() ? 'bottom-2 left-1/2 -translate-x-1/2' : 'top-1/2 right-2 -translate-y-1/2',
-    ),
-  );
+  protected readonly prevButtonClass = computed(() => NAV_BUTTON);
+  protected readonly nextButtonClass = computed(() => NAV_BUTTON);
   protected readonly indicatorsClasses = computed(() =>
     mergeClasses('flex items-center gap-1.5', this.indicatorsClass()),
   );

@@ -12,12 +12,12 @@ import { FloatLabelTextDirective, FloatLabelVariant } from './float-label-text.d
 const INPUT_PADDING_CLASS: Record<FloatLabelVariant, string> = {
   on: '',
   over: '',
-  in: '[&>input]:pt-6 [&>input]:pb-2 [&>textarea]:pt-6 [&>textarea]:pb-2',
+  in: '[&>input]:pt-5 [&>input]:pb-1.5 [&>textarea]:pt-5 [&>textarea]:pb-1.5',
 };
 
 /**
  * Reserves the vertical room `variant="over"` needs above the field for
- * its own floated label (see `FloatLabelTextDirective`'s `-top-6`) —
+ * its own floated label (see `FloatLabelTextDirective`'s `-top-4`) —
  * baked into the wrapper's own default classes instead of left for every
  * consumer to guess via an external `class="mt-..."` (the original
  * showcase's own `mt-8` guess is exactly what read as cramped/inconsistent
@@ -26,7 +26,7 @@ const INPUT_PADDING_CLASS: Record<FloatLabelVariant, string> = {
  */
 const WRAPPER_SPACING_CLASS: Record<FloatLabelVariant, string> = {
   on: '',
-  over: 'mt-6',
+  over: 'mt-4',
   in: '',
 };
 

@@ -43,6 +43,60 @@ test.describe('IconField docs page', () => {
     await expect(page.locator('app-icon-field-accessibility-demo label[for="if-a11y"]')).toBeVisible();
     await expect(page.locator('app-icon-field-accessibility-demo input#if-a11y')).toBeVisible();
 
+    // Real-browser IconField clearance & proportional sizing (ICO-003.S1)
+    const basicClearance = await page.locator('app-icon-field-basic-demo med-icon-field').first().evaluate((field) => {
+      const icon = field.querySelector('med-icon i') as HTMLElement;
+      const input = field.querySelector('input') as HTMLElement;
+      const iconRect = icon.getBoundingClientRect();
+      const textStart = input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft);
+      return {
+        fontSize: parseFloat(getComputedStyle(icon).fontSize),
+        width: Math.round(iconRect.width),
+        height: Math.round(iconRect.height),
+        gap: textStart - iconRect.right,
+      };
+    });
+    expect(basicClearance.fontSize).toBe(16);
+    expect(basicClearance.width).toBe(16);
+    expect(basicClearance.height).toBe(16);
+    expect(basicClearance.gap).toBeGreaterThanOrEqual(6);
+
+    const trailingClearance = await page.locator('app-icon-field-basic-demo med-icon-field').nth(1).evaluate((field) => {
+      const icon = field.querySelector('med-icon i') as HTMLElement;
+      const input = field.querySelector('input') as HTMLElement;
+      const iconRect = icon.getBoundingClientRect();
+      const textEnd = input.getBoundingClientRect().right - parseFloat(getComputedStyle(input).paddingRight);
+      return {
+        fontSize: parseFloat(getComputedStyle(icon).fontSize),
+        width: Math.round(iconRect.width),
+        height: Math.round(iconRect.height),
+        gap: iconRect.left - textEnd,
+      };
+    });
+    expect(trailingClearance.fontSize).toBe(16);
+    expect(trailingClearance.width).toBe(16);
+    expect(trailingClearance.height).toBe(16);
+    expect(trailingClearance.gap).toBeGreaterThanOrEqual(6);
+
+    const sizeMetrics = await page.locator('app-icon-field-sizes-demo med-icon-field').evaluateAll((fields) =>
+      fields.map((field) => {
+        const icon = field.querySelector('med-icon i') as HTMLElement;
+        const input = field.querySelector('input') as HTMLElement;
+        const iconRight = icon.getBoundingClientRect().right;
+        const textStart = input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft);
+        return {
+          fontSize: parseFloat(getComputedStyle(icon).fontSize),
+          gap: textStart - iconRight,
+        };
+      }),
+    );
+    expect(sizeMetrics[0].fontSize).toBe(14);
+    expect(sizeMetrics[1].fontSize).toBe(16);
+    expect(sizeMetrics[2].fontSize).toBe(20);
+    for (const m of sizeMetrics) {
+      expect(m.gap).toBeGreaterThanOrEqual(5);
+    }
+
     expect(errors).toEqual([]);
   });
 });

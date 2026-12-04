@@ -9,9 +9,9 @@ import { SiteSidebar } from '../shell/site-sidebar';
   selector: 'app-docs-layout',
   imports: [RouterOutlet, SiteSidebar, DrawerComponent],
   template: `
-    <div class="flex gap-12 px-6 py-12">
+    <div class="mx-auto flex w-full max-w-7xl gap-12 px-6 py-8" data-testid="docs-shell">
       <aside
-        class="sticky top-4 hidden max-h-[calc(100dvh-2rem)] w-48 shrink-0 flex-col self-start lg:flex [&_nav>div]:min-h-0 [&_nav>div]:flex-1"
+        class="sticky top-20 hidden max-h-[calc(100dvh-6.5rem)] w-52 shrink-0 flex-col self-start lg:flex [&_nav>div]:min-h-0 [&_nav>div]:flex-1"
       >
         <app-site-sidebar class="flex min-h-0 flex-1 flex-col" />
       </aside>

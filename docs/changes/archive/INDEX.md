@@ -114,3 +114,19 @@
 | 110 | 2026-12-03 | enhance-carousel-parity | content-containers | +CNT-109 ~CNT-014 ~CNT-015 | `med-carousel` covers PrimeNG Carousel's classic API: `value`, `numVisible`, `numScroll`, `responsiveOptions`, `circu... |
 | 111 | 2026-12-03 | enhance-image-parity | content-containers | +CNT-110 ~CNT-019 ~CNT-020 | `med-image` covers PrimeNG Image's core: `src`, `alt`, `width`, `height`, `srcSet`, `sizes`, `preview` with zoom, rot... |
 | 112 | 2026-12-03 | enhance-image-compare-parity | content-containers | +CNT-111 ~CNT-021 | `med-image-compare` covers PrimeNG ImageCompare's core: two stacked images with a draggable divider, a keyboard slide... |
+| 113 | 2026-12-03 | enhance-avatar-parity | feedback-and-status | +FBK-021 ~FBK-009 | The Avatar documentation page currently shows only a single basic example with no "On this page" section index, and `... |
+| 114 | 2026-12-03 | enhance-badge-parity | feedback-and-status | +FBK-022 | The Badge documentation page currently shows only a single basic example with no "On this page" section index. |
+| 115 | 2026-12-03 | enhance-tag-parity | feedback-and-status | +FBK-023 | The Tag documentation page currently shows only a single basic example with no "On this page" section index. |
+| 116 | 2026-12-03 | enhance-avatar-group-parity | feedback-and-status | +FBK-024 | The AvatarGroup documentation page currently shows only a single basic example with no "On this page" section index, ... |
+| 117 | 2026-12-03 | enhance-overlay-badge-parity | feedback-and-status | +FBK-025 | The OverlayBadge documentation page currently shows only a single basic example with no "On this page" section index. |
+| 118 | 2026-12-03 | enhance-chip-parity | feedback-and-status | +FBK-026 | The Chip documentation page currently lacks an "On this page" section index and `h2` section anchors, mixes its demos... |
+| 119 | 2026-12-03 | enhance-meter-group-parity | feedback-and-status | +FBK-027 | The MeterGroup documentation page currently lacks an "On this page" section index and `h2` section anchors, and only ... |
+| 120 | 2026-12-03 | fix-ui-visual-polish |  |  | Visual inspection of the documentation site revealed seven layout, alignment, and interaction polish issues across ex... |
+| 121 | 2026-12-03 | redesign-docs-layout |  |  | On desktop viewports, the component documentation pages suffer from three layout ergonomics issues: 1. |
+| 122 | 2026-12-03 | default-fontawesome-icons | icon | +ICO-001 +ICO-002 | MedraUi currently ships Heroicons as its default icon library (`heroicons` devDependency, `hero*Icons` exports, and H... |
+| 123 | 2026-12-04 | polish-icon-alignment-and-float-label | icon | ~ICO-001 | After switching the default icon library to Font Awesome 7 CSS classes, `<med-icon>` `<i>` elements render as `inline... |
+| 124 | 2026-12-04 | fix-icon-field-spacing | icon | +ICO-003 | `IconFieldIconDirective` currently does not set `--icon-size`, so projected `<med-icon medIconFieldIcon />` icons def... |
+| 125 | 2026-12-04 | redesign-home-landing | site-home | +HOM-001 | The current MedraUi home page (`projects/site/src/app/pages/index.page.ts`) is a minimal text-only page with outdated... |
+| 126 | 2026-12-04 | redesign-foundations | site-foundations | +FND-001 +FND-002 +FND-003 | The Foundations section of the documentation site currently renders plain markdown files with no visual demonstration... |
+| 127 | 2026-12-04 | restyle-docs-and-getting-started | site-docs-polish | +DOC-001 +DOC-002 +DOC-003 | While Home and the first batch of Foundations pages (`Overview`, `Color`, `Shape & elevation`, `Theming & dark mode`,... |
+| 128 | 2026-12-04 | scale-default-icon-size | icon | +ICO-004 | After migrating from Heroicons 24×24 padded SVGs to Font Awesome 7.3.1 glyphs, the `1.5rem` (`24px`) default `--icon-... |

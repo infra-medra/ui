@@ -44,7 +44,7 @@ import { TreeNode } from './tree.types';
       [attr.aria-setsize]="isSelectable() ? setsize() : null"
       [attr.aria-posinset]="isSelectable() ? posinset() : null"
       [attr.aria-selected]="mode() === 'single' || mode() === 'multiple' ? isSelected() : null"
-      [attr.aria-checked]="mode() === 'checkbox' ? isSelected() : null"
+      [attr.aria-checked]="mode() === 'checkbox' ? ariaChecked() : null"
       [attr.aria-busy]="isNodeLoading() ? 'true' : null"
       [attr.draggable]="draggableNodes() ? 'true' : null"
       (click)="onSelect()"
@@ -56,7 +56,7 @@ import { TreeNode } from './tree.types';
     >
       @if (hasChildren()) {
         @if (isNodeLoading()) {
-          <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="arrow-path" variant="mini" class="size-3.5 shrink-0 animate-spin text-surface-400" />
+          <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="fa-solid fa-arrows-rotate" class="size-3.5 shrink-0 animate-spin text-surface-400" />
         } @else {
           <button
             type="button"
@@ -68,7 +68,7 @@ import { TreeNode } from './tree.types';
             @if (togglerIconTemplate(); as t) {
               <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: effectiveExpanded() }" />
             } @else {
-              <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="effectiveExpanded() ? '' : '-rotate-90'" />
+              <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="effectiveExpanded() ? '' : '-rotate-90'" />
             }
           </button>
         }
@@ -78,7 +78,9 @@ import { TreeNode } from './tree.types';
       @if (mode() === 'checkbox') {
         <span [class]="checkboxBoxClass()" aria-hidden="true">
           @if (isSelected()) {
-            <med-icon name="check" variant="solid" class="size-3" />
+            <med-icon name="fa-solid fa-check" class="size-3" />
+          } @else if (isPartiallySelected()) {
+            <span class="h-0.5 w-2 rounded-full bg-current"></span>
           }
         </span>
       }
@@ -146,8 +148,12 @@ export class TreeNodeComponent {
    */
   protected readonly checkboxBoxClass = computed(() =>
     mergeClasses(
-      'pointer-events-none inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 text-white transition-colors duration-(--transition-duration-base)',
-      this.isSelected() ? 'border-brand-500 bg-brand-500 dark:border-brand-400 dark:bg-brand-400' : 'border-surface-300 bg-transparent dark:border-surface-600',
+      'pointer-events-none inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 transition-colors duration-(--transition-duration-base)',
+      this.isSelected()
+        ? 'border-brand-500 bg-brand-500 text-white dark:border-brand-400 dark:bg-brand-400'
+        : this.isPartiallySelected()
+          ? 'border-brand-500 bg-brand-100 text-brand-700 dark:border-brand-400 dark:bg-brand-500/20 dark:text-brand-300'
+          : 'border-surface-300 bg-transparent text-white dark:border-surface-600',
     ),
   );
 
@@ -155,6 +161,8 @@ export class TreeNodeComponent {
   protected readonly mode = computed(() => this.host.mode());
   protected readonly isSelectable = computed(() => this.mode() !== null && this.node().selectable !== false);
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
+  protected readonly isPartiallySelected = computed(() => this.host.isPartiallySelected(this.node()));
+  protected readonly ariaChecked = computed(() => (this.isSelected() ? 'true' : this.isPartiallySelected() ? 'mixed' : 'false'));
 
   protected readonly rowClass = computed(() =>
     mergeClasses(

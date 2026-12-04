@@ -50,12 +50,12 @@ import { InputNumberCurrencyDisplay, InputNumberMode, NumberFormatOptions, forma
         [attr.aria-label]="decrementLabel()"
         (click)="stepBy(-step())"
       >
-        <med-icon name="minus" variant="mini" class="size-3.5" />
+        <med-icon name="fa-solid fa-minus" class="size-3.5" />
       </button>
     }
     @if (showButtons() && buttonLayout() === 'vertical') {
       <button type="button" [class]="verticalLeadingButtonClass()" [disabled]="isDisabled() || atMax()" [attr.aria-label]="incrementLabel()" (click)="stepBy(step())">
-        <med-icon name="chevron-up" variant="mini" class="size-3.5" />
+        <med-icon name="fa-solid fa-chevron-up" class="size-3.5" />
       </button>
     }
     <div [class]="inputWrapperClass()">
@@ -84,10 +84,10 @@ import { InputNumberCurrencyDisplay, InputNumberMode, NumberFormatOptions, forma
           class="pointer-events-none absolute inset-y-0 right-0 flex w-6 flex-col divide-y divide-surface-300 overflow-hidden rounded-r-md border-l border-surface-300 dark:divide-surface-600 dark:border-surface-600"
         >
           <button type="button" [class]="stackedButtonClass()" [disabled]="isDisabled() || atMax()" [attr.aria-label]="incrementLabel()" (click)="stepBy(step())">
-            <med-icon name="chevron-up" variant="mini" class="size-3" />
+            <med-icon name="fa-solid fa-chevron-up" class="size-3" />
           </button>
           <button type="button" [class]="stackedButtonClass()" [disabled]="isDisabled() || atMin()" [attr.aria-label]="decrementLabel()" (click)="stepBy(-step())">
-            <med-icon name="chevron-down" variant="mini" class="size-3" />
+            <med-icon name="fa-solid fa-chevron-down" class="size-3" />
           </button>
         </span>
       }
@@ -99,7 +99,7 @@ import { InputNumberCurrencyDisplay, InputNumberMode, NumberFormatOptions, forma
           [attr.aria-label]="clearLabel()"
           (click)="clear()"
         >
-          <med-icon name="x-mark" variant="mini" class="size-3.5" />
+          <med-icon name="fa-solid fa-xmark" class="size-3.5" />
         </button>
       }
     </div>
@@ -111,12 +111,12 @@ import { InputNumberCurrencyDisplay, InputNumberMode, NumberFormatOptions, forma
         [attr.aria-label]="incrementLabel()"
         (click)="stepBy(step())"
       >
-        <med-icon name="plus" variant="mini" class="size-3.5" />
+        <med-icon name="fa-solid fa-plus" class="size-3.5" />
       </button>
     }
     @if (showButtons() && buttonLayout() === 'vertical') {
       <button type="button" [class]="verticalTrailingButtonClass()" [disabled]="isDisabled() || atMin()" [attr.aria-label]="decrementLabel()" (click)="stepBy(-step())">
-        <med-icon name="chevron-down" variant="mini" class="size-3.5" />
+        <med-icon name="fa-solid fa-chevron-down" class="size-3.5" />
       </button>
     }
   `,

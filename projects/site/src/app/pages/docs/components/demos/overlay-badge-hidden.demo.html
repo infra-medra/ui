@@ -1,0 +1,9 @@
+<div class="flex flex-wrap items-center gap-6">
+  <med-overlay-badge value="3" [hidden]="isHidden()" badgeAriaLabel="3 unread notifications">
+    <med-icon name="fa-solid fa-bell" class="size-6 text-surface-700 dark:text-surface-200" />
+  </med-overlay-badge>
+
+  <button type="button" medButton size="sm" severity="secondary" (click)="toggle()">
+    Toggle badge
+  </button>
+</div>

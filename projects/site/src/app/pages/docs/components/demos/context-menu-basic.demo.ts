@@ -9,17 +9,17 @@ import { ContextMenuDirective, type TieredMenuItem } from '@medra.dev/ui';
 export class ContextMenuBasicDemo {
   protected readonly lastAction = signal('No action yet.');
   protected readonly items: TieredMenuItem[] = [
-    { label: 'Open', icon: 'document-text', command: () => this.lastAction.set('Open') },
-    { label: 'Rename', icon: 'pencil', command: () => this.lastAction.set('Rename') },
+    { label: 'Open', icon: 'fa-solid fa-file-lines', command: () => this.lastAction.set('Open') },
+    { label: 'Rename', icon: 'fa-solid fa-pencil', command: () => this.lastAction.set('Rename') },
     {
       label: 'Duplicate',
-      icon: 'document-duplicate',
+      icon: 'fa-regular fa-copy',
       command: () => this.lastAction.set('Duplicate'),
     },
     { separator: true },
     {
       label: 'Delete',
-      icon: 'trash',
+      icon: 'fa-solid fa-trash',
       class: 'text-danger-600 dark:text-danger-400',
       command: () => this.lastAction.set('Delete'),
     },

@@ -168,7 +168,7 @@ let nextDatePickerId = 0;
             [attr.aria-label]="clearLabel()"
             (click)="clear($event)"
           >
-            <med-icon name="x-mark" variant="mini" class="size-3.5" />
+            <med-icon name="fa-solid fa-xmark" class="size-3.5" />
           </button>
         }
         <button
@@ -178,7 +178,7 @@ let nextDatePickerId = 0;
           [attr.aria-label]="toggleLabel()"
           (click)="toggle($event)"
         >
-          <med-icon name="calendar" variant="mini" class="size-4" />
+          <med-icon name="fa-regular fa-calendar" class="size-4" />
         </button>
       </span>
     }

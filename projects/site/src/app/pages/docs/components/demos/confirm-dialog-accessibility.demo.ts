@@ -13,7 +13,7 @@ export class ConfirmDialogAccessibilityDemo {
     this.confirmDialog.confirm({
       header: 'Remove member',
       message: 'Alex will lose access to this project.',
-      icon: 'user-minus',
+      icon: 'fa-solid fa-user-minus',
       severity: 'danger',
       acceptLabel: 'Remove',
       rejectLabel: 'Keep',

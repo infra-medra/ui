@@ -4,19 +4,25 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import type { RouteMeta } from '@analogjs/router';
 import { isFoundationsSlug } from '../../../nav/site-nav';
-import { ProseComponent } from '../../../shared/prose';
+import { FoundationsOverviewComponent } from './foundations-overview.component';
+import { FoundationsColorComponent } from './foundations-color.component';
+import { FoundationsShapeElevationComponent } from './foundations-shape-elevation.component';
+import { FoundationsThemingComponent } from './foundations-theming.component';
+import { FoundationsAccessibilityComponent } from './foundations-accessibility.component';
+import { FoundationsVisualPagesComponent } from './foundations-visual-pages.component';
 
 export const routeMeta: RouteMeta = {
   title: 'Foundations — MedraUi',
   meta: [
     {
       name: 'description',
-      content: 'Foundations of MedraUi: brand identity, design tokens, theming, accessibility, internationalization, overlays and forms.',
+      content:
+        'Foundations of MedraUi: overview, brand identity, color, typography, spacing, shape & elevation, motion, iconography, design tokens, theming, accessibility, forms, overlays and internationalization.',
     },
   ],
 };
 
-/** Every Foundations page, keyed by file path; the slug is only ever used to look up a key built here. */
+/** Every Foundations prose page, keyed by file path. */
 const PAGES: Record<string, string> = import.meta.glob('../../../../content/docs/foundations-*.txt', {
   query: '?raw',
   import: 'default',
@@ -24,21 +30,53 @@ const PAGES: Record<string, string> = import.meta.glob('../../../../content/docs
 }) as Record<string, string>;
 
 const CONTENT_BY_SLUG = new Map<string, string>(
-  Object.entries(PAGES).map(([path, text]) => [path.replace(/^.*\/foundations-/, '').replace(/\.txt$/, ''), text]),
+  Object.entries(PAGES).map(([path, text]) => [
+    path.replace(/^.*\/foundations-/, '').replace(/\.txt$/, ''),
+    text.replace(/^#\s+[^\n]+\n+/, ''),
+  ]),
 );
 
 @Component({
   selector: 'app-docs-foundations',
-  imports: [ProseComponent, RouterLink],
+  imports: [
+    RouterLink,
+    FoundationsOverviewComponent,
+    FoundationsColorComponent,
+    FoundationsShapeElevationComponent,
+    FoundationsThemingComponent,
+    FoundationsAccessibilityComponent,
+    FoundationsVisualPagesComponent,
+  ],
   template: `
-    @if (content(); as text) {
-      <app-prose [content]="text" />
+    @if (validSlug(); as current) {
+      @switch (current) {
+        @case ('overview') {
+          <app-foundations-overview />
+        }
+        @case ('color') {
+          <app-foundations-color />
+        }
+        @case ('shape-elevation') {
+          <app-foundations-shape-elevation />
+        }
+        @case ('theming') {
+          <app-foundations-theming />
+        }
+        @case ('accessibility') {
+          <app-foundations-accessibility />
+        }
+        @default {
+          <app-foundations-visual-pages [slug]="current" [prose]="prose()" />
+        }
+      }
     } @else {
       <div>
         <h1 class="font-display text-3xl font-medium text-surface-900 dark:text-surface-50">Page not found</h1>
         <p class="mt-4 text-surface-600 dark:text-surface-400">
           There is no Foundations page at this address.
-          <a routerLink="/docs/foundations/brand-identity" class="text-brand-600 underline dark:text-brand-400">Go to Foundations</a>.
+          <a routerLink="/docs/foundations/overview" class="text-brand-700 underline dark:text-brand-300"
+            >Go to Foundations</a
+          >.
         </p>
       </div>
     }
@@ -50,9 +88,13 @@ export default class FoundationsPage {
     initialValue: this.route.snapshot.paramMap.get('slug') ?? '',
   });
 
-  /** Markdown of the page, or `null` for any slug outside the `site-nav.ts` allowlist (M-08). */
-  protected readonly content = computed(() => {
+  protected readonly validSlug = computed(() => {
     const slug = this.slug();
-    return isFoundationsSlug(slug) ? (CONTENT_BY_SLUG.get(slug) ?? null) : null;
+    return isFoundationsSlug(slug) ? slug : null;
+  });
+
+  protected readonly prose = computed(() => {
+    const slug = this.validSlug();
+    return slug ? (CONTENT_BY_SLUG.get(slug) ?? null) : null;
   });
 }

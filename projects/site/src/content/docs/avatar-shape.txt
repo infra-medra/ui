@@ -1,0 +1,2 @@
+Avatars render as circles by default (`shape="circle"`). Switch to `shape="square"` for a
+rounded-square tile — useful for organizations, workspaces, or attachments.

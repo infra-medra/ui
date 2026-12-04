@@ -1875,4 +1875,16 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
       }
     });
   });
+
+  it('renders option rows as flex containers with gap between checkbox and label', () => {
+    const fixture = TestBed.createComponent(OrderListComponent);
+    fixture.componentRef.setInput('value', ['One']);
+    fixture.detectChanges();
+    const option = fixture.nativeElement.querySelector('li[role="option"]') as HTMLElement;
+    expect(option.classList.contains('flex')).toBe(true);
+    expect(option.classList.contains('items-center')).toBe(true);
+    expect(option.classList.contains('gap-2.5')).toBe(true);
+    const content = option.querySelector('.min-w-0.flex-1');
+    expect(content).not.toBeNull();
+  });
 });

@@ -1,24 +1,27 @@
-import { Component, PLATFORM_ID, afterNextRender, computed, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 
 import libraryPackage from '../../../../medra/ui/package.json';
+import { ColorSchemeService } from './color-scheme.service';
 import { MobileNav } from './mobile-nav';
 import { SearchState } from './search-state';
 import { itemUrl, sectionForUrl, visibleSections } from '../nav/site-nav';
 
-// Also read by the inline script in `index.html`, which applies the scheme before first paint.
-const DARK_MODE_STORAGE_KEY = 'medraui-color-scheme';
 const GITHUB_URL = 'https://github.com/infra-medra/medraui';
 
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink],
+  host: {
+    class: 'sticky top-0 z-30 block',
+  },
   template: `
-    <header class="border-b border-surface-200 dark:border-surface-800">
-      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
+    <header
+      class="border-b border-surface-200 bg-surface-0/95 backdrop-blur-sm dark:border-surface-800 dark:bg-surface-950/95"
+    >
+      <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
         @if (activeSection()) {
           <button
             type="button"
@@ -65,9 +68,13 @@ const GITHUB_URL = 'https://github.com/infra-medra/medraui';
             aria-label="Search"
             aria-haspopup="dialog"
             (click)="searchState.open.set(true)"
-            class="rounded-md border border-surface-300 px-3 py-1.5 dark:border-surface-700"
+            class="flex items-center gap-2 rounded-md border border-surface-300 px-3 py-1.5 dark:border-surface-700"
           >
-            Search
+            <span>Search</span>
+            <kbd
+              class="hidden rounded border border-surface-300 bg-surface-100 px-1.5 py-0.5 font-mono text-[10px] leading-none text-surface-600 sm:inline-block dark:border-surface-700 dark:bg-surface-800 dark:text-surface-400"
+              >⌘K</kbd
+            >
           </button>
           <button
             type="button"
@@ -83,14 +90,14 @@ const GITHUB_URL = 'https://github.com/infra-medra/medraui';
   `,
 })
 export class SiteHeader {
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly router = inject(Router);
+  private readonly colorScheme = inject(ColorSchemeService);
   protected readonly mobileNav = inject(MobileNav);
   protected readonly searchState = inject(SearchState);
 
   protected readonly version: string = libraryPackage.version;
   protected readonly githubUrl = GITHUB_URL;
-  protected readonly isDark = signal(false);
+  protected readonly isDark = this.colorScheme.isDark;
 
   /** Published sections, each linking to its first page. */
   protected readonly sections = visibleSections().map((section) => {
@@ -107,25 +114,7 @@ export class SiteHeader {
   );
   protected readonly activeSection = computed(() => sectionForUrl(this.currentUrl()));
 
-  constructor() {
-    // Prerendering runs this on the server too; `localStorage`/`matchMedia`
-    // don't exist there, so the preference read stays browser-only.
-    if (this.isBrowser) {
-      afterNextRender(() => {
-        const stored = localStorage.getItem(DARK_MODE_STORAGE_KEY);
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        this.applyDarkMode(stored ? stored === 'dark' : prefersDark);
-      });
-    }
-  }
-
   protected toggleDarkMode(): void {
-    this.applyDarkMode(!this.isDark());
-    localStorage.setItem(DARK_MODE_STORAGE_KEY, this.isDark() ? 'dark' : 'light');
-  }
-
-  private applyDarkMode(dark: boolean): void {
-    this.isDark.set(dark);
-    document.documentElement.classList.toggle('dark', dark);
+    this.colorScheme.toggle();
   }
 }

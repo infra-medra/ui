@@ -10,10 +10,6 @@ export * from './lib/ripple/ripple.directive';
 
 export * from './lib/icon/icon.component';
 export * from './lib/icon/icon-registry';
-export * as heroOutlineIcons from './lib/icon/icons/outline';
-export * as heroSolidIcons from './lib/icon/icons/solid';
-export * as heroMiniIcons from './lib/icon/icons/mini';
-export * as heroMicroIcons from './lib/icon/icons/micro';
 export * as medCustomIcons from './lib/icon/icons/custom';
 
 export * from './lib/button/button.directive';

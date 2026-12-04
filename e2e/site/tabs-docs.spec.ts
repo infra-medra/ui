@@ -131,12 +131,12 @@ test.describe('Tabs documentation page (TBD-001.S1, TBD-002.S1, TBD-003.S1)', ()
     const templatePanels = templateWrapper.locator('med-tab[role="tabpanel"]');
     await expect(templateTabs).toHaveCount(3);
     await expect(templateTabs.nth(0)).toContainText('Profile');
-    await expect(templateTabs.nth(0).locator('med-icon svg')).toHaveCount(1);
+    await expect(templateTabs.nth(0).locator('med-icon i')).toHaveCount(1);
     await expect(templateTabs.nth(1)).toContainText('Messages');
-    await expect(templateTabs.nth(1).locator('med-icon svg')).toHaveCount(1);
+    await expect(templateTabs.nth(1).locator('med-icon i')).toHaveCount(1);
     await expect(templateTabs.nth(1).locator('med-badge')).toContainText('3');
     await expect(templateTabs.nth(2)).toContainText('Alerts');
-    await expect(templateTabs.nth(2).locator('med-icon svg')).toHaveCount(1);
+    await expect(templateTabs.nth(2).locator('med-icon i')).toHaveCount(1);
 
     await expect(templateTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(templatePanels.nth(0)).toBeVisible();

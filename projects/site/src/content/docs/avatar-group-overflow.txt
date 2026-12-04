@@ -1,0 +1,1 @@
+`AvatarGroupComponent` does not enforce a built-in `max` count; append a regular `med-avatar` with a `<ng-template #content>+N</ng-template>` tile as the last child to represent additional members.

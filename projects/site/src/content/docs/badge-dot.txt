@@ -1,0 +1,1 @@
+Enable `dot` for a compact unread indicator without text, and toggle `badgeDisabled` to hide a badge when its count reaches zero.

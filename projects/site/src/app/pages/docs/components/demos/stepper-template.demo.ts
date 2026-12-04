@@ -9,8 +9,8 @@ import { IconComponent, StepPanelComponent, StepperComponent } from '@medra.dev/
 export class StepperTemplateDemo {
   /** Icon and caption shown in each step header, in step order. */
   protected readonly details = [
-    { icon: 'envelope', caption: 'Sign in' },
-    { icon: 'creditCard', caption: 'How to pay' },
-    { icon: 'check', caption: 'Place the order' },
+    { icon: 'fa-solid fa-envelope', caption: 'Sign in' },
+    { icon: 'fa-regular fa-credit-card', caption: 'How to pay' },
+    { icon: 'fa-solid fa-check', caption: 'Place the order' },
   ];
 }

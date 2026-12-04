@@ -78,8 +78,7 @@ export type ImageLoading = 'lazy' | 'eager';
     @if (imageFailed()) {
       <span [class]="fallbackClass()">
         <med-icon
-          name="photo"
-          variant="outline"
+          name="fa-regular fa-image"
           class="size-8 text-surface-400 dark:text-surface-500"
           [ariaLabel]="brokenImageLabel()"
         />
@@ -96,7 +95,7 @@ export type ImageLoading = 'lazy' | 'eager';
           @if (indicatorTemplate(); as tpl) {
             <ng-container [ngTemplateOutlet]="tpl" />
           } @else {
-            <med-icon name="magnifying-glass-plus" variant="solid" class="size-6" />
+            <med-icon name="fa-solid fa-magnifying-glass-plus" class="size-6" />
           }
         </span>
       </button>
@@ -205,7 +204,7 @@ export class ImageComponent implements OnDestroy {
     ),
   );
   protected readonly previewButtonClass =
-    'group relative block cursor-zoom-in overflow-hidden rounded-[inherit] focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400';
+    'group relative block size-full cursor-zoom-in overflow-hidden rounded-[inherit] focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400';
   protected readonly indicatorClass =
     'pointer-events-none absolute inset-0 flex items-center justify-center bg-surface-950/0 text-white opacity-0 transition-opacity duration-(--transition-duration-base) group-hover:bg-surface-950/40 group-hover:opacity-100 group-focus-visible:bg-surface-950/40 group-focus-visible:opacity-100';
 

@@ -8,10 +8,10 @@ import { DockComponent, IconComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class DockTemplateDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Mail', icon: 'envelope' },
-    { label: 'Calendar', icon: 'calendar' },
-    { label: 'Photos', icon: 'photo' },
-    { label: 'Trash', icon: 'trash' },
+    { label: 'Mail', icon: 'fa-solid fa-envelope' },
+    { label: 'Calendar', icon: 'fa-solid fa-calendar' },
+    { label: 'Photos', icon: 'fa-solid fa-image' },
+    { label: 'Trash', icon: 'fa-solid fa-trash' },
   ];
 
   /** One tile color per position in the dock. */

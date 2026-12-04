@@ -60,7 +60,7 @@ import {
     >
       @if (mode() === 'determinate') {
         <div
-          class="h-full rounded-full transition-[width] duration-(--transition-duration-base)"
+          class="h-full rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none"
           [class]="determinateFillClass()"
           [style.width.%]="clampedValue()"
           [style.background-color]="color()"

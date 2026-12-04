@@ -22,8 +22,8 @@ export class ConfirmPopupTemplateDemo {
       contentTemplate: this.contentTpl(),
       acceptLabel: 'Publish',
       rejectLabel: 'Not yet',
-      acceptIcon: 'check',
-      rejectIcon: 'x-mark',
+      acceptIcon: 'fa-solid fa-check',
+      rejectIcon: 'fa-solid fa-xmark',
     });
   }
 }

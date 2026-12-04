@@ -10,7 +10,7 @@ The `brand` ramp is the primary color of the library. It aliases the Tailwind `t
 |---|---|
 | `--color-brand-50` to `--color-brand-950` | `teal-50` to `teal-950` |
 
-Interactive components use it for the primary severity, for example `bg-brand-500` with `hover:bg-brand-600` on a filled primary button.
+Interactive components use it for the primary severity, for example `bg-brand-700` with `hover:bg-brand-800` on a filled primary button. Fills that carry white text start at the `700` step, because lighter steps do not reach a 4.5:1 contrast ratio with white. See [Accessibility](/docs/foundations/accessibility).
 
 ## Severity
 
@@ -40,7 +40,7 @@ This site uses the scale for page text and backgrounds, for example `text-surfac
 ## Other tokens
 
 - Radius tokens such as `--radius-xs` are declared in the same file.
-- `--icon-size` is a plain CSS variable, `1.5rem` by default, that the icon component reads. Override it at any scope to resize icons below that scope.
+- `--icon-size` is a plain CSS variable, `1rem` by default, that the icon component reads. Override it at any scope to resize icons below that scope.
 
 ## Using the tokens
 

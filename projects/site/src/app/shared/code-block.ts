@@ -29,9 +29,9 @@ import { ButtonDirective, IconComponent } from '@medra.dev/ui';
         (click)="copy()"
       >
         @if (copied()) {
-          <med-icon name="check" variant="mini" />
+          <med-icon name="fa-solid fa-check" />
         } @else {
-          <med-icon name="document-duplicate" variant="mini" />
+          <med-icon name="fa-regular fa-copy" />
         }
       </button>
     </div>

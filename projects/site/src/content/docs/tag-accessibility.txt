@@ -1,0 +1,1 @@
+`TagComponent` renders a non-interactive `<span>` element. Pair color severity with clear visible text labels so status is never communicated by color alone; decorative icons rendered via `med-icon` include `aria-hidden="true"` automatically.

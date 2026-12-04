@@ -1,0 +1,21 @@
+<div class="flex flex-wrap items-center gap-2">
+  @if (showFirst()) {
+    <med-chip label="Custom remove" removable (removed)="dismissFirst()">
+      <ng-template #removeicon>
+        <med-icon data-testid="custom-remove-icon" name="fa-solid fa-circle-xmark" class="size-3.5" />
+      </ng-template>
+    </med-chip>
+  }
+
+  <med-chip icon="fa-solid fa-tag">
+    <span class="inline-flex items-center gap-1.5">
+      <span>Release</span>
+      <span
+        data-testid="custom-chip-badge"
+        class="rounded bg-surface-200 px-1 text-[10px] font-semibold text-surface-700 dark:bg-surface-700 dark:text-surface-200"
+      >
+        v2.4
+      </span>
+    </span>
+  </med-chip>
+</div>

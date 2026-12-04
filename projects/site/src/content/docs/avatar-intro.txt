@@ -1,10 +1,8 @@
-Avatar renders one of three fallbacks, in a fixed order: a supplied `image` until it fails to
-load, then `label` rendered as up to two uppercase initials, then a generic user icon. A broken
-`image` URL doesn't leave a blank box — the `error` event on the underlying `<img>` flips the
-avatar into the initials/icon fallback automatically, no manual retry logic needed on the consumer
-side. `severity` only colors the solid background behind the initials/icon fallbacks; it has no
-effect once a real image is actually showing. With every input left unset — no `image`, no
-`label`, no `alt` — the avatar has genuinely nothing to announce, so it renders `aria-hidden="true"`
-instead of inventing a placeholder accessible name; supplying either `label` or `alt` turns that
-into a real `aria-label` on the fallback. `shape` switches between a circular and a rounded-square
-avatar independently of `size`.
+Avatar renders one of four layers, in a fixed order: a projected `#content` template, a supplied
+`image` until it fails to load, `label` rendered as up to two uppercase initials, or an `icon`
+(defaulting to `'fa-solid fa-user'`). A broken `image` URL doesn't leave a blank box — the `error` event on
+the underlying `<img>` flips the avatar into the initials or icon fallback automatically, with no
+manual retry logic needed on the consumer side. `severity` colors the solid background behind the
+initials, icon, or `#content` layers; it has no effect once a real image is showing. With every
+content input left unset — no `#content` template, no `image`, no `label`, no `alt` — the avatar
+renders `aria-hidden="true"` instead of inventing a placeholder accessible name.

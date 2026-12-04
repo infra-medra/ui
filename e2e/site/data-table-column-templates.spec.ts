@@ -41,7 +41,7 @@ test.describe('DataTable column header and footer templates', () => {
     await expect(header.getByText('Price', { exact: true })).toHaveCount(0);
     await expect(header.locator('med-icon').first()).toBeAttached();
     // The built-in sort indicator stays next to the template content.
-    await expect(header.locator('med-icon[name="chevron-down"]')).toHaveCount(1);
+    await expect(header.locator('med-icon i.fa-chevron-down')).toHaveCount(1);
   });
 
   // DAT-053.S3

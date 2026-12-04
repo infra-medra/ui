@@ -347,7 +347,7 @@ describe('DataTableComponent responsive stack, utility cells and full-width rows
       const checkboxCell = cells(firstRow)[0];
       expect(checkboxCell.querySelector('input[type="checkbox"]')).not.toBeNull();
       expect(label(checkboxCell)).toBeNull();
-      expect(root.querySelectorAll('tbody med-icon[name="bars-3"]')).toHaveLength(0);
+      expect(root.querySelectorAll('tbody med-icon[name="fa-solid fa-bars"]')).toHaveLength(0);
 
       const expansionRow = firstRow.nextElementSibling as HTMLElement;
       const expansionCell = root.querySelector('.expanded-detail')!.closest('td') as HTMLElement;

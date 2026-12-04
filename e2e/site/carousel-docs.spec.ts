@@ -121,12 +121,12 @@ test.describe('Carousel docs page', () => {
     await expect(templates.getByRole('heading', { name: 'Recently viewed' })).toBeVisible();
     await expect(templates.getByText('Prices shown in USD.')).toBeVisible();
     await expect(
-      templates.getByRole('button', { name: 'Next slide' }).locator('med-icon[name="arrow-right"]'),
+      templates.getByRole('button', { name: 'Next slide' }).locator('med-icon i.fa-arrow-right'),
     ).toHaveCount(1);
     await expect(
       templates
         .getByRole('button', { name: 'Next slide' })
-        .locator('med-icon[name="chevron-right"]'),
+        .locator('med-icon i.fa-chevron-right'),
     ).toHaveCount(0);
 
     // Controlled: an outside button picks the page and page changes are reported back.

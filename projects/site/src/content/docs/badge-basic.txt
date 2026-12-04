@@ -1,0 +1,1 @@
+Set the `value` input or project text content inside `<med-badge>` to render a count or short label.

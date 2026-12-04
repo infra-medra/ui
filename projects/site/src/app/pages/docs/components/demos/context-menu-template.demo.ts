@@ -18,13 +18,13 @@ interface ShortcutItem extends TieredMenuItem {
 })
 export class ContextMenuTemplateDemo {
   protected readonly items: ShortcutItem[] = [
-    { label: 'New file', icon: 'document-plus', shortcut: 'Ctrl+N' },
-    { label: 'Duplicate', icon: 'document-duplicate', shortcut: 'Ctrl+D' },
-    { label: 'Comments', icon: 'chat-bubble-left-ellipsis', badge: '3' },
+    { label: 'New file', icon: 'fa-solid fa-file-circle-plus', shortcut: 'Ctrl+N' },
+    { label: 'Duplicate', icon: 'fa-regular fa-copy', shortcut: 'Ctrl+D' },
+    { label: 'Comments', icon: 'fa-solid fa-comment-dots', badge: '3' },
     { separator: true },
     {
       label: 'Delete',
-      icon: 'trash',
+      icon: 'fa-solid fa-trash',
       shortcut: 'Del',
       class: 'text-danger-600 dark:text-danger-400',
     },

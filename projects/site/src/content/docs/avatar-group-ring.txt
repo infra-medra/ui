@@ -1,0 +1,1 @@
+By default, `med-avatar-group` overlaps children without forcing a border. Add `class="ring-2 ring-surface-0 dark:ring-surface-900"` to each `med-avatar` when you want a cutout separator ring.

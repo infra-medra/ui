@@ -126,10 +126,10 @@ test.describe('Image docs page', () => {
     await templateTrigger.click();
     const templateDialog = page.getByRole('dialog', { name: 'Rocky coastline' });
     await expect(
-      templateDialog.getByRole('button', { name: 'Zoom in' }).locator('med-icon[name="plus"]'),
+      templateDialog.getByRole('button', { name: 'Zoom in' }).locator('med-icon i.fa-plus'),
     ).toHaveCount(1);
     await expect(
-      templateDialog.getByRole('button', { name: 'Zoom out' }).locator('med-icon[name="minus"]'),
+      templateDialog.getByRole('button', { name: 'Zoom out' }).locator('med-icon i.fa-minus'),
     ).toHaveCount(1);
     await templateDialog.getByRole('button', { name: 'Close' }).click();
     await expect(templateDialog).toHaveCount(0);

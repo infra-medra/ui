@@ -55,7 +55,7 @@ describe('InlineMessage icon, sizes and wrapping', () => {
   // @scenario FBK-003.S4
   it('FBK-003.S4: icon replaces the severity icon and keeps the severity text color', () => {
     expect(iconOf('override')?.name()).toBe('pencil');
-    expect(wrapper('override').className).toContain('text-danger-600');
+    expect(wrapper('override').className).toContain('text-danger-700');
   });
 
   // @scenario FBK-003.S5
@@ -83,7 +83,7 @@ describe('InlineMessage icon, sizes and wrapping', () => {
   });
 
   it('falls back to the severity icon when icon is null', () => {
-    expect(iconOf('null-icon')?.name()).toBe('exclamation-triangle');
+    expect(iconOf('null-icon')?.name()).toBe('fa-solid fa-triangle-exclamation');
   });
 
   it('prefers the #icon template over the icon input', () => {

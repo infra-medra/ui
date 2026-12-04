@@ -1,0 +1,1 @@
+Five named templates customize every part of `MeterGroup`: `#start` and `#end` render slots before and after the track, `#meter` customizes each segment's content, `#label` replaces the entire legend list, and `#icon` overrides the per-item icon when the default legend renders.

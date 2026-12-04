@@ -1,0 +1,1 @@
+`OverlayBadgeComponent` marks the raw `value` with `aria-hidden="true"` and renders `badgeAriaLabel` as `.sr-only` text; pair it with an interactive control or labeled wrapper so screen readers announce the full context.

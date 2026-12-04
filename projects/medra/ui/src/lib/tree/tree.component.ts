@@ -118,7 +118,7 @@ interface FlatTreeRow {
         [attr.aria-label]="loadingLabel()"
         class="absolute inset-0 z-20 flex items-center justify-center rounded-md bg-surface-0/70 dark:bg-surface-900/70"
       >
-        <med-icon name="arrow-path" variant="mini" class="size-5 animate-spin text-brand-500" />
+        <med-icon name="fa-solid fa-arrows-rotate" class="size-5 animate-spin text-brand-500" />
       </div>
     }
     @if (filterable()) {
@@ -152,7 +152,7 @@ interface FlatTreeRow {
             [attr.aria-setsize]="isRowSelectable(row.node) ? row.setsize : null"
             [attr.aria-posinset]="isRowSelectable(row.node) ? row.posinset : null"
             [attr.aria-selected]="selectionMode() === 'single' || selectionMode() === 'multiple' ? isSelected(row.node) : null"
-            [attr.aria-checked]="selectionMode() === 'checkbox' ? isSelected(row.node) : null"
+            [attr.aria-checked]="selectionMode() === 'checkbox' ? ariaCheckedFor(row.node) : null"
             [attr.aria-busy]="row.node.loading || (loading() && loadingMode() === 'icon') ? 'true' : null"
             [class]="flatRowClass(row.node)"
             [style.paddingLeft.px]="(row.level - 1) * 20"
@@ -163,7 +163,7 @@ interface FlatTreeRow {
           >
             @if (row.hasChildren) {
               @if (row.node.loading || (loading() && loadingMode() === 'icon')) {
-                <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="arrow-path" variant="mini" class="size-3.5 shrink-0 animate-spin text-surface-400" />
+                <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="fa-solid fa-arrows-rotate" class="size-3.5 shrink-0 animate-spin text-surface-400" />
               } @else {
                 <button
                   type="button"
@@ -175,7 +175,7 @@ interface FlatTreeRow {
                   @if (togglerIconTemplate(); as t) {
                     <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: effectiveFlatExpanded(row.node) }" />
                   } @else {
-                    <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="effectiveFlatExpanded(row.node) ? '' : '-rotate-90'" />
+                    <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="effectiveFlatExpanded(row.node) ? '' : '-rotate-90'" />
                   }
                 </button>
               }
@@ -185,7 +185,9 @@ interface FlatTreeRow {
           @if (selectionMode() === 'checkbox') {
             <span [class]="flatCheckboxBoxClass(row.node)" aria-hidden="true">
               @if (isSelected(row.node)) {
-                <med-icon name="check" variant="solid" class="size-3" />
+                <med-icon name="fa-solid fa-check" class="size-3" />
+              } @else if (isPartiallySelected(row.node)) {
+                <span class="h-0.5 w-2 rounded-full bg-current"></span>
               }
             </span>
           }
@@ -420,10 +422,35 @@ export class TreeComponent implements TreeHost {
     );
   }
 
+  isPartiallySelected(node: TreeNode): boolean {
+    if (this.selectionMode() !== 'checkbox' || this.isSelected(node) || !node.children?.length) {
+      return false;
+    }
+    const sel = this.selection();
+    const selectedSet = new Set(Array.isArray(sel) ? (sel as readonly TreeNode[]) : []);
+    const hasSelectedDescendant = (n: TreeNode): boolean =>
+      (n.children ?? []).some((child) => selectedSet.has(child) || hasSelectedDescendant(child));
+    return hasSelectedDescendant(node);
+  }
+
+  protected ariaCheckedFor(node: TreeNode): 'true' | 'false' | 'mixed' {
+    if (this.isSelected(node)) {
+      return 'true';
+    }
+    if (this.isPartiallySelected(node)) {
+      return 'mixed';
+    }
+    return 'false';
+  }
+
   protected flatCheckboxBoxClass(node: TreeNode): string {
     return mergeClasses(
-      'pointer-events-none inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 text-white transition-colors duration-(--transition-duration-base)',
-      this.isSelected(node) ? 'border-brand-500 bg-brand-500 dark:border-brand-400 dark:bg-brand-400' : 'border-surface-300 bg-transparent dark:border-surface-600',
+      'pointer-events-none inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 transition-colors duration-(--transition-duration-base)',
+      this.isSelected(node)
+        ? 'border-brand-500 bg-brand-500 text-white dark:border-brand-400 dark:bg-brand-400'
+        : this.isPartiallySelected(node)
+          ? 'border-brand-500 bg-brand-100 text-brand-700 dark:border-brand-400 dark:bg-brand-500/20 dark:text-brand-300'
+          : 'border-surface-300 bg-transparent text-white dark:border-surface-600',
     );
   }
 

@@ -66,7 +66,7 @@ let nextPasswordId = 0;
             [attr.aria-label]="clearLabel()"
             (click)="clear()"
           >
-            <med-icon name="x-mark" variant="mini" class="size-3.5" />
+            <med-icon name="fa-solid fa-xmark" class="size-3.5" />
           </button>
         }
         @if (toggleMask()) {
@@ -77,7 +77,7 @@ let nextPasswordId = 0;
             [attr.aria-label]="masked() ? showLabel() : hideLabel()"
             (click)="toggleMaskVisibility()"
           >
-            <med-icon [name]="masked() ? 'eye' : 'eye-slash'" variant="mini" class="size-4" />
+            <med-icon [name]="masked() ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'" variant="mini" class="size-4" />
           </button>
         }
       </span>

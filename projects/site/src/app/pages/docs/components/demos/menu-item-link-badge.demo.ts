@@ -8,8 +8,8 @@ import { ButtonDirective, MenuComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class MenuItemLinkBadgeDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Documentation', icon: 'document-text', url: 'https://medra.dev', target: '_blank' },
-    { label: 'What’s new', icon: 'bell', badge: 'New' },
-    { label: 'Notifications', icon: 'envelope', badge: '3' },
+    { label: 'Documentation', icon: 'fa-solid fa-file-lines', url: 'https://medra.dev', target: '_blank' },
+    { label: 'What’s new', icon: 'fa-solid fa-bell', badge: 'New' },
+    { label: 'Notifications', icon: 'fa-solid fa-envelope', badge: '3' },
   ];
 }

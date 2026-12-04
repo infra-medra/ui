@@ -165,5 +165,15 @@ describe('ProgressBarComponent', () => {
 
       expect(fixture.nativeElement.querySelector('.content-marker')).toBeNull();
     });
+
+    it('applies smooth duration-500 ease-out width transition on determinate fill', () => {
+      const fixture = TestBed.createComponent(ProgressBarComponent);
+      fixture.componentRef.setInput('value', 40);
+      fixture.detectChanges();
+      const fill = fixture.nativeElement.querySelector('[role="progressbar"] > div') as HTMLElement;
+      expect(fill.classList.contains('duration-500')).toBe(true);
+      expect(fill.classList.contains('ease-out')).toBe(true);
+      expect(fill.classList.contains('motion-reduce:transition-none')).toBe(true);
+    });
   });
 });

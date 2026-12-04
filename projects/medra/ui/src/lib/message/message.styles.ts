@@ -21,12 +21,12 @@ export const MESSAGE_CLOSE_ICON_SIZE_CLASS: Record<MessageSize, string> = {
 
 /** Icon shown per severity when the consumer doesn't override it (Message/Toast). */
 export const MESSAGE_SEVERITY_ICON: Record<MessageSeverity, string> = {
-  info: 'information-circle',
-  success: 'check-circle',
-  warn: 'exclamation-triangle',
-  danger: 'x-circle',
-  secondary: 'chat-bubble-left-ellipsis',
-  contrast: 'megaphone',
+  info: 'fa-solid fa-circle-info',
+  success: 'fa-solid fa-circle-check',
+  warn: 'fa-solid fa-triangle-exclamation',
+  danger: 'fa-solid fa-circle-xmark',
+  secondary: 'fa-solid fa-comment-dots',
+  contrast: 'fa-solid fa-bullhorn',
 };
 
 /** Icon color per severity, kept separate from the card background/border/text classes below. */

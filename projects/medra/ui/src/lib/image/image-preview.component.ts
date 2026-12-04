@@ -26,7 +26,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
  * input and shows its icon template when given. The close button carries `cdkFocusInitial`, for the
  * overlay's focus trap, and is also focused after the first render, so the dialog always opens with
  * focus on close. A `previewTemplate` replaces the `<img>` and receives `src`, `alt` and the
- * current `transform`. Rotate left and right reuse `arrow-path`, the left one mirrored, since the
+ * current `transform`. Rotate left and right reuse `fa-solid fa-arrows-rotate`, the left one mirrored, since the
  * icon set has no rotate pair.
  */
 @Component({
@@ -35,7 +35,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
   imports: [ButtonDirective, IconComponent, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'flex max-h-[90vh] max-w-[90vw] flex-col',
+    class: 'flex h-[90vh] w-[90vw] flex-col',
     role: 'dialog',
     'aria-modal': 'true',
     '[attr.aria-label]': 'ariaLabel()',
@@ -54,7 +54,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
         @if (rotateLeftIconTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" />
         } @else {
-          <med-icon name="arrow-path" variant="mini" class="-scale-x-100" />
+          <med-icon name="fa-solid fa-arrows-rotate" class="-scale-x-100" />
         }
       </button>
       <button
@@ -69,7 +69,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
         @if (rotateRightIconTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" />
         } @else {
-          <med-icon name="arrow-path" variant="mini" />
+          <med-icon name="fa-solid fa-arrows-rotate" />
         }
       </button>
       <button
@@ -85,7 +85,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
         @if (zoomOutIconTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" />
         } @else {
-          <med-icon name="magnifying-glass-minus" variant="mini" />
+          <med-icon name="fa-solid fa-magnifying-glass-minus" />
         }
       </button>
       <button
@@ -101,7 +101,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
         @if (zoomInIconTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" />
         } @else {
-          <med-icon name="magnifying-glass-plus" variant="mini" />
+          <med-icon name="fa-solid fa-magnifying-glass-plus" />
         }
       </button>
       <button
@@ -118,7 +118,7 @@ import type { ImagePreviewTemplateContext } from './image.component';
         @if (closeIconTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" />
         } @else {
-          <med-icon name="x-mark" variant="mini" />
+          <med-icon name="fa-solid fa-xmark" />
         }
       </button>
     </div>

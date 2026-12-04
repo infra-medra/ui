@@ -258,6 +258,8 @@ describe('CarouselComponent (orientation, showNavigators, header/footer)', () =>
     const fixture = create();
     const viewport = fixture.nativeElement.querySelector('.overflow-hidden') as HTMLElement;
     expect(viewport.style.height).toBe('222px');
+    expect(viewport.classList.contains('flex-1')).toBe(false);
+    expect(viewport.classList.contains('w-full')).toBe(true);
 
     nextButton(fixture)!.click();
     fixture.detectChanges();

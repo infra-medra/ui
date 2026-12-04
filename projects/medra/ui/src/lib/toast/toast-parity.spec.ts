@@ -151,7 +151,7 @@ describe('Toast parity', () => {
       const icon = message.querySelector('med-icon') as HTMLElement;
       expect(icon).not.toBeNull();
       expect(warnedIcons()).toContain('star');
-      expect(warnedIcons()).not.toContain('information-circle');
+      expect(icon.querySelector('i.fa-circle-info')).toBeNull();
       expect(wrapperOf(message).classList).toContain('promo');
     });
 

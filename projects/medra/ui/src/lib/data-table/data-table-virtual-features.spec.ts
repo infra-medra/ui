@@ -215,7 +215,7 @@ describe('DataTableComponent virtualScroll rowspan and reorderable (DAT-062.S3, 
     document.body.appendChild(fixture.nativeElement);
     fixture.detectChanges();
 
-    expect(root(fixture).querySelectorAll('tbody med-icon[name="bars-3"]').length).toBeGreaterThan(0);
+    expect(root(fixture).querySelectorAll('tbody med-icon[name="fa-solid fa-bars"]').length).toBeGreaterThan(0);
     const findRow = (name: string) => bodyRows(fixture).find((tr) => tr.querySelector('td[data-med-field="name"]')?.textContent?.trim() === name);
 
     const row0 = findRow('Row 0')!;
@@ -300,7 +300,7 @@ describe('DataTableComponent virtualScroll rowspan and reorderable (DAT-062.S3, 
     reorderFixture.componentInstance.lazy.set(true);
     reorderFixture.componentInstance.totalRecords.set(50);
     reorderFixture.detectChanges();
-    expect(root(reorderFixture).querySelector('med-icon[name="bars-3"]')).toBeNull();
+    expect(root(reorderFixture).querySelector('med-icon[name="fa-solid fa-bars"]')).toBeNull();
     expect(bodyRows(reorderFixture).some((tr) => tr.getAttribute('draggable') === 'true')).toBe(false);
   });
 });

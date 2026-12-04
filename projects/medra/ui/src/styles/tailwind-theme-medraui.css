@@ -199,13 +199,13 @@
 }
 
 /*
- * Icon size token (Trilha 2 — Heroicons icon wrapper).
+ * Icon size token (Trilha 2 — MedraUi icon wrapper).
  * Plain CSS var (outside @theme: not a utility-generation token, it's a
  * value overridable at any scope via `--icon-size: ...`), consumed by the
- * `med-icon` component as `size-[var(--icon-size,1.5rem)]`.
+ * `med-icon` component as `size-[var(--icon-size,1rem)]`.
  */
 :root {
-  --icon-size: 1.5rem;
+  --icon-size: 1rem;
 }
 
 /* --- Surface scale and brand color redefinition under .dark --- */

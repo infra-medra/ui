@@ -59,7 +59,7 @@ let nextMegaMenuId = 0;
         [attr.aria-label]="mobileOpen() ? closeMenuLabel() : openMenuLabel()"
         (click)="mobileOpen.set(!mobileOpen())"
       >
-        <med-icon [name]="mobileOpen() ? 'x-mark' : 'bars-3'" variant="mini" class="size-5" />
+        <med-icon [name]="mobileOpen() ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" variant="mini" class="size-5" />
       </button>
       @if (startTemplate(); as tpl) {
         <div><ng-container [ngTemplateOutlet]="tpl" /></div>
@@ -90,7 +90,7 @@ let nextMegaMenuId = 0;
               >
                 <ng-container [ngTemplateOutlet]="itemTemplate() ?? defaultItemContent" [ngTemplateOutletContext]="{ $implicit: item }" />
                 @if (hasColumns(item)) {
-                  <med-icon name="chevron-down" variant="mini" class="size-3.5" />
+                  <med-icon name="fa-solid fa-chevron-down" class="size-3.5" />
                 }
               </button>
             }

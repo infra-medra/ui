@@ -77,6 +77,37 @@ test.describe('Site layout: sidebar and footer', () => {
     const overlap = verticalOverlap(await boxOf(list), await boxOf(footer));
     expect(overlap <= 0, `sidebar overlaps the footer by ${overlap}px`).toBe(true);
   });
+
+  test('left sidebar fits inside the viewport at scrollY = 0 below the sticky header', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/docs/components/data-table');
+
+    const header = page.locator('header').first();
+    const sidebar = page.locator('aside').filter({ has: page.getByRole('navigation', { name: 'Sidebar' }) });
+
+    const headerBox = await boxOf(header);
+    const sidebarBox = await boxOf(sidebar);
+
+    expect(sidebarBox.y >= headerBox.y + headerBox.height - 1, 'sidebar starts below the header').toBe(true);
+    expect(sidebarBox.y + sidebarBox.height <= 900, `sidebar bottom (${Math.round(sidebarBox.y + sidebarBox.height)}px) exceeds 900px viewport`).toBe(true);
+  });
+
+  test('sticky header stays pinned at y = 0 above the sidebar after scrolling', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/docs/components/data-table');
+
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(500);
+
+    const header = page.locator('header').first();
+    const sidebar = page.locator('aside').filter({ has: page.getByRole('navigation', { name: 'Sidebar' }) });
+
+    const headerBox = await boxOf(header);
+    const sidebarBox = await boxOf(sidebar);
+
+    expect(headerBox.y, `header drifted to y=${headerBox.y} after scroll`).toBe(0);
+    expect(sidebarBox.y >= headerBox.y + headerBox.height, 'sidebar sits below the sticky header after scroll').toBe(true);
+  });
 });
 
 const COMPONENT_PAGE = '/docs/components/button';
@@ -84,7 +115,7 @@ const AUTOCOMPLETE_PAGE = '/docs/components/autocomplete';
 
 test.describe('Site layout: fluid width', () => {
   // SITE-016.S1
-  test('SITE-016.S1: header, docs layout and footer span the whole window at 2560px', async ({ page }) => {
+  test('SITE-016.S1: header, docs layout and footer are centered in max-w-7xl at 2560px', async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1200 });
     await page.goto(COMPONENT_PAGE);
 
@@ -96,7 +127,13 @@ test.describe('Site layout: fluid width', () => {
 
     for (const [name, region] of Object.entries(regions)) {
       const box = await boxOf(region);
-      expect(box.width >= 2559, `${name} is ${Math.round(box.width)}px wide, expected the full 2560px`).toBe(true);
+      const leftMargin = box.x;
+      const rightMargin = 2560 - (box.x + box.width);
+      expect(box.width <= 1281, `${name} is ${Math.round(box.width)}px wide, expected max-w-7xl (<= 1280px)`).toBe(true);
+      expect(
+        Math.abs(leftMargin - rightMargin) <= 2,
+        `${name} is not centered (left=${Math.round(leftMargin)}px, right=${Math.round(rightMargin)}px)`,
+      ).toBe(true);
     }
   });
 

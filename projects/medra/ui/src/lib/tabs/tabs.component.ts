@@ -60,7 +60,7 @@ let nextTabsId = 0;
           [attr.aria-label]="scrollPrevLabel()"
           (click)="scrollBy(-1)"
         >
-          <med-icon name="chevron-left" variant="mini" class="size-4" />
+          <med-icon name="fa-solid fa-chevron-left" class="size-4" />
         </button>
       }
       <div #tabList role="tablist" [attr.aria-label]="ariaLabel()" [class]="tabListClass()" (scroll)="updateScrollState()">
@@ -93,7 +93,7 @@ let nextTabsId = 0;
           [attr.aria-label]="scrollNextLabel()"
           (click)="scrollBy(1)"
         >
-          <med-icon name="chevron-right" variant="mini" class="size-4" />
+          <med-icon name="fa-solid fa-chevron-right" class="size-4" />
         </button>
       }
     </div>
@@ -206,7 +206,7 @@ export class TabsComponent {
     return mergeClasses(
       '-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-colors duration-(--transition-duration-base)',
       isActive
-        ? 'border-brand-500 text-brand-600 dark:border-brand-400 dark:text-brand-400'
+        ? 'border-brand-500 text-brand-700 dark:border-brand-400 dark:text-brand-400'
         : 'border-transparent text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200',
       tab.disabled() ? 'cursor-not-allowed opacity-(--opacity-disabled)' : 'cursor-pointer',
     );

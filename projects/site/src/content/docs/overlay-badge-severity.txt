@@ -1,0 +1,1 @@
+Use `severity` (`danger` by default) to communicate status with `primary`, `secondary`, `success`, `info`, `warn`, or `danger`.

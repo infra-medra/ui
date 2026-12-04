@@ -252,11 +252,11 @@ Communicates state to users through messages, badges, tags, chips, avatars, prog
 
 ### REQ FBK-009: Avatar content
 
-`med-avatar` SHALL show an image when `image` is set, otherwise initials derived from `label`, otherwise a generic user icon. When the image fails it SHALL emit `onImageError` and fall back to the initials or icon, recovering when `image` changes to a different URL. `size` (`sm`, `default`, `lg`, `xl`) and `shape` (`circle` default, `square`) SHALL style it, and `severity` background SHALL apply only to the fallback, not to an image.
+`med-avatar` SHALL show a custom `#content` template when provided, otherwise an image when `image` is set, otherwise initials derived from `label`, otherwise the icon named by `icon` (default `'user'`). When the image fails it SHALL emit `onImageError` and fall back to the initials or icon, recovering when `image` changes to a different URL. `size` (`sm`, `default`, `lg`, `xl`) and `shape` (`circle` default, `square`) SHALL style it, and `severity` background SHALL apply only to the fallback (or custom template without image), not to an image.
 
 #### Scenario FBK-009.S1: Default
 
-- **Given** an avatar without `image` or `label`
+- **Given** an avatar without `image`, `label`, custom `icon`, or `#content` template
 - **When** it renders
 - **Then** the generic user icon is shown
 
@@ -265,6 +265,18 @@ Communicates state to users through messages, badges, tags, chips, avatars, prog
 - **Given** an avatar with `image` and `label`
 - **When** the image fails to load
 - **Then** `onImageError` emits and initials are shown
+
+#### Scenario FBK-009.S3: Custom icon
+
+- **Given** an avatar with `icon="star"` and no `image` or `label`
+- **When** it renders
+- **Then** the `star` icon is shown instead of `user`
+
+#### Scenario FBK-009.S4: Custom template
+
+- **Given** an avatar with a `#content` template
+- **When** it renders
+- **Then** the custom template content is rendered inside the avatar container
 
 ### REQ FBK-010: Avatar accessibility and group
 
@@ -511,3 +523,80 @@ The Skeleton docs page SHALL list, in its "On this page" index, the sections Bas
 - **When** a visitor opens each section's demo
 - **Then** each section is listed in "On this page" and shows its prose, demo and code block
 - **And** Basic shows a shimmering placeholder, Shapes shows a circle and rectangles, Color shows a placeholder in a custom color, Card shows a card-shaped layout, List shows several rows, DataTable shows a table of placeholder cells, Grid shows a grid of tiles, Accessibility shows a busy container with hidden loading text whose skeletons are hidden from assistive technology, and under reduced motion no shimmer is shown
+
+### REQ FBK-021: Avatar docs page
+
+The Avatar docs page SHALL list, in its "On this page" index, the sections Basic, Icon, Image, Badge, Shape, Sizes, AvatarGroup, Template and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. Every icon its demos show SHALL be registered.
+
+#### Scenario FBK-021.S1: Every section works
+
+- **Given** the Avatar docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows label initials, Icon shows custom icon avatars, Image shows photo avatars with broken-image fallback, Badge shows avatars wrapped with `med-overlay-badge`, Shape shows circle and square avatars, Sizes shows `sm`, `default`, `lg` and `xl` avatars, AvatarGroup shows overlapping avatars in `med-avatar-group`, Template shows custom projected content, Accessibility shows labeled vs decorative avatars, and no demo shows the missing-icon placeholder
+
+### REQ FBK-022: Badge docs page
+
+The Badge docs page SHALL list, in its "On this page" index, the sections Basic, Severity, Size, Overlay, Button, Dot and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. Every icon its demos show SHALL be registered.
+
+#### Scenario FBK-022.S1: Every section works
+
+- **Given** the Badge docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows count/value badges, Severity shows all six severities, Size shows `sm`, `default`, `lg` and `xl` badges, Overlay shows badges overlaid on icons via `med-overlay-badge`, Button shows buttons with `medButton` badges, Dot shows dot indicators with `badgeDisabled` hiding, Accessibility shows a labeled dot badge (`ariaLabel` screen-reader text) alongside a decorative dot, and no demo shows the missing-icon placeholder
+
+### REQ FBK-023: Tag docs page
+
+The Tag docs page SHALL list, in its "On this page" index, the sections Basic, Severity, Pill, Icon, Template and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. Every icon its demos show SHALL be registered.
+
+#### Scenario FBK-023.S1: Every section works
+
+- **Given** the Tag docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows value and projected tags, Severity shows all six severities (`primary`, `secondary`, `success`, `info`, `warn`, `danger`), Pill shows rounded-full pill tags, Icon shows tags with leading `icon` names, Template shows custom projected content inside `med-tag`, Accessibility shows status tags with visible text labels and decorative icons, and no demo shows the missing-icon placeholder
+
+### REQ FBK-024: AvatarGroup docs page
+
+The AvatarGroup docs page SHALL list, in its "On this page" index, the sections Basic, Size, Overflow, Ring and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. All demo images SHALL load locally without external network dependencies.
+
+#### Scenario FBK-024.S1: Every section works
+
+- **Given** the AvatarGroup docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows stacked `med-avatar` children inside `med-avatar-group`, Size shows `sm` and `lg` avatar groups including `shape="square"`, Overflow shows a `+N` overflow `med-avatar` tile, Ring compares overlap-only vs ring-separated avatars, Accessibility shows a `role="group"` container with `aria-label` and descriptive `aria-label` on the overflow tile, and no image fails to load or shows a missing-icon placeholder
+
+### REQ FBK-025: OverlayBadge docs page
+
+The OverlayBadge docs page SHALL list, in its "On this page" index, the sections Basic, Severity, Size, Position, Dot, Hidden and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. Every icon its demos show SHALL be registered.
+
+#### Scenario FBK-025.S1: Every section works
+
+- **Given** the OverlayBadge docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic overlays a badge on an icon, Severity shows all six severities (`primary`, `secondary`, `success`, `info`, `warn`, `danger`), Size shows `sm`, `default`, `lg`, and `xl` sizes, Position shows all four corners (`top-right`, `top-left`, `bottom-right`, `bottom-left`), Dot shows dot-mode overlays, Hidden toggles or demonstrates `[hidden]` suppressing the badge while keeping wrapped content visible, Accessibility exposes `badgeAriaLabel` as screen-reader text while hiding the raw digit with `aria-hidden="true"`, and no demo shows the missing-icon placeholder
+
+### REQ FBK-026: Chip docs page
+
+The Chip docs page SHALL list, in its "On this page" index, the sections Basic, Icon, Image, Template and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. Every icon its demos show SHALL be registered, and all valid demo images SHALL load locally without external network dependencies.
+
+#### Scenario FBK-026.S1: Every section works
+
+- **Given** the Chip docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows `label` and projected chips, Icon shows chips with leading `mini` icons and interactive removal, Image shows local `image`/`imageAlt` chips plus broken-image fallback to `icon`, Template shows custom `#removeicon` template and custom projected content, Accessibility shows `removable` chips with descriptive `removeLabel` accessible names on their remove buttons, and no demo shows the missing-icon placeholder
+
+### REQ FBK-027: MeterGroup docs page
+
+The MeterGroup docs page SHALL list, in its "On this page" index, the sections Basic, Multiple, Icon, Label, Min and Max, Vertical, Size, Template and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table. Every icon its demos show SHALL be registered.
+
+#### Scenario FBK-027.S1: Every section works
+
+- **Given** the MeterGroup docs page
+- **When** a visitor opens each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows a single-item horizontal meter with legend and unit, Multiple shows multiple severity segments with proportional widths and default palette rotation, Icon shows legend items with `mini` icons, Label shows `labelPosition="start"` / `labelPosition="end"` legend ordering and `showLegend="false"` screen-reader-only legend, Min and Max shows custom `min`/`max` range scaling, Vertical shows `orientation="vertical"` with `verticalHeight` stacking, Size shows `sm`/`default`/`lg` track thicknesses, Template shows `#start`, `#end`, `#label`, `#meter`, and `#icon` templates, Accessibility shows `aria-hidden="true"` on the decorative track while preserving the accessible legend list, and no demo shows the missing-icon placeholder

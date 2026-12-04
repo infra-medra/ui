@@ -8,8 +8,8 @@ import { SpeedDialComponent, type MenuItem } from '@medra.dev/ui';
 })
 export class SpeedDialTooltipDemo {
   protected readonly items: MenuItem[] = [
-    { label: 'Upload', icon: 'arrow-up-tray' },
-    { label: 'Download', icon: 'arrow-down-tray' },
-    { label: 'Duplicate', icon: 'document-duplicate' },
+    { label: 'Upload', icon: 'fa-solid fa-upload' },
+    { label: 'Download', icon: 'fa-solid fa-download' },
+    { label: 'Duplicate', icon: 'fa-regular fa-copy' },
   ];
 }

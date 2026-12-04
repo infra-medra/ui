@@ -83,8 +83,8 @@ export class AccordionTabComponent {
   readonly expanded = signal(false);
   readonly panelId = signal('');
   readonly headerButtonId = signal('');
-  readonly expandIcon = signal('chevron-down');
-  readonly collapseIcon = signal('chevron-down');
+  readonly expandIcon = signal('fa-solid fa-chevron-down');
+  readonly collapseIcon = signal('fa-solid fa-chevron-down');
 
   protected readonly headerButtonClass = computed(() =>
     mergeClasses(

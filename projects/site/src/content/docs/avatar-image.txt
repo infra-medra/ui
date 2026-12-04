@@ -1,0 +1,3 @@
+Set `image` and `alt` to display a photo inside the avatar. If the image fails to load, the
+component emits `onImageError` and falls through to `label` initials or the fallback `icon`
+without leaving a broken-image box.

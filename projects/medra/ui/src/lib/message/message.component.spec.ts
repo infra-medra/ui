@@ -115,7 +115,7 @@ describe('MessageComponent', () => {
 
     it('defaults to the severity-derived icon', () => {
       const { fixture } = createHost({ severity: 'success' });
-      expect(iconNames(fixture)[0]).toBe('check-circle');
+      expect(iconNames(fixture)[0]).toBe('fa-solid fa-circle-check');
     });
 
     it('overrides the default icon when set', () => {

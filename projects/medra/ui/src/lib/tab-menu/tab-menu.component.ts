@@ -108,7 +108,7 @@ export class TabMenuComponent {
     return mergeClasses(
       '-mb-px shrink-0 border-b-2 px-4 py-2 text-sm font-medium transition-colors duration-(--transition-duration-base)',
       isActive
-        ? 'border-brand-500 text-brand-600 dark:border-brand-400 dark:text-brand-400'
+        ? 'border-brand-500 text-brand-700 dark:border-brand-400 dark:text-brand-400'
         : 'border-transparent text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200',
       item.disabled ? 'cursor-not-allowed opacity-(--opacity-disabled)' : 'cursor-pointer',
     );

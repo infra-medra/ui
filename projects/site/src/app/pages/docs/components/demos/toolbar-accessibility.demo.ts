@@ -20,9 +20,9 @@ import {
 })
 export class ToolbarAccessibilityDemo {
   protected readonly styles = [
-    { label: 'Bold', icon: 'bold' },
-    { label: 'Italic', icon: 'italic' },
-    { label: 'Underline', icon: 'underline' },
+    { label: 'Bold', icon: 'fa-solid fa-bold' },
+    { label: 'Italic', icon: 'fa-solid fa-italic' },
+    { label: 'Underline', icon: 'fa-solid fa-underline' },
   ];
   protected readonly active = signal<string[]>([]);
 

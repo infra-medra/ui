@@ -1,5 +1,59 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AvatarComponent } from './avatar.component';
+
+@Component({
+  standalone: true,
+  imports: [AvatarComponent],
+  template: `<med-avatar icon="star" />`,
+})
+class CustomIconHostComponent {}
+
+@Component({
+  standalone: true,
+  imports: [AvatarComponent],
+  template: `
+    <med-avatar>
+      <ng-template #content>
+        <span data-testid="custom-content">VIP</span>
+      </ng-template>
+    </med-avatar>
+  `,
+})
+class CustomTemplateHostComponent {}
+
+@Component({
+  standalone: true,
+  imports: [AvatarComponent],
+  template: `
+    <med-avatar image="https://example.com/avatar.png" label="Jane Doe" severity="info">
+      <ng-template #content>
+        <span data-testid="custom-content">VIP</span>
+      </ng-template>
+    </med-avatar>
+  `,
+})
+class CustomTemplatePrecedenceHostComponent {}
+
+@Component({
+  standalone: true,
+  imports: [AvatarComponent],
+  template: `
+    <med-avatar severity="info">
+      <ng-template #content>
+        <span data-testid="custom-content">VIP</span>
+      </ng-template>
+    </med-avatar>
+  `,
+})
+class CustomTemplateSeverityHostComponent {}
+
+@Component({
+  standalone: true,
+  imports: [AvatarComponent],
+  template: `<med-avatar label="Jane Doe" icon="star" />`,
+})
+class LabelOverIconHostComponent {}
 
 function createAvatar() {
   const fixture = TestBed.createComponent(AvatarComponent);
@@ -15,7 +69,7 @@ describe('AvatarComponent', () => {
   it('shows the generic user icon when neither image nor label is set', () => {
     const fixture = createAvatar();
     expect(fixture.nativeElement.querySelector('img')).toBeNull();
-    expect(fixture.nativeElement.querySelector('med-icon[name="user"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-user"]')).not.toBeNull();
   });
 
   it('renders an <img> when image is set', () => {
@@ -140,7 +194,7 @@ describe('AvatarComponent', () => {
     fixture.componentRef.setInput('severity', 'danger');
     fixture.detectChanges();
 
-    expect(container(fixture).className).toContain('bg-danger-500');
+    expect(container(fixture).className).toContain('bg-danger-700');
   });
 
   it('merges a consumer class override', () => {
@@ -164,5 +218,95 @@ describe('AvatarComponent', () => {
     fixture.detectChanges();
 
     expect(errors).toHaveLength(1);
+  });
+
+  // @scenario FBK-009.S1
+  it('FBK-009.S1: renders the generic user icon when no image, label, custom icon, or #content template is provided', () => {
+    const fixture = createAvatar();
+
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-user"]')).not.toBeNull();
+    expect(container(fixture).textContent?.trim()).toBe('');
+  });
+
+  // @scenario FBK-009.S2
+  it('FBK-009.S2: emits onImageError and falls back to initials when the image fails to load', () => {
+    const fixture = createAvatar();
+    const errors: Event[] = [];
+    fixture.componentInstance.onImageError.subscribe((e) => errors.push(e));
+    fixture.componentRef.setInput('image', 'https://example.com/broken.png');
+    fixture.componentRef.setInput('label', 'Jane Doe');
+    fixture.detectChanges();
+
+    const img = fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    img.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(errors).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon')).toBeNull();
+    expect(container(fixture).textContent?.trim()).toBe('JD');
+  });
+
+  // @scenario FBK-009.S3
+  it('FBK-009.S3: renders the custom icon instead of fa-solid fa-user when icon="star" and no image or label is set', () => {
+    const fixture = TestBed.createComponent(CustomIconHostComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('med-icon[name="star"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('med-icon[name="fa-solid fa-user"]')).toBeNull();
+  });
+
+  // @scenario FBK-009.S4
+  it('FBK-009.S4: renders the #content template inside the avatar container', () => {
+    const fixture = TestBed.createComponent(CustomTemplateHostComponent);
+    fixture.detectChanges();
+
+    const avatarSpan = fixture.nativeElement.querySelector('med-avatar > span') as HTMLElement;
+    const custom = avatarSpan.querySelector('[data-testid="custom-content"]') as HTMLElement | null;
+
+    expect(custom).not.toBeNull();
+    expect(custom?.textContent).toBe('VIP');
+    expect(avatarSpan.querySelector('img')).toBeNull();
+    expect(avatarSpan.querySelector('med-icon')).toBeNull();
+    expect(avatarSpan.getAttribute('aria-hidden')).toBeNull();
+  });
+
+  it('prefers #content template over image and label, and label over custom icon', () => {
+    const templateFixture = TestBed.createComponent(CustomTemplatePrecedenceHostComponent);
+    templateFixture.detectChanges();
+
+    expect(templateFixture.nativeElement.querySelector('[data-testid="custom-content"]')).not.toBeNull();
+    expect(templateFixture.nativeElement.querySelector('img')).toBeNull();
+    expect(templateFixture.nativeElement.textContent?.trim()).toBe('VIP');
+
+    const labelFixture = TestBed.createComponent(LabelOverIconHostComponent);
+    labelFixture.detectChanges();
+
+    expect(labelFixture.nativeElement.querySelector('med-icon')).toBeNull();
+    expect(labelFixture.nativeElement.textContent?.trim()).toBe('JD');
+  });
+
+  it('applies severity background for a custom #content template without an image, and not when an image is showing', () => {
+    const templateFixture = TestBed.createComponent(CustomTemplateSeverityHostComponent);
+    templateFixture.detectChanges();
+
+    const templateSpan = templateFixture.nativeElement.querySelector('med-avatar > span') as HTMLElement;
+    expect(templateSpan.className).toContain('bg-info-700');
+
+    const imageFixture = createAvatar();
+    imageFixture.componentRef.setInput('image', 'https://example.com/avatar.png');
+    imageFixture.componentRef.setInput('severity', 'danger');
+    imageFixture.detectChanges();
+
+    expect(container(imageFixture).className).not.toContain('bg-danger-700');
+  });
+
+  it('uses inline-flex align-middle shrink-0 on the host element for group alignment', () => {
+    const fixture = createAvatar();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.classList.contains('inline-flex')).toBe(true);
+    expect(host.classList.contains('align-middle')).toBe(true);
+    expect(host.classList.contains('shrink-0')).toBe(true);
   });
 });

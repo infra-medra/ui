@@ -91,7 +91,7 @@ const SUBMENU_POSITIONS_MOBILE: ConnectedPosition[] = [
             @if (groupIconTemplate(); as tpl) {
               <ng-container [ngTemplateOutlet]="tpl" />
             } @else {
-              <med-icon name="chevron-right" variant="mini" class="size-3.5 shrink-0" />
+              <med-icon name="fa-solid fa-chevron-right" class="size-3.5 shrink-0" />
             }
           }
         </li>

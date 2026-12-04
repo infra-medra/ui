@@ -15,7 +15,7 @@ const POSITION_CLASS: Record<OverlayBadgePosition, string> = {
  * OverlayBadge primitive (Tier 3, last item — completes Tier 3): the
  * positioning wrapper that overlays a small `Badge` on a corner of
  * whatever it wraps (`<med-overlay-badge value="5"><med-icon
- * name="bell" /></med-overlay-badge>`) — separate from `BadgeComponent`
+ * name="fa-regular fa-bell" /></med-overlay-badge>`) — separate from `BadgeComponent`
  * itself (a standalone circular indicator, no positioning opinion), same
  * split `BadgeComponent`'s own doc already calls out.
  *

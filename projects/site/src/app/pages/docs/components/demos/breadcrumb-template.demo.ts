@@ -13,9 +13,9 @@ import {
 })
 export class BreadcrumbTemplateDemo {
   protected readonly items: BreadcrumbItem[] = [
-    { label: 'Mail', url: '/docs', icon: 'envelope' },
-    { label: 'Folders', url: '/docs/getting-started/introduction', icon: 'folder' },
-    { label: 'Unread', icon: 'bell' },
+    { label: 'Mail', url: '/docs', icon: 'fa-solid fa-envelope' },
+    { label: 'Folders', url: '/docs/getting-started/introduction', icon: 'fa-solid fa-folder' },
+    { label: 'Unread', icon: 'fa-solid fa-bell' },
   ];
   protected readonly counts: Readonly<Record<string, number>> = { Unread: 12 };
 }

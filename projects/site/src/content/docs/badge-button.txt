@@ -1,0 +1,1 @@
+Pass `badge` and `badgeSeverity` directly to `medButton` to display an inline count pill inside a button.

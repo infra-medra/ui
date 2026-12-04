@@ -1,0 +1,2 @@
+When neither `image` nor `label` is set, the avatar renders a `med-icon`. It defaults to
+`'fa-solid fa-user'`, and `icon` swaps in any Font Awesome CSS class (or an icon name registered through `provideIcons()`).

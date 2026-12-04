@@ -219,7 +219,7 @@ describe('Image preview', () => {
     const fixture = render(TemplatesHostComponent);
     const button = trigger(fixture);
     expect(button.querySelector('.custom-indicator')).not.toBeNull();
-    expect(button.querySelector('med-icon[name="magnifying-glass-plus"]')).toBeNull();
+    expect(button.querySelector('med-icon[name="fa-solid fa-magnifying-glass-plus"]')).toBeNull();
 
     open(fixture);
     const icons: Record<string, string> = {
@@ -243,5 +243,14 @@ describe('Image preview', () => {
     appRef.tick();
     expect(custom.style.transform).not.toBe(before);
     expect(custom.style.transform).toContain('scale(1.5)');
+  });
+
+  it('sizes the preview dialog host to 90vw x 90vh so zoom uses available viewport area', () => {
+    const fixture = render(PreviewHostComponent);
+    open(fixture);
+
+    const dialog = panel()!;
+    expect(dialog.classList.contains('h-[90vh]')).toBe(true);
+    expect(dialog.classList.contains('w-[90vw]')).toBe(true);
   });
 });

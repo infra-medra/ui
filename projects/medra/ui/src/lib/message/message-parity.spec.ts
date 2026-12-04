@@ -83,7 +83,7 @@ describe('MessageComponent parity', () => {
 
     expect(classes(card)).toContain('bg-info-50');
     expect(host.getAttribute('role')).toBe('status');
-    expect(iconNames(fixture.debugElement)[0]).toBe('information-circle');
+    expect(iconNames(fixture.debugElement)[0]).toBe('fa-solid fa-circle-info');
   });
 
   // @scenario FBK-001.S2
@@ -108,8 +108,8 @@ describe('MessageComponent parity', () => {
 
     expect(classes(secondary.card)).toContain('bg-surface-100');
     expect(classes(contrast.card)).toContain('bg-surface-900');
-    expect(iconNames(secondary.fixture.debugElement)[0]).toBe('chat-bubble-left-ellipsis');
-    expect(iconNames(contrast.fixture.debugElement)[0]).toBe('megaphone');
+    expect(iconNames(secondary.fixture.debugElement)[0]).toBe('fa-solid fa-comment-dots');
+    expect(iconNames(contrast.fixture.debugElement)[0]).toBe('fa-solid fa-bullhorn');
     for (const { host } of [secondary, contrast]) {
       expect(host.getAttribute('role')).toBe('status');
       expect(host.getAttribute('aria-live')).toBe('polite');
@@ -152,7 +152,7 @@ describe('MessageComponent parity', () => {
     expect(withTemplate.nativeElement.firstElementChild.firstElementChild.contains(customIcon)).toBe(true);
     expect(iconNames(withTemplate)).toEqual([]);
 
-    expect(iconNames(withElement)).toEqual(['check-circle']);
+    expect(iconNames(withElement)).toEqual(['fa-solid fa-circle-check']);
     expect(withElement.nativeElement.textContent).toContain('With element');
   });
 
@@ -176,14 +176,14 @@ describe('MessageComponent parity', () => {
     const { fixture } = create({ severity: 'contrast', variant: 'outlined' });
     const icon = fixture.debugElement.query(By.directive(IconComponent)).nativeElement as HTMLElement;
 
-    expect(classes(icon.querySelector('svg')!)).toContain('text-current');
+    expect(classes(icon.querySelector('i')!)).toContain('text-current');
   });
 
-  it('renders x-mark in the close button when closeIcon is unset', () => {
+  it('renders fa-solid fa-xmark in the close button when closeIcon is unset', () => {
     const fixture = TestBed.createComponent(CloseDefaultHostComponent);
     fixture.detectChanges();
     const buttonIcons = fixture.debugElement.query(By.css('button')).queryAll(By.directive(IconComponent));
 
-    expect(buttonIcons.map((de) => (de.componentInstance as IconComponent).name())).toEqual(['x-mark']);
+    expect(buttonIcons.map((de) => (de.componentInstance as IconComponent).name())).toEqual(['fa-solid fa-xmark']);
   });
 });

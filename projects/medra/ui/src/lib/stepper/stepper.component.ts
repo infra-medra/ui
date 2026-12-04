@@ -172,7 +172,7 @@ import { StepPanelComponent } from './step-panel.component';
       } @else {
         <span [class]="circleClass(i)">
           @if (stateOf(i) === 'completed') {
-            <med-icon name="check" variant="mini" class="size-4" />
+            <med-icon name="fa-solid fa-check" class="size-4" />
           } @else {
             {{ i + 1 }}
           }

@@ -83,7 +83,7 @@ export interface FieldsetToggleIconContext {
                 [ngTemplateOutletContext]="{ $implicit: collapsed(), collapsed: collapsed() }"
               />
             } @else {
-              <med-icon name="chevron-down" [class]="chevronClass()" />
+              <med-icon name="fa-solid fa-chevron-down" [class]="chevronClass()" />
             }
           </button>
         }

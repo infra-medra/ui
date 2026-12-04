@@ -14,6 +14,7 @@ import { TreeNode, TreeSelectionMode } from './tree.types';
 export abstract class TreeHost {
   abstract mode(): TreeSelectionMode;
   abstract isSelected(node: TreeNode): boolean;
+  abstract isPartiallySelected(node: TreeNode): boolean;
   abstract toggleSelect(node: TreeNode): void;
   /** Current search text (`''` when `filterable` is off, or the box is empty). */
   abstract filterText(): string;

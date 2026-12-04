@@ -18,25 +18,25 @@ export class TimelineCustomDemo {
     {
       title: 'Draft the announcement',
       detail: 'Write the post and the in-app banner copy.',
-      icon: 'pencil',
+      icon: 'fa-solid fa-pencil',
       done: true,
     },
     {
       title: 'Review with the team',
       detail: 'Product, support and legal sign off.',
-      icon: 'check',
+      icon: 'fa-solid fa-check',
       done: true,
     },
     {
       title: 'Email the beta group',
       detail: 'Early users get a preview link a day ahead.',
-      icon: 'envelope',
+      icon: 'fa-solid fa-envelope',
       done: false,
     },
     {
       title: 'Launch',
       detail: 'Publish the post and turn the feature on for everyone.',
-      icon: 'star',
+      icon: 'fa-solid fa-star',
       done: false,
     },
   ];

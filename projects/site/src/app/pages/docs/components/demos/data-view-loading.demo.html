@@ -25,7 +25,7 @@
   </med-data-view>
   <med-data-view [value]="recipes()" [loading]="loading()" loadingLabel="Fetching recipes...">
     <ng-template #loadingIcon>
-      <med-icon name="arrow-path" variant="mini" class="size-5 animate-spin text-brand-500" />
+      <med-icon name="fa-solid fa-rotate" class="size-5 animate-spin text-brand-500" />
     </ng-template>
     <ng-template #item let-recipe>
       <div class="flex items-center justify-between gap-3 p-3">

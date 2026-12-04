@@ -1,0 +1,1 @@
+Set `image` and `imageAlt` to render a flush leading avatar; if the image fails to load, `ChipComponent` automatically falls back to `icon` when provided.

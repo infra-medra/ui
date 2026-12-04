@@ -10,9 +10,9 @@ export class DockAccessibilityDemo {
   protected readonly focusInside = signal(false);
 
   protected readonly items: MenuItem[] = [
-    { label: 'Files', icon: 'folder' },
-    { label: 'Mail', icon: 'envelope' },
-    { label: 'Calendar', icon: 'calendar' },
-    { label: 'Trash', icon: 'trash' },
+    { label: 'Files', icon: 'fa-solid fa-folder' },
+    { label: 'Mail', icon: 'fa-solid fa-envelope' },
+    { label: 'Calendar', icon: 'fa-solid fa-calendar' },
+    { label: 'Trash', icon: 'fa-solid fa-trash' },
   ];
 }

@@ -1,4 +1,4 @@
 `severity` picks the colors and the default icon, as in Message: `info` (the default), `success`,
-`warn`, `danger`, `secondary` and `contrast`. Pass `icon` to show another icon instead. The
-`secondary` and `contrast` icons are the solid `chat-bubble-left-ellipsis` and `megaphone`, so
-register them with `provideIcons()` before using those severities.
+`warn`, `danger`, `secondary` and `contrast`. Pass `icon` to show another icon instead. All
+severities default to Font Awesome 7 CSS classes (`secondary` uses `fa-solid fa-comment-dots`
+and `contrast` uses `fa-solid fa-bullhorn`).

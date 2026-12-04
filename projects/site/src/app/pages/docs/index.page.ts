@@ -29,19 +29,13 @@ const STYLES_CODE = `// angular.json
   "src/styles.css"
 ]`;
 
-const ICONS_CODE = `// app.config.ts
-import { ApplicationConfig } from '@angular/core';
-import { heroOutlineIcons, heroMiniIcons, provideIcons } from '@medra.dev/ui';
-
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideIcons({
-      outline: { chevronDown: heroOutlineIcons.chevronDown },
-      mini: { check: heroMiniIcons.check, xMark: heroMiniIcons.xMark },
-    }),
-    // ...your other providers
-  ],
-};`;
+const ICONS_CODE = `<!-- index.html -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>`;
 
 const USAGE_CODE = `import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';

@@ -1,0 +1,2 @@
+Wrap an avatar in `med-overlay-badge` to pin a notification count or status dot to any corner.
+Use `badgeAriaLabel` when the badge carries meaning that isn't already stated nearby.

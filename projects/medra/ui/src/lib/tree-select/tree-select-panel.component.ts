@@ -23,7 +23,7 @@ import { TreeNode, TreeSelectionMode } from '../tree/tree.types';
     }
     @if (loading()) {
       <div class="flex items-center gap-2 px-3 py-4 text-sm text-surface-400 dark:text-surface-500">
-        <med-icon name="arrow-path" variant="mini" class="size-4 shrink-0 animate-spin" />
+        <med-icon name="fa-solid fa-arrows-rotate" class="size-4 shrink-0 animate-spin" />
         <span>{{ loadingLabel() }}</span>
       </div>
     } @else if (options().length === 0 && emptyTemplate(); as empty) {

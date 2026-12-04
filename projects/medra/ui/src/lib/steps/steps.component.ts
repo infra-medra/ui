@@ -141,7 +141,7 @@ const INTERACTIVE_STEP_CLASS =
       } @else {
         <span [class]="circleClass(i)">
           @if (stateOf(i) === 'completed') {
-            <med-icon name="check" variant="mini" class="size-4" />
+            <med-icon name="fa-solid fa-check" class="size-4" />
           } @else {
             {{ i + 1 }}
           }
@@ -179,7 +179,15 @@ export class StepsComponent {
     ),
   );
 
-  protected readonly listClass = computed(() => mergeClasses('flex items-center', this.class()));
+  protected readonly listClass = computed(() =>
+    mergeClasses(
+      'flex items-center',
+      this.class()
+        .split(/\s+/)
+        .filter((token) => token && token !== 'block')
+        .join(' '),
+    ),
+  );
 
   protected templateContext(item: StepItem, index: number): StepTemplateContext {
     return { $implicit: item, index, state: this.stateOf(index), disabled: !!item.disabled };

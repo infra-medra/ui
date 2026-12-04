@@ -17,7 +17,7 @@ import { SiteHeader } from './shell/site-header';
       </main>
 
       <footer class="border-t border-surface-200 py-8 font-body text-xs text-surface-500 dark:border-surface-800 dark:text-surface-400">
-        <div class="px-6">
+        <div class="mx-auto max-w-7xl px-6">
           <p>
             MedraUi is free and open source software, released under the MIT license.
           </p>

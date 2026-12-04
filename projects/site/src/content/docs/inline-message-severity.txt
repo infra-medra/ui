@@ -1,4 +1,4 @@
 `severity` sets the text color and the default icon: `info` (the default), `success`, `warn`,
-`danger`, `secondary` and `contrast`, as in Message. The icons are the `mini` Heroicons, so register
-the ones you use with `provideIcons()`; `secondary` uses `chat-bubble-left-ellipsis` and `contrast`
-uses `megaphone`.
+`danger`, `secondary` and `contrast`, as in Message. All severities default to Font Awesome 7
+CSS classes (`secondary` uses `fa-solid fa-comment-dots` and `contrast` uses
+`fa-solid fa-bullhorn`).

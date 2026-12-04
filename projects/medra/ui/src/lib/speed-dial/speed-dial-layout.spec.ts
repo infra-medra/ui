@@ -203,7 +203,7 @@ describe('SpeedDial layout, mask, icons and templates', () => {
     const defaults = create(RotationDefaultsHostComponent);
     open(defaults);
     expect(backdrop(defaults)?.classList).toContain('fab-mask');
-    expect(mainIcon(defaults)?.querySelector('svg')?.classList).toContain('rotate-45');
+    expect(mainIcon(defaults)?.querySelector('i')?.classList).toContain('rotate-45');
     defaults.destroy();
 
     const fixture = create(HostComponent, (host) => {
@@ -211,6 +211,6 @@ describe('SpeedDial layout, mask, icons and templates', () => {
       host.rotateAnimation.set(false);
     });
     open(fixture);
-    expect(mainIcon(fixture)?.querySelector('svg')?.classList).not.toContain('rotate-45');
+    expect(mainIcon(fixture)?.querySelector('i')?.classList).not.toContain('rotate-45');
   });
 });

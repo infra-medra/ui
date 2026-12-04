@@ -101,7 +101,7 @@ test.describe('Paginator docs page', () => {
     const icons = page.locator('app-paginator-icons-demo');
     await icons.getByRole('button', { name: 'Next page' }).click();
     await expect(icons).toContainText('Showing 11-20 of 50');
-    await expect(icons.getByRole('button', { name: 'Previous page' }).locator('svg')).toHaveCount(1);
+    await expect(icons.getByRole('button', { name: 'Previous page' }).locator('med-icon i')).toHaveCount(1);
 
     // Images: one record per page drives the displayed image.
     const images = page.locator('app-paginator-images-demo');

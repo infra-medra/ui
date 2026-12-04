@@ -82,7 +82,7 @@ describe('ButtonDirective', () => {
   it('[BTD-004.S1] applies the filled/primary/default-size classes by default', () => {
     const { button } = createHost();
 
-    expect(button.className).toContain('bg-brand-500');
+    expect(button.className).toContain('bg-brand-700');
     expect(button.className).toContain('px-4 py-2.5');
   });
 
@@ -91,7 +91,7 @@ describe('ButtonDirective', () => {
 
     expect(button.className).toContain('border-danger-500');
     expect(button.className).toContain('px-5 py-2.5');
-    expect(button.className).not.toContain('bg-brand-500');
+    expect(button.className).not.toContain('bg-brand-700');
   });
 
   // BTD-005.S2
@@ -138,7 +138,7 @@ describe('ButtonDirective', () => {
   // BTD-004.S2
   it('[BTD-004.S2] switching the variant to outlined adds a border and drops the solid background', () => {
     const { fixture, button } = createHost();
-    expect(button.className).toContain('bg-brand-500');
+    expect(button.className).toContain('bg-brand-700');
 
     fixture.componentInstance.variant = 'outlined';
     fixture.changeDetectorRef.markForCheck();
@@ -146,7 +146,7 @@ describe('ButtonDirective', () => {
 
     expect(button.className.split(' ')).toContain('border');
     expect(button.className).toContain('border-brand-500');
-    expect(button.className).not.toContain('bg-brand-500');
+    expect(button.className).not.toContain('bg-brand-700');
   });
 
   // BTD-005.S1
@@ -214,7 +214,7 @@ describe('ButtonDirective', () => {
   it('plain forces the secondary/neutral color classes regardless of severity, per variant', () => {
     const filled = createHost({ severity: 'danger', variant: 'filled', plain: true }).button;
     expect(filled.className).toContain('bg-surface-100');
-    expect(filled.className).not.toContain('bg-danger-500');
+    expect(filled.className).not.toContain('bg-danger-700');
 
     const outlined = createHost({ severity: 'success', variant: 'outlined', plain: true }).button;
     expect(outlined.className).toContain('border-surface-300');
@@ -223,7 +223,7 @@ describe('ButtonDirective', () => {
 
   it('plain: false leaves the severity color untouched', () => {
     const { button } = createHost({ severity: 'danger', plain: false });
-    expect(button.className).toContain('bg-danger-500');
+    expect(button.className).toContain('bg-danger-700');
   });
 
   // BTD-006.S1
@@ -291,11 +291,27 @@ describe('ButtonDirective', () => {
     const badgeEl = button.querySelector('[data-med-button-badge]') as HTMLElement | null;
     expect(badgeEl).not.toBeNull();
     expect(badgeEl?.textContent?.trim()).toBe('5');
-    expect(badgeEl?.className).toContain('bg-danger-500');
+    expect(badgeEl?.className).toContain('bg-danger-700');
 
     fixture.componentInstance.badge.set('');
     fixture.detectChanges();
     expect(button.querySelector('[data-med-button-badge]')).toBeNull();
+  });
+
+  it('reuses a pre-existing SSR [data-med-button-badge] child instead of appending a duplicate', () => {
+    const fixture = TestBed.createComponent(HostComponent);
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    const preRendered = document.createElement('span');
+    preRendered.setAttribute('data-med-button-badge', '');
+    preRendered.textContent = '8';
+    button.appendChild(preRendered);
+
+    fixture.componentInstance.badge.set('8');
+    fixture.detectChanges();
+
+    const badges = button.querySelectorAll('[data-med-button-badge]');
+    expect(badges.length).toBe(1);
+    expect(badges[0]).toBe(preRendered);
   });
 
   it('applies full width when fluid is true', () => {

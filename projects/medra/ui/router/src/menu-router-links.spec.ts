@@ -186,12 +186,12 @@ describe('menu routerLink with @medra.dev/ui/router', () => {
 
     function isMarked(root: HTMLElement, label: string): boolean {
       const anchor = anchorOf(root, label)!;
-      return anchor.getAttribute('aria-current') === 'page' && anchor.classList.contains('text-brand-600') && anchor.classList.contains('dark:text-brand-400');
+      return anchor.getAttribute('aria-current') === 'page' && anchor.classList.contains('text-brand-700') && anchor.classList.contains('dark:text-brand-400');
     }
 
     function isUnmarked(root: HTMLElement, label: string): boolean {
       const anchor = anchorOf(root, label)!;
-      return !anchor.hasAttribute('aria-current') && !anchor.classList.contains('text-brand-600');
+      return !anchor.hasAttribute('aria-current') && !anchor.classList.contains('text-brand-700');
     }
 
     it('UI-044.S1: the current route marks its item with aria-current="page" and the active style', async () => {

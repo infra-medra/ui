@@ -53,7 +53,7 @@ interface BreadcrumbRow {
  * current, even when its route is active. Disabled items are text with `aria-disabled="true"`.
  *
  * **`home`** is a separate leading item (`BreadcrumbHomeItem`, the same shape as `BreadcrumbItem`
- * with an optional `label`, since a home item is usually icon-only). It gets the `'home'` icon when
+ * with an optional `label`, since a home item is usually icon-only). It gets the `'fa-solid fa-house'` icon when
  * it sets none and `homeAriaLabel` (default `'Home'`) as the link's accessible name. Its separator
  * only renders when at least one visible item follows.
  *
@@ -67,7 +67,7 @@ interface BreadcrumbRow {
  * `BreadcrumbItemContext`: the item, `current` (the last visible item) and `home` (the home item).
  *
  * **Separators.** `separatorTemplate` (`<ng-template #separator>`, no context) replaces the default
- * `chevron-right` icon between adjacent visible items. Every separator, default or custom, sits in
+ * `'fa-solid fa-chevron-right'` icon between adjacent visible items. Every separator, default or custom, sits in
  * an `aria-hidden="true"` wrapper, so a text separator such as "/" is not read aloud.
  *
  * **`visible: false`** hides an item, and the separator before it, entirely.
@@ -132,8 +132,7 @@ interface BreadcrumbRow {
                   <ng-container [ngTemplateOutlet]="t" />
                 } @else {
                   <med-icon
-                    name="chevron-right"
-                    variant="mini"
+                    name="fa-solid fa-chevron-right"
                     class="size-4 text-surface-300 dark:text-surface-600"
                   />
                 }
@@ -148,7 +147,7 @@ interface BreadcrumbRow {
       @if (itemTemplate(); as t) {
         <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="row.context" />
       } @else {
-        @if (row.context.home ? (row.item.icon ?? 'home') : row.item.icon; as icon) {
+        @if (row.context.home ? (row.item.icon ?? 'fa-solid fa-house') : row.item.icon; as icon) {
           <med-icon [name]="icon" variant="mini" class="size-4" />
         }
         @if (row.item.label) {

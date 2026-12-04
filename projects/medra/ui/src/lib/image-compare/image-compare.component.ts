@@ -70,8 +70,7 @@ const TOUCH_SLOP = 8;
         class="flex h-full w-full items-center justify-center bg-surface-100 dark:bg-surface-800"
       >
         <med-icon
-          name="photo"
-          variant="outline"
+          name="fa-regular fa-image"
           class="size-8 text-surface-400 dark:text-surface-500"
         />
       </div>
@@ -93,8 +92,7 @@ const TOUCH_SLOP = 8;
           class="flex h-full w-full items-center justify-center bg-surface-100 dark:bg-surface-800"
         >
           <med-icon
-            name="photo"
-            variant="outline"
+            name="fa-regular fa-image"
             class="size-8 text-surface-400 dark:text-surface-500"
           />
         </div>
@@ -125,8 +123,8 @@ const TOUCH_SLOP = 8;
         [class]="handleClasses()"
         (keydown)="onKeydown($event)"
       >
-        <med-icon name="chevron-left" variant="mini" class="size-3.5" />
-        <med-icon name="chevron-right" variant="mini" class="-ml-1.5 size-3.5" />
+        <med-icon name="fa-solid fa-chevron-left" class="size-3.5" />
+        <med-icon name="fa-solid fa-chevron-right" class="-ml-1.5 size-3.5" />
       </div>
     </div>
     @if (description(); as text) {

@@ -28,9 +28,9 @@ import {
 })
 export class ToolbarBasicDemo {
   protected readonly fileActions = [
-    { label: 'New', icon: 'document-plus' },
-    { label: 'Open', icon: 'folder' },
-    { label: 'Upload', icon: 'arrow-up-tray' },
+    { label: 'New', icon: 'fa-solid fa-file-circle-plus' },
+    { label: 'Open', icon: 'fa-solid fa-folder' },
+    { label: 'Upload', icon: 'fa-solid fa-upload' },
   ];
   protected readonly lastAction = signal<string | null>(null);
 }

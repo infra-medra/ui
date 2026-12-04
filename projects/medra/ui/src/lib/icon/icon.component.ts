@@ -25,6 +25,31 @@ interface VariantConfig {
   strokeWidth: string | null;
 }
 
+const SIZE_TO_TEXT_CLASS: Record<string, string> = {
+  'size-2': 'text-[8px]',
+  'size-2.5': 'text-[10px]',
+  'size-3': 'text-[12px]',
+  'size-3.5': 'text-[14px]',
+  'size-4': 'text-[16px]',
+  'size-5': 'text-[20px]',
+  'size-6': 'text-[24px]',
+  'size-7': 'text-[28px]',
+  'size-8': 'text-[32px]',
+  'size-9': 'text-[36px]',
+  'size-10': 'text-[40px]',
+  'size-12': 'text-[48px]',
+};
+
+function resolveFontSizeClass(consumerClass: string): string {
+  const tokens = consumerClass.trim().split(/\s+/);
+  for (const token of tokens) {
+    if (token in SIZE_TO_TEXT_CLASS) {
+      return SIZE_TO_TEXT_CLASS[token];
+    }
+  }
+  return 'text-[length:var(--icon-size,1rem)]';
+}
+
 const VARIANT_CONFIG: Record<IconVariant, VariantConfig> = {
   outline: { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.5' },
   solid: { viewBox: '0 0 24 24', fill: 'currentColor', stroke: null, strokeWidth: null },
@@ -61,7 +86,7 @@ function isFontClassString(value: unknown): value is string {
   const trimmed = value.trim();
   if (!trimmed || trimmed.startsWith('<')) return false;
   if (trimmed.includes(' ')) return true;
-  return /^(pi|ri|bi|ti)-/.test(trimmed);
+  return /^(fa|pi|ri|bi|ti)-/.test(trimmed);
 }
 
 function parseSvgString(svg: string, defaultViewBox: string): { viewBox: string; markup: string } {
@@ -87,7 +112,7 @@ function parseSvgString(svg: string, defaultViewBox: string): { viewBox: string;
   selector: 'med-icon',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'inline-flex items-center' },
+  host: { class: 'inline-flex items-center justify-center shrink-0' },
   template: `
     @if (isFontIcon()) {
       <i
@@ -160,7 +185,14 @@ export class IconComponent {
 
   protected readonly fontIconClasses = computed(() => {
     const iconClass = this.fontClassString() ?? '';
-    return mergeClasses('inline-flex items-center justify-center leading-none', iconClass, this.class());
+    const consumerClass = this.class();
+    return mergeClasses(
+      'inline-flex items-center justify-center shrink-0 [--fa-display:inline-flex] [--fa-width:1em] size-[var(--icon-size,1rem)]',
+      resolveFontSizeClass(consumerClass),
+      'leading-none',
+      iconClass,
+      consumerClass,
+    );
   });
 
   private findIconInSets(rawName: string, variant: IconVariant): IconValue | undefined {
@@ -313,7 +345,7 @@ export class IconComponent {
   protected readonly markup = computed<string>(() => this.resolved().markup);
 
   protected readonly hostClass = computed(() =>
-    mergeClasses('inline-block shrink-0 size-[var(--icon-size,1.5rem)]', this.class()),
+    mergeClasses('inline-block shrink-0 size-[var(--icon-size,1rem)]', this.class()),
   );
 
   constructor() {

@@ -10,12 +10,12 @@
         [attr.aria-label]="action.label"
         (click)="lastAction.set(action.label)"
       >
-        <med-icon [name]="action.icon" variant="mini" class="size-4" />
+        <med-icon [name]="action.icon" class="size-4" />
       </button>
     }
   </div>
   <med-icon-field medToolbarCenter>
-    <med-icon name="magnifying-glass" variant="mini" medIconFieldIcon class="size-4" />
+    <med-icon name="fa-solid fa-magnifying-glass" medIconFieldIcon class="size-4" />
     <input medInputText type="text" placeholder="Search" aria-label="Search" class="w-48 pl-9" />
   </med-icon-field>
   <div medToolbarEnd class="flex gap-2">
