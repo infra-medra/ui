@@ -1,0 +1,10 @@
+# Tasks: redesign-docs-layout
+
+> A `[TEST]` task locks its test files when it is checkpointed red. Write every case of its scenarios before that checkpoint; editing a locked file afterwards needs the user's explicit authorization (`medra task done … --allow-test-edit --reason`).
+
+## Phase 1: Desktop Docs Shell & Option 2 Layout
+
+- [x] T001 [TEST] Add Playwright assertions in `e2e/site/layout.spec.ts` and `e2e/site/component-toc.spec.ts` verifying: (1) right `On this page` TOC list on `/docs/components/data-table` is viewport-constrained with its own internal vertical scroll at 1440×900, (2) left sidebar starts below sticky header and fits within viewport height at `scrollY = 0`, (3) `ComponentDocComponent` renders breadcrumb, horizontal section quick-jump tabs (`Examples`, `API reference`, `Accessibility`, `Theming`), and `Back to top` control in the right sidebar — verify: Playwright tests fail (red)
+  - evidence red 2026-12-03: `npx playwright test e2e/site/layout.spec.ts e2e/site/component-toc.spec.ts --project=site --reporter=list` exit 1 — "75 |     expect(tocBox).not.toBeNull(); | > 76 |     expect(tocBox!.y + tocBox!.height <= 900, `TOC bottom (${Math.round(tocBox!.y + tocBox!.height)}px) exceeds 900px viewport`).toBe(true); | |                                                                                                           "
+- [x] T002 after T001 Implement Option 2 layout across `projects/site/src/app/shell/site-header.ts`, `projects/site/src/app/shell/site-sidebar.ts`, `projects/site/src/app/pages/docs.page.ts`, and `projects/site/src/app/shared/component-doc.ts` — verify: `npm test` and Playwright specs `e2e/site/layout.spec.ts`, `e2e/site/component-toc.spec.ts`, `e2e/site/component-page.spec.ts`, `e2e/site/sidebar.spec.ts`, `e2e/site/header.spec.ts`, `e2e/site/spacing.spec.ts`, `e2e/site/scrollbars.spec.ts` pass (green)
+  - evidence green 2026-12-03: `npx playwright test e2e/site/layout.spec.ts e2e/site/component-toc.spec.ts e2e/site/component-page.spec.ts e2e/site/sidebar.spec.ts e2e/site/header.spec.ts e2e/site/spacing.spec.ts e2e/site/scrollbars.spec.ts --project=site --workers=2 --reporter=list` exit 0

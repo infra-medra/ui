@@ -1,0 +1,9 @@
+<med-progress-bar
+  [value]="60"
+  showValue
+  valueClass="font-medium text-surface-700 dark:text-surface-200"
+>
+  <ng-template #content let-value>
+    <span data-testid="progress-template-label">{{ value }} of 100 files</span>
+  </ng-template>
+</med-progress-bar>

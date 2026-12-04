@@ -1,0 +1,153 @@
+change: add-toggle-switch-handle-template
+created: 2026-11-26
+track: full
+phase: archived
+diff_base: c205169
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T16:58:52Z
+    hash: d5c64f494ea450cc4ab37bc8235c13718aeff15761f5895febf0526747027e21
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T17:01:52Z
+    hash: 104c2904835ca4b452eb3a863d1e0774259d9a612fcfdb8439356bd2c1a5fd0c
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T17:15:09Z
+    hash: 0b3441c925f0fd4d6b81dddcb596ec03f67b7a8c779e50fc8eb0e6998de37e38
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T17:22:28Z
+    hash: 79088c69ca893bb17b3d6732547b48ab6a20e67eb0edc3eefd69743b545c0ef0
+    note: null
+gate_notes:
+  - gate: verify
+    by: Tiago Cavalli
+    at: 2026-11-26T17:17:54Z
+    note: Recorded T001 red evidence
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T16:45:46Z
+    recorded_at: 2026-11-26T16:45:46.549Z
+    hash: 718dce4b8ceb6b04d729cf75ec02cb63ac14a8079417cfcde6608aab32c48235
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T17:05:38Z
+    recorded_at: 2026-11-26T17:05:38.948Z
+    hash: b4ae9cce1718b7ccaeca813072f0f9b4be41ad5c24de96070969b1f8f65d28da
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r2.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T17:11:43Z
+    recorded_at: 2026-11-26T17:11:43.888Z
+    hash: 01de8ce9b6ebbb6512124faee5666c43babcf98bb9afd64b75a46410e09ccf66
+    verdict: fail
+    report: reviews/2026-11-26-verify-reviewer-r3.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T17:22:00Z
+    recorded_at: 2026-11-26T17:22:00.267Z
+    hash: d2aff596812b507d6df83d61c17a16d54e1e50ed9b8b0d43895deeebd39922d5
+    verdict: pass-with-findings
+    report: reviews/2026-11-26-verify-reviewer-r4.md
+track_history:
+  - from: fast
+    to: full
+    at: 2026-11-26T16:16:03Z
+    reason: "Adds new public #handle template API to ToggleSwitchComponent"
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-26T17:19:56.088Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.spec.ts: ae6d2b5aef8dbcad18677f5f947628a26bec694bdea81073ddc570fce402cec8
+test_snapshots:
+  ae6d2b5aef8dbcad18677f5f947628a26bec694bdea81073ddc570fce402cec8: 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
+last_task_done_at: 2026-11-26T17:09:03.856Z
+suite:
+  at: 2026-11-26T17:00:58Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 2a874f55abc844ff595e77bd8c7421dbcecade54a1655cca7061126aaf2d4598
+handoff_snapshots:
+  check:
+    "3":
+      .changeset/toggle-switch-handle-template.md: 3608c09a883195d65d041c50d208ad41b05fbbb39b731884a97240d9aa63c5b5
+      e2e/site/toggle-switch-docs.spec.ts: 8bba7243f9aaf22834a19f6185d6f13a28c353b78ae70fa8d19a4615fa62e1a0
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.spec.ts: 254bd0d2c208b4ab97a6b0a08255dd172b95038aa767b1080cf27d1edf96088f
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.ts: 2b50b42396eb2055e0c5a710b5636deb5ce177dadf219e272a81790ae3b5bf9b
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.styles.ts: f5953759fd729904e155f170de68426dd3494316e06f5e1fb09e5b5662ed58ae
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.html: 5e467704eb8b373643fff204b0f1915597248daf3780f3ec08544a2b43b675c1
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.ts: 672f1fafb255a82354dc3a6417730cf93bfc3cc068639e928e4d3a527f34f665
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.html: cace2387dc1a529c9b9a3e2e0ad4bbee6d939e4a9525d77dd5f39eca029f628b
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.ts: 835912b57f9c2baeb6054ffae44c6bba46bda160c2409efd7e177a2049d01d75
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.html: 1c908ad266d9d72f18150f429b222f237d98af7bb776af27800db643bd41a81f
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.ts: 6b75401e3103a3503ef5fe3da7909b40e504664726e978fe85b67a968bb0a8e3
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.html: ba9965d6a4ef4bce0b74fafc23ef86f65ab670601e81f6f86430522f04292a36
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.ts: c521b2bc179fa91b3480c25bd771e6539e57b8e087ea9482e633a2a2f3a12029
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.html: 5453f16005125ba7ad2c36ccddcb551f7f79553c6c613ed2f21c4e01022edc03
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.ts: ca61bd57f45012648807ef745831f45e56f12fb9d3a5ef369df22e44b05eed6c
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.html: f926756883f369f75bbf666dbb759c379e538ebfc5e95ec17c14ec9ba0390ad5
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.ts: 6286e502083338faa6c5443c94b9412fec3594f2ebd83e97c7f3d498aafab50d
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.html: 7e101290e7fd6b7fc48e3fe7b338f31412ec79b743d338712fa12eed1dfa53d7
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.ts: 14b02a491f30ee72ed0edc002508013e79a152f19f405048f1fd5267d3ede791
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template.demo.html: 310ba29b16f30ba9c4c0eae89a5cd34ad42181d6911e1dbb103802c5ff8ab768
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template.demo.ts: ffdf43344513f307b94c48c524e217576e410fed86a9e2864cf66d8543b0dbc3
+      projects/site/src/app/pages/docs/components/toggle-switch.page.ts: 6e2de5385898caa0aceeb305f14dd79bd88c4c2c0f7c19801130b84c5be2269a
+      projects/site/src/content/docs/toggle-switch-accessibility.txt: 3c9e51841c522c4493eddf4dadf1854e48e12e4654793f0dea815b6a6f921ed6
+      projects/site/src/content/docs/toggle-switch-basic.txt: 95d9c76b994f02588e0b799f2b4c9b0f1103ee4550a9e636de297d3ee797482f
+      projects/site/src/content/docs/toggle-switch-controlled.txt: aaba62295730183386781d72ed29be9fc3da4aaaea33421f9dccd6a7c54ada54
+      projects/site/src/content/docs/toggle-switch-disabled.txt: f77250906729344855baecb298201ec85bfd65d0844932ab728afc5cfcff6d03
+      projects/site/src/content/docs/toggle-switch-invalid.txt: d7766f82c11ae2631f28a8d4a656e89810dcb594bd38df1ebc378c2a6d6f8b35
+      projects/site/src/content/docs/toggle-switch-reactive-forms.txt: 91ca2245b94f83be571b02fcce879d815d5c2fc0fc193422aec165e16fa9c4c4
+      projects/site/src/content/docs/toggle-switch-signal-forms.txt: 2e00742c70f58c50f6fcea134d7292593b4599888c29ab5e5d7c921ba7cef312
+      projects/site/src/content/docs/toggle-switch-template-driven.txt: 9a51e10175e324d2446b8ea2045b4248248b4355b140760afdaeec9fd8eb2543
+      projects/site/src/content/docs/toggle-switch-template.txt: f7f486147c7abe3582fa595b4562119ddc2e9c05c0d6b0576821e24a97a6ba20
+    "4":
+      .changeset/toggle-switch-handle-template.md: 3608c09a883195d65d041c50d208ad41b05fbbb39b731884a97240d9aa63c5b5
+      e2e/site/toggle-switch-docs.spec.ts: 8bba7243f9aaf22834a19f6185d6f13a28c353b78ae70fa8d19a4615fa62e1a0
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.spec.ts: 254bd0d2c208b4ab97a6b0a08255dd172b95038aa767b1080cf27d1edf96088f
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.ts: 2b50b42396eb2055e0c5a710b5636deb5ce177dadf219e272a81790ae3b5bf9b
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.styles.ts: f5953759fd729904e155f170de68426dd3494316e06f5e1fb09e5b5662ed58ae
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.html: 5e467704eb8b373643fff204b0f1915597248daf3780f3ec08544a2b43b675c1
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.ts: 672f1fafb255a82354dc3a6417730cf93bfc3cc068639e928e4d3a527f34f665
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.html: cace2387dc1a529c9b9a3e2e0ad4bbee6d939e4a9525d77dd5f39eca029f628b
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.ts: 835912b57f9c2baeb6054ffae44c6bba46bda160c2409efd7e177a2049d01d75
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.html: 1c908ad266d9d72f18150f429b222f237d98af7bb776af27800db643bd41a81f
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.ts: 6b75401e3103a3503ef5fe3da7909b40e504664726e978fe85b67a968bb0a8e3
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.html: ba9965d6a4ef4bce0b74fafc23ef86f65ab670601e81f6f86430522f04292a36
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.ts: c521b2bc179fa91b3480c25bd771e6539e57b8e087ea9482e633a2a2f3a12029
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.html: 5453f16005125ba7ad2c36ccddcb551f7f79553c6c613ed2f21c4e01022edc03
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.ts: ca61bd57f45012648807ef745831f45e56f12fb9d3a5ef369df22e44b05eed6c
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.html: f926756883f369f75bbf666dbb759c379e538ebfc5e95ec17c14ec9ba0390ad5
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.ts: 6286e502083338faa6c5443c94b9412fec3594f2ebd83e97c7f3d498aafab50d
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.html: 7e101290e7fd6b7fc48e3fe7b338f31412ec79b743d338712fa12eed1dfa53d7
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.ts: 14b02a491f30ee72ed0edc002508013e79a152f19f405048f1fd5267d3ede791
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template.demo.html: 310ba29b16f30ba9c4c0eae89a5cd34ad42181d6911e1dbb103802c5ff8ab768
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template.demo.ts: ffdf43344513f307b94c48c524e217576e410fed86a9e2864cf66d8543b0dbc3
+      projects/site/src/app/pages/docs/components/toggle-switch.page.ts: 6e2de5385898caa0aceeb305f14dd79bd88c4c2c0f7c19801130b84c5be2269a
+      projects/site/src/content/docs/toggle-switch-accessibility.txt: 3c9e51841c522c4493eddf4dadf1854e48e12e4654793f0dea815b6a6f921ed6
+      projects/site/src/content/docs/toggle-switch-basic.txt: 95d9c76b994f02588e0b799f2b4c9b0f1103ee4550a9e636de297d3ee797482f
+      projects/site/src/content/docs/toggle-switch-controlled.txt: aaba62295730183386781d72ed29be9fc3da4aaaea33421f9dccd6a7c54ada54
+      projects/site/src/content/docs/toggle-switch-disabled.txt: f77250906729344855baecb298201ec85bfd65d0844932ab728afc5cfcff6d03
+      projects/site/src/content/docs/toggle-switch-invalid.txt: d7766f82c11ae2631f28a8d4a656e89810dcb594bd38df1ebc378c2a6d6f8b35
+      projects/site/src/content/docs/toggle-switch-reactive-forms.txt: 91ca2245b94f83be571b02fcce879d815d5c2fc0fc193422aec165e16fa9c4c4
+      projects/site/src/content/docs/toggle-switch-signal-forms.txt: 2e00742c70f58c50f6fcea134d7292593b4599888c29ab5e5d7c921ba7cef312
+      projects/site/src/content/docs/toggle-switch-template-driven.txt: 9a51e10175e324d2446b8ea2045b4248248b4355b140760afdaeec9fd8eb2543
+      projects/site/src/content/docs/toggle-switch-template.txt: f7f486147c7abe3582fa595b4562119ddc2e9c05c0d6b0576821e24a97a6ba20
+archived:
+  at: 2026-11-26
+  sequence: 42

@@ -1,15 +1,24 @@
-<div class="flex max-w-sm flex-col gap-4">
-  <med-fieldset legend="Shipping address" toggleable [(collapsed)]="collapsed">
-    <div class="flex flex-col gap-2">
-      <input medInputText placeholder="Street" />
-      <input medInputText placeholder="City" />
+<med-fieldset legend="Shipping address" class="max-w-sm">
+  <div class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1.5">
+      <label for="fieldset-name" class="text-sm font-medium text-surface-700 dark:text-surface-200"
+        >Full name</label
+      >
+      <input medInputText id="fieldset-name" autocomplete="name" />
     </div>
-  </med-fieldset>
-
-  <med-fieldset legend="Locked while saving" [disabled]="true">
-    <div class="flex flex-col gap-2">
-      <input medInputText placeholder="This input is disabled" />
-      <button medButton type="button">This button too</button>
+    <div class="flex flex-col gap-1.5">
+      <label
+        for="fieldset-street"
+        class="text-sm font-medium text-surface-700 dark:text-surface-200"
+        >Street</label
+      >
+      <input medInputText id="fieldset-street" autocomplete="street-address" />
     </div>
-  </med-fieldset>
-</div>
+    <div class="flex flex-col gap-1.5">
+      <label for="fieldset-city" class="text-sm font-medium text-surface-700 dark:text-surface-200"
+        >City</label
+      >
+      <input medInputText id="fieldset-city" autocomplete="address-level2" />
+    </div>
+  </div>
+</med-fieldset>

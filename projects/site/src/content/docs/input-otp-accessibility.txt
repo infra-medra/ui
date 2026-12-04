@@ -1,0 +1,1 @@
+InputOtp wraps boxes in `role="group"` with configurable `ariaLabel` and `digitLabel`, `autocomplete="one-time-code"`, auto-advance on typing, and `Backspace` navigation.

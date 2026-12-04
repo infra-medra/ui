@@ -1,11 +1,13 @@
-import { ComponentRef, Injectable, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { OverlayRef } from '@angular/cdk/overlay';
+import { Observable, Subject } from 'rxjs';
 import { GlobalOverlayPosition, OverlayService } from '../overlay/overlay.service';
 import type { ToastComponent } from './toast.component';
 import { ToastContainerComponent } from './toast-container.component';
-import { ToastOptions } from './toast.types';
+import { ToastCloseEvent, ToastOptions } from './toast.types';
 
 const DEFAULT_POSITION: GlobalOverlayPosition = 'top-right';
+const DEFAULT_LIFE = 3000;
 
 /**
  * Toast primitive (Trilha 3, pilot #5 — the ephemeral half of "Message/Toast").
@@ -14,15 +16,20 @@ const DEFAULT_POSITION: GlobalOverlayPosition = 'top-right';
  * a toast stack must not block or get dismissed by interaction with the
  * rest of the page, only by its own timer or close button.
  *
- * There is exactly one shared container/stack for the whole app (matching
- * how this service is actually used — one imperative call site per toast,
- * never a `<med-toast position="...">` placed per-instance in a template).
- * `position` therefore isn't a per-message property in practice: the first
- * `show()`/`info()`/etc. call ever made picks where the stack lives
- * (default `'top-right'`), and a later call with a *different* `position`
- * relocates that same stack in place (`OverlayService.repositionGlobal`)
- * rather than opening a second, independent one — existing messages and
- * their timers stay untouched.
+ * **Stacks.** Each `<med-toast>` host has its own stack, created on its first message at
+ * `position ?? host.position() ?? 'top-right'` and removed when the host is destroyed, so hosts
+ * at different positions show toasts at the same time. With no host registered, calls share a
+ * single stack. In both cases `position` belongs to the stack, not the message: the first call to
+ * a stack picks where it lives, and a later call with a *different* `position` relocates that
+ * same stack in place (`OverlayService.repositionGlobal`) rather than opening a second one —
+ * existing messages and their timers stay untouched. `dismiss()` and `clear()` act on every stack.
+ *
+ * **Timing.** A toast's timer pauses while the pointer is over it or focus is inside it, and
+ * restarts with its full `life` once both have left.
+ *
+ * **Events.** `closed$` emits a `ToastCloseEvent` when a user closes a toast (its close button or
+ * a template's `onClose`) or its `life` runs out; the host that showed it emits the same event from
+ * `(closed)`. `dismiss()` and `clear()` emit nothing, since the caller already knows.
  *
  * **`messageTemplate`/`headlessTemplate`**: the same `TemplateRef`-passed-as-option mechanism
  * `ConfirmDialogService`/`ConfirmPopupService` use, see `ConfirmDialogService`'s own doc for the
@@ -34,11 +41,14 @@ const DEFAULT_POSITION: GlobalOverlayPosition = 'top-right';
 @Injectable({ providedIn: 'root' })
 export class ToastService {
   private readonly overlayService = inject(OverlayService);
-  private containerRef: ComponentRef<ToastContainerComponent> | null = null;
-  private overlayRef: OverlayRef | null = null;
-  private currentPosition = DEFAULT_POSITION;
+  /** One stack per `<med-toast>` host, plus the shared stack under `null` for calls with no host. */
+  private readonly stacks = new Map<ToastComponent | null, ToastStack>();
   private nextId = 0;
   private readonly hosts = new Set<ToastComponent>();
+  private readonly closedSubject = new Subject<ToastCloseEvent>();
+
+  /** Emits when a user closes a toast or its `life` runs out; not for `dismiss()` or `clear()`. */
+  readonly closed$: Observable<ToastCloseEvent> = this.closedSubject.asObservable();
 
   /** @internal */
   registerHost(host: ToastComponent): void {
@@ -48,6 +58,12 @@ export class ToastService {
   /** @internal */
   unregisterHost(host: ToastComponent): void {
     this.hosts.delete(host);
+    const stack = this.stacks.get(host);
+    if (stack) {
+      this.stacks.delete(host);
+      stack.container.clear();
+      stack.close();
+    }
   }
 
   private findHost(key?: string): ToastComponent | undefined {
@@ -63,13 +79,18 @@ export class ToastService {
     return this.show(options);
   }
 
+  /** Shows each message in order, as `show()` would, and returns their ids (`-1` for any dropped). */
+  addAll(list: readonly ToastOptions[]): number[] {
+    return list.map((options) => this.show(options));
+  }
+
   show(options: ToastOptions = {}): number {
     const host = this.findHost(options.key);
     if (this.hosts.size > 0 && !host) {
       return -1;
     }
 
-    const container = this.ensureContainer(options.position ?? host?.position());
+    const container = this.ensureStack(host ?? null, options.position ?? host?.position());
     const severity = options.severity ?? 'info';
     const preventDuplicates = options.preventDuplicates ?? host?.preventDuplicates() ?? false;
     if (
@@ -93,9 +114,12 @@ export class ToastService {
       severity,
       summary: options.summary,
       detail: options.detail,
-      life: sticky ? 0 : (options.life ?? 3000),
+      life: sticky ? 0 : (options.life ?? host?.life() ?? DEFAULT_LIFE),
       closable: options.closable ?? true,
       closeLabel: options.closeLabel ?? 'Close',
+      icon: options.icon,
+      styleClass: options.styleClass,
+      data: options.data,
       messageTemplate: options.messageTemplate ?? host?.messageTemplate(),
       headlessTemplate: options.headlessTemplate ?? host?.headlessTemplate(),
     });
@@ -118,30 +142,59 @@ export class ToastService {
     return this.show({ ...options, severity: 'danger', detail });
   }
 
+  /** Removes one toast, whichever stack shows it, without emitting `closed$`. */
   dismiss(id: number): void {
-    this.containerRef?.instance.dismiss(id);
+    for (const stack of this.stacks.values()) {
+      stack.container.dismiss(id);
+    }
   }
 
+  /** Removes every toast, or those with `key`, from every stack, without emitting `closed$`. */
   clear(key?: string): void {
-    this.containerRef?.instance.clear(key);
+    for (const stack of this.stacks.values()) {
+      stack.container.clear(key);
+    }
   }
 
-  private ensureContainer(requestedPosition?: GlobalOverlayPosition): ToastContainerComponent {
-    if (!this.containerRef) {
-      this.currentPosition = requestedPosition ?? this.currentPosition;
+  private ensureStack(
+    host: ToastComponent | null,
+    requestedPosition?: GlobalOverlayPosition,
+  ): ToastContainerComponent {
+    const existing = this.stacks.get(host);
+    if (!existing) {
+      const position = requestedPosition ?? DEFAULT_POSITION;
       const handle = this.overlayService.openGlobal(ToastContainerComponent, {
-        position: this.currentPosition,
+        position,
         hasBackdrop: false,
         closeOnEscape: false,
         closeOnOutsideClick: false,
+        restoreFocus: false,
         panelClass: [],
       });
-      this.overlayRef = handle.overlayRef;
-      this.containerRef = handle.componentRef;
-    } else if (requestedPosition && requestedPosition !== this.currentPosition) {
-      this.currentPosition = requestedPosition;
-      this.overlayService.repositionGlobal(this.overlayRef!, requestedPosition);
+      const container = handle.componentRef.instance;
+      container.onClosed = (event) => {
+        this.closedSubject.next(event);
+        host?.closed.emit(event);
+      };
+      this.stacks.set(host, {
+        container,
+        overlayRef: handle.overlayRef,
+        position,
+        close: () => handle.close(),
+      });
+      return container;
     }
-    return this.containerRef.instance;
+    if (requestedPosition && requestedPosition !== existing.position) {
+      existing.position = requestedPosition;
+      this.overlayService.repositionGlobal(existing.overlayRef, requestedPosition);
+    }
+    return existing.container;
   }
+}
+
+interface ToastStack {
+  container: ToastContainerComponent;
+  overlayRef: OverlayRef;
+  position: GlobalOverlayPosition;
+  close: () => void;
 }

@@ -1,0 +1,7 @@
+<form (submit)="onSubmit($event)" class="flex flex-col items-start gap-3">
+  <med-rating [formField]="ratingForm.rating" ariaLabel="Experience rating" />
+  @if (ratingForm.rating().invalid()) {
+    <span class="text-xs text-danger-500">Rating is required.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

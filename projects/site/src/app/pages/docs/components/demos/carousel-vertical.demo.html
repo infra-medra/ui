@@ -1,23 +1,24 @@
 <med-carousel
-  [value]="tools"
-  orientation="vertical"
+  [value]="products"
   [numVisible]="2"
-  verticalViewPortHeight="20rem"
-  (pageChange)="page.set($event)"
-  ariaLabel="Workshop tools"
+  orientation="vertical"
+  verticalViewPortHeight="18rem"
+  ariaLabel="Vertical products"
   class="max-w-sm"
 >
-  <ng-template #header>
-    <p class="mb-2 text-sm font-semibold text-surface-700 dark:text-surface-200">Featured tools</p>
-  </ng-template>
-  <ng-template #item let-tool>
-    <div class="mx-2 flex flex-col gap-1 rounded-lg border border-surface-200 p-4 dark:border-surface-700">
-      <span class="text-xs font-medium text-brand-600 dark:text-brand-400">{{ tool.category }}</span>
-      <span class="font-display text-base text-surface-900 dark:text-surface-50">{{ tool.name }}</span>
-      <span class="text-sm text-surface-500 dark:text-surface-400">{{ tool.priceLabel }}</span>
+  <ng-template #item let-product>
+    <div class="h-full py-1">
+      <div
+        class="flex h-full flex-col gap-1 rounded-lg border border-surface-200 p-4 dark:border-surface-700"
+      >
+        <span class="text-xs font-medium text-brand-600 dark:text-brand-400">{{
+          product.category
+        }}</span>
+        <span class="font-display text-base text-surface-900 dark:text-surface-50">{{
+          product.name
+        }}</span>
+        <span class="text-sm text-surface-500 dark:text-surface-400">{{ product.price }}</span>
+      </div>
     </div>
-  </ng-template>
-  <ng-template #footer>
-    <p class="mt-2 text-sm text-surface-500 dark:text-surface-400">Page {{ page() + 1 }}</p>
   </ng-template>
 </med-carousel>

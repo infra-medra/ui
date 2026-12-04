@@ -1,0 +1,28 @@
+<form
+  class="flex max-w-sm flex-col gap-3"
+  novalidate
+  (submit)="$event.preventDefault(); submitted.set(true)"
+>
+  <div class="flex flex-col gap-1">
+    <label
+      for="message-form-email"
+      class="text-sm font-medium text-surface-700 dark:text-surface-200"
+      >Email</label
+    >
+    <input
+      id="message-form-email"
+      medInputText
+      type="email"
+      [value]="email()"
+      [attr.aria-invalid]="showError() ? 'true' : null"
+      [attr.aria-describedby]="showError() ? 'message-form-email-error' : null"
+      (input)="onInput($event)"
+    />
+    @if (showError()) {
+      <med-message id="message-form-email-error" severity="danger" variant="simple" size="sm"
+        >Enter your email address.</med-message
+      >
+    }
+  </div>
+  <button medButton type="submit" class="w-fit">Subscribe</button>
+</form>

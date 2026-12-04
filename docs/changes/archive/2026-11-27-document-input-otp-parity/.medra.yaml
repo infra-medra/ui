@@ -1,0 +1,92 @@
+change: document-input-otp-parity
+created: 2026-11-26
+track: fast
+phase: archived
+diff_base: d416c4d
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T23:19:28Z
+    hash: 18c0e41f9ef2eb6294e2865200804495c2948a4cc2b2cc9737404119af011051
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T05:05:46Z
+    hash: d60e6ab649bd63682388f20b0c56d0c35e3f862a3ead81aca3abcf69c4c58742
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T23:37:06Z
+    recorded_at: 2026-11-26T23:37:06.453Z
+    hash: 450adabdf1f55fa46aeb06a87135c3d4069d09e7c5a2a17b5c34338585b5649b
+    verdict: pass-with-findings
+    report: reviews/2026-11-26-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/input-otp-docs.spec.ts: 75cbd6875c528a055425cb3e5ef23c0dcd9f5f90dc3e8729985ac66fab50b3d1
+test_snapshots:
+  75cbd6875c528a055425cb3e5ef23c0dcd9f5f90dc3e8729985ac66fab50b3d1: H4sIAAAAAAAAA7VX3W4iNxS+5ymO0pU8SDMQdrMXBVG1m+xmc5NUzTY3CHXNzAGseOypbUhogtRn6aP1SSrbw/zAEOhqc4EG2ed85zs/Pj5maSaVgSfAxwxjE4JBbWANUyVTID9nnK4eFJvNTddukEGrFUuhDdx+PP9ydXP9x9XFLQxh1AIg+EjTjGM0oZrFJKwuxVIYJTnHpL6eUn1fX2HC4AxVJAVf1XembFdfs79Q15cSpulkR9BgmnFqcEvdfZolo0SxJYr6pkIaG7bEaCpVqre5zATlTTs0jlFrNmGcGevUeNBq2Wh2EtSxYhMMyJXIFubGZJDIWENGZ0hCCNow/AmeWuCSEhCFIkGlgXIOvyqW4vUlZFQxswKNsWFS6BC+3JwDZ+Jeh5ApqTGEWCYIEy5ju0ZFAjbGyjsCCaZSkxCoXokYgidnG9aFZQCfb1RKKt0HbRQTs9HYJn08cAJWoyNFQOwfJ2e5o1IOxCt2soWe27VOilrTGbbbW8rWjOTO7VTPKvYB2NStdcwqQxuT4RCItwPPz9C9vjx9fzo6jd6Pn+erRFEbiC7ruJg5NXw0QbvdLvCgRqoiMsgF1u67bg9a7g99oMx4pjNpZEC6NkvdWKaZFCiM7jKbvkiajITwBFb8d2EY7wMRaB6kumcJR+IQS0B/4gKPi+bD6jfJMSBzpAkTM4ckaIp9KKqDhMBxibwPPVi32x0jP+Ad02zCMdiQ9ekyMr6mSxh61lzG1EgVEEGXI6oYjTidIB+e3Agwc+YL7mRMcnpTqSDwOCwBOa0e9jKKu05szHydv/3hzRNL1l93OTboeq6lNh3NFU7fDE88yMl4D8y6tSeYhbs0yyJ3CIhD+EyXeC4XwgS9s72ZaFLuTJnStkCaaByAsKcvcqfvW0lUEfYyqeTe9d9PVm4n/xauqFXfqCPbAcAtlvBVXiVcx7bggJyRJt6l2MbLO8oXmItX6JV3wQF6paDjWLdablbPzmRhjBTVo3OLBnpv352REPCRxqYPRi1sg+vEnMX3jUmsYBfUtgK05WPv28idc6TqdZltBd9euMeUhpU7WBkFWF4YPzYWRiG1xezfv//ZIseEuRF85brdAX7VMeEgzypuTpU2Uq0KvhxHP4x8lgcD6QU9xRSTcqeRQAm7Mf+LMYpNFgYDklBDo6Vt38KQEEg+ENVvqb1dpKTkhqZGRvX+9K7u8mawctHRB9zeCNdy0+BwHbTe3S7yve2rLeNHUSgHuZcpFHh178/qVv2oeGGhXjar8zF0p2Pl5kqgA41rMUmZgXOZ4E6HePHmTz5JlR4dGzfkNrD1MMdQ/D/9K0c91LsqRe+mFSaWlLPEFr21sXUW1fQIj+uTe4PDHuV7O5yjfl+H9TEOV58jDe7qV3FXv4a7tNdbXSq5yA54XHtm+VM/UpLj8GRmtcv5tka5QN9Hzo3KltodKjZlsXtfuEdVwTOH8q8Ki/PxzwXlwWjsDNqp3/7+A9PBZKVrDwAA
+last_task_done_at: 2026-11-26T23:27:47.298Z
+suite:
+  at: 2026-11-27T01:38:16Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 0031265059588b8dab8d7eab10cd9a6c257e2b485046af32eff86b50624454c4
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/input-otp-docs.spec.ts: 46b3683272fe0ae70801b003a0085890174bc332ea2321f2e5b0bd700bf3c6ed
+      projects/site/src/app/pages/docs/components/demos/input-otp-accessibility.demo.html: d2d3bec90a57cb24500974aa33e0ee61a4d5b46a5e575da6f8cf557bbdd95873
+      projects/site/src/app/pages/docs/components/demos/input-otp-accessibility.demo.ts: b3e0e1ac95b80b13f213f28e7e02f5877e95a0e3540b78da3c39fc0715a253be
+      projects/site/src/app/pages/docs/components/demos/input-otp-controlled.demo.html: 9fcb1a0225ad33f1e47279d13b7653b0a10cac7e257627dad3427f2347d5ede2
+      projects/site/src/app/pages/docs/components/demos/input-otp-controlled.demo.ts: e3701ca0d10f62b84973a715dc6f1fe8b66da2a1c75d0cffbae27e78b10aeabc
+      projects/site/src/app/pages/docs/components/demos/input-otp-disabled.demo.html: 80dbff758867f7e6c47be92ee5d7977fe5c65ab61f5bbec846cf148ff4ca926b
+      projects/site/src/app/pages/docs/components/demos/input-otp-disabled.demo.ts: 0aff1ae472787304a7af4750a47af562a6b210c5ad70f62efe0810414e14ba0f
+      projects/site/src/app/pages/docs/components/demos/input-otp-filled.demo.html: aa744a2c68a1ec08c3c4305d38308c4136e043a7ac1d2d8578aaf7d49765c983
+      projects/site/src/app/pages/docs/components/demos/input-otp-filled.demo.ts: fd83186b1341462e537142435003c163fb37605d9b8972624a59785438fcde6b
+      projects/site/src/app/pages/docs/components/demos/input-otp-integer-only.demo.html: fe6d58dcf21249d0bace654637b2defdb580730ae9027c4506d00b0a7f09ab20
+      projects/site/src/app/pages/docs/components/demos/input-otp-integer-only.demo.ts: e3bc0200de3eedc58ff05264e572faddd3f83aa6ea27abb21acfceab01a6f26b
+      projects/site/src/app/pages/docs/components/demos/input-otp-mask.demo.html: e8d522365c82c61b6a6cfba4ab48db2e3aaa3836249b224293272a47714922dd
+      projects/site/src/app/pages/docs/components/demos/input-otp-mask.demo.ts: 65b9758c6aae60dc6154b9c77be636d3f6e674e1524ccde7c19b68054b4b1970
+      projects/site/src/app/pages/docs/components/demos/input-otp-reactive-forms.demo.html: 0645458f684d3ecf9d3a98291f3bcb5160714c1fc893e11c0b1210e40a3fedba
+      projects/site/src/app/pages/docs/components/demos/input-otp-reactive-forms.demo.ts: 6ded500ab08c27cc76388d9474be7dc72241cc55a3c9432833827a68e383e8ae
+      projects/site/src/app/pages/docs/components/demos/input-otp-sample.demo.html: 0ef884bd5bc1db9bbace337ac019b5c3fcc058bebc7a50084c16b7de3ddef91b
+      projects/site/src/app/pages/docs/components/demos/input-otp-sample.demo.ts: b7a3a4372ce3c06f60d392263a001b52c3f6c66eed0ffabbc3003653cc30aa7c
+      projects/site/src/app/pages/docs/components/demos/input-otp-signal-forms.demo.html: f547caa553ec539734de77a0225cb8eafbd89876473c878780257a4654e98704
+      projects/site/src/app/pages/docs/components/demos/input-otp-signal-forms.demo.ts: 969d16c6b46bfcd09daff55f4e0c4380273ed797367d2e7203978b14936b919d
+      projects/site/src/app/pages/docs/components/demos/input-otp-sizes.demo.html: b3a1a7653995e00e892e45c13d2e5637dde341685993e30fdb5efee656adc71b
+      projects/site/src/app/pages/docs/components/demos/input-otp-sizes.demo.ts: 2cb5877e912d9445e54e9507278012a87dbb8d7fc803a9d50ee00b15c58e26da
+      projects/site/src/app/pages/docs/components/demos/input-otp-template-driven.demo.html: 02cb9779f8d20cc232aa3692cc5e350f6e8670f6e9b55998ba5191019c0b46bd
+      projects/site/src/app/pages/docs/components/demos/input-otp-template-driven.demo.ts: ae952d140097b0cd691baebc3a3bcf6acf7e287b4f0adc4e9f86352eee1c496d
+      projects/site/src/app/pages/docs/components/demos/input-otp-template.demo.html: 571bcaa694d5ac050ff311e705c4040f0ad35490434b6f844c9ec0b3af39ad5d
+      projects/site/src/app/pages/docs/components/demos/input-otp-template.demo.ts: 11b43c1b24eeb13dc24f31d946ab379d613f720bcd7b9f83a50a124a7cf08422
+      projects/site/src/app/pages/docs/components/input-otp.page.ts: 448b6ae085d73cbe5f01d89885e013dd94d89110e015197d197fe9df1fe6e13b
+      projects/site/src/content/docs/input-otp-accessibility.txt: bcf6fc60c688206f332b40c59fca2350f3bcbe7482f17d1640a3797f7aa076cf
+      projects/site/src/content/docs/input-otp-basic.txt: b3eb58d25bb1c1596bc418894990bf3af66a617d756ca693a8f0f71a4584680b
+      projects/site/src/content/docs/input-otp-controlled.txt: 8a3c2dc9578545a57401bc3924081b69193c21890560d7c07f51138dc534ed10
+      projects/site/src/content/docs/input-otp-disabled.txt: 87155228210c6047aeeab37dc274a98e41ca4fc709538b33097a63ed5fdab821
+      projects/site/src/content/docs/input-otp-filled.txt: 8e42af9231fcb144cffce64504a879a4ca28ed5272ce6f4ca80f9c6b1de2fcee
+      projects/site/src/content/docs/input-otp-integer-only.txt: 8a804b1c303ddefb4c022d7f3b46845075bb9bdea1fedf8f33302bb277899cfb
+      projects/site/src/content/docs/input-otp-mask.txt: 0186463a8cd80d9586c627d4fb92d94e98a641828015769bb3f62df30e1aa134
+      projects/site/src/content/docs/input-otp-reactive-forms.txt: 94061b6967d63f81f5f52256c2a7df77ac569192059efefbda889c766bced258
+      projects/site/src/content/docs/input-otp-sample.txt: 143f1decf64881950d6d1a7ea4f70a1c138c82b45fbd0a99cf99d5828a5cd31f
+      projects/site/src/content/docs/input-otp-signal-forms.txt: a2f825004d23ac1c158158cb33a07a250ff28e757c9c718de101bc4f976f691e
+      projects/site/src/content/docs/input-otp-sizes.txt: 9ca22b410bdab7919f831667f8fc8cfdc625d8e34474995fc7b90b5d0e67cdf3
+      projects/site/src/content/docs/input-otp-template-driven.txt: b47f0fa65d054c7fbb33d45a2ac2bf859f4de09eb0f2f9e8089bea42e24c28e1
+      projects/site/src/content/docs/input-otp-template.txt: 424fa284e6685088b4c105774083974689ae06beef2dd4dc4a8b66feb1ee2d82
+archived:
+  at: 2026-11-27
+  sequence: 45

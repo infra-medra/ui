@@ -1,10 +1,11 @@
-import { Directive, ElementRef, OnDestroy, booleanAttribute, effect, inject, input, numberAttribute, output } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Directive, ElementRef, OnDestroy, PLATFORM_ID, TemplateRef, booleanAttribute, effect, inject, input, numberAttribute, output } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
 import { MenuItem } from '../menu/menu.types';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { ConnectedOverlayOpenOptions, OverlayHandle, OverlayService } from '../overlay/overlay.service';
 import { TieredMenuPanelComponent } from '../tiered-menu/tiered-menu-panel.component';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { TieredMenuItem, TieredMenuItemContext } from '../tiered-menu/tiered-menu.types';
 
 let nextContextMenuId = 0;
 
@@ -77,7 +78,10 @@ const CONTEXT_MENU_POSITIONS: ConnectedPosition[] = [
  * `resize` listeners, attached once and never re-attached — `global` is a
  * plain reactive `input()` that could in principle change after this
  * directive is already active, and the listener needs to move between
- * `document` and "off" accordingly.
+ * `document` and "off" accordingly. A right-click outside the host is
+ * followed by its own `auxclick`, which the overlay would read as an outside
+ * click; the panel ignores that one `auxclick` until the next `pointerdown`
+ * (`ignoreOutsideEvent`), so later clicks anywhere outside it still close it.
  *
  * **`pressDelay`** (default `500`) is
  * long-press support for touch: `touchstart` arms a timer that opens the
@@ -90,6 +94,25 @@ const CONTEXT_MENU_POSITIONS: ConnectedPosition[] = [
  * panel this directive already opens), not here — see that file's own
  * doc, "Typeahead" section, for why it belongs there instead of being
  * duplicated per trigger (`TieredMenuComponent` gets it for free too).
+ *
+ * **Events, item template, accessible name and item class**.
+ *
+ * **`shown` / `hidden`** are emitted once each time a panel opens and closes, whatever closed it
+ * (an item, Escape, an outside click, `close()`, a new right-click or destruction). A right-click
+ * that replaces an open panel emits `hidden` for the old one, then `shown` for the new one, so an
+ * app can highlight the right-clicked row on `shown` and clear it on `hidden`.
+ *
+ * **`contextMenuItemTemplate`** (a `TemplateRef<TieredMenuItemContext>`) replaces each item's
+ * icon, label and badge, in submenus too. Its context is the item and `hasSubmenu`. The row keeps
+ * `role="menuitem"`, its link and its keyboard handling, and the submenu chevron stays. It is an
+ * input rather than a content query because the directive's host is an arbitrary element whose
+ * content belongs to that element.
+ *
+ * **`contextMenuAriaLabel` / `contextMenuAriaLabelledBy`** name the root `role="menu"` panel; the
+ * latter wins. Submenus are named by their parent item.
+ *
+ * **`class`** on a `TieredMenuItem` is merged onto its row through `mergeClasses`, for example
+ * `text-danger-700 dark:text-danger-400` on a destructive action.
  */
 @Directive({
   selector: '[medContextMenu]',
@@ -106,25 +129,40 @@ const CONTEXT_MENU_POSITIONS: ConnectedPosition[] = [
 export class ContextMenuDirective implements OnDestroy {
   private readonly overlayService = inject(OverlayService);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly platformId = inject(PLATFORM_ID);
   private readonly panelElementId = `med-context-menu-panel-${nextContextMenuId++}`;
 
   readonly medContextMenu = input<readonly TieredMenuItem[]>([]);
   readonly contextMenuDisabled = input(false, { transform: booleanAttribute });
   readonly global = input(false, { transform: booleanAttribute });
   readonly pressDelay = input(500, { transform: numberAttribute });
+  /** Replaces each item's content, submenus included. Default: `null`. */
+  readonly contextMenuItemTemplate = input<TemplateRef<TieredMenuItemContext> | null>(null);
+  /** Accessible name of the menu. Default: `null`. */
+  readonly contextMenuAriaLabel = input<string | null>(null);
+  /** Id of the element that names the menu; wins over `contextMenuAriaLabel`. Default: `null`. */
+  readonly contextMenuAriaLabelledBy = input<string | null>(null);
   readonly itemSelect = output<MenuItem>();
+  /** Emitted each time a panel opens. */
+  readonly shown = output<void>();
+  /** Emitted each time a panel closes, whatever closed it. */
+  readonly hidden = output<void>();
 
   private handle: OverlayHandle<TieredMenuPanelComponent, void> | null = null;
   private pressTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
+    // Effects also run during server rendering, where there is no document to listen on, so the
+    // global listener is registered in the browser only, on the injected DOCUMENT.
     effect((onCleanup) => {
-      if (!this.global()) {
+      if (!this.global() || !isPlatformBrowser(this.platformId)) {
         return;
       }
+      const doc = this.document;
       const handler = (event: MouseEvent) => this.handleContextMenu(event);
-      document.addEventListener('contextmenu', handler);
-      onCleanup(() => document.removeEventListener('contextmenu', handler));
+      doc.addEventListener('contextmenu', handler);
+      onCleanup(() => doc.removeEventListener('contextmenu', handler));
     });
   }
 
@@ -136,7 +174,26 @@ export class ContextMenuDirective implements OnDestroy {
   }
 
   private handleContextMenu(event: MouseEvent): void {
-    this.open({ x: event.clientX, y: event.clientY }, CONTEXT_MENU_POSITIONS, () => event.preventDefault());
+    if (!this.global()) {
+      this.open({ x: event.clientX, y: event.clientY }, CONTEXT_MENU_POSITIONS, () => event.preventDefault());
+      return;
+    }
+    // With `global` the right-click can land anywhere, outside the host. Its own trailing
+    // `auxclick` reaches the overlay's outside-click handling after the panel opens, so it is
+    // ignored until the next `pointerdown`; excluding the clicked element instead would keep every
+    // later click inside it (often `main` or `body`) from closing the panel.
+    let trailingAuxclick = true;
+    const doc = this.document;
+    const disarm = () => (trailingAuxclick = false);
+    doc.addEventListener('pointerdown', disarm, { capture: true, once: true });
+    const handle = this.open({ x: event.clientX, y: event.clientY }, CONTEXT_MENU_POSITIONS, () => event.preventDefault(), {
+      ignoreOutsideEvent: (outside) => trailingAuxclick && outside.type === 'auxclick',
+    });
+    if (handle) {
+      handle.closed$.subscribe(() => doc.removeEventListener('pointerdown', disarm, { capture: true }));
+    } else {
+      doc.removeEventListener('pointerdown', disarm, { capture: true });
+    }
   }
 
   protected onTouchStart(event: TouchEvent): void {
@@ -185,11 +242,13 @@ export class ContextMenuDirective implements OnDestroy {
           : origin.target instanceof HTMLElement
             ? origin.target
             : this.elementRef.nativeElement;
-      this.open({ x: origin.clientX, y: origin.clientY }, CONTEXT_MENU_POSITIONS, preventDefault ?? (() => origin.preventDefault()), exclusion);
+      this.open({ x: origin.clientX, y: origin.clientY }, CONTEXT_MENU_POSITIONS, preventDefault ?? (() => origin.preventDefault()), {
+        exclusionElement: exclusion,
+      });
       return;
     }
     if (origin instanceof HTMLElement) {
-      this.open(origin, undefined, preventDefault ?? (() => {}), origin);
+      this.open(origin, undefined, preventDefault ?? (() => {}), { exclusionElement: origin });
       return;
     }
     this.open(origin, CONTEXT_MENU_POSITIONS, preventDefault ?? (() => {}));
@@ -199,11 +258,11 @@ export class ContextMenuDirective implements OnDestroy {
     origin: { x: number; y: number } | HTMLElement,
     positions: ConnectedPosition[] | undefined,
     preventDefault: () => void,
-    exclusionElement: HTMLElement = this.elementRef.nativeElement,
-  ): void {
+    outside: Pick<ConnectedOverlayOpenOptions, 'exclusionElement' | 'ignoreOutsideEvent'> = {},
+  ): OverlayHandle<TieredMenuPanelComponent, void> | null {
     const items = this.medContextMenu();
     if (this.contextMenuDisabled() || items.length === 0) {
-      return;
+      return null;
     }
     preventDefault();
     this.handle?.close();
@@ -211,10 +270,14 @@ export class ContextMenuDirective implements OnDestroy {
     const handle = this.overlayService.openConnected<TieredMenuPanelComponent, void>(origin, TieredMenuPanelComponent, {
       panelClass: MENU_PANEL_CLASS,
       positions,
-      exclusionElement,
+      exclusionElement: outside.exclusionElement ?? this.elementRef.nativeElement,
+      ignoreOutsideEvent: outside.ignoreOutsideEvent,
     });
     handle.componentRef.setInput('panelId', this.panelElementId);
     handle.componentRef.setInput('items', items);
+    handle.componentRef.setInput('itemTemplate', this.contextMenuItemTemplate());
+    handle.componentRef.setInput('ariaLabel', this.contextMenuAriaLabel());
+    handle.componentRef.setInput('ariaLabelledBy', this.contextMenuAriaLabelledBy());
     this.handle = handle;
 
     handle.componentRef.instance.itemActivated.subscribe((item: MenuItem) => {
@@ -224,8 +287,13 @@ export class ContextMenuDirective implements OnDestroy {
     handle.componentRef.instance.closeRequested.subscribe(() => handle.close());
 
     handle.closed$.subscribe(() => {
-      this.handle = null;
+      if (this.handle === handle) {
+        this.handle = null;
+      }
+      this.hidden.emit();
     });
+    this.shown.emit();
+    return handle;
   }
 
   close(): void {

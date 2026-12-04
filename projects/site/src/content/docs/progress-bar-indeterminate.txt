@@ -1,0 +1,2 @@
+Use `mode="indeterminate"` when you cannot measure progress, such as waiting for a server. The bar
+has no `aria-valuenow` and never shows a value; give it an `ariaLabel` that says what is loading.

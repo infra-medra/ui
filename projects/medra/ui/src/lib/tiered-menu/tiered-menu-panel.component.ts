@@ -1,4 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { IconComponent } from '../icon/icon.component';
 import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '../overlay/overlay.service';
@@ -6,7 +7,8 @@ import { selectOptionVariants } from '../select/select.styles';
 import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
 import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
 import { visibleItems } from '../menu/menu-visibility';
-import { TieredMenuItem } from './tiered-menu.types';
+import { mergeClasses } from '../utils/merge-classes';
+import { TieredMenuItem, TieredMenuItemContext } from './tiered-menu.types';
 
 let nextTieredPanelId = 0;
 
@@ -60,7 +62,7 @@ const SUBMENU_POSITIONS: ConnectedPosition[] = [
 @Component({
   selector: 'med-tiered-menu-panel',
   standalone: true,
-  imports: [IconComponent, MenuRouterLinkDirective],
+  imports: [IconComponent, MenuRouterLinkDirective, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -70,6 +72,8 @@ const SUBMENU_POSITIONS: ConnectedPosition[] = [
       tabindex="-1"
       class="min-w-48 py-1 focus:outline-none"
       [attr.aria-activedescendant]="activeItemId()"
+      [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledBy()"
       (keydown)="onKeydown($event)"
     >
       @for (item of shownItems(); track $index; let i = $index) {
@@ -88,21 +92,37 @@ const SUBMENU_POSITIONS: ConnectedPosition[] = [
             (pointerenter)="onItemPointerEnter(i, item)"
             (pointerleave)="onItemPointerLeave()"
           >
-            @if (item.icon) {
-              <med-icon [name]="item.icon" variant="mini" class="size-4 shrink-0" />
-            }
-            @if (item.routerLink !== undefined && !hasChildren(item)) {
-              <a [medMenuRouterLink]="item" [target]="item.target ?? null" class="min-w-0 flex-1 truncate" (click)="onLinkClick(item)">{{ item.label }}</a>
-            } @else if (item.url && !hasChildren(item)) {
-              <a [href]="item.url" [target]="item.target ?? null" class="min-w-0 flex-1 truncate">{{ item.label }}</a>
+            @if (itemTemplate(); as t) {
+              @if (item.routerLink !== undefined && !hasChildren(item)) {
+                <a [medMenuRouterLink]="item" [target]="item.target ?? null" class="flex min-w-0 flex-1 items-center gap-2" (click)="onLinkClick(item)">
+                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: item, hasSubmenu: hasChildren(item) }" />
+                </a>
+              } @else if (item.url && !hasChildren(item)) {
+                <a [href]="item.url" [target]="item.target ?? null" class="flex min-w-0 flex-1 items-center gap-2">
+                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: item, hasSubmenu: hasChildren(item) }" />
+                </a>
+              } @else {
+                <span class="flex min-w-0 flex-1 items-center gap-2">
+                  <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: item, hasSubmenu: hasChildren(item) }" />
+                </span>
+              }
             } @else {
-              <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
-            }
-            @if (item.badge) {
-              <span class="shrink-0 rounded-full bg-surface-100 px-1.5 py-0.5 text-xs font-medium text-surface-600 dark:bg-surface-700 dark:text-surface-300">{{ item.badge }}</span>
+              @if (item.icon) {
+                <med-icon [name]="item.icon" variant="mini" class="size-4 shrink-0" />
+              }
+              @if (item.routerLink !== undefined && !hasChildren(item)) {
+                <a [medMenuRouterLink]="item" [target]="item.target ?? null" class="min-w-0 flex-1 truncate" (click)="onLinkClick(item)">{{ item.label }}</a>
+              } @else if (item.url && !hasChildren(item)) {
+                <a [href]="item.url" [target]="item.target ?? null" class="min-w-0 flex-1 truncate">{{ item.label }}</a>
+              } @else {
+                <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+              }
+              @if (item.badge) {
+                <span class="shrink-0 rounded-full bg-surface-100 px-1.5 py-0.5 text-xs font-medium text-surface-600 dark:bg-surface-700 dark:text-surface-300">{{ item.badge }}</span>
+              }
             }
             @if (hasChildren(item)) {
-              <med-icon name="chevron-right" variant="mini" class="size-3.5 shrink-0" />
+              <med-icon name="fa-solid fa-chevron-right" class="size-3.5 shrink-0" />
             }
           </li>
         }
@@ -118,6 +138,12 @@ export class TieredMenuPanelComponent implements AfterViewInit, OnDestroy {
   readonly items = input<readonly TieredMenuItem[]>([]);
   /** `false` for `TieredMenuComponent`'s inline (`popup=false`) root panel — an always-visible menu shouldn't steal focus from the rest of the page on render, unlike a just-opened popup. Default `true` preserves every existing popup/submenu instance's behavior unchanged. */
   readonly autoFocus = input(true, { transform: booleanAttribute });
+  /** Replaces each item's icon, label and badge, here and in every submenu; the row, its link and its keyboard handling stay. Default: `null`. */
+  readonly itemTemplate = input<TemplateRef<TieredMenuItemContext> | null>(null);
+  /** Accessible name of this panel's `role="menu"` list. Submenus do not get it: their parent item names them. Default: `null`. */
+  readonly ariaLabel = input<string | null>(null);
+  /** Id of the element that names this panel's list; when set, `ariaLabel` is not applied. Default: `null`. */
+  readonly ariaLabelledBy = input<string | null>(null);
 
   /** `items()` without the `visible: false` entries. Every index below (active row, open submenu, typeahead) refers to this list, so a hidden item is never reachable. */
   protected readonly shownItems = computed(() => visibleItems(this.items()));
@@ -163,7 +189,7 @@ export class TieredMenuPanelComponent implements AfterViewInit, OnDestroy {
   }
 
   protected rowClass(item: TieredMenuItem, index: number): string {
-    return selectOptionVariants({ active: index === this.activeIndex(), disabled: !!item.disabled });
+    return mergeClasses(selectOptionVariants({ active: index === this.activeIndex(), disabled: !!item.disabled }), item.class ?? '');
   }
 
   protected onItemPointerDown(event: Event, item: TieredMenuItem, index: number): void {
@@ -328,6 +354,7 @@ export class TieredMenuPanelComponent implements AfterViewInit, OnDestroy {
     });
     handle.componentRef.setInput('panelId', `${this.panelId()}-sub-${index}`);
     handle.componentRef.setInput('items', item.items);
+    handle.componentRef.setInput('itemTemplate', this.itemTemplate());
     this.handle = handle;
     this.openIndex.set(index);
 

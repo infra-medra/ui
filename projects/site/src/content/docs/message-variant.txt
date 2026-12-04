@@ -1,0 +1,1 @@
+`variant` changes the box. `default` is the filled card, `outlined` keeps a colored border and text on a transparent background, and `simple` drops the box entirely, leaving colored text with its icon, which suits messages under a form field.

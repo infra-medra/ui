@@ -1,8 +1,4 @@
-## Vertical orientation
-
-`orientation="vertical"` renders its own vertical step column — a separate implementation from the
-default horizontal one, not a rotated reuse of `<med-steps>` (which stays horizontal-only by its own
-design, since it doubles as a plain progress indicator elsewhere in this library). This one
-keeps the same single shared content area every `<med-step-panel>` already projects into — only the
-current step's panel shows, positioned below the whole column instead of below a header row. Every
-existing consumer's markup (one flat list of sibling `<med-step-panel>`s) keeps working unchanged.
+`orientation="vertical"` lists the steps in a column, with the current panel beside it. Jumping,
+`linear` and the Back/Next row work as in the horizontal layout. The column is a vertical toolbar:
+ArrowUp and ArrowDown move between steps, wrapping at the ends, Home and End jump to the first and
+last, and Enter or Space opens the focused step.

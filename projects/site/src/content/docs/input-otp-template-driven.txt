@@ -1,0 +1,1 @@
+InputOtp implements `ControlValueAccessor` for Angular template-driven forms via `[(ngModel)]` and `invalid` state binding.

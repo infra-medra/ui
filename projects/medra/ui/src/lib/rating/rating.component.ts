@@ -82,7 +82,7 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
               @if (oniconTemplate(); as tpl) {
                 <ng-container [ngTemplateOutlet]="tpl" />
               } @else {
-                <med-icon name="star" variant="solid" [class]="starIconClass(true)" />
+                <med-icon name="fa-solid fa-star" [class]="starIconClass(true)" />
               }
             }
             @case ('half') {
@@ -90,13 +90,13 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
                 @if (officonTemplate(); as tpl) {
                   <ng-container [ngTemplateOutlet]="tpl" />
                 } @else {
-                  <med-icon name="star" variant="outline" [class]="starIconClass(false)" />
+                  <med-icon name="fa-regular fa-star" [class]="starIconClass(false)" />
                 }
-                <span class="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+                <span class="absolute inset-y-0 left-0 inline-flex w-1/2 items-center overflow-hidden">
                   @if (oniconTemplate(); as tpl) {
                     <ng-container [ngTemplateOutlet]="tpl" />
                   } @else {
-                    <med-icon name="star" variant="solid" [class]="starIconClass(true)" />
+                    <med-icon name="fa-solid fa-star" [class]="starIconClass(true)" />
                   }
                 </span>
               </span>
@@ -105,7 +105,7 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
               @if (officonTemplate(); as tpl) {
                 <ng-container [ngTemplateOutlet]="tpl" />
               } @else {
-                <med-icon name="star" variant="outline" [class]="starIconClass(false)" />
+                <med-icon name="fa-regular fa-star" [class]="starIconClass(false)" />
               }
             }
           }
@@ -129,7 +129,7 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
             @if (canceliconTemplate(); as tpl) {
               <ng-container [ngTemplateOutlet]="tpl" />
             } @else {
-              <med-icon name="x-mark" variant="mini" [class]="clearIconClass()" />
+              <med-icon name="fa-solid fa-xmark" [class]="clearIconClass()" />
             }
           </button>
         }
@@ -154,7 +154,7 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
                 @if (oniconTemplate(); as tpl) {
                   <ng-container [ngTemplateOutlet]="tpl" />
                 } @else {
-                  <med-icon name="star" variant="solid" [class]="starIconClass(true)" />
+                  <med-icon name="fa-solid fa-star" [class]="starIconClass(true)" />
                 }
               }
               @case ('half') {
@@ -162,13 +162,13 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
                   @if (officonTemplate(); as tpl) {
                     <ng-container [ngTemplateOutlet]="tpl" />
                   } @else {
-                    <med-icon name="star" variant="outline" [class]="starIconClass(false)" />
+                    <med-icon name="fa-regular fa-star" [class]="starIconClass(false)" />
                   }
-                  <span class="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+                  <span class="absolute inset-y-0 left-0 inline-flex w-1/2 items-center overflow-hidden">
                     @if (oniconTemplate(); as tpl) {
                       <ng-container [ngTemplateOutlet]="tpl" />
                     } @else {
-                      <med-icon name="star" variant="solid" [class]="starIconClass(true)" />
+                      <med-icon name="fa-solid fa-star" [class]="starIconClass(true)" />
                     }
                   </span>
                 </span>
@@ -177,7 +177,7 @@ import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLAS
                 @if (officonTemplate(); as tpl) {
                   <ng-container [ngTemplateOutlet]="tpl" />
                 } @else {
-                  <med-icon name="star" variant="outline" [class]="starIconClass(false)" />
+                  <med-icon name="fa-regular fa-star" [class]="starIconClass(false)" />
                 }
               }
             }

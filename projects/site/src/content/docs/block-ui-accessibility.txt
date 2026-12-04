@@ -1,0 +1,4 @@
+The mask is a polite `role="status"` region named by `blockedLabel` ("Loading" by default), and the
+blocked region has `aria-busy="true"` until it is unblocked. Blocked content and targets are `inert`,
+so keyboard users cannot tab into them, and a full-screen block keeps focus in its mask. Give
+`blockedLabel` a name that says what is happening, such as "Saving profile".

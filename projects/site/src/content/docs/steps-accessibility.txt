@@ -1,0 +1,8 @@
+Steps renders a `nav` named by `ariaLabel` (default "Progress") around an ordered list. While the
+steps can be selected, the list is a `role="toolbar"` with the same name, and each list item has
+`role="none"` so the toolbar holds the step buttons directly; a `readonly` list keeps its list
+roles. The current step has `aria-current="step"`, and an item's `controls` id becomes
+`aria-controls` on its step. The toolbar is one tab stop: ArrowLeft and ArrowRight move focus
+between steps without selecting them, wrapping at the ends, Home and End jump to the first and last
+step, and Enter or Space selects the focused step. Disabled steps are skipped, and the focused step
+shows a focus ring.

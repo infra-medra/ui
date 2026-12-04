@@ -1,0 +1,65 @@
+change: document-icon-field-parity
+created: 2026-11-29
+track: fast
+phase: archived
+diff_base: 93c4201
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T18:09:05Z
+    hash: 98ef8ca165260ad65a94735550cd3a8d04371af39045ffc0ddc03ec2c17b9e58
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T18:22:34Z
+    hash: 4c7e1ba2dc663278a83955083f6753a4fc39c635b8d73ff821271ad05a5de148
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T18:20:00Z
+    recorded_at: 2026-11-29T18:20:00.438Z
+    hash: b4975d001fa1ad0d98eb863832c0403910efdcecd532d37157da80f5e3886214
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/icon-field-docs.spec.ts: f3157f64e278e89bd2f5c6ee8f342a363a6e8d8e179405b369169499a0686ea0
+test_snapshots:
+  f3157f64e278e89bd2f5c6ee8f342a363a6e8d8e179405b369169499a0686ea0: H4sIAAAAAAAAA61VW2/aMBR+z684opOcSCG0m/pSlGlad+OlnbauLwhtxjmBozl2ZhvajPLfJzsthBa0i/aAiI7P+b7v3Gyqam0crABvaxQuBYfWwRpKoytgr2rJmxtDs7kb+AM2jCKhlXXw+e351ejy4uvozWfIYRwBMLzlVS2xP+WWBEu7Jks/0e6aSqm560s+Rbl7wIVAa2lKklzD0mgyjCLPnRVohaEpxmwktHpHKAsotLBQ8xmyFOIE8pewiiDkEDODqkBjgUsJHw1VePEeam7INWBRONLKpnB1eQ6S1HebQm20xRSELhCmUgtv46oAUg4NF46WCAVW2rIUuG2UgHgVuGG9YQZoy4PGaGPPwDpDajae+BpNhsHBR2Raxcx/BD+vHY0JIG1gVi/s3NuyCq3lM0ySR8GeRsuQdmVnHX4AKoMtc02NviZ5Dqzlgbs7GFy8Pz49Hh/3Tyd386Yw3BdiQFmoWQjDWxcnSbLBgx1RHZfhvcM6/K+TYRQ++A0n1yqdaadjNvBdGghd1VqhcnZAQqt+6RvIUliB9/+iHMkzYArdjTbfqZDIAuQWsZ3QuAVG97r5pCXGbI68IDULSIpXeAbb+WApSFyiPIMTWCdJ5vRrvCZLU4nxg9y2YU6LC76EvNUtteBOm5gpvhxzQ7wd1Lx3qcDNqR253oTd6yu1gbjFoQJ02d2ObR2fZvFA823+/OjZior1t6ca98S2WrfRfDw3WD7Ley1Ib3IAZh0dqOYmXV7X/bAGLCB84Es81wvl4tODndgXm5VkrJ+QfSp+A+HXrx/W7x81dAEOCumuasVJjlS9cE+67+G2s9pebH1/BQB5/y3+Hwnbj1Rh0Tl5nPPzXeiN1KzUYmH3Em+d2qzfeU8s4oNIJGXMFhbNqwoLw7MCl+z3wF7jNZcL3Bf7l+UIz8OflOPFX1e688xsCbpvzz8NaYdg57lqKQLwuNQm71HZ5ycnjb8q/j9PGMKje4o9BIHhoXnhCvcub38suIzHk6DA37D+9wvMhr3MBwgAAA==
+last_task_done_at: 2026-11-29T18:16:08.893Z
+suite:
+  at: 2026-11-29T18:18:42Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: bbb53b092da81bd865ec38a46ec933af2d3f7b5ca98f3f6897a8cf788cfbbc82
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/icon-field-docs.spec.ts: f3157f64e278e89bd2f5c6ee8f342a363a6e8d8e179405b369169499a0686ea0
+      projects/site/src/app/pages/docs/components/demos/icon-field-accessibility.demo.html: ed6a4a8d878e26d1ecc2ce994e11c03d67ab09c18eca9e277677ca5031e438e7
+      projects/site/src/app/pages/docs/components/demos/icon-field-accessibility.demo.ts: f93bfadb3656fed324beb75fb8cf67cab9a73a0e89f1229d7577b42708f653bd
+      projects/site/src/app/pages/docs/components/demos/icon-field-float-label.demo.html: d15b30c73561a590ac1b105b6239b608c4921c6c6d91a58f61c552a869123286
+      projects/site/src/app/pages/docs/components/demos/icon-field-float-label.demo.ts: 5ffb9d67ee9c7fc12a88940444ba7eb15de19b23dd67fa7fc8f86fe6f5a80bb2
+      projects/site/src/app/pages/docs/components/demos/icon-field-sizes.demo.html: a68014d32329bc0eb3a12ce00bf962660e0776f46e1537ac991b6af054d936a5
+      projects/site/src/app/pages/docs/components/demos/icon-field-sizes.demo.ts: a1a97ed5479a298d40f162e18786110835caaca5784e4399730de686f04c56bb
+      projects/site/src/app/pages/docs/components/icon-field.page.ts: 3c26cf3a04d18ebf995626c3b429dec7c00a6e908cc5b5bc2c2e42d4f023c376
+      projects/site/src/content/docs/icon-field-accessibility.txt: 1da630e28165a53069903af6f0b3f33d0b2262134fb2abdfb439b2efd749b2d6
+      projects/site/src/content/docs/icon-field-basic.txt: 751dc204adffd8b5d0d58ed4b2ccb476cd0a6258850dae07821c1bcd2401b935
+      projects/site/src/content/docs/icon-field-float-label.txt: 43f4db42795c8b0ffc15f60176605bc1752720d24b9eb74a6749b4c9aded5ef7
+      projects/site/src/content/docs/icon-field-sizes.txt: a7d8dcb4babaf9ff55e72b8c55a6bfd05f19267c98d731e05433402a7941875b
+archived:
+  at: 2026-11-29
+  sequence: 66

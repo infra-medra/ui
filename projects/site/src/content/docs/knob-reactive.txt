@@ -1,0 +1,1 @@
+Because `Knob` implements `ControlValueAccessor` with two-way `[(ngModel)]` binding, external controls can update its value reactively.

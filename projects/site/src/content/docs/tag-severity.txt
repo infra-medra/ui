@@ -1,0 +1,1 @@
+Use the `severity` input to convey status with semantic colors: `primary` (default), `secondary`, `success`, `info`, `warn`, or `danger`.

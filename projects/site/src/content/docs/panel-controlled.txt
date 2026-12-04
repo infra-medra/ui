@@ -1,0 +1,4 @@
+Bind `[(collapsed)]` to drive the panel from outside and to follow the user's own toggles. The
+`beforeToggle` and `afterToggle` outputs fire only for a toggle the user makes in the panel, not when
+you write `collapsed` yourself: the second line below only changes when you toggle from the panel's
+header.

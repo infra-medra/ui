@@ -1,0 +1,3 @@
+`toggleable` adds a toggle button and lets the whole header row collapse and expand the content.
+Set `toggler="icon"` so only the button toggles, and `iconPos` to `start`, `end` (the default) or
+`center` to move it. `collapsed` sets the initial state.

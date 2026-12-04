@@ -1,0 +1,1 @@
+Two-way bind a sanitized HTML string using `[(value)]` or `[(ngModel)]`. Use the built-in toolbar to apply headings, bold, italic, underline, lists, links, and undo/redo.

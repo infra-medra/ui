@@ -40,10 +40,10 @@ describe('InlineMessageComponent', () => {
   });
 
   it.each([
-    ['info', 'information-circle'],
-    ['success', 'check-circle'],
-    ['warn', 'exclamation-triangle'],
-    ['danger', 'x-circle'],
+    ['info', 'fa-solid fa-circle-info'],
+    ['success', 'fa-solid fa-circle-check'],
+    ['warn', 'fa-solid fa-triangle-exclamation'],
+    ['danger', 'fa-solid fa-circle-xmark'],
   ] as const)('severity=%s shows the %s icon', (severity, iconName) => {
     const fixture = create((host) => (host.severity = severity));
     const icon = fixture.debugElement.query(By.directive(IconComponent)).componentInstance as IconComponent;

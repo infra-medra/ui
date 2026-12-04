@@ -1,0 +1,2 @@
+Place one `<med-step-panel>` per step inside `<med-stepper>`. Only the current panel is shown. Next
+and Back move one step at a time, and any step in the header can be selected directly.

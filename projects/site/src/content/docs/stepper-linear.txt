@@ -1,0 +1,3 @@
+With `linear`, header steps after the current one are disabled, so a step must be reached in order
+before it can be selected; earlier steps stay selectable to go back. A panel's own `disabled` also
+keeps its header step unavailable. Next and Back still move one step at a time.

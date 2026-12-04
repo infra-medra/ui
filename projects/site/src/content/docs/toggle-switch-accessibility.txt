@@ -1,0 +1,1 @@
+ToggleSwitch renders a native `<input type="checkbox" role="switch">` element. Use `inputId` to associate a `<label>`, and `Space` toggles the switch state.

@@ -1,0 +1,9 @@
+<med-timeline [value]="releases" class="max-w-lg">
+  <ng-template #opposite let-release>
+    <p class="text-xs text-surface-500 dark:text-surface-400">{{ release.date }}</p>
+  </ng-template>
+  <ng-template #content let-release>
+    <p class="text-sm font-medium text-surface-900 dark:text-surface-50">{{ release.version }}</p>
+    <p class="text-sm text-surface-600 dark:text-surface-300">{{ release.summary }}</p>
+  </ng-template>
+</med-timeline>

@@ -1,0 +1,104 @@
+change: enhance-password-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: ff1a1de
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T09:16:14Z
+    hash: d5c8e9911ba6a4582fc47e10d85478ca0776b744c3da0c54ff32af842970a509
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T09:17:30Z
+    hash: 0a3d6f11cb9c976e66953e971782eeb0110840ea16504d6b4f433e20bf4e4b1c
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T09:18:42Z
+    hash: abaad19a5d0757d4bdb15b8d14c83238ea13f9b7678f29513c0f8a457998ab4f
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T10:20:54Z
+    hash: 56d0d7a856235aa595d6b5b4e4ecf8a68fa24a9fa7f59c7d35cdad141e22b2e6
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T09:31:34Z
+    recorded_at: 2026-11-29T09:31:34.445Z
+    hash: 817608f4ba935be7c690760cb8a01c583c86913031b86c888c1ef3acda48a430
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/password/password.component.spec.ts: d081a5f1bdc1b0fc6affcaeb9ec44857ff4e3c8f197f0da7a3f9ef1f90a9e41b
+  T002:
+    e2e/site/password-docs.spec.ts: c19f1602384c8a929e24b6caa2bfd40635b74834d2e94a2a5707759772cdc4d6
+test_snapshots:
+  d081a5f1bdc1b0fc6affcaeb9ec44857ff4e3c8f197f0da7a3f9ef1f90a9e41b: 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
+  c19f1602384c8a929e24b6caa2bfd40635b74834d2e94a2a5707759772cdc4d6: H4sIAAAAAAAAA61X32/bNhB+919xcwtQBiS76VBgSOBhTVJ0fUmCJuuLYaw0dZaJUKRGUna8xP/7QMo/JEuynWAPhgWK99133/GOJ55mSlt4BnzKkNkQLBoLK5hqlQL5IxN0udA8mdmBe0EuOh2mpLFw/+Xq4dvtzd/fru9hCKMOAMEnmmYCowk1nJGwvJSiRV1dsphmglrcW1VJ4vZT81h9wQRSHXGmZHXd8H/RVJe4nFPB4+pizA2dCIz3rRNJRTRVOjXN9KJY8znuOdVImeVzbDKkjKExfMIFt0sSdsYXnY6Trh+jYZpPMCB31JiF0jHEihnIaIIkhKAHw9/huQM+AwHRKGPUBqgQcKd5ijdfIaOa2yUYZJYraUJ4uL0CweWjCSHTymAITMUIE6GYW6MyBi4t6oIuxJgqQ0KgZikZBM/eN6y2ngGK5KLWSptzMFZzmYzGLsPjC7/BWfSVDIh78Pscd9TagxSG/Sw3M7fWT9EYmmCvt2fs3Cjhw05NUvIPwKd+rW+XGTpNhkMghR94eYHBzdcPnz6MPkSfxi+zZaypE2LA+14zb4ZPNuj1els8qJAqbblYb1j5/1XvouMf6IJyWzBNlFUBGbgsDZhKMyVRWjPI1ukjITyD2/2XtFycA5FoF0o/8lgg8YA7vKK6ggIW7eXyuxIYkBnSmMvEI0ma4jlsDwcJQeAcxTmcwarX61t1iT+44ROBwYZrkS2r2A2dw7AgLRSjVumASDofUc1pJOgExbB7K8HOeHHeumOypjdVGoICh8egpuXC3olYD2Lj5ufs47v3zzxe/axzbLAtuO6s6Wimcfp+2C1AuuMWmFWnRcxtuDTLIl8DxCP8Sed4pXJpg7NfWzPRZNyfcm3c+WiicQTCFV/ki++tJMoIrUxKufeN9RpTVUu/D2l9lor+G7nyJxUeW/OdHZdZbp1zxXJzQtwjrQQOu8ZSmxt3rvqCblhfKWkplw+u4MidQGoQ0PUjoLCtopMJcSECcm+1kokrkrNfyP/IrsA9mcxE5Hq/DNc3xvFs7O6WWkLKIEdyUvV6RyWKmtu28Bt0qwDVk8fZY2vSTkL4bMEdAAu/AZtRdyOhNq8JvklyPy2cIPhuqmjQfNuaNmA135ta/myt5pPcYkDc9URCIM2KlLBK3X6SW+vml12zv5+pxU5UWPX6THD22JygN/Fzlx2pquZHqeOi7SauBs22GG11apBptG1GB0W5ctuOiNHuf6PFDypyDAip3uvt3X8Tth8ofcSQYhzt8ltt6KdeKhvY9VBaALenzV/Y2wEWiNU5ntDmKq42o27N1yVer1/t1ZGZHj8O5VG54UAUEK1d2xsf6NqFeb0r79mVaz9+TaP1Q3xTv40P0X7YdrRW4gVAjXjdskRdnyB39ROjgbk+KPj3tfkB5rpZ8rrlqw5f5fOnOIF+/hxNlR52s0VEz86W7iZ6y3x1yIuP/93aQQO8x18jF18EbsuXf3IqgtHY+3cju/v9B4ZxjFIUDwAA
+last_task_done_at: 2026-11-29T09:28:15.735Z
+suite:
+  at: 2026-11-29T09:34:00Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: d790b9327893f95a45c8b1ce70b11975a0c4f7d809cc1c4b655f411be41772da
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/password-parity.md: 0faff9a708e3bacb40db18c9938eff50a995610b03c277487b90516639cc7482
+      e2e/site/password-docs.spec.ts: c19f1602384c8a929e24b6caa2bfd40635b74834d2e94a2a5707759772cdc4d6
+      projects/medra/ui/src/lib/password/password-feedback-panel.component.ts: 94c7545929778ba43316ea974feeec38e2ffc6266d41a98e3bae4415e58e3d75
+      projects/medra/ui/src/lib/password/password.component.spec.ts: d081a5f1bdc1b0fc6affcaeb9ec44857ff4e3c8f197f0da7a3f9ef1f90a9e41b
+      projects/medra/ui/src/lib/password/password.component.ts: 63a12add43ef41386c42287b024d3a8327d486f4d1ee9cc7bb07124a5df73a1a
+      projects/site/src/app/pages/docs/components/demos/password-accessibility.demo.html: daa5e52d3d8877f5a4e0ec1b52c8e8232328820a1f9c62478188d4294b50eba0
+      projects/site/src/app/pages/docs/components/demos/password-accessibility.demo.ts: 584a0597a658ade2a2fea174cfdb53709ce0874791209a20b1c07e41e945fc56
+      projects/site/src/app/pages/docs/components/demos/password-clear-icon.demo.html: d3af5b10d1cb62e075619f43b0b10700131f03667437445c60fc10a14a845535
+      projects/site/src/app/pages/docs/components/demos/password-clear-icon.demo.ts: 1df55b5ebcae43a34f2f86cd95bf64ab3e1397ced61be90444220f2140e678f3
+      projects/site/src/app/pages/docs/components/demos/password-disabled.demo.html: 1bc463883c716c6a90a9f0bb1d1050bb3430d2ecfc805915061b9d7acb370339
+      projects/site/src/app/pages/docs/components/demos/password-disabled.demo.ts: e2e899faf32609086bc585ee68441fd5d43e378690dfb5d1ca08fe0ecfff1e94
+      projects/site/src/app/pages/docs/components/demos/password-invalid.demo.html: 6c8b85c870df322efd50a3a26d0e64275eca2883942728d431cf5c0c9a1bde55
+      projects/site/src/app/pages/docs/components/demos/password-invalid.demo.ts: 764ae8a86f1eafe5005cc508998125ce379f173347d2a1e9bcf7a730ff49b243
+      projects/site/src/app/pages/docs/components/demos/password-meter.demo.html: 50d13d19e621ba55e18cfb936b9fb68e738bcd883677929d90e1c1046d98af72
+      projects/site/src/app/pages/docs/components/demos/password-meter.demo.ts: aa99a94ee4fd4024ce62e8a39f98333c4b5a9f23e202a31aaf09db531a0d8556
+      projects/site/src/app/pages/docs/components/demos/password-reactive-forms.demo.html: 3721e036bf95f0f2f9bad8e65bbe16780b48cf38838a8fb702ef01bb988d293b
+      projects/site/src/app/pages/docs/components/demos/password-reactive-forms.demo.ts: a78e2ede92781501627a2a662d0149e1b4cc746b7614f734e8589e43930cfe2a
+      projects/site/src/app/pages/docs/components/demos/password-signal-forms.demo.html: 3c4957d73d9dfe5c2a442692e2792d4eabbc310c6eb211003186290c8b6a57ad
+      projects/site/src/app/pages/docs/components/demos/password-signal-forms.demo.ts: b49834acdb6ab829d8416add518f5dc2297aafac8fd46d5e11fe4ea1f877f201
+      projects/site/src/app/pages/docs/components/demos/password-sizes.demo.html: 7de0fcd3e84ceaabb001d0a63e06854aca199c11a984d7b880ff04c5fdbac71e
+      projects/site/src/app/pages/docs/components/demos/password-sizes.demo.ts: b94b04013b4b5eae718400a05964bff9ada5ed28251679b48d48a4c18762c637
+      projects/site/src/app/pages/docs/components/demos/password-template-driven.demo.html: 56bfe22421be0cffe62af00bd00b0c475d4e7fb6cef38f00b5dec7c192999c25
+      projects/site/src/app/pages/docs/components/demos/password-template-driven.demo.ts: 81a4d237d94f62ba08d038097fd3735329aaaa1bf0682ef8914c97b35e9635a4
+      projects/site/src/app/pages/docs/components/demos/password-template.demo.html: befbd6604c538205723bead78e1f97e3ecb37abfef41291fb83f9653ea9088f6
+      projects/site/src/app/pages/docs/components/demos/password-template.demo.ts: 1bc57c7b5dc82f0f06a06e5d5b91c4a925ef6e458df873519da51cb04cfe5014
+      projects/site/src/app/pages/docs/components/demos/password-toggle-mask.demo.html: e69d13a85225cc7dacf4d4b558dcda262ff57ebbf0b610c5e096ea0b32140f12
+      projects/site/src/app/pages/docs/components/demos/password-toggle-mask.demo.ts: 459db575c6f9d7b2cca45ba7166ca862cba43b2272fdc128ae861491d5b8eeeb
+      projects/site/src/app/pages/docs/components/password.page.ts: be19ae4e2adb8ffb3d7f981d8bb95b9671e0583a5cdde1c05bc27a5820e097da
+      projects/site/src/content/docs/password-accessibility.txt: a0d76bfb89ba2088ef13c96c7c143a1ce075f96d84d61724826ca29a145d3468
+      projects/site/src/content/docs/password-basic.txt: 4ba3c829ac6f943cbd45036f6ba9e92f568e455fa31ec4e8f745f8d7492d700f
+      projects/site/src/content/docs/password-clear-icon.txt: ad5a889d26ab4c4669f02b4a2c17e1e0df3cdd15f724e8bbcf8d8be652751e18
+      projects/site/src/content/docs/password-disabled.txt: 3951e52696b54ca7c0da8053c4ef36ef130df96e6d36b4b1d82fffeab38251a6
+      projects/site/src/content/docs/password-invalid.txt: d266fb646d8c225fc7322a97d23e1a9f2fbe9b08e4bb79c43a35fc14a2492375
+      projects/site/src/content/docs/password-meter.txt: 1dccb0ee028fa1982ce782c62cde8b303ed3eff8b66f721ef1c941bfe358d8f3
+      projects/site/src/content/docs/password-reactive-forms.txt: 64785f294fb99aeeb1da36bb1023a308dcef30e875ae3d737c301340473b3fb7
+      projects/site/src/content/docs/password-signal-forms.txt: 85b8f4fe751060d0506ee42858da311280dabbb63d5dac47131d09d74d7357ec
+      projects/site/src/content/docs/password-sizes.txt: 4d1609cffd2dbc8b23182082511704f316b9a3ac1745d53115f6d30cbfc9401c
+      projects/site/src/content/docs/password-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+      projects/site/src/content/docs/password-template.txt: 035d4edd5241b9a331cf2ce5e4c21d1fdcd3b09a4bef73480688d04728016d28
+      projects/site/src/content/docs/password-toggle-mask.txt: 979d4520f4c7f82566344ad9a616393b6d7d27800785543ad92a265f843d72e7
+archived:
+  at: 2026-11-29
+  sequence: 57

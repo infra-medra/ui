@@ -1,0 +1,25 @@
+<!-- stepTemplate replaces each step's circle and label; the step button itself stays the component's. -->
+<med-steps
+  class="block max-w-xl"
+  [items]="items"
+  [(activeIndex)]="activeIndex"
+  [stepTemplate]="step"
+/>
+<ng-template #step let-item let-index="index" let-state="state">
+  <span
+    class="flex size-9 items-center justify-center rounded-lg border"
+    [class]="
+      state === 'upcoming'
+        ? 'border-surface-300 text-surface-500 dark:border-surface-600 dark:text-surface-400'
+        : 'border-brand-500 bg-brand-50 text-brand-600 dark:border-brand-400 dark:bg-brand-950 dark:text-brand-400'
+    "
+  >
+    <med-icon [name]="details[index].icon" class="size-5" />
+  </span>
+  <span class="flex flex-col items-start text-left">
+    <span class="text-sm font-medium text-surface-900 dark:text-surface-50">{{ item.label }}</span>
+    <span data-testid="step-caption" class="text-xs text-surface-500 dark:text-surface-400">{{
+      details[index].caption
+    }}</span>
+  </span>
+</ng-template>

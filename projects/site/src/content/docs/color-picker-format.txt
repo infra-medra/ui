@@ -1,0 +1,1 @@
+Use `format` (`'hex'`, `'rgb'`, or `'hsb'`) to control the external string representation read and written by the picker.

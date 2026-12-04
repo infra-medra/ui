@@ -1,0 +1,18 @@
+<med-inplace closable class="max-w-sm" (activate)="load()">
+  <span medInplaceDisplay class="text-sm text-surface-700 dark:text-surface-200"
+    >Show recent orders</span
+  >
+  <ng-template #content>
+    <div role="status">
+      @if (orders(); as list) {
+        <ul class="flex flex-col gap-1 text-sm text-surface-700 dark:text-surface-200">
+          @for (order of list; track order.id) {
+            <li>{{ order.id }} · {{ order.item }} · {{ order.total }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="text-sm text-surface-700 dark:text-surface-200">Loading orders…</p>
+      }
+    </div>
+  </ng-template>
+</med-inplace>

@@ -1,0 +1,1 @@
+Place a `<label medIftaLabelText for="...">` above an `medInputText` element inside `<med-ifta-label>`. Strip the input's own border and focus ring so the wrapper renders one unified container.

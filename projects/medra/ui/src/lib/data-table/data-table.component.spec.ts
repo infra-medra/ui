@@ -8,6 +8,26 @@ import { SelectComponent } from '../select/select.component';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
 import { TableColumnFilter, TableColumnFilters, TableContextMenuSelectEvent, TableFilterMatchMode, TableLazyLoadEvent } from './data-table.types';
+import { SelectOption } from '../select/select.types';
+
+/** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
+function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {
+  (fixture.nativeElement.querySelector('med-paginator med-select [role="combobox"]') as HTMLElement).click();
+  fixture.detectChanges();
+  const keys = ['Home', ...Array.from({ length: index }, () => 'ArrowDown'), 'Enter'];
+  for (const key of keys) {
+    document.querySelector('[role="listbox"]')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+  }
+}
+
+/** Values offered by the embedded paginator's page-size `med-select`. */
+function pageSizeOptionValues(fixture: ComponentFixture<unknown>): unknown[] {
+  const select = fixture.debugElement.query(By.css('med-paginator med-select'));
+  expect(select).not.toBeNull();
+  return (select.componentInstance as SelectComponent).options().map((option) => (option as SelectOption).value);
+}
+
 
 interface Product {
   name: string;
@@ -700,14 +720,14 @@ describe('DataTableComponent', () => {
         h.selection = [PRODUCTS[0]];
       });
       const partialIcon = partial.debugElement.query(By.directive(IconComponent)).componentInstance as IconComponent;
-      expect(partialIcon.name()).toBe('minus');
+      expect(partialIcon.name()).toBe('fa-solid fa-minus');
 
       const full = create((h) => {
         h.selectionMode = 'multiple';
         h.selection = [...PRODUCTS];
       });
       const fullIcon = full.debugElement.query(By.directive(IconComponent)).componentInstance as IconComponent;
-      expect(fullIcon.name()).toBe('check');
+      expect(fullIcon.name()).toBe('fa-solid fa-check');
     });
 
     it('clicking a row checkbox does not also fire the row-level single-select handler', () => {
@@ -1033,10 +1053,7 @@ describe('DataTableComponent', () => {
         h.paginator = true;
         h.rowsPerPageOptions = [5, 10, 25];
       });
-      const select = fixture.nativeElement.querySelector('med-paginator select');
-      expect(select).not.toBeNull();
-      const optionValues = Array.from(select!.querySelectorAll('option')).map((o) => (o as HTMLOptionElement).value);
-      expect(optionValues).toEqual(['5', '10', '25']);
+      expect(pageSizeOptionValues(fixture)).toEqual([5, 10, 25]);
     });
 
     // DAT-005.S4
@@ -1052,10 +1069,7 @@ describe('DataTableComponent', () => {
       const before = fixture.nativeElement.querySelector('button[aria-current="page"]') as HTMLButtonElement;
       expect(before.getAttribute('aria-label')).toBe('Page 3');
 
-      const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-      select.value = '3';
-      select.dispatchEvent(new Event('change'));
-      fixture.detectChanges();
+      choosePageSize(fixture, 2);
 
       expect(bodyRows(fixture)).toHaveLength(Math.min(3, PRODUCTS.length));
       expect(fixture.componentInstance.first()).toBe(0);
@@ -1072,10 +1086,7 @@ describe('DataTableComponent', () => {
         h.totalRecords = 83;
       });
 
-      const select = fixture.nativeElement.querySelector('med-paginator select') as HTMLSelectElement;
-      select.value = '10';
-      select.dispatchEvent(new Event('change'));
-      fixture.detectChanges();
+      choosePageSize(fixture, 1);
 
       expect(fixture.componentInstance.onLazyLoad).toHaveBeenLastCalledWith(expect.objectContaining({ first: 0, rows: 10 }));
     });
@@ -3163,9 +3174,8 @@ describe('DataTableComponent column filters', () => {
       return fixture.nativeElement.querySelector(`thead th button[aria-label="Filter ${header}"]`) as HTMLButtonElement;
     }
 
-    function funnelIcon(fixture: MenuFixture, header: string): IconComponent {
-      const button = fixture.debugElement.query(By.css(`thead th button[aria-label="Filter ${header}"]`));
-      return button.query(By.directive(IconComponent)).componentInstance as IconComponent;
+    function funnelButton(fixture: MenuFixture, header: string): HTMLButtonElement {
+      return fixture.nativeElement.querySelector(`thead th button[aria-label="Filter ${header}"]`) as HTMLButtonElement;
     }
 
     function menu(): HTMLElement | null {
@@ -3206,7 +3216,7 @@ describe('DataTableComponent column filters', () => {
     it('DAT-038.S1: typing "wid" in the name menu and pressing Enter shows only "Widget" and "Widget Pro", closes the menu and marks the funnel active', () => {
       const fixture = createMenu();
       expect(rowNames(fixture)).toEqual(['Widget', 'Gadget', 'Widget Pro']);
-      expect(funnelIcon(fixture, 'Name').variant()).not.toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).not.toContain('text-brand-600');
 
       openMenu(fixture, 'Name');
       typeValue(fixture, 'wid');
@@ -3214,7 +3224,7 @@ describe('DataTableComponent column filters', () => {
 
       expect(rowNames(fixture)).toEqual(['Widget', 'Widget Pro']);
       expect(menu()).toBeNull();
-      expect(funnelIcon(fixture, 'Name').variant()).toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).toContain('text-brand-600');
     });
 
     it('DAT-038.S1: the menu holds a match mode select, a value control, and Apply and Clear buttons', () => {
@@ -3240,14 +3250,14 @@ describe('DataTableComponent column filters', () => {
     it('DAT-038.S3: Clear removes the active rule on name, shows all rows and drops the active state', () => {
       const fixture = createMenu((h) => h.columnFilters.set({ name: { matchMode: 'contains', value: 'wid' } }));
       expect(rowNames(fixture)).toEqual(['Widget', 'Widget Pro']);
-      expect(funnelIcon(fixture, 'Name').variant()).toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).toContain('text-brand-600');
 
       openMenu(fixture, 'Name');
       menuButton('Clear')!.click();
       fixture.detectChanges();
 
       expect(rowNames(fixture)).toEqual(['Widget', 'Gadget', 'Widget Pro']);
-      expect(funnelIcon(fixture, 'Name').variant()).not.toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).not.toContain('text-brand-600');
       expect(fixture.componentInstance.columnFilters()['name']).toBeUndefined();
       expect(menu()).toBeNull();
     });
@@ -3363,7 +3373,7 @@ describe('DataTableComponent column filters', () => {
       const fixture = createMenu((h) => h.columnFilters.set({ name: { matchMode: 'startsWith', value: 'gad' } }));
 
       expect(rowNames(fixture)).toEqual(['Gadget']);
-      expect(funnelIcon(fixture, 'Name').variant()).toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).toContain('text-brand-600');
 
       openMenu(fixture, 'Name');
       expect(valueInput().value).toBe('gad');
@@ -3454,9 +3464,8 @@ describe('DataTableComponent column filters', () => {
       return bodyRows(fixture).map((tr) => cellText(tr)[0]);
     }
 
-    function funnelIcon(fixture: StateFixture, header: string): IconComponent {
-      const button = fixture.debugElement.query(By.css(`thead th button[aria-label="Filter ${header}"]`));
-      return button.query(By.directive(IconComponent)).componentInstance as IconComponent;
+    function funnelButton(fixture: StateFixture, header: string): HTMLButtonElement {
+      return fixture.nativeElement.querySelector(`thead th button[aria-label="Filter ${header}"]`) as HTMLButtonElement;
     }
 
     function applyFromMenu(fixture: StateFixture, header: string, text: string): void {
@@ -3490,9 +3499,9 @@ describe('DataTableComponent column filters', () => {
       });
       expect((restored['released'] as TableColumnFilter).value).toBeInstanceOf(Date);
       expect(rowNames(second)).toEqual(['Widget']);
-      expect(funnelIcon(second, 'Name').variant()).toBe('solid');
-      expect(funnelIcon(second, 'Price').variant()).toBe('solid');
-      expect(funnelIcon(second, 'Released').variant()).toBe('solid');
+      expect(funnelButton(second, 'Name').className).toContain('text-brand-600');
+      expect(funnelButton(second, 'Price').className).toContain('text-brand-600');
+      expect(funnelButton(second, 'Released').className).toContain('text-brand-600');
     });
 
     it('DAT-010.S2: a stored entry for an unknown field, a wrong-typed value or an invalid date is dropped on restore', () => {
@@ -3526,9 +3535,9 @@ describe('DataTableComponent column filters', () => {
       expect(fixture.componentInstance.sortOrder).toBe('desc');
       expect(rowNames(fixture)).toEqual(['Widget', 'Widget Pro', 'Gadget']);
       expect(fixture.componentInstance.columnFilters()).toEqual({});
-      expect(funnelIcon(fixture, 'Name').variant()).not.toBe('solid');
-      expect(funnelIcon(fixture, 'Price').variant()).not.toBe('solid');
-      expect(funnelIcon(fixture, 'Released').variant()).not.toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).not.toContain('text-brand-600');
+      expect(funnelButton(fixture, 'Price').className).not.toContain('text-brand-600');
+      expect(funnelButton(fixture, 'Released').className).not.toContain('text-brand-600');
     });
   });
 
@@ -4578,7 +4587,7 @@ describe('DataTableComponent virtual scroll', () => {
     });
 
     expect(bodyRows(fixture).some((tr) => tr.getAttribute('draggable') === 'true')).toBe(false);
-    expect(el(fixture).querySelector('med-icon[name="bars-3"]')).toBeNull();
+    expect(el(fixture).querySelector('med-icon[name="fa-solid fa-bars"]')).toBeNull();
     expect(el(fixture).querySelectorAll('thead tr:first-child th').length).toBe(2);
     const spacerCell = el(fixture).querySelector<HTMLElement>('tbody tr[aria-hidden="true"] td');
     expect(spacerCell?.getAttribute('colspan')).toBe('2');
@@ -5740,7 +5749,7 @@ describe('DataTableComponent responsive stack (DAT-050 to DAT-052)', () => {
       expect(fixture.componentInstance.selection.map((person) => person.name)).toEqual(['Ada']);
       expect(firstRow.getAttribute('aria-selected')).toBe('true');
       expect(stackLabel(stackCells(firstRow)[0])).toBeNull();
-      expect(root.querySelectorAll('tbody med-icon[name="bars-3"]')).toHaveLength(0);
+      expect(root.querySelectorAll('tbody med-icon[name="fa-solid fa-bars"]')).toHaveLength(0);
 
       const expansionCell = root.querySelector('.expanded-detail')!.closest('td') as HTMLTableCellElement;
       expect(firstRow.nextElementSibling?.contains(expansionCell)).toBe(true);

@@ -1,5 +1,4 @@
-Chip is a small pill representing an entity — a tag, a filter, a selected item — with its label
-content projected rather than passed as a string input, the same convention Badge already uses.
+Chip is a small pill representing an entity — a tag, a filter, a selected item — with its text passed via the `label` input or projected between `<med-chip>` tags.
 It can lead with either an `image` (avatar-style, bled flush to the pill's edge) or an `icon`; if
 both are set, `image` wins, the same image-over-label fallback priority Avatar applies to its own
 content. Setting `removable` adds a trailing remove button that emits `removed` on click — the

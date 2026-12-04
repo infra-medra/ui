@@ -103,22 +103,22 @@ describe('ConfirmPopupService', () => {
 
   it('defaults the accept button to danger severity when severity is danger', () => {
     confirm({ message: 'Delete forever?', severity: 'danger' });
-    expect(acceptButton().className).toContain('bg-danger-500');
+    expect(acceptButton().className).toContain('bg-danger-700');
   });
 
   it('defaults the accept button to primary severity for other severities', () => {
     confirm({ message: 'Proceed?', severity: 'warn' });
-    expect(acceptButton().className).toContain('bg-brand-500');
+    expect(acceptButton().className).toContain('bg-brand-700');
   });
 
   it('lets acceptSeverity override the severity-derived default', () => {
     confirm({ message: 'Proceed?', severity: 'danger', acceptSeverity: 'success' });
-    expect(acceptButton().className).toContain('bg-success-500');
+    expect(acceptButton().className).toContain('bg-success-700');
   });
 
   it('shows a severity icon', () => {
     confirm({ message: 'Proceed?' });
-    expect(getOverlayContainerElement().querySelector('svg')).not.toBeNull();
+    expect(getOverlayContainerElement().querySelector('med-icon i')).not.toBeNull();
   });
 
   it('has role="alertdialog" with aria-describedby pointing at the message', () => {

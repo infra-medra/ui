@@ -1,0 +1,1 @@
+Project a default `<ng-template let-row let-rowIndex="rowIndex">` inside `<med-table-column>` to customize cell rendering.

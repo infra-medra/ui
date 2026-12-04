@@ -1,0 +1,9 @@
+<div class="flex flex-wrap items-center gap-4">
+  <div class="flex items-center gap-2">
+    <med-toggle-switch inputId="controlled-toggle" [(ngModel)]="checked" />
+    <label for="controlled-toggle" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+      Controlled switch
+    </label>
+  </div>
+  <button medButton variant="outlined" size="sm" type="button" (click)="toggle()">Toggle ({{ checked() ? 'On' : 'Off' }})</button>
+</div>

@@ -1,0 +1,1 @@
+Listen to `(nodeContextMenu)` to receive `{ originalEvent, node }` when a user right-clicks any row.

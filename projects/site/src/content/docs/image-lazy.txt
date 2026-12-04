@@ -1,0 +1,2 @@
+`loading="lazy"` lets the browser wait until the image is near the viewport before loading it, which
+helps pages with many images. Keep `width` and `height` set, so the space is reserved while it waits.

@@ -1,0 +1,1 @@
+`Tree` renders a hierarchical list of `TreeNode` items with expand/collapse toggles and optional selection modes.

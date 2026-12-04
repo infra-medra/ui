@@ -1,0 +1,1 @@
+Use `size="sm"`, `size="default"`, or `size="lg"` to match the trigger height and typography of surrounding form controls.

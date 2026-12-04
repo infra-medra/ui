@@ -1,0 +1,1 @@
+Set `loading` with `loadingMode="mask"` to render a spinner overlay over the tree, or set `loadingMode="icon"` / `node.loading = true` to show a spinning icon on individual nodes.

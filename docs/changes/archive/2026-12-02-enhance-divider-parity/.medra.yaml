@@ -1,0 +1,110 @@
+change: enhance-divider-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: 32debaf
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T23:07:27Z
+    hash: 51deb48d23d1dff1bc9a6ca0a78f0eb0b6117e914fe08dba5499aa26abaf238a
+    note: User re-approved the proposal with verify r2 fix T007
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T23:07:28Z
+    hash: ae171cc402af12a569968c7af61c391511c088f6d5cb98ad72200dca15c7ba92
+    note: User re-approved the plan with verify r2 fix T007
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T23:07:29Z
+    hash: d5809a4fc9692b9da5de3e156112168e0459326093dc9a51b0e9f3cb19bbbfdb
+    note: User re-approved the tasks with verify r2 fix T007
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T23:19:23Z
+    hash: 42a937f623b620ebaeb66ce7ffdf360c4ae6e2f7df0da4e081d64e794112aac9
+    note: User approved verify after reviewer r3 pass
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/divider/divider-parity.spec.ts: e5a86c93cadb457ec600b2fc3ae3872eca9ea2a35e6f69a954b50fe441b88d7a
+  T002:
+    e2e/site/divider-docs.spec.ts: 4ee41f24be286aa29d18d9964985c45dda4ad71f124ad95fbd5ad0021ccb9d47
+  T005:
+    e2e/site/divider-docs.spec.ts: 4ee41f24be286aa29d18d9964985c45dda4ad71f124ad95fbd5ad0021ccb9d47
+    e2e/site/divider-review.spec.ts: 15169fb7cf789406804d21de919c36b4ba6aba8939b55b948f31ab593ab504e0
+test_snapshots:
+  4ee41f24be286aa29d18d9964985c45dda4ad71f124ad95fbd5ad0021ccb9d47: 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
+  15169fb7cf789406804d21de919c36b4ba6aba8939b55b948f31ab593ab504e0: H4sIAAAAAAAAA61VTY/TMBC991eM9mJHarO7HNCqqyJgQXAAIfFxWu1hGk8bC9cO9iTdUvW/IydO23R3ESAu+bDfvHkzfpPoVeU8wxbovqKCx8AU4nVTEXxwBbLzsIOFdysQLyuDm7XXy5LPI0xcj0bxnteB5BYaTetINoUtrLXicgqXz64uxlBSDJnC1cUF7GCXXY9Gi9oWrJ2FubuXpssz7RNmsB0BeOLaW0ibOTVoamSSkkwGsxctBqBwNjB4KhhmQCZfEr92tVXaLm+MJsufqWCZXbfgRLmXF8Py9vkgsl3rXsagdIg1T2FJfONWVc2kvvDGUBSRp13YRfZY1i71Q1EovJ6TFG90oxV58BS7AwUGCmIMcl9Bi5/Twnl6i0UpMWxsAXILFS4JdkeV4ho1t8v50rGT4ly5IpwXblU5S5bDueqSiXGsEDV/s6zNFIQlXjv/XStDotXZqU3ZpUBQGEpS4Dwox0wKEhWsNZeu5thmJsugAzhLUNu5d9/JQqDliiyLMTwtvDuixBhg1tWQzlUKrKpJ2pxE200UrZzI2pPcfHaGpAhUoY9okQ5y4TzIjldbRffgFnB7OYZnd1lKepIWZnsBueVStlGJrIeWLkQTdX2OvkwRJzBDGN31GPJQ1K1CxknqzuwsxZzdieyEjT1q87d0fdCArxtg2e/17sxydq9JCussiVPwR+Qyx3mQSWA3DDBpe9G9ZB3BBwrha4n2k3/7o0YjLxPV7tRM1JDfwE3yS5IcfYPQ6KDnhsBoS3/gmBT7e8ckY7amgUGb7vpqu76minvSWNV7bOjG1Zbl84e+6pW7RSLoI3M0RmYHnyVieTi+hMyy1MG2ge88IZM/7uHVkz3EooRXRUEh6Lk2mjd7H+sAyuPagragOYBbW3A+fugwfk//1yDicfI/mch+hLz+6SyjOR44tEoOU92i1zg50j07O4QeubpjbcizLv6Bsw88YhyY4ZBzaIfLx8A92ePQVP9gjI/oB+UMQHvaDtIre8I6skz/piG86Vcf4JtEtP9FZdejX8fROGr0BwAA
+  e5a86c93cadb457ec600b2fc3ae3872eca9ea2a35e6f69a954b50fe441b88d7a: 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
+last_task_done_at: 2026-12-02T23:09:01.132Z
+suite:
+  at: 2026-12-02T23:19:18Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 1ed64ac5eb8bac5669874c925bb0179825aa3880143339cfac6e2d9e2cdc3124
+handoff_snapshots:
+  check:
+    "2":
+      .changeset/divider-parity.md: 1911daa33ceb44e5194811172e249de44830daed1b96e3cc372ca12d2105b0e3
+      e2e/site/divider-docs.spec.ts: 4ee41f24be286aa29d18d9964985c45dda4ad71f124ad95fbd5ad0021ccb9d47
+      e2e/site/divider-review.spec.ts: 15169fb7cf789406804d21de919c36b4ba6aba8939b55b948f31ab593ab504e0
+      projects/medra/ui/src/lib/divider/divider-parity.spec.ts: da38e6b8af2b1307fd74e5f3c4dd3db94c3e2e2451dabc8dde02e6b35e2d4b69
+      projects/medra/ui/src/lib/divider/divider.component.spec.ts: 50287e6e1876529434cd8d5ea8d95fa05b4a522b55fd539d4ec192e29df75d6b
+      projects/medra/ui/src/lib/divider/divider.component.ts: d8d6041b925e1f7074932bc859f1947cc2c35b57ee7e96bc689bd81b9009d03c
+      projects/site/src/app/pages/docs/components/demos/divider-accessibility.demo.html: b49ce6cffb96d07515d421197c5ac22124ecb59cf179163698dedb3b417dd4fd
+      projects/site/src/app/pages/docs/components/demos/divider-accessibility.demo.ts: b72cda38cb114209def056825510ac73bbd0176e92ffda928d6dcb2fa65b0df6
+      projects/site/src/app/pages/docs/components/demos/divider-basic.demo.html: 93f79fd5a9b459aaa87945012239c7e2df053e801285aba140ccb99bc4624c71
+      projects/site/src/app/pages/docs/components/demos/divider-content.demo.html: 2bf140609161a7e4e93aa5707e91013f425656e264f36be39453fea19c1aa31d
+      projects/site/src/app/pages/docs/components/demos/divider-content.demo.ts: b81975d031f3c2e5434ccefd296ce40b1cf9f6ccfc0a67ebb3a0bbf939d9519b
+      projects/site/src/app/pages/docs/components/demos/divider-custom.demo.html: c7c206ae331ad18a7e7cc334321e8bbfb5fb5f6e77d2b149a127db46b81884cd
+      projects/site/src/app/pages/docs/components/demos/divider-custom.demo.ts: d94e7971f2ca3835274c3c693327ea97e4fd5f96a180016eec218f98a2b47b30
+      projects/site/src/app/pages/docs/components/demos/divider-type.demo.html: fde8c23fb26f7903516c8565a3b969fc28e5927ac4d3431593a811da7c8d0708
+      projects/site/src/app/pages/docs/components/demos/divider-vertical.demo.html: 266c3f52ad21cd779de894e165871bb0590931205cdb7ab545329ec680dff5ea
+      projects/site/src/app/pages/docs/components/demos/divider-vertical.demo.ts: f9141191a2995f5493c3604c96b6633536f88a37a35578ed670771878c2cc0ab
+      projects/site/src/app/pages/docs/components/divider.page.ts: 8e481aba4999874fddada2f2ebc46a558666cc8f6c048ea8ccd1e1778206caba
+      projects/site/src/content/docs/divider-accessibility.txt: 424c793a92ae870effb74279299e926a9f2a2d800e98f4e410779e5d77b217f9
+      projects/site/src/content/docs/divider-basic.txt: b6147afcbb803fb5cba082ea97d7421417d8ed983a68d57036785e4781667957
+      projects/site/src/content/docs/divider-content.txt: bacef2ae38298450d675a4a9d75efdde2050835fd4a9c925873a0bf2bbd2f0f8
+      projects/site/src/content/docs/divider-custom.txt: 994bb9134a8965b83a8918013d4cff1463d1cc285c8bb7db10073f1d40eadc47
+      projects/site/src/content/docs/divider-intro.txt: 9d1a33f32224ab0512f1c0707965469833877d333c065e8174f95c9cb31e575d
+      projects/site/src/content/docs/divider-type.txt: 98b91500f67feb81a2c1d6233099d0868f14a5d8eee065ae5099b3cd41e346b0
+      projects/site/src/content/docs/divider-vertical.txt: d109f868eb7383ee43200c6e3dff6af5e6d3ee239edba4705d64306d8efa5dea
+    "3":
+      .changeset/divider-parity.md: 22eb175465edf7150e40f3b5c640c02c348b642a71aed7eeec5a0313023eabef
+      e2e/site/divider-docs.spec.ts: 4ee41f24be286aa29d18d9964985c45dda4ad71f124ad95fbd5ad0021ccb9d47
+      e2e/site/divider-review.spec.ts: 15169fb7cf789406804d21de919c36b4ba6aba8939b55b948f31ab593ab504e0
+      projects/medra/ui/src/lib/divider/divider-parity.spec.ts: e5a86c93cadb457ec600b2fc3ae3872eca9ea2a35e6f69a954b50fe441b88d7a
+      projects/medra/ui/src/lib/divider/divider.component.spec.ts: 50287e6e1876529434cd8d5ea8d95fa05b4a522b55fd539d4ec192e29df75d6b
+      projects/medra/ui/src/lib/divider/divider.component.ts: d8d6041b925e1f7074932bc859f1947cc2c35b57ee7e96bc689bd81b9009d03c
+      projects/site/src/app/pages/docs/components/demos/divider-accessibility.demo.html: b49ce6cffb96d07515d421197c5ac22124ecb59cf179163698dedb3b417dd4fd
+      projects/site/src/app/pages/docs/components/demos/divider-accessibility.demo.ts: b72cda38cb114209def056825510ac73bbd0176e92ffda928d6dcb2fa65b0df6
+      projects/site/src/app/pages/docs/components/demos/divider-basic.demo.html: 93f79fd5a9b459aaa87945012239c7e2df053e801285aba140ccb99bc4624c71
+      projects/site/src/app/pages/docs/components/demos/divider-content.demo.html: 2bf140609161a7e4e93aa5707e91013f425656e264f36be39453fea19c1aa31d
+      projects/site/src/app/pages/docs/components/demos/divider-content.demo.ts: b81975d031f3c2e5434ccefd296ce40b1cf9f6ccfc0a67ebb3a0bbf939d9519b
+      projects/site/src/app/pages/docs/components/demos/divider-custom.demo.html: c7c206ae331ad18a7e7cc334321e8bbfb5fb5f6e77d2b149a127db46b81884cd
+      projects/site/src/app/pages/docs/components/demos/divider-custom.demo.ts: d94e7971f2ca3835274c3c693327ea97e4fd5f96a180016eec218f98a2b47b30
+      projects/site/src/app/pages/docs/components/demos/divider-type.demo.html: fde8c23fb26f7903516c8565a3b969fc28e5927ac4d3431593a811da7c8d0708
+      projects/site/src/app/pages/docs/components/demos/divider-vertical.demo.html: 266c3f52ad21cd779de894e165871bb0590931205cdb7ab545329ec680dff5ea
+      projects/site/src/app/pages/docs/components/demos/divider-vertical.demo.ts: f9141191a2995f5493c3604c96b6633536f88a37a35578ed670771878c2cc0ab
+      projects/site/src/app/pages/docs/components/divider.page.ts: 8e481aba4999874fddada2f2ebc46a558666cc8f6c048ea8ccd1e1778206caba
+      projects/site/src/content/docs/divider-accessibility.txt: 424c793a92ae870effb74279299e926a9f2a2d800e98f4e410779e5d77b217f9
+      projects/site/src/content/docs/divider-basic.txt: b6147afcbb803fb5cba082ea97d7421417d8ed983a68d57036785e4781667957
+      projects/site/src/content/docs/divider-content.txt: bacef2ae38298450d675a4a9d75efdde2050835fd4a9c925873a0bf2bbd2f0f8
+      projects/site/src/content/docs/divider-custom.txt: 994bb9134a8965b83a8918013d4cff1463d1cc285c8bb7db10073f1d40eadc47
+      projects/site/src/content/docs/divider-intro.txt: 9d1a33f32224ab0512f1c0707965469833877d333c065e8174f95c9cb31e575d
+      projects/site/src/content/docs/divider-type.txt: 98b91500f67feb81a2c1d6233099d0868f14a5d8eee065ae5099b3cd41e346b0
+      projects/site/src/content/docs/divider-vertical.txt: d109f868eb7383ee43200c6e3dff6af5e6d3ee239edba4705d64306d8efa5dea
+archived:
+  at: 2026-12-02
+  sequence: 108

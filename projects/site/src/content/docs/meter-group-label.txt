@@ -1,0 +1,1 @@
+Use `labelPosition="start"` or `labelPosition="end"` (default) to place the legend before or after the track. Setting `[showLegend]="false"` keeps the legend in the DOM as screen-reader-only text (`sr-only`) instead of removing it.

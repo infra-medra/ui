@@ -4,14 +4,14 @@
     "kind": "input",
     "type": "string",
     "default": "''",
-    "description": "Registered icon name (e.g. 'academic-cap') or CSS font icon class string (e.g. 'fa-solid fa-house')."
+    "description": "CSS font icon class string (e.g. 'fa-solid fa-house') or registered SVG icon name."
   },
   {
     "name": "variant",
     "kind": "input",
     "type": "'outline' | 'solid' | 'mini' | 'micro'",
     "default": "'outline'",
-    "description": "Heroicons style variant used to resolve the SVG glyph."
+    "description": "Style variant used when resolving a registered SVG icon glyph."
   },
   {
     "name": "class",

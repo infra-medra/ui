@@ -1,0 +1,62 @@
+change: document-ifta-label-parity
+created: 2026-11-29
+track: fast
+phase: archived
+diff_base: edb45e3
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T16:11:30Z
+    hash: ff93a6b7e7e117708bedf071872e3c5cd2442abe4bc95c09ca007a35edc80860
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T17:21:07Z
+    hash: 05990f0fe1a5620e3f2c9833d39666eee2247b8fceac04de6a17db752df28f37
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T16:22:10Z
+    recorded_at: 2026-11-29T16:22:10.876Z
+    hash: 2861a1d476110d5fa91d1441c72e964085b25b8aa20c689239da64e5995e37a0
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/ifta-label-docs.spec.ts: abd833d30e22f1cd9862148d9d26d6992fa7148ad06857a43781a2566a17ae1a
+test_snapshots:
+  abd833d30e22f1cd9862148d9d26d6992fa7148ad06857a43781a2566a17ae1a: H4sIAAAAAAAAA51VXU/bMBR9z6+4KkhOpDSFaby06rTB2IY0lWkwXqpquM5Ne4VjZ7ZbqEr/+2Sn9GO0bOMhSmTfe865n6Gy0sbBHPChQuFScGgdLKAwugT2vpJ8dm9oNHYtf8E6USS0sg6uzs+uLy57Py8+XkEX+hEAwwdeVhKbQ25JsHTziNSUS8q3D7kQaC0NSZKbsTQadKLIk2Q5WmFoiDG7KBz/yocoIdfCQsVHyFKIE+i+g3kEQWzMDKocjQUuJXwzVGLvM1TckJuBReFIK5vC9eUZSFJ3NoXKaIspCJ0jDKUW/oyrHEg5NFw4miLkWGrLUuB2pgTE88ANixUzQJ0HNEYb2wbrDKlRf+CTMegEA++RaRUz/xHsvHY0JoDUjlk1sWN/lpVoLR9hkvzh7Gm0DGGXdrTBD0BFOMvcrEKfk24XWM0Dj4/Q6n0+OjnqHzVPBo/jWW64T0SLspCz4IYPLk6SZIUHW6I2TDpLg0V4L5JOFD74PSdXKx1pp2PW8lVqCV1WWqFytkWF403pC8hSmIO3/6EcyTYwhe5emzvKJbIAuUasWzGugdGdzr5riTEbI89JjQKS4iW2Yd0fLAWJU5RtOIZFkmROn+INWRpKjJ/k1gVzWvT4FLq1bqkFd9rETPFpnxtaqu02LhW4MdUt1xiwpb5CG4hrHMpBF5tjsM7j8yieaG7Hbw4O55Qvbp9r3OFba1178/7YYHHYbdQgjcEemEW0J5urcHlVNcMYsIDwhU/xTE+Ui9/urcQu36wgY32H7FLxFwg/fs0wfq/UsAmwV8hG5cNeulDVxD2rvodb92q9wZp+BQB5e/ZvgnYjlJhv3LCXcrVWmBVaTOzOTK6NaqRP3hLz/UgkZcy4JIE749jG81W44XKCGy7/Gfty2W/l7wn6g3OGhhPn4f20rX4MwJyZ7Bb4ItnWT6SmDBf9QptuIxjy4+OZH+HXNOnLTCG4gxXJDorAsUSvl6s3Of814TLuD4IGv/v88xvJ3t9yigcAAA==
+last_task_done_at: 2026-11-29T16:18:14.848Z
+suite:
+  at: 2026-11-29T16:20:47Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 71799ce78889282fc30b9dae68125fd4859e03fcccb4761403fd9b4737d4f7ae
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/ifta-label-docs.spec.ts: abd833d30e22f1cd9862148d9d26d6992fa7148ad06857a43781a2566a17ae1a
+      projects/site/src/app/pages/docs/components/demos/ifta-label-accessibility.demo.html: 93f9bc45cd43a5be0b9497e7045319a65ea39d8c628c53b6d5f99a5ceb73451b
+      projects/site/src/app/pages/docs/components/demos/ifta-label-accessibility.demo.ts: 69a70723f7397dcaba2aa3436724220a66c30bfcc9e24f7fdf95f593c168d9d7
+      projects/site/src/app/pages/docs/components/demos/ifta-label-invalid.demo.html: 50d34bca4379c0ac414437fb8768743c116a5f7414933f8bc09e822d08ee4443
+      projects/site/src/app/pages/docs/components/demos/ifta-label-invalid.demo.ts: 7cfc24a4cc11a28a90d8b8a0dc92e669a0050261f69f1c7f542bba795e564442
+      projects/site/src/app/pages/docs/components/ifta-label.page.ts: 22914a41f1a720bcedf576e29226d253ae0996ec959e5efa6af5bacf219f7394
+      projects/site/src/content/docs/ifta-label-accessibility.txt: 1e9865ad8808356dde58618ae0016ec8afe8d6a6686b5f36f4576cf1a8a3f514
+      projects/site/src/content/docs/ifta-label-basic.txt: 484f7439f11f72999e75822a8fa4076b39724b524e096195fe631ac55eb23552
+      projects/site/src/content/docs/ifta-label-invalid.txt: 825de1e521c4d0c241cfaa075b15cf0df8d62f7d21d3f11b70adf9337e9a3fb6
+archived:
+  at: 2026-11-29
+  sequence: 65

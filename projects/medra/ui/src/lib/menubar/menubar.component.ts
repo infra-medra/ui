@@ -59,7 +59,7 @@ let nextMenubarId = 0;
         [attr.aria-label]="mobileOpen() ? closeMenuLabel() : openMenuLabel()"
         (click)="mobileOpen.set(!mobileOpen())"
       >
-        <med-icon [name]="mobileOpen() ? 'x-mark' : 'bars-3'" variant="mini" class="size-5" />
+        <med-icon [name]="mobileOpen() ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" variant="mini" class="size-5" />
       </button>
       <ul [id]="mobileMenuId" [class]="listClass()">
         @for (item of shownItems(); track $index; let i = $index) {
@@ -115,7 +115,7 @@ let nextMenubarId = 0;
               >
                 <ng-container [ngTemplateOutlet]="itemContent" [ngTemplateOutletContext]="{ $implicit: item }" />
                 @if (hasChildren(item)) {
-                  <med-icon name="chevron-down" variant="mini" class="size-3.5" />
+                  <med-icon name="fa-solid fa-chevron-down" class="size-3.5" />
                 }
               </button>
             }

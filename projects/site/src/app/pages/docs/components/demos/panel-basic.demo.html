@@ -1,9 +1,14 @@
-<div class="flex max-w-sm flex-col gap-4">
-  <med-panel header="Static panel">
-    <p>Always visible — no toggle button, since <code>toggleable</code> is off.</p>
-  </med-panel>
-
-  <med-panel header="Collapsible panel" toggleable [(collapsed)]="collapsed">
-    <p>Click the header or the chevron to toggle. Currently {{ collapsed() ? 'collapsed' : 'expanded' }}.</p>
-  </med-panel>
-</div>
+<med-panel header="Order summary" class="max-w-xs">
+  <dl class="flex flex-col gap-2">
+    @for (line of lines; track line.label) {
+      <div class="flex justify-between">
+        <dt class="text-surface-500 dark:text-surface-400">{{ line.label }}</dt>
+        <dd class="font-medium text-surface-900 dark:text-surface-50">{{ line.amount }}</dd>
+      </div>
+    }
+    <div class="mt-1 flex justify-between border-t border-surface-200 pt-3 dark:border-surface-700">
+      <dt class="font-semibold text-surface-900 dark:text-surface-50">Total</dt>
+      <dd class="font-semibold text-surface-900 dark:text-surface-50">$148.00</dd>
+    </div>
+  </dl>
+</med-panel>

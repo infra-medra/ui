@@ -1,0 +1,19 @@
+<med-virtual-scroller
+  [items]="rows"
+  orientation="both"
+  [itemSize]="[40, 80]"
+  ariaLabel="Seat grid"
+  class="h-72 rounded-lg border border-surface-200 dark:border-surface-700"
+>
+  <ng-template let-row let-cellWidth="cellWidth" let-odd="odd">
+    <div class="flex h-full" [class]="odd ? 'bg-surface-50 dark:bg-surface-800' : ''">
+      @for (cell of row; track $index) {
+        <span
+          class="flex shrink-0 items-center justify-center border-r border-surface-100 font-mono text-xs text-surface-600 dark:border-surface-800 dark:text-surface-300"
+          [style.width.px]="cellWidth"
+          >{{ cell }}</span
+        >
+      }
+    </div>
+  </ng-template>
+</med-virtual-scroller>

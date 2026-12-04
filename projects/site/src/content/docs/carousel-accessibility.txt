@@ -1,0 +1,7 @@
+The carousel is a region named by `ariaLabel`. Each item is a group with the "slide" role
+description, named by `slideLabel`, here "Member 1 of 6". Items outside the visible page are inert,
+so Tab and screen readers skip them and the "View" buttons of hidden members cannot take focus. Only
+the current page's indicator is in the tab order: ArrowLeft and ArrowRight move between indicators,
+Home and End go to the first and last, and Enter or Space shows that page. Page changes are announced
+with `pageStatusLabel`. All labels, including `previousLabel`, `nextLabel` and `goToLabel`, can be
+translated.

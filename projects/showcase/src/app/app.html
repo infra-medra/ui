@@ -29,7 +29,7 @@
       <button medButton type="button" size="lg">Large</button>
       <button medButton type="button" pill>Pill</button>
       <button medButton type="button" iconOnly aria-label="Icon only">
-        <med-icon name="plus" ariaLabel="Add" />
+        <med-icon name="fa-solid fa-plus" ariaLabel="Add" />
       </button>
       <button medButton type="button" disabled>Disabled</button>
       <button medButton type="button" raised>Raised</button>
@@ -41,16 +41,16 @@
     <h2>Icon + text</h2>
     <div class="flex flex-wrap items-center gap-3">
       <button medButton type="button">
-        <med-icon name="check" />
+        <med-icon name="fa-solid fa-check" />
         Confirm
       </button>
       <button medButton type="button" variant="outlined" severity="danger">
-        <med-icon name="trash" />
+        <med-icon name="fa-solid fa-trash" />
         Delete
       </button>
       <button medButton type="button" variant="text" severity="secondary">
         Next
-        <med-icon name="arrow-right" />
+        <med-icon name="fa-solid fa-arrow-right" />
       </button>
     </div>
   </section>
@@ -133,7 +133,7 @@
     <h2>ToggleButton</h2>
     <div class="flex flex-wrap items-center gap-3">
       <med-toggle-button [(ngModel)]="toggleButtonDemoValue" name="demo-toggle-button" />
-      <med-toggle-button onLabel="Public" offLabel="Private" [(ngModel)]="toggleButtonLockDemoValue" onIcon="lock-open" offIcon="lock-closed" name="demo-toggle-button-lock" />
+      <med-toggle-button onLabel="Public" offLabel="Private" [(ngModel)]="toggleButtonLockDemoValue" onIcon="fa-solid fa-lock-open" offIcon="fa-solid fa-lock" name="demo-toggle-button-lock" />
       <med-toggle-button invalid />
       <med-toggle-button disabled />
       <med-toggle-button size="sm" />
@@ -169,7 +169,7 @@
       <med-input-group class="w-56">
         <input medInputText type="text" class="rounded-r-none" placeholder="Search..." />
         <button medButton type="button" class="rounded-l-none">
-          <med-icon name="magnifying-glass" variant="mini" />
+          <med-icon name="fa-solid fa-magnifying-glass" class="size-4" />
         </button>
       </med-input-group>
     </div>
@@ -179,12 +179,12 @@
     <h2>IconField</h2>
     <div class="flex max-w-[40rem] flex-wrap items-center gap-3">
       <med-icon-field class="w-48">
-        <med-icon name="magnifying-glass" variant="mini" medIconFieldIcon class="size-4" />
+        <med-icon name="fa-solid fa-magnifying-glass" medIconFieldIcon class="size-4" />
         <input medInputText type="text" class="pl-9" placeholder="Search..." />
       </med-icon-field>
       <med-icon-field class="w-48">
         <input medInputText type="text" class="pr-9" placeholder="Amount" />
-        <med-icon name="check-circle" variant="solid" medIconFieldIcon position="right" class="size-4 text-success-500" />
+        <med-icon name="fa-solid fa-circle-check" medIconFieldIcon position="right" class="size-4 text-success-500" />
       </med-icon-field>
     </div>
   </section>
@@ -504,7 +504,7 @@
     <h2>SplitButton</h2>
     <div class="flex flex-wrap items-center gap-4">
       <med-split-button label="Save" [items]="splitButtonItems" (buttonClick)="splitButtonLog.set('Primary action clicked')" (itemSelect)="splitButtonLog.set('Selected: ' + $event.label)" />
-      <med-split-button label="Download" icon="arrow-down-tray" severity="secondary" variant="outlined" [items]="splitButtonItems" />
+      <med-split-button label="Download" icon="fa-solid fa-download" severity="secondary" variant="outlined" [items]="splitButtonItems" />
       <med-split-button label="Small" size="sm" severity="danger" [items]="splitButtonItems" />
       <med-split-button label="Disabled" disabled [items]="splitButtonItems" />
       <med-split-button label="Button disabled" buttonDisabled [items]="splitButtonItems" />
@@ -694,10 +694,10 @@
         <span class="text-xs text-surface-500">#previousicon/#nexticon — custom nav icons instead of the default chevrons</span>
         <med-carousel [value]="carouselImages" [numVisible]="1">
           <ng-template #previousicon>
-            <med-icon name="arrow-left-circle" variant="solid" class="size-5" />
+            <med-icon name="fa-solid fa-circle-arrow-left" class="size-5" />
           </ng-template>
           <ng-template #nexticon>
-            <med-icon name="arrow-right-circle" variant="solid" class="size-5" />
+            <med-icon name="fa-solid fa-circle-arrow-right" class="size-5" />
           </ng-template>
           <ng-template #item let-slide>
             <div class="flex h-32 items-center justify-center rounded-lg text-lg font-semibold text-white" [style.backgroundColor]="slide.color">
@@ -864,7 +864,7 @@
     <h2>Dialog</h2>
     <div class="flex flex-wrap items-center gap-3">
       <button medButton type="button" severity="danger" variant="outlined" (click)="openConfirmDialog()">
-        <med-icon name="trash" />
+        <med-icon name="fa-solid fa-trash" />
         Delete item&hellip;
       </button>
       <button medButton type="button" variant="outlined" (click)="openDraggableResizableDialog()">
@@ -882,7 +882,7 @@
     <h2>ConfirmDialog</h2>
     <div class="flex flex-wrap items-center gap-3">
       <button medButton type="button" severity="danger" variant="outlined" (click)="openConfirmDialogDelete()">
-        <med-icon name="trash" />
+        <med-icon name="fa-solid fa-trash" />
         Delete (danger severity)&hellip;
       </button>
       <button medButton type="button" variant="outlined" (click)="openConfirmDialogLogout()">
@@ -896,7 +896,7 @@
     </div>
     <ng-template #confirmDialogHeadlessTpl let-data let-onAccept="onAccept" let-onReject="onReject">
       <div class="flex flex-col items-center gap-3 text-center">
-        <med-icon name="star" variant="solid" class="size-10 text-yellow-500" />
+        <med-icon name="fa-solid fa-star" class="size-10 text-yellow-500" />
         <p class="text-sm font-semibold text-surface-900 dark:text-surface-50">{{ data.message }}</p>
         <div class="flex gap-2">
           <button medButton type="button" variant="outlined" (click)="onReject()">Maybe later</button>
@@ -910,7 +910,7 @@
     <h2>ConfirmPopup</h2>
     <div class="flex flex-wrap items-center gap-3">
       <button medButton type="button" severity="danger" variant="outlined" (click)="openConfirmPopupDelete($event)">
-        <med-icon name="trash" />
+        <med-icon name="fa-solid fa-trash" />
         Delete row&hellip;
       </button>
       <button medButton type="button" variant="outlined" (click)="openConfirmPopupAcknowledge($event)">
@@ -942,7 +942,7 @@
         </med-message>
       }
       <med-message severity="success">Payment received, thank you!</med-message>
-      <med-message severity="info" icon="star">icon="star" — overrides the default severity icon</med-message>
+      <med-message severity="info" icon="fa-regular fa-star">icon="fa-regular fa-star" — overrides the default severity icon</med-message>
       <med-message severity="info" size="sm">size="sm"</med-message>
       <med-message severity="info" size="lg">size="lg"</med-message>
       @if (messageLifeVisible) {
@@ -989,10 +989,10 @@
     </div>
     <ng-template #toastHeadlessTpl let-message let-onClose="onClose">
       <div class="pointer-events-auto flex items-center gap-3 rounded-full bg-surface-900 px-4 py-2 text-sm text-white shadow-overlay-lg dark:bg-surface-700">
-        <med-icon name="check-circle" variant="solid" class="size-4 text-success-400" />
+        <med-icon name="fa-solid fa-circle-check" class="size-4 text-success-400" />
         {{ message.detail }}
         <button type="button" class="text-surface-400 hover:text-white" (click)="onClose()">
-          <med-icon name="x-mark" class="size-4" />
+          <med-icon name="fa-solid fa-xmark" class="size-4" />
         </button>
       </div>
     </ng-template>
@@ -1001,9 +1001,9 @@
   <section class="flex flex-col gap-2">
     <h2>Tag &amp; Badge</h2>
     <div class="flex flex-wrap items-center gap-3">
-      <med-tag severity="success" icon="check-circle">Active</med-tag>
+      <med-tag severity="success" icon="fa-solid fa-circle-check">Active</med-tag>
       <med-tag severity="danger">Failed</med-tag>
-      <med-tag severity="info" pill icon="plus">New</med-tag>
+      <med-tag severity="info" pill icon="fa-solid fa-plus">New</med-tag>
       <med-tag severity="secondary" value="From value input" />
       <span class="inline-flex items-center gap-1">
         Messages <med-badge severity="danger">5</med-badge>
@@ -1106,7 +1106,7 @@
       </med-card>
       <med-card class="w-full sm:w-72">
         <div medCardTitle class="flex items-center gap-2 text-lg font-semibold text-surface-900 dark:text-surface-50">
-          <med-icon name="star" variant="solid" class="size-5 text-brand-600 dark:text-brand-400" />
+          <med-icon name="fa-solid fa-star" class="size-5 text-brand-600 dark:text-brand-400" />
           Launch plan
           <med-badge severity="success" size="sm">New</med-badge>
         </div>
@@ -1162,7 +1162,7 @@
       </med-fieldset>
       <med-fieldset toggleable>
         <span medFieldsetLegend class="flex items-center gap-1">
-          <med-icon name="star" class="size-4 text-yellow-500" />
+          <med-icon name="fa-regular fa-star" class="size-4 text-yellow-500" />
           Rich legend (medFieldsetLegend)
         </span>
         <p>The legend above is projected content, not the plain-string <code>legend</code> input.</p>
@@ -1230,7 +1230,7 @@
 
     <med-drawer [(visible)]="drawerHeaderFooterOpen" position="right" header="Cart">
       <ng-template #header>
-        <med-icon name="star" variant="solid" class="size-5 text-yellow-500" />
+        <med-icon name="fa-solid fa-star" class="size-5 text-yellow-500" />
       </ng-template>
       <p>3 items in your cart.</p>
       <ng-template #footer>
@@ -1241,7 +1241,7 @@
     <med-drawer [(visible)]="drawerHeadlessOpen" position="right">
       <ng-template #headless>
         <div class="flex h-full flex-col items-center justify-center gap-3 bg-brand-600 p-6 text-center text-white">
-          <med-icon name="star" variant="solid" class="size-10" />
+          <med-icon name="fa-solid fa-star" class="size-10" />
           <p class="text-lg font-semibold">Fully custom panel</p>
           <p class="text-sm text-brand-100">No default header, close button, or padding — this is #headless.</p>
           <button medButton type="button" variant="outlined" class="border-white text-white" (click)="drawerHeadlessOpen = false">Close</button>
@@ -1381,7 +1381,7 @@
     <div class="flex flex-wrap items-center gap-3">
       <button #fileMenuTrigger medButton type="button" variant="outlined" (click)="fileMenu.toggle(fileMenuTrigger)">
         Actions
-        <med-icon name="chevron-down" variant="mini" />
+        <med-icon name="fa-solid fa-chevron-down" class="size-4" />
       </button>
       <med-menu #menu [items]="fileMenuItems" (itemSelect)="menuLog.set('Selected: ' + $event.label)" />
       <p>{{ menuLog() }}</p>
@@ -1400,7 +1400,7 @@
     <div class="flex flex-wrap items-center gap-3">
       <button #tieredMenuTrigger medButton type="button" variant="outlined" (click)="tieredMenu.toggle(tieredMenuTrigger)">
         Menu
-        <med-icon name="chevron-down" variant="mini" />
+        <med-icon name="fa-solid fa-chevron-down" class="size-4" />
       </button>
       <med-tiered-menu #tieredMenu [items]="tieredMenuItems" (itemSelect)="tieredMenuLog.set('Selected: ' + $event.label)" />
       <p>{{ tieredMenuLog() }}</p>
@@ -1425,7 +1425,7 @@
         <span class="font-bold">{{ menuItem.label }}</span>
       </ng-template>
       <ng-template #end>
-        <med-icon name="magnifying-glass" variant="mini" class="ml-2 size-4 text-surface-500" />
+        <med-icon name="fa-solid fa-magnifying-glass" class="ml-2 size-4 text-surface-500" />
       </ng-template>
     </med-mega-menu>
   </section>
@@ -1462,7 +1462,7 @@
       <med-toolbar ariaLabel="Document actions">
         <div medToolbarStart class="flex items-center gap-2">
           <button medButton type="button" variant="text" severity="secondary" iconOnly aria-label="Menu">
-            <med-icon name="ellipsis-horizontal" variant="mini" />
+            <med-icon name="fa-solid fa-ellipsis" class="size-4" />
           </button>
           <strong class="text-sm">invoice-042.pdf</strong>
         </div>
@@ -1472,7 +1472,7 @@
         <div medToolbarEnd class="flex items-center gap-2">
           <button medButton type="button" variant="outlined" severity="secondary" size="sm">Share</button>
           <button medButton type="button" severity="danger" size="sm">
-            <med-icon name="trash" variant="mini" />
+            <med-icon name="fa-solid fa-trash" class="size-4" />
             Delete
           </button>
         </div>
@@ -1520,10 +1520,10 @@
         <p>activeIndex = {{ accordionMultipleActiveIndices.join(', ') || '(none)' }}</p>
       </div>
       <div class="flex flex-col gap-1">
-        <span class="text-xs text-surface-500">expandIcon/collapseIcon (plus/minus) + opened/closed events</span>
+        <span class="text-xs text-surface-500">expandIcon/collapseIcon (fa-solid fa-plus / fa-solid fa-minus) + opened/closed events</span>
         <med-accordion
-          expandIcon="plus"
-          collapseIcon="minus"
+          expandIcon="fa-solid fa-plus"
+          collapseIcon="fa-solid fa-minus"
           class="max-w-lg"
           (opened)="accordionEventsLog = [...accordionEventsLog, 'opened: ' + $event]"
           (closed)="accordionEventsLog = [...accordionEventsLog, 'closed: ' + $event]"
@@ -1546,7 +1546,7 @@
         <med-accordion class="max-w-lg">
           <med-accordion-tab>
             <span medAccordionTabHeader class="flex items-center gap-2">
-              <med-icon name="star" variant="solid" class="size-4 text-yellow-500" />
+              <med-icon name="fa-solid fa-star" class="size-4 text-yellow-500" />
               Featured
               <span class="rounded-full bg-brand-100 px-1.5 py-0.5 text-xs font-medium text-brand-700 dark:bg-brand-900 dark:text-brand-200">New</span>
             </span>
@@ -1562,9 +1562,9 @@
     <div class="flex flex-col gap-4">
       <div class="flex flex-wrap items-center gap-2">
         <med-chip>Angular</med-chip>
-        <med-chip icon="calendar">Due Friday</med-chip>
+        <med-chip icon="fa-regular fa-calendar">Due Friday</med-chip>
         <med-chip [image]="chipAvatarImage" imageAlt="Jane Doe">Jane Doe</med-chip>
-        <med-chip image="https://broken.example/does-not-exist.png" icon="user" imageAlt="Broken image, falls back to icon">Broken image</med-chip>
+        <med-chip image="https://broken.example/does-not-exist.png" icon="fa-solid fa-user" imageAlt="Broken image, falls back to icon">Broken image</med-chip>
       </div>
       <div class="flex flex-col gap-1">
         <span class="text-xs text-surface-500">Removable</span>
@@ -1577,12 +1577,12 @@
         </div>
       </div>
       <div class="flex flex-col gap-1">
-        <span class="text-xs text-surface-500">#removeicon — custom remove icon instead of the default x-mark</span>
+        <span class="text-xs text-surface-500">#removeicon — custom remove icon instead of the default fa-solid fa-xmark</span>
         <div class="flex flex-wrap items-center gap-2">
           <med-chip removable>
             Custom icon
             <ng-template #removeicon>
-              <med-icon name="trash" variant="mini" class="size-3.5" />
+              <med-icon name="fa-solid fa-trash" class="size-3.5" />
             </ng-template>
           </med-chip>
         </div>
@@ -1792,7 +1792,7 @@
         <p class="mb-1 text-xs font-medium text-surface-500">Storage breakdown</p>
       </ng-template>
       <ng-template #icon let-item>
-        <med-icon [name]="item.icon ?? 'folder'" variant="mini" class="size-3.5 shrink-0 text-brand-500 dark:text-brand-400" />
+        <med-icon [name]="item.icon ?? 'fa-solid fa-folder'" class="size-3.5 shrink-0 text-brand-500 dark:text-brand-400" />
       </ng-template>
       <ng-template #end>
         <p class="mt-1 text-xs text-surface-500">256 GB total</p>
@@ -2079,7 +2079,7 @@
         <med-tree [value]="treeTypedNodes" class="max-w-sm">
           <ng-template medTreeNodeTemplate="folder" let-node>
             <span class="flex flex-1 items-center gap-1.5">
-              <med-icon name="folder" variant="mini" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
+              <med-icon name="fa-solid fa-folder" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
               <span class="truncate">{{ node.label }}</span>
               <med-badge severity="secondary" size="sm">{{ node.children?.length }}</med-badge>
             </span>
@@ -2087,7 +2087,7 @@
           <ng-template medTreeNodeTemplate="file" let-node>
             <span class="flex flex-1 items-center justify-between gap-1.5">
               <span class="flex items-center gap-1.5 truncate">
-                <med-icon name="document-duplicate" variant="mini" class="size-4 shrink-0 text-surface-500 dark:text-surface-400" />
+                <med-icon name="fa-regular fa-copy" class="size-4 shrink-0 text-surface-500 dark:text-surface-400" />
                 <span class="truncate">{{ node.label }}</span>
               </span>
               <button medButton type="button" variant="text" severity="secondary" size="sm" (click)="$event.stopPropagation()">Download</button>
@@ -2210,16 +2210,16 @@
     <h2>OverlayBadge</h2>
     <div class="flex flex-wrap items-center gap-10 py-1">
       <med-overlay-badge value="5" badgeAriaLabel="5 unread notifications">
-        <med-icon name="bell" class="size-6 text-surface-600 dark:text-surface-300" />
+        <med-icon name="fa-regular fa-bell" class="size-6 text-surface-600 dark:text-surface-300" />
       </med-overlay-badge>
       <med-overlay-badge dot severity="success">
         <med-avatar label="Jane Doe" />
       </med-overlay-badge>
       <med-overlay-badge value="99+" severity="info">
-        <med-icon name="star" variant="solid" class="size-6 text-warn-500" />
+        <med-icon name="fa-solid fa-star" class="size-6 text-warn-500" />
       </med-overlay-badge>
       <med-overlay-badge [value]="0" [hidden]="true">
-        <med-icon name="bell" class="size-6 text-surface-600 dark:text-surface-300" />
+        <med-icon name="fa-regular fa-bell" class="size-6 text-surface-600 dark:text-surface-300" />
       </med-overlay-badge>
     </div>
   </section>
@@ -2247,7 +2247,7 @@
       </ng-template>
       <ng-template #marker>
         <span class="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white dark:bg-brand-400">
-          <med-icon name="check" variant="mini" class="size-3" />
+          <med-icon name="fa-solid fa-check" class="size-3" />
         </span>
       </ng-template>
       <ng-template #content let-event>
@@ -2265,7 +2265,7 @@
       <med-split-button
         label="Save"
         rounded
-        dropdownIcon="ellipsis-vertical"
+        dropdownIcon="fa-solid fa-ellipsis-vertical"
         [items]="splitButtonItems"
         (dropdownClick)="splitDropdownCount.set(splitDropdownCount() + 1)"
       >
@@ -2277,7 +2277,7 @@
         [(ngModel)]="toggleReadonlyValue"
         onLabel="Locked"
         offLabel="Unlocked"
-        onIcon="lock-closed"
+        onIcon="fa-solid fa-lock"
         iconPos="right"
         [readonly]="true"
       />
@@ -2300,8 +2300,8 @@
         [items]="speedDialItems"
         type="circle"
         [radius]="56"
-        showIcon="plus"
-        hideIcon="x-mark"
+        showIcon="fa-solid fa-plus"
+        hideIcon="fa-solid fa-xmark"
         [(visible)]="speedDialRadialVisible"
       />
     </div>

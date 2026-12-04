@@ -1,0 +1,1 @@
+Set `layout` to `horizontal` to lay the events out left to right. Here `align` takes `top` (the default for this layout, line above the content), `bottom` (line below) or `alternate` (content above and below in turn).

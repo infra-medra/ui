@@ -1,0 +1,1 @@
+Use `size` (`'sm'`, `'default'`, or `'lg'`) to adjust the trigger swatch dimensions.

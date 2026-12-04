@@ -1,0 +1,1 @@
+`size` sets the padding, text and icon size: `sm`, `default` or `lg`.

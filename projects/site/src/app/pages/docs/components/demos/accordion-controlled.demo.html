@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-wrap gap-2">
+    <button medButton variant="outlined" size="sm" type="button" (click)="activeIndex.set(0)">Panel I</button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="activeIndex.set(1)">Panel II</button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="activeIndex.set(2)">Panel III</button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="activeIndex.set(null)">Close All</button>
+  </div>
+  <med-accordion [(activeIndex)]="activeIndex">
+    <med-accordion-tab header="Header I">
+      <p>First panel content controlled via activeIndex.</p>
+    </med-accordion-tab>
+    <med-accordion-tab header="Header II">
+      <p>Second panel content controlled via activeIndex.</p>
+    </med-accordion-tab>
+    <med-accordion-tab header="Header III">
+      <p>Third panel content controlled via activeIndex.</p>
+    </med-accordion-tab>
+  </med-accordion>
+</div>

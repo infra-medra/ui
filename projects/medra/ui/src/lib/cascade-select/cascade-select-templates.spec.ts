@@ -131,11 +131,11 @@ describe('CascadeSelectComponent consumer templates', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelector('.custom-trigger-icon')).not.toBeNull();
-    expect(el.querySelector('med-icon[name="chevron-down"]')).toBeNull();
+    expect(el.querySelector('med-icon[name="fa-solid fa-chevron-down"]')).toBeNull();
 
     open(fixture);
     expect(panels()[0].querySelector('.custom-group-icon')).not.toBeNull();
-    expect(panels()[0].querySelector('med-icon[name="chevron-right"]')).toBeNull();
+    expect(panels()[0].querySelector('med-icon[name="fa-solid fa-chevron-right"]')).toBeNull();
 
     keydown(panels()[0], 'ArrowRight');
     fixture.detectChanges();
@@ -143,7 +143,7 @@ describe('CascadeSelectComponent consumer templates', () => {
     fixture.detectChanges();
 
     expect(el.querySelector('.custom-clear-icon')).not.toBeNull();
-    expect(el.querySelector('med-icon[name="x-mark"]')).toBeNull();
+    expect(el.querySelector('med-icon[name="fa-solid fa-xmark"]')).toBeNull();
   });
 
   it('UI-024.S5: the #loadingIcon template replaces the spinner while loading', () => {
@@ -161,9 +161,9 @@ describe('CascadeSelectComponent consumer templates', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('med-icon[name="chevron-down"]')).not.toBeNull();
+    expect(el.querySelector('med-icon[name="fa-solid fa-chevron-down"]')).not.toBeNull();
     open(fixture);
-    expect(panels()[0].querySelector('med-icon[name="chevron-right"]')).not.toBeNull();
+    expect(panels()[0].querySelector('med-icon[name="fa-solid fa-chevron-right"]')).not.toBeNull();
     expect(panels()[0].querySelectorAll('[role="option"]')[0].textContent).toContain('USA');
 
     keydown(panels()[0], 'ArrowRight');
@@ -172,6 +172,6 @@ describe('CascadeSelectComponent consumer templates', () => {
     fixture.detectChanges();
 
     expect(trigger(fixture).textContent).toContain('USA / California');
-    expect(el.querySelector('med-icon[name="x-mark"]')).not.toBeNull();
+    expect(el.querySelector('med-icon[name="fa-solid fa-xmark"]')).not.toBeNull();
   });
 });

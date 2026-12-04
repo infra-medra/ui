@@ -84,7 +84,7 @@ export class SplitButtonComponent implements OnDestroy {
   /** Applies pill rounding to the outer edges of the split button. */
   readonly rounded = input(false, { transform: booleanAttribute });
   /** Icon name for the dropdown toggle button. */
-  readonly dropdownIcon = input('chevron-down');
+  readonly dropdownIcon = input('fa-solid fa-chevron-down');
   /** Optional custom template projected into the primary action button (`<ng-template #content>`). */
   readonly contentTemplate = contentChild<TemplateRef<unknown>>('content');
   /** `disabled` (both) — the part shared by both buttons before their own independent `buttonDisabled`/`menuButtonDisabled` are applied. */

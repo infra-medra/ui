@@ -1,0 +1,13 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <div class="flex items-center gap-2">
+    <med-toggle-switch
+      inputId="rf-toggle"
+      formControlName="checked"
+      [invalid]="form.controls.checked.invalid && form.controls.checked.touched"
+    />
+    <label for="rf-toggle" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+      Enable auto-save
+    </label>
+  </div>
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

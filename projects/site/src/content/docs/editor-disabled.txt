@@ -1,0 +1,1 @@
+Bind `disabled` (or disable the enclosing form control) to block editing and disable toolbar controls.

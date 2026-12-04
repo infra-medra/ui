@@ -1,0 +1,7 @@
+The header is a `role="toolbar"` named by `ariaLabel` (default "Stepper"); the current step has
+`aria-current="step"`, and each step that can be selected points at its panel with
+`aria-controls`. Each panel is a `role="group"` named by its own `label`. The toolbar is one tab
+stop: the arrow keys move focus between steps without opening them (ArrowLeft and ArrowRight
+horizontally, ArrowUp and ArrowDown vertically), Home and End jump to the first and last step, and
+Enter or Space opens the focused step. Tab then moves into the panel and on to the Back and Next
+buttons. Steps that cannot be selected are skipped.

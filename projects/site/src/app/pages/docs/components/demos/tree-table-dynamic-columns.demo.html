@@ -1,0 +1,5 @@
+<med-tree-table [value]="locations" ariaLabel="Dynamic columns">
+  @for (col of columns; track col.field) {
+    <med-table-column [field]="col.field" [header]="col.header" />
+  }
+</med-tree-table>

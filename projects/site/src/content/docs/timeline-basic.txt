@@ -1,0 +1,1 @@
+Pass the events to `value` and describe one event in a `#content` template; `let-event` gives you the item. The line runs on the left and connects each marker to the next, stopping at the last event.

@@ -1,0 +1,29 @@
+<med-carousel [value]="products" [numVisible]="2" ariaLabel="Recently viewed products">
+  <ng-template #header>
+    <h3 class="font-display text-base font-medium text-surface-900 dark:text-surface-50">
+      Recently viewed
+    </h3>
+  </ng-template>
+  <ng-template #item let-product>
+    <div
+      class="mx-2 flex h-full flex-col gap-1 rounded-lg border border-surface-200 p-4 dark:border-surface-700"
+    >
+      <span class="text-xs font-medium text-brand-600 dark:text-brand-400">{{
+        product.category
+      }}</span>
+      <span class="font-display text-base text-surface-900 dark:text-surface-50">{{
+        product.name
+      }}</span>
+      <span class="text-sm text-surface-500 dark:text-surface-400">{{ product.price }}</span>
+    </div>
+  </ng-template>
+  <ng-template #previousicon>
+    <med-icon name="fa-solid fa-arrow-left" class="size-4" />
+  </ng-template>
+  <ng-template #nexticon>
+    <med-icon name="fa-solid fa-arrow-right" class="size-4" />
+  </ng-template>
+  <ng-template #footer>
+    <p class="text-sm text-surface-500 dark:text-surface-400">Prices shown in USD.</p>
+  </ng-template>
+</med-carousel>

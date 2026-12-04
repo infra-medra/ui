@@ -1,0 +1,4 @@
+Pass the items to `medContextMenu`. A right-click on the element opens the menu at the pointer and
+suppresses the native one; choosing an item runs its `command`, emits `itemSelect` and closes the
+menu. With no items, or with `contextMenuDisabled`, the native menu shows instead. An item's `class`
+is merged onto its row, which is how this demo colors the destructive Delete action.

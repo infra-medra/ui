@@ -1,0 +1,1 @@
+Attach `medButton` actions directly to an input inside `<med-input-group>`, with `z-10` automatically lifting the focused control's ring above adjacent items.

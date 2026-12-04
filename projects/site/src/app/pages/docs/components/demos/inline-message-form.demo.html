@@ -1,0 +1,23 @@
+<div class="flex max-w-xs flex-col gap-1.5">
+  <label
+    for="inline-message-password"
+    class="text-sm font-medium text-surface-700 dark:text-surface-200"
+    >Password</label
+  >
+  <input
+    id="inline-message-password"
+    data-testid="inline-form-field"
+    medInputText
+    invalid
+    type="password"
+    value="short"
+    aria-describedby="inline-message-password-error"
+  />
+  <med-inline-message
+    id="inline-message-password-error"
+    data-testid="inline-form-error"
+    severity="danger"
+  >
+    Use at least 12 characters, with a mix of letters, numbers and symbols.
+  </med-inline-message>
+</div>

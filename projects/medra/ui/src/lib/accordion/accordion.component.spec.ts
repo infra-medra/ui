@@ -28,8 +28,8 @@ class HostComponent {
   activeIndex: number | readonly number[] | null = null;
   multiple = false;
   billingDisabled = false;
-  expandIcon = 'chevron-down';
-  collapseIcon = 'chevron-down';
+  expandIcon = 'fa-solid fa-chevron-down';
+  collapseIcon = 'fa-solid fa-chevron-down';
   openedLog: number[] = [];
   closedLog: number[] = [];
 }
@@ -231,24 +231,24 @@ describe('AccordionComponent', () => {
       return fixture.debugElement.queryAll(By.directive(IconComponent)).map((de) => (de.componentInstance as IconComponent).name());
     }
 
-    it('defaults both to chevron-down and rotates the collapsed icon', () => {
+    it('defaults both to fa-solid fa-chevron-down and rotates the collapsed icon', () => {
       const fixture = create({ activeIndex: 0 });
-      expect(iconNames(fixture)).toEqual(['chevron-down', 'chevron-down', 'chevron-down']);
+      expect(iconNames(fixture)).toEqual(['fa-solid fa-chevron-down', 'fa-solid fa-chevron-down', 'fa-solid fa-chevron-down']);
 
       const icons = fixture.debugElement.queryAll(By.directive(IconComponent));
-      const expandedSvgClass = (icons[0].nativeElement as HTMLElement).querySelector('svg')!.getAttribute('class');
-      const collapsedSvgClass = (icons[1].nativeElement as HTMLElement).querySelector('svg')!.getAttribute('class');
-      expect(expandedSvgClass).not.toContain('-rotate-90');
-      expect(collapsedSvgClass).toContain('-rotate-90');
+      const expandedIconClass = (icons[0].nativeElement as HTMLElement).querySelector('i')!.getAttribute('class');
+      const collapsedIconClass = (icons[1].nativeElement as HTMLElement).querySelector('i')!.getAttribute('class');
+      expect(expandedIconClass).not.toContain('-rotate-90');
+      expect(collapsedIconClass).toContain('-rotate-90');
     });
 
     it('swaps to the custom icon per state and stops rotating when the two differ', () => {
-      const fixture = create({ activeIndex: 0, expandIcon: 'plus', collapseIcon: 'minus' });
-      expect(iconNames(fixture)).toEqual(['minus', 'plus', 'plus']);
+      const fixture = create({ activeIndex: 0, expandIcon: 'fa-solid fa-plus', collapseIcon: 'fa-solid fa-minus' });
+      expect(iconNames(fixture)).toEqual(['fa-solid fa-minus', 'fa-solid fa-plus', 'fa-solid fa-plus']);
 
       const icons = fixture.debugElement.queryAll(By.directive(IconComponent));
-      expect((icons[0].nativeElement as HTMLElement).querySelector('svg')!.getAttribute('class')).not.toContain('-rotate-90');
-      expect((icons[1].nativeElement as HTMLElement).querySelector('svg')!.getAttribute('class')).not.toContain('-rotate-90');
+      expect((icons[0].nativeElement as HTMLElement).querySelector('i')!.getAttribute('class')).not.toContain('-rotate-90');
+      expect((icons[1].nativeElement as HTMLElement).querySelector('i')!.getAttribute('class')).not.toContain('-rotate-90');
     });
   });
 
@@ -279,6 +279,42 @@ describe('AccordionComponent', () => {
     it('falls back to the plain-string header when no slot is projected', () => {
       const fixture = create();
       expect(headerButtons(fixture)[0].textContent?.trim()).toBe('General');
+    });
+
+    it('[CNT-099.S1] renders custom #toggleicon template with active and $implicit context', () => {
+      @Component({
+        standalone: true,
+        imports: [AccordionComponent, AccordionTabComponent],
+        template: `
+          <med-accordion>
+            <med-accordion-tab header="Custom icon">
+              <ng-template #toggleicon let-implicitActive let-active="active">
+                <span class="custom-toggleicon">{{ active ? 'OPEN' : 'CLOSED' }}-{{ implicitActive ? '1' : '0' }}</span>
+              </ng-template>
+              <p>Body</p>
+            </med-accordion-tab>
+          </med-accordion>
+        `,
+      })
+      class HostWithToggleIcon {}
+
+      const fixture = TestBed.createComponent(HostWithToggleIcon);
+      fixture.detectChanges();
+
+      const button = headerButtons(fixture)[0];
+      expect(button.querySelector('med-icon')).toBeNull();
+      expect(button.querySelector('.custom-toggleicon')?.textContent?.trim()).toBe('CLOSED-0');
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(button.querySelector('med-icon')).toBeNull();
+      expect(button.querySelector('.custom-toggleicon')?.textContent?.trim()).toBe('OPEN-1');
+
+      button.click();
+      fixture.detectChanges();
+
+      expect(button.querySelector('.custom-toggleicon')?.textContent?.trim()).toBe('CLOSED-0');
     });
   });
 });

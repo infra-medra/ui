@@ -6,9 +6,9 @@ import { mergeClasses } from '../utils/merge-classes';
 import { CheckboxSize, checkboxBoxVariants } from './checkbox.styles';
 
 const ICON_SIZE_CLASS: Record<CheckboxSize, string> = {
-  sm: 'size-3',
-  default: 'size-3.5',
-  lg: 'size-4',
+  sm: 'size-2.5 text-[10px]',
+  default: 'size-3 text-xs',
+  lg: 'size-3.5 text-sm',
 };
 
 /**
@@ -62,9 +62,9 @@ const ICON_SIZE_CLASS: Record<CheckboxSize, string> = {
       />
       <span [class]="boxClass()" aria-hidden="true">
         @if (indeterminate()) {
-          <med-icon name="minus" variant="solid" [class]="iconClass()" />
+          <med-icon name="fa-solid fa-minus" [class]="iconClass()" />
         } @else if (checked()) {
-          <med-icon name="check" variant="solid" [class]="iconClass()" />
+          <med-icon name="fa-solid fa-check" [class]="iconClass()" />
         }
       </span>
     </span>

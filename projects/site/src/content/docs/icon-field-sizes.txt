@@ -1,0 +1,1 @@
+Pair `size="sm"`, `"default"`, or `"lg"` on `medInputText` with matching horizontal padding (`pl-8` / `pl-9` / `pl-10`) inside `<med-icon-field>`.

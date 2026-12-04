@@ -1,0 +1,57 @@
+change: fix-icon-field-spacing
+created: 2026-12-04
+track: fast
+phase: archived
+diff_base: abb0287
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T03:24:24Z
+    hash: 139285d9280307640e13963775949557300ad444bff16f29214043ccc003e158
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T03:53:33Z
+    hash: 9099f1e380b64cf1751fc1b3a6a2eb55906a0d851e9cf63da8df3274ff5295bf
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T03:40:14Z
+    recorded_at: 2026-12-04T03:40:14.794Z
+    hash: 18efae45a37763813acb6fd42a8e71196339d99a220561590b2fddeeb3b3d49e
+    verdict: fail
+    report: reviews/2026-12-04-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T03:53:04Z
+    recorded_at: 2026-12-04T03:53:04.130Z
+    hash: 7d5686db56db96e0c3e4965d262af85e86ecfd0ecbb40c6fbdf128244f0f16e2
+    verdict: pass
+    report: reviews/2026-12-04-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-12-04T03:40:37.836Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/icon-field/icon-field.component.spec.ts: 23d070a4bed87f45faf3852cb5e20dd84ba12baf862381e5d8b65825fa7db68e
+test_snapshots:
+  23d070a4bed87f45faf3852cb5e20dd84ba12baf862381e5d8b65825fa7db68e: H4sIAAAAAAAAA81W227jNhB911cM1AdJgC+bDdCHJA7SpC12gd6ALNACQYDQ1NhilyLZ4ciJGwToR/QL+yUFKcuXWN5u87DIgwFZnMuZM2dGVLWzxPAIV7Z21qBheIIZ2RqyC2HmjRY0lpYwO01UZ/oBPV9i2W84ZvSszHzb4b205nuFutxPMhorac1wFk5HsjvudQ4P3ypCyWqBvQGG4XFUdjbZaZJcrFPmjwmAZ2FKoa3BE2BqcJAAtJn8Cdzs4xwcSH8bHBlrpwXjCdwlAABnNbYQWjTn8SXAmXfCQI3lTihQ5STVOOPokYIgJYaVKks0kzRAS8+vz8bBdR1HGdcw8NLhJGV84BTG7dnZuC/zITgHwxyE6qxXrKyZpKTmFacRe3xcgZdaeD9JnVWGkYa4QMN+KBq26flv21X0Ib0bJE9FEkPAO+t5I5LHpyQp0UtSU8yzHhWND7QnG0BewOQcQs9njZEBPUhCwZgX8S2AtMYzzNQDN4Qw6WQ9as02utnBVJxG35XXqERGyVeVMHP0+eqQkBsynU1495QEnXGecYVwT8I5JFAexJpaZeYBUOgHzCxBMLQLJC1UCYGvnZL2wXe1nW6ddokma7hGBHa+01ij4dEfDdLyGjVKtpRnu53JChAe3n348YeVeRsZHxxKzlehR7FrP4kaixHbK2tYKJNnhDomyiKcp+K0K7/EmWg0e2ALQfvgtJAx+gvKC1g/t7av1pP26briAukvKkY4zopP2hvLO0TEGTne48E3Lu4ciAZfjoXNzL6YhkMlKQ/Pxt9YgzBdwqrpkBtcIIFnFDpIX2olP0KNwmwk3+6mxpRIBgVXxevXRU/Ve+SICK2pkdpVGUebVIkghQHCIRox1dgxCG2syMqKp3j8wj3wpSXS8xn4f2PzGZSmBhVXSH13C2Pp0K0hKpAw6MsHwSkCe29ahmpBHxsH//z1N9w9/wTehW3tGkK9fLa017cNEM5phWXYbfeV4JgqaHrdekf2d5TsYwpvQUCJ0lJsR9tbv30NCCmlpRBeL3ciZT6iJvTOGq+mSitehrweeQDClJvywQnv0YNi4IpsM6+gMWwbWWEJJCKFXAkDnkk5Fyqy1Mkz/FMM+a9igfA26HSBVCrJgAtVopE4gMsw4F7NDRjL8IsgVkIX6Ssa2znyN8ykpg1jnm0RnBVBtpeYZ+G+1bfRxNRb3XDoetdzLCPBCyRWUmi9BIlBrFi+/lXVlfMf07jlwdYNj8Zvd7gZj+HCSzSClIX3Vz8P37w5Hl0fdZ82ZA83w/Ym4dWfeHJEWN9ufwi87UYB27uNX40kCIajr90D3GzC3r5+Wver3fAVfv8CWmVWM2QNAAA=
+last_task_done_at: 2026-12-04T03:30:31.262Z
+suite:
+  at: 2026-12-04T03:48:47Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: efcc1cc22bf56b8cdebd3e6aa6fa690719a79dca7fe3b5230dac15413d158029
+archived:
+  at: 2026-12-04
+  sequence: 124

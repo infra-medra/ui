@@ -1,0 +1,10 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-1">
+    <span class="text-xs font-medium text-surface-500 dark:text-surface-400">Integer only (default)</span>
+    <med-input-otp [length]="4" [integerOnly]="true" [(ngModel)]="numericValue" />
+  </div>
+  <div class="flex flex-col gap-1">
+    <span class="text-xs font-medium text-surface-500 dark:text-surface-400">Alphanumeric (integerOnly=false)</span>
+    <med-input-otp [length]="4" [integerOnly]="false" [(ngModel)]="alphaValue" />
+  </div>
+</div>

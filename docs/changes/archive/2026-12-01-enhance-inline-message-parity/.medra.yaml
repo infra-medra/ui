@@ -1,0 +1,130 @@
+change: enhance-inline-message-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: fde6549
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T15:04:42Z
+    hash: 8cd181b0e484a454a1d138260bd0cad4b2a42989b749b579198a205d4094e306
+    note: User approved inline-message proposal, plan and tasks
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T15:30:24Z
+    hash: 24103c46d97f55dfdbdc434b7d2f7fe368289de696ea73352369aabef0568124
+    note: "User approved r1 fix: D-01 rationale no longer suggests truncate via class"
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T15:30:24Z
+    hash: 405389e3dbfa703384b0b2f3c0c3d4184f91bd141ff1fa1f6050281b1ed23d56
+    note: User approved r1 fix task T005
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T15:37:28Z
+    hash: a99e8ba102eaa93e520bbebd59c0f7bc8973d8e8f264b4385089ebcf0c7f4d56
+    note: User approved verify after r2 pass. Unrelated flaky E2E SITE-021.S3 failed once and passed on rerun.
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T15:28:17Z
+    recorded_at: 2026-12-01T15:28:17.409Z
+    hash: da558a00cd5466d69a346c3588965da91e0feb9e6556a461606e1980fd3e533f
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T15:34:57Z
+    recorded_at: 2026-12-01T15:34:57.220Z
+    hash: b7b085e4b229703d5c4b6802168bd7135dbebe8193b366e3f72bf67e25498837
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/inline-message/inline-message-icon-size.spec.ts: b28ac38c14892dc23e52c2e85471371b684c196d72776bb4215ee00ae12926d1
+    projects/medra/ui/src/lib/inline-message/inline-message-parity.spec.ts: 27c7d5fec45440d25df58ac68cd20acd6440e100649cab4d4125db0652deb6f8
+  T002:
+    e2e/site/inline-message-docs.spec.ts: 8e6db51bee98850ecb4db3effc2bfbe98a4165216138b48f91adcb6a72dc660b
+test_snapshots:
+  b28ac38c14892dc23e52c2e85471371b684c196d72776bb4215ee00ae12926d1: H4sIAAAAAAAAA51W227bOBB991cM1AUkAZYcoE0LOLbTuBc03WT7kCz2IQgQmhrZ3FCklqSaZLP59wVJybJ8S5MXAxZn5sycGZ4hK0qpDDzCJ1mUUqAw8AS5kgWEH4mYV5yoAZUKw6Me2zD9yu5NpbAPl6jNFLPtrgOD2jAxXw0xfdi0LTkxuVRFMlPyTqNatT+lUmxmmKYDRqVwPyltjjt+gjOB56g1meOWAAPmDJLCW3SC9D4uHaLHHoA2RGSES4FDMKrCfg/AA+khXG1HurZGBgtbGw7hpgcAMCowS7rAwLJxIH+iUizDADT+RMXMwzjIiJijCsCWOA5KFJTxYPIlYwaz0WAz0GQvgqg4T2yoVYg7okQAV/bztTcJJl8J5zNCb18O0RS7isBELgPvBjAS86QxgjcWdTLSJRFAOdF6HNBKG1n4LCffP48G9nAyGqy4NaH+YmaxZNdn9ep8kzsm9EbSa7y/poST6b4SLpswFv6VJWSYk4qbRLN/MZh89v9eHkYXhPMAbBT7J5hc2A8vj8OJmmMTh8+DyZn9sCvOTb/3FPcccfBNatNe0senXi9DTRWbYRR27pdrS99BaCAigztFytJqTB+iGMYTsBeWo4HcS9RwQ7RGHbDJUW2vpDRD+HZ5fvaFY4HCHPV6ADPMpcIvhC6iNjw0spdSKXI2rxReeqU7l1nFMXpckYcO2jU8xUcuwt+oTarLhx8iolJoybEPob2QYZwWkt6eFqVPgxgmRQ1eiQxzJjCrg9Q1wrhNSCExrQpFHfSuV5qhQWo+LazQ6Kg+tDTAeGkjiGE/cckIuPx7ACQ3qFZoceUo1EYqPOH8XNJbHcXeNq8EtUXAQmoTsWwI2igm5nGH7ppZhaZSwqWR/lOherhAjtRIFd28+e2RZU83MRDd7RPAUwfHzQSqX4Sqs4rX4MKhprJEmIC9w+HzqHYyf+Rd0O72+q9tYJ2Cbb0B5CuMZzir5jWITymaPqRU65aAplU+f+StWcYUUtuxqIMcx8ftgjsVdp9RtAXtzG9Z3mAAHzVFQRST8HX6e3Jw8Da9eGc3oInC9sPQ1Q8KS04oajALXEqqP7K39RaxXDszeG+ASi5V5woD4H2J1EQ1rWGzI8P4OBWkwCiOUyOnGIVeo8OaldqtmYEVv9RpzR+kQOv5SQpDmIhCm0Dit23y/uDAx6nHfHv1h+vVHw6BCL8PllupS4U7Qt/V7XW6MQwb73BjHNOV3WI5sGnbGmx7ayK+f14joeGujepN/2zaHD1f7Pv1Yt8PnfyCRuNrcx203XVF2rPtFS5bsrq29rdFFzsq6oY49jH8SCwj2LPk3a65cEtvP/q93oFe++6BfZse7gJ2W3I/8Ixo3AFde++BPvyFCf6w3tQPw7aVTIOQxr50BSUGMzASpECwa3its16/nNcYrtI03dXjzjCfcL4hr9dpKctom8ouKbAwq2N/nBrFilYH6vfPGnHOy5F1xrSJUyFNh++6ypd53S2YQV0SiomQtuYO55bZnHCuwb6kLX2bani3QL8yHN0V5/vVb/l+35Q/vKecFO6ZkBjFiJhz3EinVJij8vd1TaesQLYaxURZ/ZJCuWfzq2TqZPqMTNWhd2uV/fkfUQQrJ8AOAAA=
+  27c7d5fec45440d25df58ac68cd20acd6440e100649cab4d4125db0652deb6f8: H4sIAAAAAAAAA5VVXW/bNhR916+4KwaIQi26a7Y92HWQJluRYmlf0jfPQ2nqSiZGkRp5lcT1/N8H6suW4xYrAseyeO7XufdcqrKyjmAHN7asrEFDsIfc2RLiK2GKWgs3ldZhPI9UD/2Enq4xOw+cEnpSpjg2uN4+x1ZaUG5dma6dffTojvHvpTXP8+F8qqQ1zT8u++Njuw/ovSjwHh/QKdoeW5btUf/NPW01+lFQo5XBzsWZ6FPVANLew3EG0dVgwHYRgCdhMqGtwRmQq3ESAbSB/AyW5yOtAoiwDMTgDD5HAABXuXXAfF+QzaF7VujnQE7Iv/s32wR2jQ3AmxKzdJwuLHvYavGif3xxudsN5rDfg7GEb6bPrS8bx/sI4PMk2ieR1MJ7uLWeDkQ1dQ/JzU6bsVzBApaxMrmNJxD7Wkr0Pjw+CmfCdyZMga45RGlNJtw2/JDWkBOe4tU82kdRXhtJyhogfKIbq627CcmwjfU0g9tPH+5+11iioWQGnpwyBfwLtckwVwazJktpjSd4dKKq0MECgin/p0a3vUeNkqxj8cxLWyFcgq+EiRMQ/tj3PAJwSLUzsOScd654Q8ud8rTiuTIZYzKBxSVM/wq5pkuRflm9TP/MXv445UElTCZJU1OGXjq1RhZ/ZQgrESiMJ8Aah6GIgQfpUBCyvvttcbl6otohLHqx8hZ2GNNR85J5Y9tZ8QwJJd1sQkM86w5bx4ErHzrJOe/hRpB6wI6aMZFvtWbx83mKk9UJo8tVG6VjddfnMuki7sPxPooAplO48hKNcMrCu+s/0levLvj9T0FhxOLDixkoD8JAGxkqqxVhUCbVHhwWgbugrjCf20EFI477ond9ErAY6J5HDQCfKpTUTJ9PONlb8YB3aArasF97VoOED+wFEbfwQa9HTniB9JbIqXVNyGJnNcZJcHyNLG6Tjzu/37ITTolUq4cj45aA88bD4AbwjTUklGFx17Nc41NvFlbAvq39fB9en/bh9Qw2woOxILX1COuayJrvpfn7ODzRcheyY+JjrTX7v+VcnJZzMYNCPaCHYUeBMBn0Swpog8oddmq4qxpA+94+tnsLZFhcXyHhdPJHbByAywm0f0MmkyGNVbfV/LFByOWjKMNSOLMtYXHZMckOa2BdFyNZBzlfb3mmHMqgeTa6qZOkW3sZNmW1o9VOk2fZyaJIkh8Od+h7E65MiWErjH1yI8pncutLYUPtw5jLjaB0Xa/XGlONOaWotaq8GmRz6qLnbPBQYiGqjTWDVlr6mpb5nlheioqNr6Cx/xa+/HnVuv2tvX/YWdAv3wQZfIR77MEJ9+oLdrm2KyZMcPj8B4xLecnMCQAA
+  8e6db51bee98850ecb4db3effc2bfbe98a4165216138b48f91adcb6a72dc660b: H4sIAAAAAAAAA61XbW/bNhD+nl9xywKQWm3ZLtCtcOCiTdcXY10KNG2/uMZCS2eJCEVqJG3HS/zfB5KSI8X26g37EESm7uW5e453J16USlu4A7wtMbEdsGgsbGCuVQHkZSnYeqV5ltuee0HOT04SJY2FqzevP48/Xv4x/vUKRjAheMuKUmB3xgxPSAe2BwaXqLldN894omRLhv+FpnkwV7po/mZJgsbwGRfO0vT85MShiRcG6R0sOa5cEEO4gxVPbT6EwdPn/Q7k6IAP4Xm/DxvYRLVaiibRfIaUjKXgEn9HY1iGkKrEQMkyJB2gEYxewN0JQK8HL02Ckmmu4O3Fb93+4Jf4anACPlWUPBwNwcW6hgo1GEwsVxK4AY0sydlMIKy4zaHUymAHGKyUvuEygxQLBUymwCBRKcJMqOSGdICZtUyA3nlYsNmCAgg0oNZKmyEYq7nMJlPHxfTcCziNWElK3IOXc2Gh1t5IUIzLhcndWVyEHETRI2XnRgmfkcJkDf8AfO7PYrsu0aVrNAIS/MD9PfQu3/Wf9Sf97rPpfb5ONXOpuP82KTD1/H+b9njsM+ht4K2lURRtjUMLYUPkvBLY+P+eVPfAVozbADtTVlHSc2z2ElWUSqK0psc9190qUNJx1cK4/SItF0MgEq0nIxVIvNkHq+Fq0GAc7cX6kxJISY4s5TLzliQrcAjteiIdELhEMYQBbKIotuoCv3LDZwJpDTuwaFVyyZYwCviFSphVmhLJlhOmOesKNkMxOv0oweY8lOjplFQY50oDDXZ4CmrevJoP+dyNpHZznT/98eyOp5vrXYxBNxgXXN7AqML6oM0mucb52eg0GDmdXm/1Wj6d+gH7Qc4JxIngyc3jNw3UzsJ7tsQvnz5QiSv4hNmb25JeB+dn19Fh1cMBj+XXqoXUnjeBnV4PxtJqBU9ASQy3NlxNKFHX9/scxqGJBqmH+9sUig/U05ZsVpZd74BEdZCv1UJa2qAzFigzm8MTGBws0JZBh6Ubesm/sXpcSQUBIxYZjICnscZSsATptmu7Dk6OIcRBbV/P7tmdM7zpusZ4/Qj7YIelCzd1jkrxIzd+XHkn4BtTu0fs8Vt7vKrG2hAMv4VqyHE0/wVEPSKPxfFzA8c4UXLopsbCWFWA66xhjsjwbLEoBbMYN9qNf/G42ezB5eQ8JrKv2tzb0A4/o7HjlJJKPUAJQz56cGCW2b6EHm/Xw6njIQcaqqPGbRNDsLlGBDc1wO8XzQz4g2NS4AVbOQgG5kpa5wdG9YjmaT2F3ZCsaj44bgbD00ZKhiZRJcILMCVzucIlEwtmkVIUftSWTBt8KxSzNEP7WhXlwmJ6ZdcCnUhcw4ha4CamYEJ0QCpdMNEBwXSGfjUIia61tpl1MLumIFEH/kkixTlbCPs9MZGRqNpBKko9nsDXBzTmc84kDeCillx11hb06Bv0vlW6cBUvlMzCkgArzUoDC5miBm4NzDmKNG7RpYtj6HZy+9h29mDkzewtTa/npdqKAd73FMPStO8ueJP1nXllreazhUVK/FZQr7HpzC3XtFJ0tpyrhjRPSRT9sBvRhbqFUa0YcjZTC+mWmgt1S6Poh51YWirB116VCn+tE68Dqe80Mova8fpRv/lzwQStkcRreLKFFYfVHbrbkbTdQfB9eDWCJoj/70o9uIii/bEEbDsB0Qa4n2AQP2vU7Kvm98sQSiW4RTCW2YX7Nsi4kq3+VB0dU7KtT6OqdptbanCyt7oqL+2e/HR3Bwhybg8I6jVgJgSNDqyYQeZQ6Qq+dOsxCYkgO/P8UkHBjeEy810f/GKRK+EuOJPrVY4awU23HEOGvjd1d4cqmGUGGhM7MVarG+ymzORMa7aePh5T/ZrJZiX4tIUSnkx9AO6jwf39DftTozxTDwAA
+last_task_done_at: 2026-12-01T15:32:15.253Z
+suite:
+  at: 2026-12-01T15:37:27Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: a9729c5b15ed1b568efe40487b1a298afdf1749126a223db7eb7a6e365e47764
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/inline-message-parity.md: d3c0e0ede6a004009456102867dddea48a42479bf8d988d29e4b2165ab071df1
+      e2e/site/inline-message-docs.spec.ts: 8e6db51bee98850ecb4db3effc2bfbe98a4165216138b48f91adcb6a72dc660b
+      projects/medra/ui/src/lib/inline-message/inline-message-icon-size.spec.ts: b28ac38c14892dc23e52c2e85471371b684c196d72776bb4215ee00ae12926d1
+      projects/medra/ui/src/lib/inline-message/inline-message.component.ts: d0427e7895caf3a4822503c919170a0d64eb88c4c6f6cfcb64039ac7218534e9
+      projects/site/src/app/app.config.ts: 3317d8166ffd6a4cd9cccb52df8b7df4a8b242ceb3dd852014b35590775a835a
+      projects/site/src/app/pages/docs/components/demos/inline-message-accessibility.demo.html: 3317510bd439d13f761a01e489e4970fad5c40b5b4800fdfec1b8e9f190d3444
+      projects/site/src/app/pages/docs/components/demos/inline-message-accessibility.demo.ts: e9c31514d05ac85b7bcd971571aae774a96bb7c7d8de3abd557cf60b5dc54713
+      projects/site/src/app/pages/docs/components/demos/inline-message-basic.demo.html: 3d9c20f36fc99e114b9b835d8b9cd72404535de9bf8ca432eb200bed4aa08c75
+      projects/site/src/app/pages/docs/components/demos/inline-message-basic.demo.ts: 1ad6df47d33f6eee5d50b791843431921dc6b0089d4c3999bc0c10160c07d404
+      projects/site/src/app/pages/docs/components/demos/inline-message-form.demo.html: 10ec858c83456c97565e1d17bd80c472d00a73b9d8f281f1091026d1d2343bf4
+      projects/site/src/app/pages/docs/components/demos/inline-message-form.demo.ts: ba91b62a1f807f51b1f20be8f8163cc3e54926227bd4f12a8aa47a7206a65c11
+      projects/site/src/app/pages/docs/components/demos/inline-message-icon.demo.html: e65a545a18db36e498f205b395dfcfae31ea6f3e2ad0b8996eacb4aa16d21b2e
+      projects/site/src/app/pages/docs/components/demos/inline-message-icon.demo.ts: c039a139c8cdec2f1fa6b1cc7b944bcad71950a33ffc5b3a820a04b1399192ab
+      projects/site/src/app/pages/docs/components/demos/inline-message-severities.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/inline-message-severities.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/inline-message-severity.demo.html: 95669a5d95d85ef87b78fa95905a077718653d0ec825da62a58b8a41a928b790
+      projects/site/src/app/pages/docs/components/demos/inline-message-severity.demo.ts: 3a2f4fba83d6b564d0ab8eb1e36a543345f1eed823e2212a56134f53f9e5a004
+      projects/site/src/app/pages/docs/components/demos/inline-message-sizes.demo.html: 677360251a75dff44e02534eee790255d6402de634491442c6d003a5b9bf2797
+      projects/site/src/app/pages/docs/components/demos/inline-message-sizes.demo.ts: 758d447e4dc8283146945a5da4fb2dd2e6741601c5b45a2d7dc6a66fdcc68cdc
+      projects/site/src/app/pages/docs/components/inline-message.page.ts: cbfdebacd6180f90afe1298c7ae46b727833406b1dfc791648e393332e8d19b4
+      projects/site/src/content/docs/inline-message-accessibility.txt: 2ca2a603f659789ba0447277573828d4e913aae08851b088259e73f9e0ffbd02
+      projects/site/src/content/docs/inline-message-basic.txt: 6243909baf547bb8f1b3be63d010c5958b4f1a17f50c31d5da727fcc5eaf39b6
+      projects/site/src/content/docs/inline-message-form.txt: aab21ae6debe1d631e579eb091a4e381072ef5855ad72e4173a957a727f24bab
+      projects/site/src/content/docs/inline-message-icon.txt: 650554498f10e3b22791c5762bb70c97f9b050fe9d7ec125f1d8326786995d40
+      projects/site/src/content/docs/inline-message-intro.txt: f889a691d6f193bdcbde626562cb635be707dbe97894bb0e17f2e1283b4b4502
+      projects/site/src/content/docs/inline-message-severities.txt: deleted
+      projects/site/src/content/docs/inline-message-severity.txt: c45bbc57c79dcde96c93f177a39a388a4a03f6fef44673c5e25bcdeccc0f34bf
+      projects/site/src/content/docs/inline-message-sizes.txt: ac476803d6ce2a17ecac6074e3943bc8516ef737336534cac38fe9cc82a3d423
+    "2":
+      .changeset/inline-message-parity.md: 840a7c29e5f277b676711d603fd871c74a1455a00a1a2cbc9a3a404544aa031e
+      e2e/site/inline-message-docs.spec.ts: 8e6db51bee98850ecb4db3effc2bfbe98a4165216138b48f91adcb6a72dc660b
+      projects/medra/ui/src/lib/inline-message/inline-message-icon-size.spec.ts: b28ac38c14892dc23e52c2e85471371b684c196d72776bb4215ee00ae12926d1
+      projects/medra/ui/src/lib/inline-message/inline-message.component.ts: 846bacb6de8abc7538deec7d27701def30dfc827e971bebe4b4b7e3a977e1f44
+      projects/site/src/app/app.config.ts: 3317d8166ffd6a4cd9cccb52df8b7df4a8b242ceb3dd852014b35590775a835a
+      projects/site/src/app/pages/docs/components/demos/inline-message-accessibility.demo.html: 3317510bd439d13f761a01e489e4970fad5c40b5b4800fdfec1b8e9f190d3444
+      projects/site/src/app/pages/docs/components/demos/inline-message-accessibility.demo.ts: e9c31514d05ac85b7bcd971571aae774a96bb7c7d8de3abd557cf60b5dc54713
+      projects/site/src/app/pages/docs/components/demos/inline-message-basic.demo.html: 3d9c20f36fc99e114b9b835d8b9cd72404535de9bf8ca432eb200bed4aa08c75
+      projects/site/src/app/pages/docs/components/demos/inline-message-basic.demo.ts: 1ad6df47d33f6eee5d50b791843431921dc6b0089d4c3999bc0c10160c07d404
+      projects/site/src/app/pages/docs/components/demos/inline-message-form.demo.html: 10ec858c83456c97565e1d17bd80c472d00a73b9d8f281f1091026d1d2343bf4
+      projects/site/src/app/pages/docs/components/demos/inline-message-form.demo.ts: ba91b62a1f807f51b1f20be8f8163cc3e54926227bd4f12a8aa47a7206a65c11
+      projects/site/src/app/pages/docs/components/demos/inline-message-icon.demo.html: e65a545a18db36e498f205b395dfcfae31ea6f3e2ad0b8996eacb4aa16d21b2e
+      projects/site/src/app/pages/docs/components/demos/inline-message-icon.demo.ts: c039a139c8cdec2f1fa6b1cc7b944bcad71950a33ffc5b3a820a04b1399192ab
+      projects/site/src/app/pages/docs/components/demos/inline-message-severities.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/inline-message-severities.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/inline-message-severity.demo.html: 95669a5d95d85ef87b78fa95905a077718653d0ec825da62a58b8a41a928b790
+      projects/site/src/app/pages/docs/components/demos/inline-message-severity.demo.ts: 3a2f4fba83d6b564d0ab8eb1e36a543345f1eed823e2212a56134f53f9e5a004
+      projects/site/src/app/pages/docs/components/demos/inline-message-sizes.demo.html: 677360251a75dff44e02534eee790255d6402de634491442c6d003a5b9bf2797
+      projects/site/src/app/pages/docs/components/demos/inline-message-sizes.demo.ts: 758d447e4dc8283146945a5da4fb2dd2e6741601c5b45a2d7dc6a66fdcc68cdc
+      projects/site/src/app/pages/docs/components/inline-message.page.ts: cbfdebacd6180f90afe1298c7ae46b727833406b1dfc791648e393332e8d19b4
+      projects/site/src/content/docs/inline-message-accessibility.txt: 2ca2a603f659789ba0447277573828d4e913aae08851b088259e73f9e0ffbd02
+      projects/site/src/content/docs/inline-message-basic.txt: 6243909baf547bb8f1b3be63d010c5958b4f1a17f50c31d5da727fcc5eaf39b6
+      projects/site/src/content/docs/inline-message-form.txt: fd8bcdeae9c7555931571ea4fc1c1d79e664589da1184e1c6423b935c7a75263
+      projects/site/src/content/docs/inline-message-icon.txt: 650554498f10e3b22791c5762bb70c97f9b050fe9d7ec125f1d8326786995d40
+      projects/site/src/content/docs/inline-message-intro.txt: f889a691d6f193bdcbde626562cb635be707dbe97894bb0e17f2e1283b4b4502
+      projects/site/src/content/docs/inline-message-severities.txt: deleted
+      projects/site/src/content/docs/inline-message-severity.txt: c45bbc57c79dcde96c93f177a39a388a4a03f6fef44673c5e25bcdeccc0f34bf
+      projects/site/src/content/docs/inline-message-sizes.txt: ac476803d6ce2a17ecac6074e3943bc8516ef737336534cac38fe9cc82a3d423
+archived:
+  at: 2026-12-01
+  sequence: 91

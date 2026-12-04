@@ -1,0 +1,1 @@
+Use `step` to control the increment and decrement granularity for pointer dragging and keyboard navigation.

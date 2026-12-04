@@ -10,10 +10,6 @@ export * from './lib/ripple/ripple.directive';
 
 export * from './lib/icon/icon.component';
 export * from './lib/icon/icon-registry';
-export * as heroOutlineIcons from './lib/icon/icons/outline';
-export * as heroSolidIcons from './lib/icon/icons/solid';
-export * as heroMiniIcons from './lib/icon/icons/mini';
-export * as heroMicroIcons from './lib/icon/icons/micro';
 export * as medCustomIcons from './lib/icon/icons/custom';
 
 export * from './lib/button/button.directive';
@@ -68,6 +64,7 @@ export * from './lib/card/card.component';
 export * from './lib/card/card.directives';
 
 export * from './lib/panel/panel.component';
+export * from './lib/panel/panel.directives';
 
 export * from './lib/tooltip/tooltip.directive';
 
@@ -142,6 +139,7 @@ export * from './lib/input-chips/input-chips.component';
 export * from './lib/input-chips/input-chips.styles';
 
 export * from './lib/data-view/data-view.component';
+export * from './lib/data-view/data-view.types';
 
 export * from './lib/carousel/carousel.component';
 
@@ -242,6 +240,7 @@ export * from './lib/galleria/galleria.component';
 export * from './lib/galleria/galleria.types';
 
 export * from './lib/virtual-scroller/virtual-scroller.component';
+export * from './lib/virtual-scroller/virtual-scroller.types';
 
 export * from './lib/tree/tree.component';
 export * from './lib/tree/tree-node.component';
@@ -257,7 +256,9 @@ export * from './lib/tree-select/tree-select-panel.component';
 export * from './lib/tab-menu/tab-menu.component';
 
 export * from './lib/pick-list/pick-list.component';
+export * from './lib/pick-list/pick-list.types';
 export * from './lib/order-list/order-list.component';
+export * from './lib/order-list/order-list.types';
 export * from './lib/color-picker/color-picker.component';
 export * from './lib/color-picker/color-picker-panel.component';
 export * from './lib/color-picker/color-picker.utils';

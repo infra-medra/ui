@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Directive, ElementRef, OnDestroy, TemplateRef, booleanAttribute, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
@@ -28,59 +29,55 @@ const POSITIONS: Record<TooltipPosition, ConnectedPosition[]> = {
 
 let nextTooltipId = 0;
 
+/** Connected positions for `side`, with `offsetX`/`offsetY` added to the primary and the fallback position alike. */
+function positionsFor(side: TooltipPosition, offsetX: number, offsetY: number): ConnectedPosition[] {
+  return POSITIONS[side].map((position) => ({
+    ...position,
+    offsetX: (position.offsetX ?? 0) + offsetX,
+    offsetY: (position.offsetY ?? 0) + offsetY,
+  }));
+}
+
 /**
- * Tooltip primitive (Tier 1) as an attribute directive (`[medTooltip]="text"`)
- * on any host element, rather than a wrapping component — same reasoning as
- * Button/InputText: it shouldn't change the host's tag or semantics.
+ * Tooltip primitive (Tier 1) as an attribute directive (`[medTooltip]="text"`) on any host element,
+ * rather than a wrapping component, so it does not change the host's tag or semantics.
  *
- * Shown on `mouseenter`/`focus`, hidden on `mouseleave`/`blur` (not
- * `pointerenter`/`pointerleave`): a real hover has no touch equivalent.
- * Focus/blur are handled too specifically so the same content shown on
- * hover is also reachable via keyboard (WCAG 1.4.13).
+ * **Triggers.** Shown on `mouseenter`/`focus` and hidden on `mouseleave`/`blur` by default
+ * (`tooltipEvent: 'both'`), so the content shown on hover is also reachable from the keyboard
+ * (WCAG 1.4.13). `tooltipEvent` restricts it to `'hover'` or `'focus'`.
  *
- * **Touch is a separate path, not an extension of hover.** Mobile browsers
- * synthesize a `mouseenter`+`click` for a tap on any element with hover/click
- * handlers — so `mouseenter` fires anyway on tap, without a matching
- * `mouseleave` ever following it (there's nothing to "leave" on a
- * touchscreen), which used to leave the tooltip stuck open, and stacking
- * with the next tapped trigger's own tooltip if the user tapped elsewhere
- * before it closed (looking like the wrong tooltip's text, since both were
- * simultaneously in the DOM). `pointerdown`'s real `pointerType` (unlike the
- * synthetic mouse events that follow it) reliably tells touch and mouse
- * apart, so a touch-originated show swaps to a tap-driven lifecycle instead:
- * closes on tapping the trigger again, or anywhere else
- * (`closeOnOutsideClick`, same mechanism Select/Menu use to dismiss), never
- * relying on `mouseleave`.
+ * **Touch is a separate path.** Mobile browsers synthesize `mouseenter` and `click` for a tap but
+ * never a matching `mouseleave`, which would leave the tooltip stuck open. The real `pointerType`
+ * of `pointerdown` tells touch and mouse apart, so a touch-opened tooltip closes on a second tap on
+ * the trigger or a tap anywhere else (`closeOnOutsideClick`) instead of on `mouseleave`.
  *
- * Content is plain text only (`input<string>`), rendered via interpolation
- * in `TooltipPanelComponent` — never `innerHTML` — so there's no HTML/XSS
- * surface to sanitize.
+ * **Content** is plain text, rendered by interpolation in `TooltipPanelComponent`, or a
+ * `TemplateRef`; never `innerHTML`, so there is no HTML surface to sanitize. An open tooltip
+ * follows later changes to its content and `tooltipClass`, and closes when `tooltipDisabled`
+ * becomes true or its content becomes empty.
  *
- * **`hideOnEscape`, `showOnEllipsis`, `life`**, API
- *.
+ * **`aria-describedby`.** While open, the tooltip's id is appended to the host's own
+ * `aria-describedby`, and on close only that id is removed from the attribute's current value, so a
+ * hint or error message the host references, even one bound while the tooltip was open, keeps
+ * being read.
  *
- * **`hideOnEscape`** (default `true`) closes an open tooltip on Escape —
- * a real WCAG 1.4.13 (Content on Hover or Focus) gap before this: hover/
- * focus-triggered content must be dismissable without moving the pointer
- * or losing focus, and Escape is the conventional way, the same
- * criterion this directive's own hover-vs-touch split already invokes.
- * Bound on `document`, not the host element —
- * own `documentEscapeListener` — and only while a tooltip is actually
- * open (`effect()`'s cleanup callback attaches/detaches it as `isOpen()`
- * flips, same wiring `ContextMenuDirective.global` already established
- * this same wave for an identical "reactive document-level listener"
- * need).
+ * **`autoHide`** (default `true`) hides the tooltip once the pointer leaves the host. With `false`,
+ * moving the pointer onto the tooltip within `hideDelay` cancels the pending hide, and leaving the
+ * tooltip schedules it again, so its text can be read or selected, whether it opened on hover or on
+ * focus. A `tooltipEvent: 'focus'` tooltip ignores the pointer and closes on blur, and a
+ * touch-opened one keeps its tap lifecycle.
  *
- * **`showOnEllipsis`** (default `false`) only shows the tooltip when the trigger's own content is
- * actually truncated (`offsetWidth < scrollWidth || offsetHeight < scrollHeight`) — the common
- * "only explain a label if it's visibly cut off" pattern, checked once per show-trigger rather than
- * continuously (a truncated label isn't expected to un-truncate itself mid-hover without a resize,
- * which would already re-trigger `mouseenter`/`focus` naturally by moving the element).
+ * **`hideOnEscape`** (default `true`) closes an open tooltip on Escape wherever focus is, through a
+ * `document` listener attached only while a tooltip is open.
  *
- * **`life`** auto-hides an open tooltip after that many ms, independent
- * of `mouseleave`/`blur` — started once the tooltip actually becomes
- * visible (after `showDelay` already elapsed), unset (`null`) by default,
- * meaning no auto-hide, unchanged from before this input existed.
+ * **`showOnEllipsis`** (default `false`) shows the tooltip only when the host's content is truncated
+ * (`offsetWidth < scrollWidth || offsetHeight < scrollHeight`), checked on each show trigger.
+ *
+ * **`life`** hides an open tooltip after that many ms even while it is hovered or focused, counted
+ * from when it becomes visible. Unset (`null`, the default) means no auto-hide.
+ *
+ * **`tooltipClass`** is merged over the panel's base classes (see `TooltipPanelComponent`); **`tooltipOffsetX`/`tooltipOffsetY`**
+ * shift the panel by that many pixels on whichever side it lands.
  */
 @Directive({
   selector: '[medTooltip]',
@@ -92,10 +89,10 @@ let nextTooltipId = 0;
     '(focus)': 'onFocusShow()',
     '(blur)': 'onFocusHide()',
     '(click)': 'onClick()',
-    '[attr.aria-describedby]': 'isOpen() ? panelId : null',
   },
 })
 export class TooltipDirective implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly overlayService = inject(OverlayService);
 
@@ -109,6 +106,14 @@ export class TooltipDirective implements OnDestroy {
   readonly showOnEllipsis = input(false, { transform: booleanAttribute });
   /** Auto-hides after this many ms once shown, independent of `mouseleave`/`blur`. Default `null`: no auto-hide, unchanged from before this input existed. */
   readonly life = input<number | null>(null);
+  /** Hides the tooltip when the pointer leaves the host. `false` keeps it open while the pointer is over the tooltip. Default: `true`. */
+  readonly autoHide = input(true, { transform: booleanAttribute });
+  /** Classes merged over the panel's base classes, e.g. a width. */
+  readonly tooltipClass = input('');
+  /** Extra horizontal shift of the panel, in pixels. Default: `0`. */
+  readonly tooltipOffsetX = input(0, { transform: numberAttribute });
+  /** Extra vertical shift of the panel, in pixels. Default: `0`. */
+  readonly tooltipOffsetY = input(0, { transform: numberAttribute });
 
   protected readonly panelId = `med-tooltip-${nextTooltipId++}`;
   protected readonly isOpen = signal(false);
@@ -133,8 +138,27 @@ export class TooltipDirective implements OnDestroy {
           this.hide();
         }
       };
-      document.addEventListener('keydown', handler);
-      onCleanup(() => document.removeEventListener('keydown', handler));
+      this.document.addEventListener('keydown', handler);
+      onCleanup(() => this.document.removeEventListener('keydown', handler));
+    });
+
+    // Keeps an open tooltip in step with its inputs.
+    effect(() => {
+      const content = this.medTooltip();
+      const panelClass = this.tooltipClass();
+      const disabled = this.tooltipDisabled();
+      const handle = this.handle;
+      if (disabled || !content) {
+        // Also cancels a show still waiting for `showDelay`.
+        this.clearTimers();
+        this.hide();
+        return;
+      }
+      if (!this.isOpen() || !handle) {
+        return;
+      }
+      this.setPanelContent(handle, content);
+      handle.componentRef.setInput('panelClass', panelClass);
     });
   }
 
@@ -229,7 +253,7 @@ export class TooltipDirective implements OnDestroy {
   }
 
   private show(touch: boolean): void {
-    if (this.handle) {
+    if (this.handle || this.tooltipDisabled() || !this.medTooltip()) {
       return;
     }
     this.isOpen.set(true);
@@ -241,7 +265,7 @@ export class TooltipDirective implements OnDestroy {
     }
 
     const handle = this.overlayService.openConnected<TooltipPanelComponent, void>(this.elementRef.nativeElement, TooltipPanelComponent, {
-      positions: POSITIONS[this.tooltipPosition()],
+      positions: positionsFor(this.tooltipPosition(), this.tooltipOffsetX(), this.tooltipOffsetY()),
       hasBackdrop: false,
       closeOnOutsideClick: touch,
       trapFocus: false,
@@ -258,7 +282,22 @@ export class TooltipDirective implements OnDestroy {
       panelClass: [],
     });
     this.handle = handle;
-    const content = this.medTooltip();
+    this.setPanelContent(handle, this.medTooltip());
+    handle.componentRef.setInput('panelId', this.panelId);
+    handle.componentRef.setInput('panelClass', this.tooltipClass());
+    this.addDescribedBy();
+
+    const removePointerListeners = !touch && !this.autoHide() && this.tooltipEvent() !== 'focus' ? this.keepOpenWhileHovered(handle.overlayRef.overlayElement) : () => undefined;
+
+    handle.closed$.subscribe(() => {
+      removePointerListeners();
+      this.restoreDescribedBy();
+      this.isOpen.set(false);
+      this.handle = null;
+    });
+  }
+
+  private setPanelContent(handle: OverlayHandle<TooltipPanelComponent, void>, content: string | TemplateRef<unknown>): void {
     if (content instanceof TemplateRef) {
       handle.componentRef.setInput('template', content);
       handle.componentRef.setInput('text', null);
@@ -266,12 +305,44 @@ export class TooltipDirective implements OnDestroy {
       handle.componentRef.setInput('text', content);
       handle.componentRef.setInput('template', null);
     }
-    handle.componentRef.setInput('panelId', this.panelId);
+  }
 
-    handle.closed$.subscribe(() => {
-      this.isOpen.set(false);
-      this.handle = null;
-    });
+  /** See the class doc's "autoHide" section. Returns a function that removes the listeners. */
+  private keepOpenWhileHovered(panel: HTMLElement): () => void {
+    const enter = () => this.clearTimers();
+    const leave = () => {
+      this.clearTimers();
+      this.hideTimeoutId = setTimeout(() => this.hide(), this.hideDelay());
+    };
+    panel.addEventListener('mouseenter', enter);
+    panel.addEventListener('mouseleave', leave);
+    return () => {
+      panel.removeEventListener('mouseenter', enter);
+      panel.removeEventListener('mouseleave', leave);
+    };
+  }
+
+  /** See the class doc's "aria-describedby" section. */
+  private addDescribedBy(): void {
+    const host = this.elementRef.nativeElement;
+    host.setAttribute('aria-describedby', [...this.describedByIds(), this.panelId].join(' '));
+  }
+
+  /** Removes only the tooltip's id from the current value, keeping anything the host set meanwhile. */
+  private restoreDescribedBy(): void {
+    const host = this.elementRef.nativeElement;
+    const ids = this.describedByIds();
+    if (ids.length) {
+      host.setAttribute('aria-describedby', ids.join(' '));
+    } else {
+      host.removeAttribute('aria-describedby');
+    }
+  }
+
+  /** The host's current `aria-describedby` ids, without the tooltip's own. */
+  private describedByIds(): string[] {
+    const value = this.elementRef.nativeElement.getAttribute('aria-describedby') ?? '';
+    return value.split(/\s+/).filter((id) => id && id !== this.panelId);
   }
 
   private hide(): void {

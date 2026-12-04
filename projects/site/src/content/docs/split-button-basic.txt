@@ -1,0 +1,1 @@
+SplitButton pairs a primary action button with a dropdown menu of secondary actions.

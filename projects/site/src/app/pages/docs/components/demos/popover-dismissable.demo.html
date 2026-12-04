@@ -1,0 +1,23 @@
+<button medButton type="button" variant="outlined" #trigger (click)="pop.toggle(trigger)">
+  Edit filters
+</button>
+
+<med-popover #pop ariaLabelledBy="popover-dismissable-heading" [dismissable]="false" class="w-72">
+  <h3
+    id="popover-dismissable-heading"
+    class="text-sm font-medium text-surface-700 dark:text-surface-200"
+  >
+    Filters
+  </h3>
+  <div class="mt-3 flex flex-col gap-2 text-sm">
+    <div class="flex items-center gap-2">
+      <med-checkbox inputId="popover-dismissable-open" />
+      <label for="popover-dismissable-open">Open issues</label>
+    </div>
+    <div class="flex items-center gap-2">
+      <med-checkbox inputId="popover-dismissable-mine" />
+      <label for="popover-dismissable-mine">Assigned to me</label>
+    </div>
+  </div>
+  <button medButton type="button" size="sm" class="mt-3" (click)="pop.hide()">Apply</button>
+</med-popover>

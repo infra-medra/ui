@@ -1,0 +1,16 @@
+<button medButton type="button" variant="outlined" severity="secondary" class="mb-3" [attr.aria-pressed]="locked()" (click)="locked.set(!locked())">Lock lists</button>
+<med-pick-list
+  [(source)]="available"
+  [(target)]="assigned"
+  [disabled]="locked()"
+  [sourceItemDisabled]="onLeave"
+  sourceHeader="Available reviewers"
+  targetHeader="Assigned reviewers"
+>
+  <ng-template let-reviewer>
+    <div class="flex flex-col">
+      <span>{{ reviewer.name }}{{ reviewer.onLeave ? ' (on leave)' : '' }}</span>
+      <span class="text-xs text-surface-500 dark:text-surface-400">{{ reviewer.expertise }}</span>
+    </div>
+  </ng-template>
+</med-pick-list>

@@ -1,0 +1,2 @@
+`toggleable` adds a toggle button to the legend, and a click anywhere on the legend collapses or
+expands the content. `collapsed` sets the initial state.

@@ -36,7 +36,7 @@ describe('Docs Site Wave 3 Coverage (SITE-005.S1)', () => {
     // Members listed here are limited to API that exists in @medra.dev/ui and that the generator can
     // extract. Dropped because the library has no such member (docs must match code, L-003):
     // dialog `modal`/`show`/`hide`, confirm-dialog `breakpoints`/`close`, confirm-popup
-    // `#message`/`close`, message-toast `preventOpenDuplicates`.
+    // `#message`/`close`, toast `preventOpenDuplicates`.
     const expectedMembers: Record<string, string[]> = {
       dialog: [
         'visible',
@@ -68,7 +68,7 @@ describe('Docs Site Wave 3 Coverage (SITE-005.S1)', () => {
       drawer: ['shown', 'hidden'],
       popover: ['shown', 'hidden', 'show', 'hide', 'toggle'],
       tooltip: ['tooltipEvent', 'medTooltip'],
-      'message-toast': ['key', 'position', 'preventDuplicates', 'sticky', 'add', 'clear'],
+      toast: ['key', 'position', 'preventDuplicates', 'sticky', 'add', 'clear'],
       'progress-spinner': ['strokeWidth'],
       'input-text': ['variant', 'fluid'],
       textarea: ['variant', 'fluid'],

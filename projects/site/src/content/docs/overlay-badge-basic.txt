@@ -1,0 +1,1 @@
+Wrap any icon, avatar, or element inside `<med-overlay-badge>` and set `value` to position a badge on its corner.

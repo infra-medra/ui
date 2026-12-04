@@ -1,0 +1,172 @@
+change: enhance-message-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 660b0ea
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T12:55:51Z
+    hash: c46482524f35777c8ef8a90088638c8d313bea69171da30cb905e71548c263d6
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T13:37:22Z
+    hash: bd1b8bbe394518b7fe47e77913483e805d37b024bddb84a9991b2a453923b1a1
+    note: "User approved r1 fixes: D-04 and the icons E2E"
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T13:37:22Z
+    hash: 058eb5d9b4038d0e5b047387cbd1841dd30aa2859098a853c6c46af686784251
+    note: User approved r1 fix tasks T007-T008
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T13:50:01Z
+    hash: e96c30e808f5c62e564e8177a222da1c27cafb2d0581ee69e0721108bfc97fd2
+    note: User approved verify after r2 pass-with-findings; r2 F-01 (icon comment) fixed. T006 baseline page-count update and T003 contrast-icon test fix were user-authorized.
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T13:33:00Z
+    recorded_at: 2026-12-01T13:33:00.381Z
+    hash: f2b47828fd4e436bb19e098cd35ab0c8d2b2d0857c146dd9f5292cc314b4f471
+    verdict: fail
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T13:44:50Z
+    recorded_at: 2026-12-01T13:44:50.744Z
+    hash: 273cd5e109552668843074293b7d567fe1c6017ebaab50d7652fbbaa1baaa7d2
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/inline-message/inline-message-parity.spec.ts: 27c7d5fec45440d25df58ac68cd20acd6440e100649cab4d4125db0652deb6f8
+    projects/medra/ui/src/lib/message/message-parity.spec.ts: 7fd8e147c72caa877944ad590d9b7bd5988aa0eace92f21febad0ca94e6a0ab2
+    projects/medra/ui/src/lib/message/message.component.spec.ts: 3f731051f0a9c60b5e72f186769f2155440c83245cb9ef9afd856fba6d9359df
+  T002:
+    e2e/site/message-docs.spec.ts: cca60749a15e172520507df5dafa3d3da7560317b35df956c98d46e1321b08a3
+  T007:
+    e2e/site/message-docs-icons.spec.ts: 9eb9610ee3094fa9ca4e88be5cdbb246159115f7ad3e7568117b8b4cc0b30391
+    e2e/site/message-docs.spec.ts: cca60749a15e172520507df5dafa3d3da7560317b35df956c98d46e1321b08a3
+test_snapshots:
+  27c7d5fec45440d25df58ac68cd20acd6440e100649cab4d4125db0652deb6f8: H4sIAAAAAAAAA5VVXW/bNhR916+4KwaIQi26a7Y92HWQJluRYmlf0jfPQ2nqSiZGkRp5lcT1/N8H6suW4xYrAseyeO7XufdcqrKyjmAHN7asrEFDsIfc2RLiK2GKWgs3ldZhPI9UD/2Enq4xOw+cEnpSpjg2uN4+x1ZaUG5dma6dffTojvHvpTXP8+F8qqQ1zT8u++Njuw/ovSjwHh/QKdoeW5btUf/NPW01+lFQo5XBzsWZ6FPVANLew3EG0dVgwHYRgCdhMqGtwRmQq3ESAbSB/AyW5yOtAoiwDMTgDD5HAABXuXXAfF+QzaF7VujnQE7Iv/s32wR2jQ3AmxKzdJwuLHvYavGif3xxudsN5rDfg7GEb6bPrS8bx/sI4PMk2ieR1MJ7uLWeDkQ1dQ/JzU6bsVzBApaxMrmNJxD7Wkr0Pjw+CmfCdyZMga45RGlNJtw2/JDWkBOe4tU82kdRXhtJyhogfKIbq627CcmwjfU0g9tPH+5+11iioWQGnpwyBfwLtckwVwazJktpjSd4dKKq0MECgin/p0a3vUeNkqxj8cxLWyFcgq+EiRMQ/tj3PAJwSLUzsOScd654Q8ud8rTiuTIZYzKBxSVM/wq5pkuRflm9TP/MXv445UElTCZJU1OGXjq1RhZ/ZQgrESiMJ8Aah6GIgQfpUBCyvvttcbl6otohLHqx8hZ2GNNR85J5Y9tZ8QwJJd1sQkM86w5bx4ErHzrJOe/hRpB6wI6aMZFvtWbx83mKk9UJo8tVG6VjddfnMuki7sPxPooAplO48hKNcMrCu+s/0levLvj9T0FhxOLDixkoD8JAGxkqqxVhUCbVHhwWgbugrjCf20EFI477ond9ErAY6J5HDQCfKpTUTJ9PONlb8YB3aArasF97VoOED+wFEbfwQa9HTniB9JbIqXVNyGJnNcZJcHyNLG6Tjzu/37ITTolUq4cj45aA88bD4AbwjTUklGFx17Nc41NvFlbAvq39fB9en/bh9Qw2woOxILX1COuayJrvpfn7ODzRcheyY+JjrTX7v+VcnJZzMYNCPaCHYUeBMBn0Swpog8oddmq4qxpA+94+tnsLZFhcXyHhdPJHbByAywm0f0MmkyGNVbfV/LFByOWjKMNSOLMtYXHZMckOa2BdFyNZBzlfb3mmHMqgeTa6qZOkW3sZNmW1o9VOk2fZyaJIkh8Od+h7E65MiWErjH1yI8pncutLYUPtw5jLjaB0Xa/XGlONOaWotaq8GmRz6qLnbPBQYiGqjTWDVlr6mpb5nlheioqNr6Cx/xa+/HnVuv2tvX/YWdAv3wQZfIR77MEJ9+oLdrm2KyZMcPj8B4xLecnMCQAA
+  3f731051f0a9c60b5e72f186769f2155440c83245cb9ef9afd856fba6d9359df: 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
+  cca60749a15e172520507df5dafa3d3da7560317b35df956c98d46e1321b08a3: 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
+  7fd8e147c72caa877944ad590d9b7bd5988aa0eace92f21febad0ca94e6a0ab2: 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
+  9eb9610ee3094fa9ca4e88be5cdbb246159115f7ad3e7568117b8b4cc0b30391: H4sIAAAAAAAAA3VSyW7bMBC9+yvejRSgyHYPRaDARZCiC1D00iU9GD4w0kQiQpEqZ2zHMPzvBeksDlAfBBLk2zhPdhhDFOxBjyM1UkKIBQfcxzBAXY/O7LbRdr1M04W6mkzSWq2Z9B4bS9tEr7HH1rbS15i/u5yV6ClRalzOZjjgUDzTWuIm2jvS6jsxm47QhoYxpp1tgmdVQhdYfMB+AkynuOaGvIk24PPNt4vZ/H31cz5BDqnV61EN2lDcZQ1YD+kJLQ2BYRmROstCkdoSWys9fMBgma3vLjJhdKahPriWoipheOcb6P0x1eElDZACSvb4Y6K3vuMaLNH6brnCAsvVVYYlXhW8VgkfHKU3DdydCAH2Pp9VQo+ii8r6xq1bYq2WA7U51UoVxQscb1yrcc39Cb24eoId8prHnTZma6wc43RBglbTNO1pE4YxePLC0+HYgipTgcbKby/W1VCeZBvig20dqaz3Knf8T/RRleRm9yM40qon01rfZSVvBqrxXLEq4WhDrsYch6KoJNzQrWV750i/TXoq7UJjJESt0jyeYxbVvY2cXvxfldd+GAuclQFvOvX0pifLo39mVk1Y+xeLL5GMUPzVG69nZ+dwzgWRGlmyxPBAF63h3sRodqnZSsJXs6GP2Wv2Nsxp1Qn46e/aOL1cZVQqI33/ACwdpTi4AwAA
+last_task_done_at: 2026-12-01T13:42:17.715Z
+suite:
+  at: 2026-12-01T13:49:59Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 7bcd1805b78743889fa64f29c70fc0d01f93600b5cbd27fed3f25b6bb29829d9
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/message-parity.md: 9d38886f269acfa64ac7111dcdef73f5401f0c2ed3844026d216aba027fc9620
+      e2e/site/message-docs.spec.ts: cca60749a15e172520507df5dafa3d3da7560317b35df956c98d46e1321b08a3
+      projects/medra/ui/src/lib/inline-message/inline-message-parity.spec.ts: 27c7d5fec45440d25df58ac68cd20acd6440e100649cab4d4125db0652deb6f8
+      projects/medra/ui/src/lib/inline-message/inline-message.component.ts: 1bb745d28c8f7e0fecafc8480b379f24a040e0505477af353c8a0f781cb7ece2
+      projects/medra/ui/src/lib/message/message-parity.spec.ts: 7fd8e147c72caa877944ad590d9b7bd5988aa0eace92f21febad0ca94e6a0ab2
+      projects/medra/ui/src/lib/message/message.component.ts: f2dbb61080d2d28a4e7cd7797a11a947157e6d478b3052202c34e6aec9301233
+      projects/medra/ui/src/lib/message/message.styles.ts: c26a515d43f8777c3bfaf9a3cea20ea8727c382dc186fdf520bb50ee1f58d653
+      projects/site/src/app/nav/site-nav.ts: 1b2f4a863a942c6bbb73df9ec3beb9d70da7d7f09336efc7d45f1d470b0950e9
+      projects/site/src/app/pages/docs/components/demos/message-accessibility.demo.html: a9414cb8860421447a73f88015c775258cab993f29f104e7738979238a984b1d
+      projects/site/src/app/pages/docs/components/demos/message-accessibility.demo.ts: 3f5834d8baaac6c0d3e836c5189f389fc41ffa4c7d67df206e07c23ffa09de36
+      projects/site/src/app/pages/docs/components/demos/message-basic.demo.html: 2d47b3da16c5675f1d7ccbff50db1a3052b0b719322959f7a9b04cc09c474063
+      projects/site/src/app/pages/docs/components/demos/message-basic.demo.ts: cc71a1c5095629554486255a7c555e686a68413128663ccb221892366ba7a3d3
+      projects/site/src/app/pages/docs/components/demos/message-closable.demo.html: 1058b0293d48c7f0e2016421a5eea2dfd195345414c418a86f2b3ae9d4c56624
+      projects/site/src/app/pages/docs/components/demos/message-closable.demo.ts: 7b12771e528ba6853fd0b1a6222629d237294b05a07794e051c9bd0acacf1dd7
+      projects/site/src/app/pages/docs/components/demos/message-customization.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/message-customization.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/message-form.demo.html: 591c99b2b8547e859f3f2d6f27ddb8c318e0888077b68497817aa008353e6406
+      projects/site/src/app/pages/docs/components/demos/message-form.demo.ts: 36675f3b5fdc1d55300cff1ec0b579a359bca538dd1f63f17b40cd34559cee52
+      projects/site/src/app/pages/docs/components/demos/message-icon.demo.html: 75c55f9febf1dfb566e04cd3cf892b2b0f7e4acfc2b1fa75be6eaee67ea99da8
+      projects/site/src/app/pages/docs/components/demos/message-icon.demo.ts: 8ab1a1e21761cd00cfd3b618e225ede512c53a99c4131fb8e283ef3329614dce
+      projects/site/src/app/pages/docs/components/demos/message-life.demo.html: 2e6626a2b8c3634de968d899ddd03dbaf79ecd2d8d75b08a58c985dd1530ff94
+      projects/site/src/app/pages/docs/components/demos/message-life.demo.ts: 7ffb7e5c68164b7fb2847d0e31fc8b110095e4d813ac2b287de34138fd0322ca
+      projects/site/src/app/pages/docs/components/demos/message-severity.demo.html: c2c59ab3e2c871f128a3f0f5c3bd09fc2c0778b2a9b3804a989656fc41958b5b
+      projects/site/src/app/pages/docs/components/demos/message-severity.demo.ts: 303646d77da64ee0239f56c09c890dc773eb7999c1fb72424ce6d91d83655b49
+      projects/site/src/app/pages/docs/components/demos/message-sizes.demo.html: da54a7b0bb313bb9e528d4818ce1b668a4ffe439660005a319d11f97ccdcf546
+      projects/site/src/app/pages/docs/components/demos/message-sizes.demo.ts: 8f7adfd680ba6f1b944447c6893a194064a12cd88725efe21cb23e7be695a6e1
+      projects/site/src/app/pages/docs/components/demos/message-variant.demo.html: 402a2eb92449a35bcd574dc588928513632a113ed828d33239323d184bd5d0ac
+      projects/site/src/app/pages/docs/components/demos/message-variant.demo.ts: b2f5ba1cc410d2d570e75d83a94740c1f96ad157a03f118f112000bf9a637860
+      projects/site/src/app/pages/docs/components/message-toast.page.ts: 5c845c2cf2c76d5d8d095cb39d27d928b819fa1d5c27586dcffbd6a97824abb2
+      projects/site/src/app/pages/docs/components/message.page.ts: 436bf17ecbd3db1a0b28bbc2c29b3e9734a5287232bcecd05ad118be5e2fda5f
+      projects/site/src/content/docs/message-accessibility.txt: 234519abba2e90d295ad97733a9cc5d1cdddad48b5d65588ce4e13e75b758936
+      projects/site/src/content/docs/message-basic.txt: 6e33cc0b6bf9e18253576ea5076ca70c6ec01ded5c6bdf56d4d3c181bc9e542f
+      projects/site/src/content/docs/message-closable.txt: 3b4802fe372f2d92db9f9e0f1c6f1e2a1c0c9294f1a58c0a6e0297ed53601e2b
+      projects/site/src/content/docs/message-form.txt: 504615e6513164eb171c75714d33fda58702df291b9abb6df05d8383dd043d09
+      projects/site/src/content/docs/message-icon.txt: 56de8763e65a10da85e167313c873d77eb4871f717b80aba1b0dedf48e82ea73
+      projects/site/src/content/docs/message-intro.txt: 343d12b6208d00b62cb97c3e294b0f5184a26f8b54efa52d3b13ec14b99691b8
+      projects/site/src/content/docs/message-life.txt: eeba2fdd7fd3c349fcc0da0fa7bcc599c4f863dd9725fda7e844efc57fd9a57c
+      projects/site/src/content/docs/message-severity.txt: 91faf30c8d1c62913b41c0e4f5f8e50d7157812b450e3d510a588f53374fef7e
+      projects/site/src/content/docs/message-sizes.txt: 00d553cfcf79197dbf738ea810ab692d23c6939e856fe283222b412d36ca6491
+      projects/site/src/content/docs/message-toast-customization.txt: deleted
+      projects/site/src/content/docs/message-toast-intro.txt: 93b6b19ee469cc2df4a2de48278999a6a1d91a34237e968dbbf6e38d960bf22d
+      projects/site/src/content/docs/message-toast-message.txt: deleted
+      projects/site/src/content/docs/message-variant.txt: 023653c9bdc455e0132f1b9872684dd8f7a007ed80b86d878d989859d8452146
+      projects/site/tools/generate-api-docs.mts: f987c00353aa550e2eb792624fd3904d713a0de3a3bb5766fc6ad47567e3cb23
+      tests/docs-site/component-pages.test.ts: f348801fafbb2fb2f22f4a46e6cca5080656b16bfda3d5d3be0da986d6402f85
+    "2":
+      .changeset/message-parity.md: 0271c2be163af60b2c76dec4ac4798359f754242a1144d9ed90fd05644249430
+      e2e/site/message-docs-icons.spec.ts: 9eb9610ee3094fa9ca4e88be5cdbb246159115f7ad3e7568117b8b4cc0b30391
+      e2e/site/message-docs.spec.ts: cca60749a15e172520507df5dafa3d3da7560317b35df956c98d46e1321b08a3
+      projects/medra/ui/src/lib/inline-message/inline-message-parity.spec.ts: 27c7d5fec45440d25df58ac68cd20acd6440e100649cab4d4125db0652deb6f8
+      projects/medra/ui/src/lib/inline-message/inline-message.component.ts: 1bb745d28c8f7e0fecafc8480b379f24a040e0505477af353c8a0f781cb7ece2
+      projects/medra/ui/src/lib/message/message-parity.spec.ts: 7fd8e147c72caa877944ad590d9b7bd5988aa0eace92f21febad0ca94e6a0ab2
+      projects/medra/ui/src/lib/message/message.component.ts: f2dbb61080d2d28a4e7cd7797a11a947157e6d478b3052202c34e6aec9301233
+      projects/medra/ui/src/lib/message/message.styles.ts: c26a515d43f8777c3bfaf9a3cea20ea8727c382dc186fdf520bb50ee1f58d653
+      projects/site/src/app/app.config.ts: aba1d66baa242759566103061153f0e816c4d0e06f112160e5e3186136a4cbf8
+      projects/site/src/app/nav/site-nav.ts: 1b2f4a863a942c6bbb73df9ec3beb9d70da7d7f09336efc7d45f1d470b0950e9
+      projects/site/src/app/pages/docs/components/demos/message-accessibility.demo.html: a9414cb8860421447a73f88015c775258cab993f29f104e7738979238a984b1d
+      projects/site/src/app/pages/docs/components/demos/message-accessibility.demo.ts: 3f5834d8baaac6c0d3e836c5189f389fc41ffa4c7d67df206e07c23ffa09de36
+      projects/site/src/app/pages/docs/components/demos/message-basic.demo.html: 2d47b3da16c5675f1d7ccbff50db1a3052b0b719322959f7a9b04cc09c474063
+      projects/site/src/app/pages/docs/components/demos/message-basic.demo.ts: cc71a1c5095629554486255a7c555e686a68413128663ccb221892366ba7a3d3
+      projects/site/src/app/pages/docs/components/demos/message-closable.demo.html: 1058b0293d48c7f0e2016421a5eea2dfd195345414c418a86f2b3ae9d4c56624
+      projects/site/src/app/pages/docs/components/demos/message-closable.demo.ts: 7b12771e528ba6853fd0b1a6222629d237294b05a07794e051c9bd0acacf1dd7
+      projects/site/src/app/pages/docs/components/demos/message-customization.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/message-customization.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/message-form.demo.html: 591c99b2b8547e859f3f2d6f27ddb8c318e0888077b68497817aa008353e6406
+      projects/site/src/app/pages/docs/components/demos/message-form.demo.ts: 36675f3b5fdc1d55300cff1ec0b579a359bca538dd1f63f17b40cd34559cee52
+      projects/site/src/app/pages/docs/components/demos/message-icon.demo.html: 75c55f9febf1dfb566e04cd3cf892b2b0f7e4acfc2b1fa75be6eaee67ea99da8
+      projects/site/src/app/pages/docs/components/demos/message-icon.demo.ts: 8ab1a1e21761cd00cfd3b618e225ede512c53a99c4131fb8e283ef3329614dce
+      projects/site/src/app/pages/docs/components/demos/message-life.demo.html: 2e6626a2b8c3634de968d899ddd03dbaf79ecd2d8d75b08a58c985dd1530ff94
+      projects/site/src/app/pages/docs/components/demos/message-life.demo.ts: 7ffb7e5c68164b7fb2847d0e31fc8b110095e4d813ac2b287de34138fd0322ca
+      projects/site/src/app/pages/docs/components/demos/message-severity.demo.html: c2c59ab3e2c871f128a3f0f5c3bd09fc2c0778b2a9b3804a989656fc41958b5b
+      projects/site/src/app/pages/docs/components/demos/message-severity.demo.ts: 303646d77da64ee0239f56c09c890dc773eb7999c1fb72424ce6d91d83655b49
+      projects/site/src/app/pages/docs/components/demos/message-sizes.demo.html: da54a7b0bb313bb9e528d4818ce1b668a4ffe439660005a319d11f97ccdcf546
+      projects/site/src/app/pages/docs/components/demos/message-sizes.demo.ts: 8f7adfd680ba6f1b944447c6893a194064a12cd88725efe21cb23e7be695a6e1
+      projects/site/src/app/pages/docs/components/demos/message-variant.demo.html: 402a2eb92449a35bcd574dc588928513632a113ed828d33239323d184bd5d0ac
+      projects/site/src/app/pages/docs/components/demos/message-variant.demo.ts: b2f5ba1cc410d2d570e75d83a94740c1f96ad157a03f118f112000bf9a637860
+      projects/site/src/app/pages/docs/components/message-toast.page.ts: 5c845c2cf2c76d5d8d095cb39d27d928b819fa1d5c27586dcffbd6a97824abb2
+      projects/site/src/app/pages/docs/components/message.page.ts: 436bf17ecbd3db1a0b28bbc2c29b3e9734a5287232bcecd05ad118be5e2fda5f
+      projects/site/src/content/docs/message-accessibility.txt: 234519abba2e90d295ad97733a9cc5d1cdddad48b5d65588ce4e13e75b758936
+      projects/site/src/content/docs/message-basic.txt: 6e33cc0b6bf9e18253576ea5076ca70c6ec01ded5c6bdf56d4d3c181bc9e542f
+      projects/site/src/content/docs/message-closable.txt: 3b4802fe372f2d92db9f9e0f1c6f1e2a1c0c9294f1a58c0a6e0297ed53601e2b
+      projects/site/src/content/docs/message-form.txt: 504615e6513164eb171c75714d33fda58702df291b9abb6df05d8383dd043d09
+      projects/site/src/content/docs/message-icon.txt: 56de8763e65a10da85e167313c873d77eb4871f717b80aba1b0dedf48e82ea73
+      projects/site/src/content/docs/message-intro.txt: 343d12b6208d00b62cb97c3e294b0f5184a26f8b54efa52d3b13ec14b99691b8
+      projects/site/src/content/docs/message-life.txt: eeba2fdd7fd3c349fcc0da0fa7bcc599c4f863dd9725fda7e844efc57fd9a57c
+      projects/site/src/content/docs/message-severity.txt: 82aec36d173c341bab80b2b07ae46d004bffac2e933a5cbb957362498a966354
+      projects/site/src/content/docs/message-sizes.txt: 00d553cfcf79197dbf738ea810ab692d23c6939e856fe283222b412d36ca6491
+      projects/site/src/content/docs/message-toast-customization.txt: deleted
+      projects/site/src/content/docs/message-toast-intro.txt: 93b6b19ee469cc2df4a2de48278999a6a1d91a34237e968dbbf6e38d960bf22d
+      projects/site/src/content/docs/message-toast-message.txt: deleted
+      projects/site/src/content/docs/message-variant.txt: 023653c9bdc455e0132f1b9872684dd8f7a007ed80b86d878d989859d8452146
+      projects/site/tools/generate-api-docs.mts: f987c00353aa550e2eb792624fd3904d713a0de3a3bb5766fc6ad47567e3cb23
+      tests/docs-site/component-pages.test.ts: f348801fafbb2fb2f22f4a46e6cca5080656b16bfda3d5d3be0da986d6402f85
+archived:
+  at: 2026-12-01
+  sequence: 89

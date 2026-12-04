@@ -1,0 +1,55 @@
+change: restyle-docs-and-getting-started
+created: 2026-12-04
+track: fast
+phase: archived
+diff_base: abb0287
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T11:24:07Z
+    hash: 6b3e58f2e90112723c97fe58a7d13830f1b1109602445c04920e93f21f9375e3
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T12:26:30Z
+    hash: 227166166098da76d3dc029271aac6cc2da5df32d24d20225f5fc82183286a37
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T11:59:04Z
+    recorded_at: 2026-12-04T11:59:04.086Z
+    hash: f5937f2a35ad47fc745d5cd64344a85f733e6acb5e473c8b52ce99b9b5c14ebb
+    verdict: pass
+    report: reviews/2026-12-04-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/foundations.spec.ts: 966fbd5814c3a8837687628251f6db3c740db0436b42f4852ecf61351b92ec82
+  T003:
+    e2e/site/foundations.spec.ts: 966fbd5814c3a8837687628251f6db3c740db0436b42f4852ecf61351b92ec82
+  T005:
+    e2e/site/getting-started.spec.ts: 3b4d7eb87a953f4ea0475d6897d1255adf60182cbe954e59522115f957f1764b
+test_snapshots:
+  966fbd5814c3a8837687628251f6db3c740db0436b42f4852ecf61351b92ec82: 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
+  3b4d7eb87a953f4ea0475d6897d1255adf60182cbe954e59522115f957f1764b: H4sIAAAAAAAAA61WW2/bNhh996/4HoZSBiz5sj45SDYky4oAA7I1xfpQFAhNfpaI0KRKUnIMw/99EHWxJFupO/TBkEWR55zvTrFJtXGwB3xNkbkJOLQODrA2egPk91TS3daIOHHT4gO5Go2KZ8TRMiNWGJAP6JxQMVhHjUMOFpkTWpEJBGO4voH9CGA6haeHT/fhbP4+epqPwJMEpLW2BJcgWMFxRQ1IYZ0FzNHsIC7xwxo/pTGSCVC7UwyCvX+HQ0MFQLdUOL8cxdrpgEy5Znbaw5kK5YzmWSl2fOWPMq2sa1RcVyDobncftcSAKJqLmFbm7UHRDS6BPJX7CRzGVyOPs9YGghJM0hVK0Gv4Qh7ajBMgD8o6KmWNR/7JBHsp/eg/FwDk67gyqzasjFNQiWyrk0K9tHSVzIfxOHL6Fv8VVqwkBpWlhxOhVmZxqVP0dIqezm+FzrDRKfo6SzyDNtXKIlyfROT5fER+2RcaDs+VRKhNrZF+i6yjLrNBZVKwmM2avR3n9OOWIOVCxd45EnOUS5gPewbqQE6n8MfjXTib/drO2uPSEurkf2olpwWDiqMBJpEasA7TcLULiydIutOZA6o4dHJpOJtLZ5a41/Clsnbvw7WEfqwSav82mC9hTaXFCSh8dX8VebA8SbeNUHea463U7MUuYQaHySl450QD7kyGE0gN5kfsjow2bTere6yLM6zd9HqTtCOvY6vPyRO6+Tkjq61vEHVNaPP8qTPFvQALjzmaXOD2DSu/nvYH4XBTlJ2P8M+ooQIw+l+FNFhJUjPqtAnIhgoF1DjBJEIyJ+cr6DvFeL6J3hqknJlssyLnKrPjlmRxpzPlul4ZELkg44gVu4O+NyqUCTy3nQY20ZnkkNAcwTqTMZcZ5JAs6slmn0t1HwxSh+ZTQtWjuf+WURksjkrFGgKP2skFuIHZMciNlO+aQdM0ZJpjuCpgjiYNKjmlbsw/dJ2Z0lgoH46LB15/5B8hyhl4PgmqLQMp0/irqkN4987XRtQUYttvA9hvTEOFW/iI8f1rGnRhiwlGxkPToJwHP4eyaRzDlJ3I6BzNWuptN88xpzKjDoPyesU1yzaoXFT/uZfo3y0zWsrPgrsEbmArFNfbSCiFxq/1q6EmqzqCnx/du8KF96p2+64ALu0oG+QhS5C9rPTrmd7yQ7c739Ur/kurrOAvDl5QX+89dJHsxe8/YGH5TUULAAA=
+last_task_done_at: 2026-12-04T11:49:05.996Z
+suite:
+  at: 2026-12-04T11:57:45Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 4dc97a7ac5c8f795865df09ccee1fef4a9e43fb238c22833b2c32a5f767d369f
+archived:
+  at: 2026-12-04
+  sequence: 127

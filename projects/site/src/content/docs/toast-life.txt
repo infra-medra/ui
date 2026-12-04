@@ -1,0 +1,6 @@
+A toast closes itself after `life` milliseconds: the call's own `life`, else the host's `life`
+input, else 3000. Set `sticky` for a toast that stays until the user closes it, which suits
+messages that need action. The timer pauses while the pointer is over the toast or focus is inside
+it, and restarts with the full `life` once both have left. The host's `(closed)` output, like
+`ToastService.closed$`, reports each toast a user closes or whose `life` runs out, with the reason;
+`dismiss(id)` and `clear(key?)` remove toasts without an event.

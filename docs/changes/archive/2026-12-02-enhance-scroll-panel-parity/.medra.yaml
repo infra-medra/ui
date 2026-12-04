@@ -1,0 +1,112 @@
+change: enhance-scroll-panel-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: ae40509
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T20:10:45Z
+    hash: 95e2c190b0346eecdbec929a65d0297fa0e18da1a1d958db26092e95a4173dc3
+    note: User approved the ScrollPanel parity proposal in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T20:37:21Z
+    hash: 7169b340fbf10ce5ff834882f33a85ac7af54d43302fca5050999fabc52239fd
+    note: User re-approved the plan with the verify r1 review cases
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T20:37:22Z
+    hash: b06dd2ad128647736a7eb691fbb8110f65dbe16de94803ced478670084eea461
+    note: User re-approved tasks T005-T006 for verify r1 findings
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T21:40:15Z
+    hash: 9a94b4813605bf40ada6aaf35d2962f5a120f104af11b1f5a31971593bcffc06
+    note: User approved verify after reviewer r2 pass
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/scroll-panel/scroll-panel-parity.spec.ts: c356f539beea0f14c64fa3286232f4f9360c7059026dc591f2d85b04db8628bf
+  T002:
+    e2e/site/scroll-panel-docs.spec.ts: ac8fe4c8564fe6f6ad6010c13d8a6edf0dd6474a3062098d6f7d16163389ac86
+  T005:
+    projects/medra/ui/src/lib/scroll-panel/scroll-panel-parity.spec.ts: c356f539beea0f14c64fa3286232f4f9360c7059026dc591f2d85b04db8628bf
+    projects/medra/ui/src/lib/scroll-panel/scroll-panel-review.spec.ts: 3adbb3e8aca4f22f7515155aa11890bb7bd4b8e7b0dacd41c3914686338a4fc1
+test_snapshots:
+  c356f539beea0f14c64fa3286232f4f9360c7059026dc591f2d85b04db8628bf: H4sIAAAAAAAAA91XXW/bNhR996+4y0MlAZbiNmmxKHHQpOvQYulWNBn6EAQoRV3bXChSI6/ieEH++0BK8qfSeFmHAnswYPN+8Nx7Di9pUZTaENzBG12UWqEiuIeR0QUEr5kaV5KZXa4NBoc9seH6s7ilymAfLtDSKebdobuEloQaL6c4nW36lpLRSJsizoyeWjTL/ufcaCk/MoVyE2iya705Lp094a1DcNjrvZ67h3c9AEtM5UxqhSmQqbDfA6g3sSlcdu1y5VwIC4cOU/jSAwA4KjCPlzcFLpm1w52C3caT+NX+DlxawvJquLM/2Dn2MQBHJViaSRzuTFCMJ5TCi8FgUN4ewlTkNJn/3Dk+Y2aMwLUiVHS0W9YZjnbXt3XrX/q9+6jn94dzwvKdtrTo0d399+vBo3XvHF8wKZ9Q56+MxA1uVjqqFCehFfiocFTrM91Q7FGlrpWequMohXcXH87eSix8jh6AQaqMgjY4UX6v1oPZ5YAo+bNCMztHiZy0OVoyHYfBehVB9MNhbxllofl13e8PSEZwG6JcAdSHojak8Am5NvmRJSPUuA+qKjI0Dv+NFrkHPtIGQq6VJbi8xlkfbpis8Ar0CH7L/kBOCSoyAm3YJI0iHwetOceRUPjR6BINzUKUffB57upMfUfUSIwrwzLZaAfuo8MewP1KWaVB21HKNc5SqPFHKfyCs0wzk7+9aRtfQ0f/ewgKp6s+YXCNs1xPVeAQeWBZlWUSbSNj4ExxlBvgUCa5sCUjPqkT+S28qeHaL3hqcrTciAzDYOkcQMmMoFnQhzCC4bEHu7sLry1HxYzQ8NPJRTx4sZecP3dHicJgsZBCrYALXUKGM61yoAlCwW5FURVgSZcWGK0u+ghXB+jRyCKt7Nw2qtEnDNvpm3CDjHBx2DtOia8a2tgkR0JObyZMjdGGjbHhQcJw9Rg15i7ROkZq1O+WTngfuBSoaGnNU7K0i1BuGnFXxQJTVo0b0dTHKzydJbkwyF05YdeAiqJm1CyG//s2M7Odt0ddTLt/MmcpPDg4OGhKxdsSOYUoF+YoIX2K4fMfB4Na+XU93XJ4sS6HFykwI9gZy1BKzE9nYLCUjKP1AnC2WDrjExnv7M0q5fMGfcJRYpHeq7KiMJjDCvoQ1IKQehxsr5eJtrTE4tem5kpzXVwyRjohMiKrCMPAaIlB1HQ6MDgWWgXRY1FLzZvHbhSyHD5htjNcYp7N5jlGTFpsRbttEz23rpNKE9qYBLmKtujlNuWt4uvaYpsqNwp8RMt761reS2EqaALunQMWqd9I2Oipm862GQiQzWoXpnJ3M/jx7jxrhTReT9X7+nvnv5tvzYDpmHKNZWPW9VdCPi+eeKsRC0O9vjYhfcMsDOGyiWpv1z4EJ67ZP7krMeo/yfp7+bDtkyukNV81mNqJ6EEleOOmc3OfOvb8N/eOYJWkjzXZmLdKc3fyo5N1f/CAyxmOaNXnq3rdX9fr/rJeK+UVO28RCAsSRwSkvTjbvyD/24u3fWZ166WD7U1W18fH11jdgrCX64S9TD0VdaqMGTDI8vqijOPF2zpjJqZJVWR+wqxbrPgLgVeWdAFl/bIVaL8Hr/6fC7qTfGIMmyXuv2u4ynPifc6EpTUGmljXzDdaERMqDC47m5DeMBPGMddSm9hWZsQ4xnuDQXS1djl0pcyZuU7/Qd5XD+dNrC4wDLnvMk8sMUP2s6BJB3DHURpED4+J+bxcSt2sAXTvscjuIadBBM+eAU+E4rLK0YZBXVBHqdFiJjZf/g2w+U9Yh/gsTeMpZteC1hFcpdk43kTcifabgt0G4lU63QKb4/Q7QJt8K2huVLnP3wr9MmYgEwAA
+  ac8fe4c8564fe6f6ad6010c13d8a6edf0dd6474a3062098d6f7d16163389ac86: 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: H4sIAAAAAAAAA71X227bOBB911dMDRSSAEk2doM++Ibe0UW7aYHmLTBQShpb3FCklhzZMVz/+4KUZFtO0iYFtg9BbGou55y5iOZlpTTBDt6oslISJUVg+EoyAXtYalWC/5LJVS2YHmZKoz/x+B2X9/yWao0RXKGh15jf7zokNMTl6jTE10wrIb4wieIQ7eCdDI17HFf2eZJ1Bv7E814ezIOdB2CIyZwJJXEMpGuMPIAmiRnD9X1ZFtaEsKwEIxzDNw8AYFpiHp8mhUwwY2aDkt3GRfziYgDXhrBazAb2XxAO5s4PYMplVRMwzVksWIpiNnjPBaEewPBgU4GhrcDZoEC+KmgMf4xGo+p2MphfMSEgU5JQ0nRYNR7T4Tkce/4t8vah53DBV8LqgzJ01M6KoZHlSootWIwwa+s5lXWZoobvIGsh5sHFKJx4+9+mZKvBmZ5wHcdHy5TpmIq6TMdrpoM4zpRQOk41k3n8YjQKF5AzfTN+tM+F9Rm4zP9fDT6vUWue41kd9p63rGVGXElwfsGymZLxnbmZ1vJGqo2ch2P4cPX3p3cCy2MtqdYSOudEMuJr7CyYOXUIk39r1NuvKDAjpacnj+aBf87DD5+5+h9QGqS6CmzPjKHXKzCDi1E4dngeJnGnF+cTDwBFj9PE27swmZKGumAw6xZHkmlkhMeOvBM0nBxBHDfCX9K2bYaJRZ8YJEejZ5sjYUZvCiZXaAL3qAGBll+vQo2f0hA0Ftc3uI1gzUSNC1BL+Jz+gxklKElzNMEOGlk/nDRUBJngKOnkDPZh6LhDFyDHJZf4RasKNW0DFBG4TLsmV2QBLvmq1iwV7TTC3oHbHztj1zGMLJN9v6SVRmMCYnqF1KuDyzQGQ5rLVQRcchrDR9ymiun83dpJyglmsNuHZw9O6ofu+wwkbvo2gX+D21xtpG/ZOFJpnaYCTbtUILPlEkdiESRJYmG0DBvMSc5NxSgrmqgun3vckncHjnKOJtM8xcA/WVGgcc1xAxkzaPwIghBmc4efU+ALZGs0wCQwrdXGwgTaVpgDl/a02ehcGp4jUIFNk4Dbjb1gnRw7VwG7cN0kOaDnUjUVQdEf1cB3yfzwWQT+K4vmrRWvjYC3FWYte9s0rBb0RbuvmIcJqdcYLJkweGYvkqYxr1TVWo2a7gknntMgQZYVwbXPBH3ErR+Bn5EW7ccSidmPC7tlHIkwcOH9XKEBqaw2hDrDivoiFihy2HAq4LnxI+cTlCrnS476RLQfy/aQcD2BbHddd6EXvRH5FeF+Lh3A3hLqBAyOWjT2oGRfi02hDLYkuAEm7Mt5Cy2YuOrQPKGhhkN4BRuer/Ce7iyYzAUad2LzczIolsBk3o6cAU6TE4eyNuQIlGqNSdM/d7qz8sNnCcub4f7EDaFEfTrk7WhaAo3aLbG3Dc8gvHcYfrw32pK4RXVa8/a8v1C6njlfK03NusG4n9hDS+ZxDWTT/OLgjSKIL0YRXLq3bXLJLhfdjLXLydbp0EwGSLmTVKuNQd3MGGuueWoJz6tu2tzb76eTdnhHPnLafudcCSQDDIR9fbrutTc/B7IuUTfXSKgY16CxEixDSBUV3VyBuxE2Vmeb//F3j3svdi3aH9wqugRtcpjBK63ZNrG/aYL+PSNxNnae+g3UulqF3ihJjMvAf9pF2f95wF+4Sj8UVSp6IlRT6yXLMP7zCWEfC7iLfSKEHTz79x+UJwY37g4AAA==
+last_task_done_at: 2026-12-02T20:44:56.964Z
+suite:
+  at: 2026-12-02T21:40:08Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 568bada642bf2b14ce6e8c0580dc7d6ec8c263e2825066d8089850e77f1cd355
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/scroll-panel-parity.md: ecf9701019c05b7d36fe83d60f68b9bc03cba159026d490a8961b9943fc4b540
+      e2e/site/scroll-panel-docs.spec.ts: ac8fe4c8564fe6f6ad6010c13d8a6edf0dd6474a3062098d6f7d16163389ac86
+      projects/medra/ui/src/lib/scroll-panel/scroll-panel-parity.spec.ts: c356f539beea0f14c64fa3286232f4f9360c7059026dc591f2d85b04db8628bf
+      projects/medra/ui/src/lib/scroll-panel/scroll-panel.component.ts: 558c76f224b8c9b5dca27d5c2485b8c04b3038ed28027ae868d23653f9857249
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-accessibility.demo.html: 26db701436f0853737f476b1737ca6edb7d3a2933bd78b088508310e9cbd35d8
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-accessibility.demo.ts: 09638d82083bf5f65f61d69ffa25ed0883d3755ed4cba966122ee355d0a3bd31
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-basic.demo.html: d1955eb2611ff290b7f2ca16d143bd1ba8e34289bd681a048ba6a86597e544e4
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-basic.demo.ts: bee070f2ce4c06348fa77ac0123bf8d4ca06a3e1661371d5c8e4e954f485c13c
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-custom.demo.html: 12e9fee9e6b9013a2610256ce9c1ce0a98f2abe0cc2b4477ce22ea18b02a725b
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-custom.demo.ts: d0326469eb8374b5d203a33b74044e999ed9515e8c9e41f59596ae906e8eb4e1
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-horizontal.demo.html: 62af0f561375de03e0d48c7aa588083ada2fdac590b6c3e6c86fb8bba1ff9fdf
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-horizontal.demo.ts: c5f48deb69ea1179b72a2914fca615658c0993f4b929c4d205bdebe2beef9d59
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-keyboard-step.demo.html: b86ca5da473e13d7a4347ee8dadb46b524326ec5fab9cb1bfa4b8c5e8c9f8d8c
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-keyboard-step.demo.ts: 3b0236fee09c2bfc19dcad32734e3148449fe7405485804938abe8d368a999b7
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-scroll-to.demo.html: 73261922a12a7e358c16e10fe67538fb781f846fccb82c761d720da199250485
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-scroll-to.demo.ts: 7bda8a0d214599a6c4b3a2ee012a984ac75f8e51f6d8ecfc0d160a092d5629be
+      projects/site/src/app/pages/docs/components/scroll-panel.page.ts: 34381d274e70f025dba0eeb14818f3a01e1948b11402495e19e7dd9e27aa669b
+      projects/site/src/content/docs/scroll-panel-accessibility.txt: 5ed34bff17ee51e658519e89299948fb39e90da319f5dc276ae403240c0fe2c0
+      projects/site/src/content/docs/scroll-panel-basic.txt: e5f0458202ebd1d81e989ac60ab5bc72f78eefd1cf0c71092206224cbd74fd48
+      projects/site/src/content/docs/scroll-panel-custom.txt: fae1ecb69129379d13851e18b14caa3707fb1267711df6ba22566a0ada841e39
+      projects/site/src/content/docs/scroll-panel-horizontal.txt: 22a4c97c3cd1f4ffe66153e803bb7ea73f19e0b73e1be4dec5365f842d499ad0
+      projects/site/src/content/docs/scroll-panel-intro.txt: b705ca24cceb673c27bb1ad54ab7808b286f4060b3d7d433c921e50080d582d9
+      projects/site/src/content/docs/scroll-panel-keyboard-step.txt: a576be942a83444de81955881de5a8f819f6d341daf89899041b1b7a29d41619
+      projects/site/src/content/docs/scroll-panel-scroll-to.txt: fe4d5f1ce570a262e244f517c4e9bd0d653340f9b9d13bbc3de2f2cc0994be5f
+    "2":
+      .changeset/scroll-panel-parity.md: 40a42c57ff0bbaf60ab66f34a421663823b23014f02e4b8814d5c33c02ab9a86
+      e2e/site/scroll-panel-docs.spec.ts: ac8fe4c8564fe6f6ad6010c13d8a6edf0dd6474a3062098d6f7d16163389ac86
+      e2e/site/scroll-panel-focus.spec.ts: 2c9732d5f9f57a8ebf08105e178d289db0bbd511a086e733da18a0039d72aa67
+      projects/medra/ui/src/lib/scroll-panel/scroll-panel-parity.spec.ts: c356f539beea0f14c64fa3286232f4f9360c7059026dc591f2d85b04db8628bf
+      projects/medra/ui/src/lib/scroll-panel/scroll-panel-review.spec.ts: 3adbb3e8aca4f22f7515155aa11890bb7bd4b8e7b0dacd41c3914686338a4fc1
+      projects/medra/ui/src/lib/scroll-panel/scroll-panel.component.ts: d0708a0bef90de9c303d654d5cc57fcf918dc1c74a9034a91610d7ee95b3c1f0
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-accessibility.demo.html: 26db701436f0853737f476b1737ca6edb7d3a2933bd78b088508310e9cbd35d8
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-accessibility.demo.ts: 09638d82083bf5f65f61d69ffa25ed0883d3755ed4cba966122ee355d0a3bd31
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-basic.demo.html: d1955eb2611ff290b7f2ca16d143bd1ba8e34289bd681a048ba6a86597e544e4
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-basic.demo.ts: bee070f2ce4c06348fa77ac0123bf8d4ca06a3e1661371d5c8e4e954f485c13c
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-custom.demo.html: 12e9fee9e6b9013a2610256ce9c1ce0a98f2abe0cc2b4477ce22ea18b02a725b
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-custom.demo.ts: d0326469eb8374b5d203a33b74044e999ed9515e8c9e41f59596ae906e8eb4e1
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-horizontal.demo.html: 62af0f561375de03e0d48c7aa588083ada2fdac590b6c3e6c86fb8bba1ff9fdf
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-horizontal.demo.ts: c5f48deb69ea1179b72a2914fca615658c0993f4b929c4d205bdebe2beef9d59
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-keyboard-step.demo.html: b86ca5da473e13d7a4347ee8dadb46b524326ec5fab9cb1bfa4b8c5e8c9f8d8c
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-keyboard-step.demo.ts: 3b0236fee09c2bfc19dcad32734e3148449fe7405485804938abe8d368a999b7
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-scroll-to.demo.html: 73261922a12a7e358c16e10fe67538fb781f846fccb82c761d720da199250485
+      projects/site/src/app/pages/docs/components/demos/scroll-panel-scroll-to.demo.ts: 7bda8a0d214599a6c4b3a2ee012a984ac75f8e51f6d8ecfc0d160a092d5629be
+      projects/site/src/app/pages/docs/components/scroll-panel.page.ts: 34381d274e70f025dba0eeb14818f3a01e1948b11402495e19e7dd9e27aa669b
+      projects/site/src/content/docs/scroll-panel-accessibility.txt: 5ed34bff17ee51e658519e89299948fb39e90da319f5dc276ae403240c0fe2c0
+      projects/site/src/content/docs/scroll-panel-basic.txt: e5f0458202ebd1d81e989ac60ab5bc72f78eefd1cf0c71092206224cbd74fd48
+      projects/site/src/content/docs/scroll-panel-custom.txt: 85abaceb6fe6d142e539063de66875d1fa6a75da1e47967de3fd0e07d967703b
+      projects/site/src/content/docs/scroll-panel-horizontal.txt: 22a4c97c3cd1f4ffe66153e803bb7ea73f19e0b73e1be4dec5365f842d499ad0
+      projects/site/src/content/docs/scroll-panel-intro.txt: b705ca24cceb673c27bb1ad54ab7808b286f4060b3d7d433c921e50080d582d9
+      projects/site/src/content/docs/scroll-panel-keyboard-step.txt: a576be942a83444de81955881de5a8f819f6d341daf89899041b1b7a29d41619
+      projects/site/src/content/docs/scroll-panel-scroll-to.txt: fe4d5f1ce570a262e244f517c4e9bd0d653340f9b9d13bbc3de2f2cc0994be5f
+archived:
+  at: 2026-12-02
+  sequence: 107

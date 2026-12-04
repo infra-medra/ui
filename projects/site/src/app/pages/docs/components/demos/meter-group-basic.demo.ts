@@ -7,10 +7,5 @@ import { MeterGroupComponent, type MeterItem } from '@medra.dev/ui';
   templateUrl: './meter-group-basic.demo.html',
 })
 export class MeterGroupBasicDemo {
-  protected readonly storage: MeterItem[] = [
-    { label: 'Photos', value: 42, severity: 'info', icon: 'photo' },
-    { label: 'Videos', value: 28, severity: 'help', icon: 'video-camera' },
-    { label: 'Documents', value: 11, severity: 'success', icon: 'document-text' },
-    { label: 'Other', value: 6, severity: 'secondary', icon: 'folder' },
-  ];
+  protected readonly items: MeterItem[] = [{ label: 'Space used', value: 35, severity: 'primary' }];
 }

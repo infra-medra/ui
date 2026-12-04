@@ -1,0 +1,1 @@
+Bind Rating to a `FormControl` using `formControlName` in reactive forms with validators.

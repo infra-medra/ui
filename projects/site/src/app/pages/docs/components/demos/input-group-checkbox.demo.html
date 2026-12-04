@@ -1,0 +1,6 @@
+<med-input-group class="w-72">
+  <span medInputGroupAddon class="rounded-r-none">
+    <med-checkbox [(ngModel)]="enabled" ariaLabel="Enable price input" />
+  </span>
+  <input medInputText type="text" placeholder="Price" class="rounded-l-none" [disabled]="!enabled" />
+</med-input-group>

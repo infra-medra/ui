@@ -1,0 +1,138 @@
+change: enhance-toggle-button-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: 130202f
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:49:25Z
+    hash: b385ad76298eee857049e943f5c33ce3edb8cc05d4030f8ae7bf2d00cddd6791
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:49:25Z
+    hash: b2dfb643839c9a2bf07643dba12405d08ccabcfab12520ae66ce0adde79dcd0f
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:49:25Z
+    hash: c5478b45e0e9e51e133a608e4b94594ebe053035d0ccbdc11a86b3e9a1627c1c
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T14:58:39Z
+    hash: 5faaa63930c72652770eb993c893a755c5a7a7f47cd59044a37535a1a63686c1
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T14:03:30Z
+    recorded_at: 2026-11-29T14:03:30.085Z
+    hash: 3f8ec40f6ab116013d2e8ee678dd119a08cce3562d1c7b45fba16a8b10cf2069
+    verdict: fail
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T14:07:55Z
+    recorded_at: 2026-11-29T14:07:55.362Z
+    hash: 772bb492fca7b3ad77548ffc6a6f2e5b3801512f44ff2e888f3742a034e7450f
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-29T14:04:49.198Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts: 1d66e508a730a306350c121b09342444e7da9d235fb81380e3db9218d475d608
+  T002:
+    e2e/site/toggle-button-docs.spec.ts: 50d9274e537b1a698676b42f3c3958eff541b6df53d2b1e2fb6fb8db791de20e
+test_snapshots:
+  1d66e508a730a306350c121b09342444e7da9d235fb81380e3db9218d475d608: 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
+  50d9274e537b1a698676b42f3c3958eff541b6df53d2b1e2fb6fb8db791de20e: H4sIAAAAAAAAA6VVTW/bOBC9+1cM3AKUAUmOd9FLDC92nRTdXpJim+3FMFpKGslEKFJLjp24jv/7gqQdW/7YpN2DYWHIee/NB2dE3WhDsAJ8bDCnGAgtwRpKo2tgvzeSLx+MqGbUdwds2OnkWlmCz++v7j7e3nz9eP0ZRjDpADB85HUjMcm4FTmL90353JKuxXcs2nYrvqNtm4RacCkO7hXC8kweehvkhVZyeYhZKS6TUpv6AJqwbiQnTAojFqiOwHISCzzlyPMcrRWZkIIc23TY6bh0pAXa3IgMI3anq0rieE6kFRQ6t9DwClkMUQ9Gv8GqAz6zETOoCjQWuJTwyYgabz5Aw42gJVjMSWhlY7i7vQIp1L2NoTHaYgy5LhAyqXNn46oAoQhNkAwF1tqyGLhdqhyileeG9TMzQCgaGqONvQRLRqhqMnWVmw79BeeRahUx9+HvOe1ojAcJjmkztzNnS2u0llfY6x04Oxotfdi1rfb4AUTpbSktG3Q5GY2ABR54eoL+zYeLdxeTi+Td9Gm2LAx3ieiL1OfMu+EjRb1e7xkPWqL2rgw3F9b+f90bdvwHf+CCgtJKk45Y31Wpn+u60QoV2T75EiaZryGLYQXO5W9FQl4CU0gP2tyLQiLzqDvQ8HSigI00Xv6lJUZshrwQqvJIitd4Ca0uYTFIXKC8hAGse72U9Bi/CCsyidFWdCgb6fyGL2AU1Eudc9ImYoovJtwInkieoRx1bxXQTITG607ZRmKpDUQBRxSgy/2Xu8vmcSBbmm+zX968XYli/e1Y4wnfoHXnzSczg+XbUTeAdKdnYNadMwl9Dpc3TeIfA/MIf/IFXum5omgwOFuNU85pKYx1jXJKxgsQ7hUm/hX+rIh9hLNK9mrvh+mY1FH1HVirY8PcTdwsgE0Pn5K0BdzK/4PIiGxOGDHfTI1Ba92kBVZy6RK2D7L1TnMp8vuTWfsBAjJzj/+axLVj9YsjxFpj0T48LM2vr6tMm2CzhtrpPBfS887ahfTDhNsVd8w4xuvN2Su7tA283ZKvC2W3Uw/KE9rRltcO5eVm3N/CnrmdlICzA9jK+o++Ci5O95VWxIW6c/P+f/RQa6uH7PhJOim1GXUpS/hgsHSD9GcmxYtU4eTNhuYEiWfZ4IdV5668/2fOZTSZehVuDbnfv8vjQFHFCQAA
+last_task_done_at: 2026-11-29T13:59:31.026Z
+suite:
+  at: 2026-11-29T14:07:07Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: e277f617a7f1bd21562bfbb786871a9a9e587e22aa63d5d929aed3a33c33a207
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/toggle-button-parity.md: 40962f85a741b878e479336d74b344d1a113f0d10c16de9fdddb254518a4fb54
+      e2e/site/toggle-button-docs.spec.ts: 50d9274e537b1a698676b42f3c3958eff541b6df53d2b1e2fb6fb8db791de20e
+      projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts: 1d66e508a730a306350c121b09342444e7da9d235fb81380e3db9218d475d608
+      projects/medra/ui/src/lib/toggle-button/toggle-button.component.ts: 0dac417fa6505ecd9aa19d68c93965d681da4769bcfe34bd5d23a29146c30cef
+      projects/site/src/app/pages/docs/components/demos/toggle-button-accessibility.demo.html: f3826f32189d1149e6bef470585fdbbd78fbbe5a52759b0cfc442c192c8515f1
+      projects/site/src/app/pages/docs/components/demos/toggle-button-accessibility.demo.ts: e6b61f914c55141b9d47d18532c7f240d84233ea252a1319fc6b402f2096c27a
+      projects/site/src/app/pages/docs/components/demos/toggle-button-customized.demo.html: db8e7266d8afcd465060366c7cfbcfd8e905b2a7dd989f36ce8918db328ea6ea
+      projects/site/src/app/pages/docs/components/demos/toggle-button-customized.demo.ts: a5dcc1e41fb89a8ce78cafdc7ebc21e673213d0da61e213562b349ea5436e0e2
+      projects/site/src/app/pages/docs/components/demos/toggle-button-disabled.demo.html: 6360d9b51d2d97147f87ef9134b8cc3a31c20a3a41bf5d9af68a9f7d7c701a7f
+      projects/site/src/app/pages/docs/components/demos/toggle-button-disabled.demo.ts: f8b0a2e4576a61f6167dcd05ad997d6a50db411b1d3ec2033e1a0a75ec95f2fe
+      projects/site/src/app/pages/docs/components/demos/toggle-button-invalid.demo.html: 440c21d0c4a4b6ef9443300f724d9b6a8938c56ebeaf15085ecc74944a3e599f
+      projects/site/src/app/pages/docs/components/demos/toggle-button-invalid.demo.ts: 41fa8410c6fc9975c4acb2bdd844376fca9381d0172455e259935e1873e0eafe
+      projects/site/src/app/pages/docs/components/demos/toggle-button-reactive-forms.demo.html: a61805835e96d3ad27de358b235e3bb4fff5dc8f1677d70650b03335b1a67618
+      projects/site/src/app/pages/docs/components/demos/toggle-button-reactive-forms.demo.ts: 0be26d0ef0e0000ea4c6bcddcb9bc5dffc98c7664d34b7a7f2db2e512a7dc9fb
+      projects/site/src/app/pages/docs/components/demos/toggle-button-readonly.demo.html: d4e3e6e898e0d81f1847fb95d6850a9d3b26751f2c7f6344c0e9f5f9531f9d9d
+      projects/site/src/app/pages/docs/components/demos/toggle-button-readonly.demo.ts: afa9a8a47421f6b965edeb5a32e6505f5211436c86901f662a2fb140320013ca
+      projects/site/src/app/pages/docs/components/demos/toggle-button-signal-forms.demo.html: 33779227d74de7336a3bbfbf217c64a49720e077103733723a56d7a580bcaad8
+      projects/site/src/app/pages/docs/components/demos/toggle-button-signal-forms.demo.ts: 0d5439d0084627b0f93a41d5bdc16564e2ee17ff551409c00fc60109dbc2f2a9
+      projects/site/src/app/pages/docs/components/demos/toggle-button-sizes.demo.html: d6e8d075562344d4d233804f5e5d558bcc39aad5bb60f08da56d3158e468b1b9
+      projects/site/src/app/pages/docs/components/demos/toggle-button-sizes.demo.ts: 5f3f2a8b9103327338991e42d70fc4755e21f05a7ae4dff00efd96e7ae764baa
+      projects/site/src/app/pages/docs/components/demos/toggle-button-template-driven.demo.html: 4f1986832dee05f41ffd42debe8b618ea4cb94e1fef91dca1f3ef5f51a16bcd2
+      projects/site/src/app/pages/docs/components/demos/toggle-button-template-driven.demo.ts: 616f6c63677517e52b096c4fb10501c2a124b8b9efe7ce8a55cfa975627ddaea
+      projects/site/src/app/pages/docs/components/toggle-button.page.ts: 8895aff7bc713ae5019dd98c61f5633651adb261f1221e2ab561be9599bef509
+      projects/site/src/content/docs/toggle-button-accessibility.txt: f43e7627b05b13ae5639e6ade63483b8ea225352d4a417df9b336d0a60064fc9
+      projects/site/src/content/docs/toggle-button-basic.txt: f87cac412011f3d18c0dddc2b900031f451b4950be631ac12d09f552e3e8d2f3
+      projects/site/src/content/docs/toggle-button-customized.txt: dccac4d1af2c594f636cddf184cb85f3fd6d3488921810156f17dd1ca21dc98d
+      projects/site/src/content/docs/toggle-button-disabled.txt: 1b3ae10bfa52a25c5e3fb4ee6a6f373bbf5387ca66f61a4fabf5c9393a36a654
+      projects/site/src/content/docs/toggle-button-invalid.txt: 550b1647c0a6871a16e7a34f985515adfb7028084796830d0ac68641e39d3f95
+      projects/site/src/content/docs/toggle-button-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/toggle-button-readonly.txt: 5f05bf7df28a5d1e2cbf272518b9ce5803818d2e7fd049fa96f495bf9b9528e9
+      projects/site/src/content/docs/toggle-button-signal-forms.txt: 2c5e0b6add87a57a4398096aebb8ab168a6254823664112e1098d2913a48b313
+      projects/site/src/content/docs/toggle-button-sizes.txt: 0e2e8366edfed493bd6ffe2a4e1c1885075ea4cdc9030f919dc1eb0875e3621d
+      projects/site/src/content/docs/toggle-button-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+    "2":
+      .changeset/toggle-button-parity.md: 40962f85a741b878e479336d74b344d1a113f0d10c16de9fdddb254518a4fb54
+      e2e/site/toggle-button-docs.spec.ts: 50d9274e537b1a698676b42f3c3958eff541b6df53d2b1e2fb6fb8db791de20e
+      projects/medra/ui/src/lib/toggle-button/toggle-button.component.spec.ts: e49537d6ebfdbb383548535b6779a520e5795181569359342e62a7f6c367141a
+      projects/medra/ui/src/lib/toggle-button/toggle-button.component.ts: 0dac417fa6505ecd9aa19d68c93965d681da4769bcfe34bd5d23a29146c30cef
+      projects/site/src/app/pages/docs/components/demos/toggle-button-accessibility.demo.html: f3826f32189d1149e6bef470585fdbbd78fbbe5a52759b0cfc442c192c8515f1
+      projects/site/src/app/pages/docs/components/demos/toggle-button-accessibility.demo.ts: e6b61f914c55141b9d47d18532c7f240d84233ea252a1319fc6b402f2096c27a
+      projects/site/src/app/pages/docs/components/demos/toggle-button-customized.demo.html: 535761cfc5d710c68092116ed3b6120172c785457ddaedc26ead2d20e20379cb
+      projects/site/src/app/pages/docs/components/demos/toggle-button-customized.demo.ts: a5dcc1e41fb89a8ce78cafdc7ebc21e673213d0da61e213562b349ea5436e0e2
+      projects/site/src/app/pages/docs/components/demos/toggle-button-disabled.demo.html: 6360d9b51d2d97147f87ef9134b8cc3a31c20a3a41bf5d9af68a9f7d7c701a7f
+      projects/site/src/app/pages/docs/components/demos/toggle-button-disabled.demo.ts: f8b0a2e4576a61f6167dcd05ad997d6a50db411b1d3ec2033e1a0a75ec95f2fe
+      projects/site/src/app/pages/docs/components/demos/toggle-button-invalid.demo.html: 440c21d0c4a4b6ef9443300f724d9b6a8938c56ebeaf15085ecc74944a3e599f
+      projects/site/src/app/pages/docs/components/demos/toggle-button-invalid.demo.ts: 41fa8410c6fc9975c4acb2bdd844376fca9381d0172455e259935e1873e0eafe
+      projects/site/src/app/pages/docs/components/demos/toggle-button-reactive-forms.demo.html: a61805835e96d3ad27de358b235e3bb4fff5dc8f1677d70650b03335b1a67618
+      projects/site/src/app/pages/docs/components/demos/toggle-button-reactive-forms.demo.ts: 0be26d0ef0e0000ea4c6bcddcb9bc5dffc98c7664d34b7a7f2db2e512a7dc9fb
+      projects/site/src/app/pages/docs/components/demos/toggle-button-readonly.demo.html: d4e3e6e898e0d81f1847fb95d6850a9d3b26751f2c7f6344c0e9f5f9531f9d9d
+      projects/site/src/app/pages/docs/components/demos/toggle-button-readonly.demo.ts: afa9a8a47421f6b965edeb5a32e6505f5211436c86901f662a2fb140320013ca
+      projects/site/src/app/pages/docs/components/demos/toggle-button-signal-forms.demo.html: 33779227d74de7336a3bbfbf217c64a49720e077103733723a56d7a580bcaad8
+      projects/site/src/app/pages/docs/components/demos/toggle-button-signal-forms.demo.ts: 0d5439d0084627b0f93a41d5bdc16564e2ee17ff551409c00fc60109dbc2f2a9
+      projects/site/src/app/pages/docs/components/demos/toggle-button-sizes.demo.html: d6e8d075562344d4d233804f5e5d558bcc39aad5bb60f08da56d3158e468b1b9
+      projects/site/src/app/pages/docs/components/demos/toggle-button-sizes.demo.ts: 5f3f2a8b9103327338991e42d70fc4755e21f05a7ae4dff00efd96e7ae764baa
+      projects/site/src/app/pages/docs/components/demos/toggle-button-template-driven.demo.html: 4f1986832dee05f41ffd42debe8b618ea4cb94e1fef91dca1f3ef5f51a16bcd2
+      projects/site/src/app/pages/docs/components/demos/toggle-button-template-driven.demo.ts: 616f6c63677517e52b096c4fb10501c2a124b8b9efe7ce8a55cfa975627ddaea
+      projects/site/src/app/pages/docs/components/toggle-button.page.ts: 8895aff7bc713ae5019dd98c61f5633651adb261f1221e2ab561be9599bef509
+      projects/site/src/content/docs/toggle-button-accessibility.txt: f43e7627b05b13ae5639e6ade63483b8ea225352d4a417df9b336d0a60064fc9
+      projects/site/src/content/docs/toggle-button-basic.txt: f87cac412011f3d18c0dddc2b900031f451b4950be631ac12d09f552e3e8d2f3
+      projects/site/src/content/docs/toggle-button-customized.txt: dccac4d1af2c594f636cddf184cb85f3fd6d3488921810156f17dd1ca21dc98d
+      projects/site/src/content/docs/toggle-button-disabled.txt: 1b3ae10bfa52a25c5e3fb4ee6a6f373bbf5387ca66f61a4fabf5c9393a36a654
+      projects/site/src/content/docs/toggle-button-invalid.txt: 550b1647c0a6871a16e7a34f985515adfb7028084796830d0ac68641e39d3f95
+      projects/site/src/content/docs/toggle-button-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/toggle-button-readonly.txt: 5f05bf7df28a5d1e2cbf272518b9ce5803818d2e7fd049fa96f495bf9b9528e9
+      projects/site/src/content/docs/toggle-button-signal-forms.txt: 2c5e0b6add87a57a4398096aebb8ab168a6254823664112e1098d2913a48b313
+      projects/site/src/content/docs/toggle-button-sizes.txt: 0e2e8366edfed493bd6ffe2a4e1c1885075ea4cdc9030f919dc1eb0875e3621d
+      projects/site/src/content/docs/toggle-button-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+archived:
+  at: 2026-11-29
+  sequence: 62

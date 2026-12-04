@@ -1,0 +1,1 @@
+Set `[readonly]="true"` to display the current value with `aria-readonly="true"` while ignoring pointer and keyboard input.

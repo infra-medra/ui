@@ -1,0 +1,25 @@
+<med-toolbar
+  ariaLabel="Site header"
+  class="rounded-full border-brand-800 bg-brand-800 px-4 py-2 dark:border-brand-700 dark:bg-brand-900"
+  startClass="gap-6"
+  endClass="gap-3"
+>
+  <span medToolbarStart class="font-display text-base font-semibold text-white">Lumen</span>
+  @for (link of links; track link) {
+    <button
+      medToolbarStart
+      type="button"
+      class="rounded-full py-1.5 text-sm font-medium text-brand-100 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
+      {{ link }}
+    </button>
+  }
+  <button
+    medToolbarEnd
+    type="button"
+    class="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-800 hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+  >
+    Get started
+  </button>
+  <med-avatar medToolbarEnd label="Ana Lima" shape="circle" />
+</med-toolbar>

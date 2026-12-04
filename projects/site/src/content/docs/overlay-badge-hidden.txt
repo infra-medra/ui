@@ -1,0 +1,1 @@
+Bind `[hidden]` to suppress the overlay badge (such as when a count reaches zero) while keeping the wrapped content rendered.

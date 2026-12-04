@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-3">
+  <div class="flex flex-wrap items-center gap-2">
+    <button medButton variant="outlined" size="sm" type="button" (click)="position.set(100)">
+      Show before
+    </button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="position.set(50)">
+      Center
+    </button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="position.set(0)">
+      Show after
+    </button>
+    <p class="text-sm text-surface-600 dark:text-surface-300">Position: {{ position() }}</p>
+  </div>
+  <med-image-compare
+    [beforeSrc]="beforeSrc"
+    [afterSrc]="afterSrc"
+    beforeAlt="Empty living room"
+    afterAlt="Furnished living room"
+    [(position)]="position"
+    class="h-64 w-full max-w-xl rounded-lg"
+  />
+</div>

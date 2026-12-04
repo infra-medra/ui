@@ -1,0 +1,1 @@
+In `dot` mode, set `ariaLabel` to render screen-reader-only text describing the indicator; omit `ariaLabel` when the dot is purely decorative alongside visible text.

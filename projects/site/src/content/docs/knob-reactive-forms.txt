@@ -1,0 +1,1 @@
+Bind `KnobComponent` to a `FormControl<number>` with `formControlName` and `ReactiveFormsModule` validators.

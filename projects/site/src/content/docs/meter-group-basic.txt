@@ -1,0 +1,1 @@
+Pass an array of `{ label, value, severity?, icon? }` items to `value` to render a proportional meter bar with its legend below it. By default, `max` is `100` and `unit` is `'%'`.

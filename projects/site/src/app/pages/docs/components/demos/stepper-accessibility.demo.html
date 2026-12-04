@@ -1,0 +1,23 @@
+<med-stepper class="block max-w-lg" ariaLabel="Checkout steps">
+  <med-step-panel label="Contact">
+    <label
+      for="stepper-a11y-email"
+      class="mb-1 block text-sm font-medium text-surface-800 dark:text-surface-100"
+      >Email</label
+    >
+    <input id="stepper-a11y-email" type="email" medInputText autocomplete="email" />
+  </med-step-panel>
+  <med-step-panel label="Shipping">
+    <label
+      for="stepper-a11y-address"
+      class="mb-1 block text-sm font-medium text-surface-800 dark:text-surface-100"
+      >Street address</label
+    >
+    <input id="stepper-a11y-address" medInputText autocomplete="street-address" />
+  </med-step-panel>
+  <med-step-panel label="Review">
+    <p class="text-sm text-surface-600 dark:text-surface-300">
+      Check your details before you finish.
+    </p>
+  </med-step-panel>
+</med-stepper>

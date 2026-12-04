@@ -84,3 +84,63 @@ Critério de pronto (não é "100% dos 89 componentes"):
 - Cada componente concluído vira conteúdo de changelog público.
 - Reavaliar expansão multi-framework (Vue/React) só depois de consolidar a biblioteca em
   Angular — arquitetura já deixa tokens/CVA prontos pra isso sem retrabalho.
+
+### Pendência: anel de foco descartado pelo `mergeClasses` (registrado em 2026-12-01)
+Na paridade do Breadcrumb, o `mergeClasses` (tailwind-merge) descartou em silêncio
+`focus-visible:ring-(--focus-ring-width)` por tratá-la como conflito com a cor do anel
+(`focus-visible:ring-brand-500`): o link ficava sem anel de foco visível. A correção foi
+tipar a variável como largura, `ring-(length:--focus-ring-width)`. Cerca de 28 outros
+componentes da biblioteca usam `ring-(--focus-ring-width)`; os que passam essas classes pelo
+`mergeClasses` junto de uma cor de anel provavelmente têm o mesmo problema. Fazer uma mudança
+própria que audite todos, troque para `ring-(length:--focus-ring-width)` e cubra com um E2E que
+meça o `box-shadow` calculado em foco por teclado — um teste unitário de classes não pega isso.
+Na paridade do Inplace apareceu um problema irmão: cerca de 22 usos de
+`focus-visible:ring-offset-(--focus-ring-offset)` sem tipo compilam para uma *cor* de offset, não
+uma largura, então nenhum desenha offset. Ao tipar como `ring-offset-(length:--focus-ring-offset)`,
+o offset passa a existir com a cor padrão branca e cria uma faixa clara em volta do anel no modo
+escuro. O Inplace removeu o offset. Na mesma auditoria, decidir se o offset deve existir; se sim,
+tipar a largura e definir a cor do offset com a superfície nos dois temas.
+
+### Pendência: Stepper vertical com o painel embaixo de cada passo (registrado em 2026-12-01)
+Na paridade do Stepper, o modo vertical continuou com uma área de conteúdo única ao lado da
+coluna de passos. O PrimeNG também oferece o layout em que o conteúdo de cada passo aparece logo
+abaixo do próprio passo (o `StepItem`), como um acordeão. Aqui todos os `<med-step-panel>` são
+projetados numa só área, então esse layout exige uma API nova de autoria (por exemplo um
+`<med-step-item>` que agrupe cabeçalho e painel, ou painéis em `ng-template`). Avaliar numa
+mudança própria, mantendo o modo atual como padrão.
+
+### Pendência: estrutura de lista na coluna vertical do Stepper (registrado em 2026-12-01)
+Na paridade do Steps, os `<li>` do `med-steps` ganharam `role="none"` enquanto a lista é uma
+toolbar, porque o `role="toolbar"` no `<ol>` deixa os itens sem lista pai (regra `listitem` do
+axe). A coluna vertical do `med-stepper` tem a mesma estrutura (`<ol role="toolbar">` com `<li>`)
+e o mesmo problema. Aplicar a mesma correção numa mudança própria; o teste travado do NAV-017.S2
+verifica só o papel do `<ol>`, então a correção não deve exigir editar teste travado.
+
+### Pendência: contraste da paleta de severidades (registrado em 2026-12-02)
+Na revisão da paridade do Card, o revisor mediu contraste abaixo de 4,5:1 em cores padrão da
+biblioteca: texto branco sobre o teal dos botões `primary` (cerca de 2,5:1), sobre o laranja do
+Avatar `warn` e sobre o verde e o azul das Tags `success` e `info` em texto pequeno, além do anel
+de foco da severidade `secondary` (cerca de 2,6:1). A demo Advanced do Card contornou isso com
+classes próprias. Fazer uma mudança própria que audite as severidades de Button, Avatar, Tag,
+Badge e afins nos temas claro e escuro, ajuste os tons ou a cor do texto para no mínimo 4,5:1
+(3:1 para anéis de foco e bordas) e cubra com uma verificação automatizada de contraste.
+Na mesma revisão apareceram dois problemas do Tag: o `class` passado ao `med-tag` também é
+aplicado ao próprio elemento host (um fundo no `class` aparece atrás dos cantos arredondados), e as
+cores de hover e de active da severidade ignoram um fundo sobrescrito, derrubando o contraste nesses
+estados. A demo Advanced do Card contorna os dois com `rounded-md` e classes `hover:` e `active:`
+próprias; corrigir no Tag na mesma mudança. Na paridade do Panel, as iniciais do Avatar `secondary`
+ficaram em cerca de 2,6:1 no tema escuro (demo Template do Panel); incluir na mesma auditoria.
+
+### Futuro: API de composição do Carousel (registrado em 2026-12-02)
+Na paridade do Carousel, a API clássica (`value` com o template `#item`) foi mantida. O PrimeNG
+também oferece uma API de composição, em que cada slide é um elemento próprio no template (algo
+como `<med-carousel-item>`), útil para slides de conteúdo heterogêneo sem montar um array. Avaliar
+numa mudança própria, junto com o arraste que acompanha o ponteiro (hoje o swipe só decide a página
+ao soltar), mantendo a API clássica como está.
+
+### Pendência: página sem exemplos do SITE-021.S4 (registrado em 2026-12-02)
+O teste SITE-021.S4 (`e2e/site/component-toc.spec.ts`) precisa de uma página de componente sem
+exemplos no índice "On this page". Na paridade do Carousel ele passou a usar
+`/docs/components/meter-group`, a última da fila de paridade. Quando o Meter Group ganhar suas
+seções, o teste vai quebrar de novo: trocar por uma rota de teste própria ou por outro jeito de
+verificar o índice sem exemplos, em vez de depender de uma página real.

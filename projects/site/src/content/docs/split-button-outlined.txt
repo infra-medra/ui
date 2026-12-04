@@ -1,0 +1,1 @@
+Set `variant="outlined"` to render an outlined SplitButton with a transparent background.

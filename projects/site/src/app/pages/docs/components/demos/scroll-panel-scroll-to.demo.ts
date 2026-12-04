@@ -3,12 +3,15 @@ import { ButtonDirective, ScrollPanelComponent } from '@medra.dev/ui';
 
 @Component({
   selector: 'app-scroll-panel-scroll-to-demo',
-  imports: [ScrollPanelComponent, ButtonDirective],
+  imports: [ButtonDirective, ScrollPanelComponent],
   templateUrl: './scroll-panel-scroll-to.demo.html',
 })
 export class ScrollPanelScrollToDemo {
-  protected readonly entries = Array.from({ length: 30 }, (_, i) => `Line ${i + 1}`);
-  protected readonly panel = viewChild.required(ScrollPanelComponent);
+  protected readonly entries = Array.from(
+    { length: 30 },
+    (_, i) => `09:${String(i * 2).padStart(2, '0')} Order ${1040 + i} updated`,
+  );
+  private readonly panel = viewChild.required(ScrollPanelComponent);
 
   protected scrollToTop(): void {
     this.panel().scrollTop(0);

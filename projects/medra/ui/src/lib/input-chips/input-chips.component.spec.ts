@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, form } from '@angular/forms/signals';
 import { InputChipsComponent } from './input-chips.component';
 
 function nativeInput(fixture: { nativeElement: HTMLElement }): HTMLInputElement {
@@ -411,5 +412,61 @@ describe('InputChipsComponent', () => {
     fixture.detectChanges();
 
     expect(chipLabels(fixture)).toEqual(['alpha', 'beta', 'gamma']);
+  });
+
+  describe('parity enhancements (TXT-022)', () => {
+    it('[TXT-022.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
+      @Component({
+        standalone: true,
+        imports: [InputChipsComponent, FormField],
+        template: `
+          <med-input-chips [(value)]="twoWay" />
+          <med-input-chips [formField]="chipsForm.tags" />
+        `,
+      })
+      class HostComponent {
+        readonly twoWay = signal<readonly string[]>(['angular']);
+        private readonly model = signal<{ tags: readonly string[] }>({ tags: ['signals'] });
+        readonly chipsForm = form(this.model);
+        readonly currentTags = () => this.model().tags;
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const hosts = Array.from(fixture.nativeElement.querySelectorAll('med-input-chips')) as HTMLElement[];
+      const labelsIn = (host: HTMLElement) =>
+        Array.from(host.querySelectorAll('med-chip')).map((el) => el.textContent?.trim() ?? '');
+
+      expect(labelsIn(hosts[0])).toEqual(['angular']);
+      expect(labelsIn(hosts[1])).toEqual(['signals']);
+
+      const inputs = Array.from(fixture.nativeElement.querySelectorAll('input')) as HTMLInputElement[];
+      inputs[0].value = 'medra';
+      inputs[0].dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      keydown(inputs[0], 'Enter');
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay()).toEqual(['angular', 'medra']);
+      expect(labelsIn(hosts[0])).toEqual(['angular', 'medra']);
+
+      const removeBtn = hosts[0].querySelector('med-chip button') as HTMLButtonElement;
+      removeBtn.click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay()).toEqual(['medra']);
+      expect(labelsIn(hosts[0])).toEqual(['medra']);
+
+      fixture.componentInstance.twoWay.set(['replaced']);
+      fixture.detectChanges();
+      expect(labelsIn(hosts[0])).toEqual(['replaced']);
+
+      inputs[1].value = 'forms';
+      inputs[1].dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      keydown(inputs[1], 'Enter');
+      fixture.detectChanges();
+      expect(fixture.componentInstance.currentTags()).toEqual(['signals', 'forms']);
+      expect(labelsIn(hosts[1])).toEqual(['signals', 'forms']);
+    });
   });
 });

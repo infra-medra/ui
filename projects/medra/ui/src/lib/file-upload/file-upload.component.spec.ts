@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, form } from '@angular/forms/signals';
 import { HttpEventType, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { FileUploadComponent } from './file-upload.component';
@@ -441,6 +442,59 @@ describe('FileUploadComponent', () => {
       httpMock.verify();
       expect(emitted).toHaveLength(1);
       expect((emitted[0] as { files: File[] }).files[0].name).toBe('auto-custom.pdf');
+    });
+  });
+
+  describe('parity enhancements (UTL-015)', () => {
+    it('[UTL-015.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
+      @Component({
+        standalone: true,
+        imports: [FileUploadComponent, FormField],
+        template: `
+          <med-file-upload [(value)]="twoWay" [multiple]="true" />
+          <med-file-upload [formField]="uploadForm.files" />
+        `,
+      })
+      class HostComponent {
+        readonly twoWay = signal<File[]>([makeFile('initial.txt', 16)]);
+        private readonly model = signal<{ files: File[] }>({ files: [] });
+        readonly uploadForm = form(this.model);
+        readonly currentFiles = () => this.model().files;
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const hosts = Array.from(fixture.nativeElement.querySelectorAll('med-file-upload')) as HTMLElement[];
+      const namesIn = (host: HTMLElement) =>
+        Array.from(host.querySelectorAll('li span:first-child')).map((el) => el.textContent?.trim() ?? '');
+
+      expect(namesIn(hosts[0])).toEqual(['initial.txt']);
+
+      const inputs = Array.from(fixture.nativeElement.querySelectorAll('input[type="file"]')) as HTMLInputElement[];
+      const added = makeFile('added.txt', 32);
+      Object.defineProperty(inputs[0], 'files', { value: [added], configurable: true });
+      inputs[0].dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay().map((f) => f.name)).toEqual(['initial.txt', 'added.txt']);
+      expect(namesIn(hosts[0])).toEqual(['initial.txt', 'added.txt']);
+
+      const removeBtns = Array.from(hosts[0].querySelectorAll('button[aria-label^="Remove"]')) as HTMLButtonElement[];
+      removeBtns[0].click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay().map((f) => f.name)).toEqual(['added.txt']);
+      expect(namesIn(hosts[0])).toEqual(['added.txt']);
+
+      fixture.componentInstance.twoWay.set([makeFile('replaced.txt', 24)]);
+      fixture.detectChanges();
+      expect(namesIn(hosts[0])).toEqual(['replaced.txt']);
+
+      const sigFile = makeFile('signal.pdf', 64, 'application/pdf');
+      Object.defineProperty(inputs[1], 'files', { value: [sigFile], configurable: true });
+      inputs[1].dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.currentFiles().map((f) => f.name)).toEqual(['signal.pdf']);
+      expect(namesIn(hosts[1])).toEqual(['signal.pdf']);
     });
   });
 });

@@ -1,0 +1,8 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <med-input-otp
+    [length]="4"
+    formControlName="otp"
+    [invalid]="form.controls.otp.invalid && form.controls.otp.touched"
+  />
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

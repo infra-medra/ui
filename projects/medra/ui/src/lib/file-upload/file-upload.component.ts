@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, forwardRef, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Subscription } from 'rxjs';
@@ -85,7 +85,7 @@ export interface FileUploadEntry {
         (dragleave)="onDragLeave($event)"
         (drop)="onDrop($event)"
       >
-        <med-icon name="cloud-arrow-up" class="size-8 text-surface-400" />
+        <med-icon name="fa-solid fa-cloud-arrow-up" class="size-8 text-surface-400" />
         <button medButton type="button" variant="outlined" size="sm" tabindex="-1" [disabled]="isDisabled()">
           {{ chooseLabel() }}
         </button>
@@ -106,7 +106,7 @@ export interface FileUploadEntry {
       <span class="sr-only" role="status" aria-live="polite">{{ statusMessage() }}</span>
 
       @if (rejectedFileList().length > 0) {
-        <ul class="flex flex-col gap-1 text-sm text-danger-600 dark:text-danger-400">
+        <ul class="flex flex-col gap-1 text-sm text-danger-700 dark:text-danger-400">
           @for (rejected of rejectedFileList(); track rejected.file) {
             <li>{{ rejected.file.name }} — {{ rejected.reason === 'type' ? invalidTypeLabel() : invalidSizeLabel() }}</li>
           }
@@ -141,7 +141,7 @@ export interface FileUploadEntry {
                   [attr.aria-label]="(uploadEntry(file)?.status === 'uploading' ? cancelLabel() : removeLabel()) + ': ' + file.name"
                   (click)="uploadEntry(file)?.status === 'uploading' ? cancelUpload(file) : removeFile(file)"
                 >
-                  <med-icon name="x-mark" variant="mini" class="size-3.5" />
+                  <med-icon name="fa-solid fa-xmark" class="size-3.5" />
                 </button>
               </div>
               @if (uploadEntry(file)?.status === 'uploading') {
@@ -196,7 +196,8 @@ export class FileUploadComponent implements ControlValueAccessor, OnDestroy {
   /** Emits the selected files when `customUpload` is `true`, instead of the built-in HTTP upload. Enforce upload limits on the server. */
   readonly uploadHandler = output<{ readonly files: File[] }>();
 
-  private readonly files = signal<File[]>([]);
+  readonly value = model<File[]>([]);
+  private readonly files = this.value;
   private readonly isDragOver = signal(false);
   private readonly rejectedFiles = signal<readonly RejectedFile[]>([]);
   private readonly formsDisabled = signal(false);
@@ -267,9 +268,9 @@ export class FileUploadComponent implements ControlValueAccessor, OnDestroy {
   protected statusClass(status: FileUploadStatus): string {
     switch (status) {
       case 'done':
-        return 'text-success-600 dark:text-success-400';
+        return 'text-success-700 dark:text-success-400';
       case 'error':
-        return 'text-danger-600 dark:text-danger-400';
+        return 'text-danger-700 dark:text-danger-400';
       default:
         return 'text-surface-500 dark:text-surface-400';
     }

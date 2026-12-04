@@ -1,0 +1,1 @@
+A `#headless` template replaces the header, body and footer with your own markup. Its context holds `close`, a function that closes the drawer the same way the close button does. A headless drawer has no header to name it, so give it an `ariaLabel`.

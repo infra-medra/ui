@@ -1,0 +1,2 @@
+Bind `items` and `[(activeIndex)]`. Clicking a step selects it, and buttons outside the component
+can move `activeIndex` too. An item with `disabled` stays visible but can't be selected.

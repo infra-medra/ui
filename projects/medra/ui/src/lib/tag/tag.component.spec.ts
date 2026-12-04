@@ -30,13 +30,13 @@ describe('TagComponent', () => {
   });
 
   it.each([
-    ['primary', 'bg-brand-500'],
+    ['primary', 'bg-brand-700'],
     ['secondary', 'bg-surface-100'],
-    ['info', 'bg-info-500'],
-    ['success', 'bg-success-500'],
-    ['warn', 'bg-warn-500'],
-    ['help', 'bg-help-500'],
-    ['danger', 'bg-danger-500'],
+    ['info', 'bg-info-700'],
+    ['success', 'bg-success-700'],
+    ['warn', 'bg-warn-700'],
+    ['help', 'bg-help-700'],
+    ['danger', 'bg-danger-700'],
     ['contrast', 'bg-surface-950'],
   ] as const)('severity=%s applies %s', (severity, expectedClass) => {
     const { tag } = createHost({ severity });

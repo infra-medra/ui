@@ -1,6 +1,4 @@
-## Responsive breakpoints
-
-`responsiveOptions` swaps `numVisible`/`numScroll` for a per-breakpoint tier once the viewport
-narrows past a given pixel width — the smallest matching `breakpoint` always wins, and the plain
-`numVisible`/`numScroll` inputs stay as the default for anything wider than the widest tier. Resize
-the window to see the item count step down.
+`responsiveOptions` lists breakpoints with their own `numVisible` and `numScroll`. The narrowest
+breakpoint that is still at least as wide as the window applies, and the plain inputs apply when the
+window is wider than all of them. Resize the window to see this carousel go from three items to two
+and then one.

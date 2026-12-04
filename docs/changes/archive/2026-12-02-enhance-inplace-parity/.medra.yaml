@@ -1,0 +1,114 @@
+change: enhance-inplace-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: 62a4276
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T23:23:18Z
+    hash: 5993cf6008c46f750afe4157cfabc79d8bf84c731178599f77f4113903693b66
+    note: User approved the proposal for inplace parity
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T00:31:52Z
+    hash: e42a7fed9b6cf499e8ef3851ec2aa07ceeedb0240dc3b847929cbeec6f6d7d68
+    note: User re-approved the plan with verify r2 fix T007
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T00:31:53Z
+    hash: 067c5e91593f8a3ac043022a82d1fa9880abb9dab75528de38212e093b3b35c2
+    note: User re-approved task T007 for verify r2 finding
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T01:12:44Z
+    hash: cbe54797fb0e1da39fd2eaf4940e8b6d209950ef8d62d0f258916d6aeee0e10a
+    note: User approved verify after reviewer r3 pass and full site E2E 443/443
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/inplace/inplace-parity.spec.ts: 1f4e41a3bb4b7001e166ff0205af6591b2fb5e1e046e691c7cf6e1bd289a6112
+  T002:
+    e2e/site/inplace-docs.spec.ts: 501d562ede65fbcced933a62ac20cf44ae42fce0d1e9ddd1f640eaf578e06ff7
+  T005:
+    projects/medra/ui/src/lib/inplace/inplace-parity.spec.ts: 1f4e41a3bb4b7001e166ff0205af6591b2fb5e1e046e691c7cf6e1bd289a6112
+    projects/medra/ui/src/lib/inplace/inplace-review.spec.ts: 3c01100029fc198a7b0ed6b1d957641667bd43724549f89e8fe028851576379d
+test_snapshots:
+  501d562ede65fbcced933a62ac20cf44ae42fce0d1e9ddd1f640eaf578e06ff7: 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
+  3c01100029fc198a7b0ed6b1d957641667bd43724549f89e8fe028851576379d: H4sIAAAAAAAAA4VUy07jMBTd5yvOVCMlkUK67wMhoBIMM2xmdlUlbu1La9Wxg+0UItR/H+XRUGZALCLZ99xz7tNRRWldwCuubFFawybggEdnC8QXZDaVJjcW1nE8jdTR9Q/7cMnyY8dxYB+U2ZwSbk2pSfD/IfKx6qBcHLEPeSawCdfKsQhqz9kRuFa+1FQPwAe68oj5eBpFF0MKyWsE+EBGkraGJwiu4iwCuuB+guW/WX8aNvss0VUjGLgoNQWe4CECgJlUewhN3s9HtgrsRkh2XEv7bNLecse1z8vKb5PvvGcT8h3X6ei8pQOzguVZXx+Etp7WmrFMqI2Zruaj7jQQgJkvyaBg+b6C8x9kGNeWZ+PG4cRfmbIKJ4S+MpBTdKZpzXo+uqeCRxgPaY1P8uqMs7FU++b4kEWHNGqLxj37wPLG+vC2D80wuqQxbycxjQDHJK3RNYaeTOCDU2azXGGO5WoaHaJIshdOrTmJ+1TheK/4GYI8+zhDkmJ+3kZQIYl3zKUHYUtGapZYeEEld2vjmMRWmQ3IgIxgH6zL4CuxBfnGyKZpd+MhFWm7eacOCGt8wKN6CZVrCunfSS4cU3jbo+SDDqTTVqHn5pIDi3C1JbNhn/RgJ99NZo7k6Guo6dtCc9EOyOPmz6+f/TXNnyp29W/WLIJ1Sdyy4/TbNGol22sulS8piO2i2bWkH6fhZ9xxvbbkZAfE/ZbGGV6x43qCuOtenGFdrdeaff+MIJr26WYvOwsOadbqflVni/JLySIMBQ6/hlvTPFjBeb/pebCXnDyS9tzrfskcVqkhL54q0sly1ZIP6TRqvr8Xe/76EQUAAA==
+  1f4e41a3bb4b7001e166ff0205af6591b2fb5e1e046e691c7cf6e1bd289a6112: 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
+last_task_done_at: 2026-12-03T00:35:30.186Z
+suite:
+  at: 2026-12-03T01:12:37Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 2e1110c6f7a49c7b7314a1e4d81eca8aefbe0b5d2c0e57a5415610ffc7842e6b
+handoff_snapshots:
+  check:
+    "2":
+      .changeset/inplace-parity.md: b988e825025c6f95c8f640d54319ef87dd0dc58ae39c3e41b882f651b9ccebfe
+      e2e/site/inplace-docs.spec.ts: 501d562ede65fbcced933a62ac20cf44ae42fce0d1e9ddd1f640eaf578e06ff7
+      projects/medra/ui/src/lib/inplace/inplace-parity.spec.ts: 1f4e41a3bb4b7001e166ff0205af6591b2fb5e1e046e691c7cf6e1bd289a6112
+      projects/medra/ui/src/lib/inplace/inplace-review.spec.ts: 3c01100029fc198a7b0ed6b1d957641667bd43724549f89e8fe028851576379d
+      projects/medra/ui/src/lib/inplace/inplace.component.ts: db59b70fde757c178feda54076a9c218b505674462a6c10d41e8ab64b073d518
+      projects/site/src/app/pages/docs/components/demos/inplace-accessibility.demo.html: 7c3526124f776886de74c85d1af86895f6e9acdf6eab441bca0b94301fda4fdb
+      projects/site/src/app/pages/docs/components/demos/inplace-accessibility.demo.ts: f48e748aa34f6cebb45eaee9e5a42e237edb8b753e93d623b21a01e17e5cdbec
+      projects/site/src/app/pages/docs/components/demos/inplace-basic.demo.html: 780a6690c60288bfae431dc73bfd43fe3ca1c96847290d5bf3f0fabc3b14b984
+      projects/site/src/app/pages/docs/components/demos/inplace-basic.demo.ts: db4b91d0035b4787b7d7ff3c8f67866df25ab6312e7f67c6ce433a51804f557a
+      projects/site/src/app/pages/docs/components/demos/inplace-controlled.demo.html: a84afc718ced97b462ed2a66949ea99767fd26c93787459fb831b9c26fd3d9c9
+      projects/site/src/app/pages/docs/components/demos/inplace-controlled.demo.ts: 5384cb8745b06c7072701eab3a92fc7cd686565caf2d1037fe6f5b0c509fb248
+      projects/site/src/app/pages/docs/components/demos/inplace-image.demo.html: 970c0e0160077038a2a986c84d88e3ee80f0c8da75be8e58a6ab65c464206cf7
+      projects/site/src/app/pages/docs/components/demos/inplace-image.demo.ts: b14deeb7fed050d6306d31706595abc237ab1416fc7d62b568ab02de037b02ea
+      projects/site/src/app/pages/docs/components/demos/inplace-input.demo.html: 8b1d211d019f15df14fbe094a976fcb8054f24e98b668c7b90af6f29ae8ff1b7
+      projects/site/src/app/pages/docs/components/demos/inplace-input.demo.ts: 4ac76c1830e2db6459b396ab2313c39a5a211e20d70b2445ec5b9da3da72940c
+      projects/site/src/app/pages/docs/components/demos/inplace-lazy.demo.html: 449ddbabc1d919316d689b16721017390724998eba105f8256a69cb0b1b68533
+      projects/site/src/app/pages/docs/components/demos/inplace-lazy.demo.ts: a4dfe2eb8434adc78aad1ce5429cf3deb7807091faadc6a104a2dc583e0c8fc2
+      projects/site/src/app/pages/docs/components/inplace.page.ts: e384cee07046a480ab1fef56a53c4f5daca3e74516dfbeafb532416559c4ee69
+      projects/site/src/content/docs/inplace-accessibility.txt: e37b707f4cfce16435f452b45d82c0d3d3faab6caa2b2012d3b702db777fc194
+      projects/site/src/content/docs/inplace-basic.txt: e5025e7b70cf1afef1b8347eb2bf6dac70d9468096c569cf994dcc8c197cdf81
+      projects/site/src/content/docs/inplace-controlled.txt: a20a10fd07a8fcf5ed6fca7176d6e8ffdf1fc559aa6a9c90ab5bc3ab1220462a
+      projects/site/src/content/docs/inplace-image.txt: 2989085f084bd86db3e23f73e259cc3bc68a21eb7486ea368c5c7e321545cad3
+      projects/site/src/content/docs/inplace-input.txt: ad4b1a7c717619a9aff7309605d762bb28dfd26b248ac5e36ded5b3a6ffeecdd
+      projects/site/src/content/docs/inplace-intro.txt: e9bd7086f9ba05dccf47480df239c5da8fc1211e8fcca8f215432a36dc26f535
+      projects/site/src/content/docs/inplace-lazy.txt: f47382e4c0f6e4abf8b2ff3e6d48b8e38ee002019a4e0be609b532f37c92c3d2
+      roadmap/roadmap-execucao.md: ae614a515c6f837d9fe0f6c9eb9edebe928a3752193b36eb375871b3f8ec6148
+    "3":
+      .changeset/inplace-parity.md: b988e825025c6f95c8f640d54319ef87dd0dc58ae39c3e41b882f651b9ccebfe
+      e2e/site/inplace-docs.spec.ts: 501d562ede65fbcced933a62ac20cf44ae42fce0d1e9ddd1f640eaf578e06ff7
+      projects/medra/ui/src/lib/inplace/inplace-parity.spec.ts: 1f4e41a3bb4b7001e166ff0205af6591b2fb5e1e046e691c7cf6e1bd289a6112
+      projects/medra/ui/src/lib/inplace/inplace-review.spec.ts: 3c01100029fc198a7b0ed6b1d957641667bd43724549f89e8fe028851576379d
+      projects/medra/ui/src/lib/inplace/inplace.component.ts: db59b70fde757c178feda54076a9c218b505674462a6c10d41e8ab64b073d518
+      projects/site/src/app/pages/docs/components/demos/inplace-accessibility.demo.html: 7c3526124f776886de74c85d1af86895f6e9acdf6eab441bca0b94301fda4fdb
+      projects/site/src/app/pages/docs/components/demos/inplace-accessibility.demo.ts: f48e748aa34f6cebb45eaee9e5a42e237edb8b753e93d623b21a01e17e5cdbec
+      projects/site/src/app/pages/docs/components/demos/inplace-basic.demo.html: 780a6690c60288bfae431dc73bfd43fe3ca1c96847290d5bf3f0fabc3b14b984
+      projects/site/src/app/pages/docs/components/demos/inplace-basic.demo.ts: db4b91d0035b4787b7d7ff3c8f67866df25ab6312e7f67c6ce433a51804f557a
+      projects/site/src/app/pages/docs/components/demos/inplace-controlled.demo.html: a84afc718ced97b462ed2a66949ea99767fd26c93787459fb831b9c26fd3d9c9
+      projects/site/src/app/pages/docs/components/demos/inplace-controlled.demo.ts: 5384cb8745b06c7072701eab3a92fc7cd686565caf2d1037fe6f5b0c509fb248
+      projects/site/src/app/pages/docs/components/demos/inplace-image.demo.html: 970c0e0160077038a2a986c84d88e3ee80f0c8da75be8e58a6ab65c464206cf7
+      projects/site/src/app/pages/docs/components/demos/inplace-image.demo.ts: b14deeb7fed050d6306d31706595abc237ab1416fc7d62b568ab02de037b02ea
+      projects/site/src/app/pages/docs/components/demos/inplace-input.demo.html: 8b1d211d019f15df14fbe094a976fcb8054f24e98b668c7b90af6f29ae8ff1b7
+      projects/site/src/app/pages/docs/components/demos/inplace-input.demo.ts: 4ac76c1830e2db6459b396ab2313c39a5a211e20d70b2445ec5b9da3da72940c
+      projects/site/src/app/pages/docs/components/demos/inplace-lazy.demo.html: 449ddbabc1d919316d689b16721017390724998eba105f8256a69cb0b1b68533
+      projects/site/src/app/pages/docs/components/demos/inplace-lazy.demo.ts: a4dfe2eb8434adc78aad1ce5429cf3deb7807091faadc6a104a2dc583e0c8fc2
+      projects/site/src/app/pages/docs/components/inplace.page.ts: e384cee07046a480ab1fef56a53c4f5daca3e74516dfbeafb532416559c4ee69
+      projects/site/src/content/docs/inplace-accessibility.txt: e37b707f4cfce16435f452b45d82c0d3d3faab6caa2b2012d3b702db777fc194
+      projects/site/src/content/docs/inplace-basic.txt: e5025e7b70cf1afef1b8347eb2bf6dac70d9468096c569cf994dcc8c197cdf81
+      projects/site/src/content/docs/inplace-controlled.txt: a20a10fd07a8fcf5ed6fca7176d6e8ffdf1fc559aa6a9c90ab5bc3ab1220462a
+      projects/site/src/content/docs/inplace-image.txt: 2989085f084bd86db3e23f73e259cc3bc68a21eb7486ea368c5c7e321545cad3
+      projects/site/src/content/docs/inplace-input.txt: ad4b1a7c717619a9aff7309605d762bb28dfd26b248ac5e36ded5b3a6ffeecdd
+      projects/site/src/content/docs/inplace-intro.txt: e9bd7086f9ba05dccf47480df239c5da8fc1211e8fcca8f215432a36dc26f535
+      projects/site/src/content/docs/inplace-lazy.txt: 1830b9530117e55d39d8f99d621728ef114076ea5fd0bc3bd2a22bda1d4dd545
+      roadmap/roadmap-execucao.md: ae614a515c6f837d9fe0f6c9eb9edebe928a3752193b36eb375871b3f8ec6148
+archived:
+  at: 2026-12-02
+  sequence: 109

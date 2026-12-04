@@ -1,0 +1,4 @@
+<form (submit)="onSubmit($event)" class="flex flex-col items-start gap-3">
+  <med-input-otp [length]="4" [formField]="otpForm.otp" />
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

@@ -1,0 +1,1 @@
+Set `variant="filled"` to render the trigger with a tinted filled background instead of the default outlined border.

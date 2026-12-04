@@ -1,0 +1,1 @@
+Pass a second element to `toggle` or `show` to anchor the popover to it instead of the button you clicked. Here the button sits on the left and the delivery details open under the order summary on the right.

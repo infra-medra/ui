@@ -1,0 +1,1 @@
+Customize `onLabel`, `offLabel`, `onIcon`, `offIcon`, `iconPos` (`'left'` or `'right'`), and `allowEmpty` (`false` prevents unpressing an active button).

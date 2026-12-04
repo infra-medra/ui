@@ -1,0 +1,8 @@
+The display view is a native button, named by its content. When the content alone does not say what
+the button does, set `displayAriaLabel`, and keep the displayed value in it, as with "Edit email
+address, jane@example.com" here: the label replaces the content as the name, so screen reader users
+still hear the value and speech input users can say what they see. Enter or Space opens it and moves
+focus into the content. With `closable`, the close button is named by `closeLabel`, and Escape inside
+the content closes it and returns focus to the display button, without also closing an enclosing
+dialog; an Escape that a nested control already handled, such as one closing its own popup, is left
+alone.

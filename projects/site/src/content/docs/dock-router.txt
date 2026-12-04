@@ -1,0 +1,6 @@
+An item with `routerLink` renders as a link through the Angular Router, using the same integration
+as the menus: add `provideMedraMenuRouterLinks()` from `@medra.dev/ui/router` to the app providers
+after `provideRouter(...)`. A plain click navigates without reloading the page, and Ctrl/Cmd+click
+still opens a new tab. An item with `url` renders as a regular link. Both get `target` only when the
+item sets one, run the item's `command` when clicked, and are never marked as the current page.
+A disabled link item renders as a disabled button.

@@ -1,0 +1,2 @@
+<med-organization-chart [value]="chart" selectionMode="single" [(selection)]="selection" (nodeSelect)="log.set('Selected: ' + $event.label)" />
+<p class="mt-3 text-sm text-surface-500 dark:text-surface-400" data-testid="organization-chart-single-log">{{ log() }}</p>

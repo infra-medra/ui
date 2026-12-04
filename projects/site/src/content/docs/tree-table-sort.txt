@@ -1,0 +1,1 @@
+Set `[sortable]="true"` on columns and configure `sortMode` (`'single'` or `'multiple'`), `[(sortField)]`, `[(sortOrder)]`, or `[(multiSortMeta)]` for single, multi-column, and presorted hierarchical sorting.

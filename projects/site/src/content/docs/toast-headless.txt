@@ -1,0 +1,3 @@
+An `<ng-template #headless>` replaces the whole toast, with no message chrome and no close button,
+so the template supplies its own. Its context is the same as `#message`: call `onClose()` to close
+the toast. The toast still pauses on hover and closes after its `life`.

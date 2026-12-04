@@ -1,0 +1,1 @@
+Enable `allowDuplicates` to permit repeated chip values; by default, duplicate entries are ignored.

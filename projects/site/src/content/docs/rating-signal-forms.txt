@@ -1,0 +1,1 @@
+Rating integrates with Angular Signal Forms via `[formField]` and exposes disabled state and form-field validity signals for error messaging.

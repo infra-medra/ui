@@ -145,7 +145,8 @@ describe('DrawerComponent', () => {
     expect(panel()).toBeNull();
   });
 
-  it('closing via the header close button syncs `visible` back to false (two-way binding)', async () => {
+  // @scenario OVL-013.S1
+  it('OVL-013.S1: closing via the header close button syncs `visible` back to false (two-way binding)', async () => {
     const fixture = create((host) => (host.header = 'Filters'));
     openDrawer(fixture);
 
@@ -183,7 +184,8 @@ describe('DrawerComponent', () => {
     expect(panel()).toBeNull();
   });
 
-  it('modal=false has no backdrop', () => {
+  // @scenario OVL-013.S2
+  it('OVL-013.S2: modal=false has no backdrop', () => {
     const fixture = create((host) => (host.modal = false));
     openDrawer(fixture);
 
@@ -316,7 +318,8 @@ describe('DrawerComponent', () => {
       expect(document.body.style.overflow).toBe('');
     });
 
-    it('restores whatever overflow value was already set, not just blank', async () => {
+    // @scenario OVL-013.S3
+    it('OVL-013.S3: restores whatever overflow value was already set, not just blank', async () => {
       document.body.style.overflow = 'scroll';
       const fixture = create((host) => (host.blockScroll = true));
       openDrawer(fixture);
@@ -459,5 +462,246 @@ describe('DrawerComponent #header/#footer/#headless', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+describe('DrawerComponent (dismissible, close icon, headless close, mask and label)', () => {
+  @Component({
+    standalone: true,
+    imports: [DrawerComponent],
+    template: `
+      <button type="button" class="opener" (click)="open = true">Open</button>
+      <div class="outside">Outside</div>
+      <med-drawer
+        [(visible)]="open"
+        [header]="header"
+        [modal]="modal"
+        [dismissible]="dismissible"
+        [maskClass]="maskClass"
+        [ariaLabel]="ariaLabel"
+      >
+        @if (customIcon) {
+          <ng-template #closeIcon><span class="close-icon-marker">Dismiss</span></ng-template>
+        }
+        @if (headless) {
+          <ng-template #headless let-closeFn let-close="close">
+            <button type="button" class="headless-close" (click)="useImplicit ? closeFn() : close()">Done</button>
+          </ng-template>
+        }
+        <p>Drawer content</p>
+      </med-drawer>
+    `,
+  })
+  class ParityHostComponent {
+    open = false;
+    header: string | null = null;
+    modal = true;
+    dismissible = true;
+    maskClass = '';
+    ariaLabel: string | null = null;
+    customIcon = false;
+    headless = false;
+    useImplicit = false;
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [OverlayModule] });
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+    jest.useRealTimers();
+  });
+
+  function create(configure?: (host: ParityHostComponent) => void) {
+    const fixture = TestBed.createComponent(ParityHostComponent);
+    configure?.(fixture.componentInstance);
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  function backdrop(): HTMLElement | null {
+    return document.querySelector<HTMLElement>('.cdk-overlay-backdrop');
+  }
+
+  function closeButton(): HTMLButtonElement | null {
+    return panel()?.querySelector<HTMLButtonElement>('button[aria-label="Close"]') ?? null;
+  }
+
+  // @scenario OVL-013.S4
+  it('OVL-013.S4: a non-dismissible modal drawer ignores backdrop clicks but still closes on Escape', async () => {
+    const fixture = create((host) => (host.dismissible = false));
+    openDrawer(fixture);
+    expect(backdrop()).not.toBeNull();
+
+    backdrop()!.click();
+    fixture.detectChanges();
+    await flush(fixture);
+    expect(panel()).not.toBeNull();
+    expect(fixture.componentInstance.open).toBe(true);
+
+    panel()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    await flush(fixture);
+    expect(panel()).toBeNull();
+    expect(fixture.componentInstance.open).toBe(false);
+  });
+
+  it('a non-dismissible non-modal drawer stays open on an outside click', async () => {
+    const fixture = create((host) => {
+      host.modal = false;
+      host.dismissible = false;
+    });
+    openDrawer(fixture);
+
+    fixture.nativeElement.querySelector('.outside').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    await flush(fixture);
+    expect(panel()).not.toBeNull();
+    expect(fixture.componentInstance.open).toBe(true);
+  });
+
+  it('a dismissible non-modal drawer still closes on an outside click', async () => {
+    const fixture = create((host) => (host.modal = false));
+    openDrawer(fixture);
+
+    fixture.nativeElement.querySelector('.outside').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    await flush(fixture);
+    expect(panel()).toBeNull();
+  });
+
+  it('a non-dismissible drawer still closes from its close button', async () => {
+    const fixture = create((host) => {
+      host.dismissible = false;
+      host.header = 'Filters';
+    });
+    openDrawer(fixture);
+
+    closeButton()!.click();
+    fixture.detectChanges();
+    await flush(fixture);
+    expect(panel()).toBeNull();
+    expect(fixture.componentInstance.open).toBe(false);
+  });
+
+  // @scenario OVL-023.S1
+  it('OVL-023.S1: a #closeIcon template replaces the default icon and the button keeps its label', () => {
+    const fixture = create((host) => {
+      host.header = 'Filters';
+      host.customIcon = true;
+    });
+    openDrawer(fixture);
+
+    const button = closeButton();
+    expect(button).not.toBeNull();
+    expect(button!.getAttribute('aria-label')).toBe('Close');
+    expect(button!.querySelector('.close-icon-marker')?.textContent).toBe('Dismiss');
+    expect(button!.querySelector('med-icon')).toBeNull();
+  });
+
+  it('keeps the default close icon without a #closeIcon template', () => {
+    const fixture = create((host) => (host.header = 'Filters'));
+    openDrawer(fixture);
+    expect(closeButton()!.querySelector('med-icon')).not.toBeNull();
+  });
+
+  // @scenario OVL-023.S2
+  it('OVL-023.S2: the headless context close closes the drawer after the exit transition', async () => {
+    const fixture = create((host) => (host.headless = true));
+    openDrawer(fixture);
+
+    panel()!.querySelector<HTMLButtonElement>('.headless-close')!.click();
+    fixture.detectChanges();
+    expect(panel()).not.toBeNull();
+    await flush(fixture);
+
+    expect(fixture.componentInstance.open).toBe(false);
+    expect(panel()).toBeNull();
+  });
+
+  it('the headless context $implicit closes the drawer too', async () => {
+    const fixture = create((host) => {
+      host.headless = true;
+      host.useImplicit = true;
+    });
+    openDrawer(fixture);
+
+    panel()!.querySelector<HTMLButtonElement>('.headless-close')!.click();
+    fixture.detectChanges();
+    await flush(fixture);
+
+    expect(fixture.componentInstance.open).toBe(false);
+    expect(panel()).toBeNull();
+  });
+
+  // @scenario OVL-024.S1
+  it('OVL-024.S1: maskClass is added to the backdrop alongside the default classes', () => {
+    const fixture = create((host) => (host.maskClass = 'bg-black/80'));
+    openDrawer(fixture);
+
+    expect(backdrop()!.classList.contains('bg-black/80')).toBe(true);
+    expect(backdrop()!.classList.contains('backdrop-blur-sm')).toBe(true);
+  });
+
+  it('keeps only the default backdrop classes without maskClass', () => {
+    const fixture = create();
+    openDrawer(fixture);
+
+    expect(backdrop()!.classList.contains('bg-surface-950/50')).toBe(true);
+    expect(backdrop()!.classList.contains('backdrop-blur-sm')).toBe(true);
+    expect(backdrop()!.classList.contains('bg-black/80')).toBe(false);
+  });
+
+  // @scenario OVL-025.S1
+  it('OVL-025.S1: ariaLabel names a drawer without a header', () => {
+    const fixture = create((host) => (host.ariaLabel = 'Filters'));
+    openDrawer(fixture);
+
+    expect(panel()!.getAttribute('aria-label')).toBe('Filters');
+    expect(panel()!.hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('renders no aria-label without ariaLabel', () => {
+    const fixture = create((host) => (host.header = 'Filters'));
+    openDrawer(fixture);
+
+    expect(panel()!.hasAttribute('aria-label')).toBe(false);
+    expect(panel()!.getAttribute('aria-labelledby')).toMatch(/^med-drawer-header-/);
+  });
+});
+
+describe('DrawerComponent (element named #headless)', () => {
+  @Component({
+    standalone: true,
+    imports: [DrawerComponent],
+    template: `
+      <button type="button" (click)="open = true">Open</button>
+      <med-drawer [(visible)]="open" header="Filters">
+        <div #headless class="named-headless">Named element</div>
+      </med-drawer>
+    `,
+  })
+  class NamedHeadlessHostComponent {
+    open = false;
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [OverlayModule] });
+  });
+
+  afterEach(() => {
+    document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+  });
+
+  it('projects an element named #headless as plain content and keeps the header', () => {
+    const fixture = TestBed.createComponent(NamedHeadlessHostComponent);
+    fixture.detectChanges();
+    openDrawer(fixture);
+
+    expect(panel()!.querySelector('.named-headless')?.textContent).toBe('Named element');
+    expect(panel()!.querySelector('h2')?.textContent).toBe('Filters');
+    expect(panel()!.querySelector('button[aria-label="Close"]')).not.toBeNull();
   });
 });

@@ -1,0 +1,103 @@
+change: enhance-input-chips-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: de079c9
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T12:57:35Z
+    hash: 29319d6ba057c5739e2cc72b644cd917a3611957705a092e0785d30957ca2f65
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T12:57:35Z
+    hash: f67b579f38b46c1248c768fa840b045d1013c24d7917e1c6e5fac678d96348b1
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T12:57:35Z
+    hash: 46626e933b3d88506e9cf16ba2a96d3faf343601758edd782a163215ef0d50dc
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T13:13:15Z
+    hash: 19c133fd0644131b91f8bb2adf685eee4afbe966047d31535d4a07363c8daeea
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T13:12:29Z
+    recorded_at: 2026-11-29T13:12:29.011Z
+    hash: 1c855825972e137de2329dcf8abb647127851f694178ad1908a1715e09efc63d
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/input-chips/input-chips.component.spec.ts: 38ede3bfdc17356c5ae0e7382c160d57d9ec3253227baabf6cd898ebd181a3ce
+  T002:
+    e2e/site/input-chips-docs.spec.ts: 90af48ccb0dec610caa8418aa51448a61cc9cfa4ab43038b8bb9c7513a7fd20e
+test_snapshots:
+  38ede3bfdc17356c5ae0e7382c160d57d9ec3253227baabf6cd898ebd181a3ce: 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
+  90af48ccb0dec610caa8418aa51448a61cc9cfa4ab43038b8bb9c7513a7fd20e: H4sIAAAAAAAAA51WXY8aNxR951dc0UgepBnYpMrLIqpk2VW6L7tVs+0LQo2ZuYAVj+3aF1jC8t8r2yzMwJDQPCCQ7XPuud+I0mhLsAF8NphTCoSOYAtTq0tgH4zk65UVszn1/AXrt1q5Vo7g893w6f7x4Z/7288wgFELgOEzL43EbMKdyFlaPXJouOWkbf245M/1Ay6lXmXFwkiRc0J3dFsUmVYZ8ckRu/h2/FSoJZeiqB8WwvGJxOIYPVNcZlNtyyMSwtJITpgVVixR1S8t8pzEEpuAPM/ROTERUtCapa1xv9Xy4esW6HIrJpiwe2UWNJwL46DQuQPDZ8hSSDow+A02LQh5SJhFVaB1wKWEP6wo8eETGG4FrcFhTkIrl8LT4xCkUF9dCsZqhynkukCYSJ37M64KEIrQRsFQYKkdS4G7tcoh2QTbsN1bBogpRmu1ddfgyAo1G419nsf98MAjulolzP8I77x2tDaQRGDXLNzcn3VLdI7PsNM5AnszWga3Szer2AcQ03DWpbVBH5PBAFi0Ay8v0Hv4dPX+anSVvR+/zNeF5T4QPdENMQswfKak0+ns+aAmqvKkv3uwDd/bTr8VfvAVFxSVzjTphPV8lnq5Lo1WqMj1hE9glvsMshQ24AF/KRLyGphCWmn7VRQSWeA8UMY2SyIz0s36Ty0xYXPkhVCzwKR4iddQqRCWgsQlymt4C9tOp0v6Bv8WTkwkJq+CY8pI5w98CYOoXOrc91zCFF+OuBU8k3yCctB+VEBzEYuuPWY7gVNtIYk8ogA9rfb4IZKnbrya+TJ/98ubjSi2X041NmCj1gOaj+YWp28G7UjSHp+h2bbOhHPvLjcmC43AAsPvfIlDvVCUvP31bC6awN2psM4XSZOMH1D4DsxCB/6siCrDWSWV3Iexe4ulPkm/Z6uUaxzQmR8DrCZlz3CABliwL2XCfDf6AWboYqCx6FzC7vz8YU2ON2BLLILSGLmhVsSFevL9OqpKGNf9d2gu8n6/ixoisOM4579WmNJKN/pxAq17ccj/u/qMOZv/mma/4YJe8LTV2XPEfmFxVcl3uzLS7xx+Jf1IZMVkQZiwMED2exUY2QU2RuL71l6X8Im5G7zdXR0VtpteltfKHm9K7fR7mY1gdxnkhzUdgcfFWzXyf6NW+0cRQ7eb6GKJg7bRUlAY5TGSH4l4Pq9EcmckLkH/5u7fBZfJaBzk+xXlP/8BdU2low0KAAA=
+last_task_done_at: 2026-11-29T13:09:17.599Z
+suite:
+  at: 2026-11-29T13:11:13Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: ea3fe78d354e683e768d48af1b993c4dd577ae5642d7089b94674e5b95a7a99e
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/input-chips-parity.md: bdbf576987647a77a7e7a14a9eb116def60e0a50e5e70550e207b81a20f5cc6b
+      e2e/site/input-chips-docs.spec.ts: 90af48ccb0dec610caa8418aa51448a61cc9cfa4ab43038b8bb9c7513a7fd20e
+      projects/medra/ui/src/lib/input-chips/input-chips.component.spec.ts: 38ede3bfdc17356c5ae0e7382c160d57d9ec3253227baabf6cd898ebd181a3ce
+      projects/medra/ui/src/lib/input-chips/input-chips.component.ts: 7534a9ff1cdbca89c97ecb4576a8f325446174bec9d57a25fc01ba80043751c7
+      projects/site/src/app/pages/docs/components/demos/input-chips-accessibility.demo.html: d801d00cab1ad16169067f216f1c14bf922178c1827c4698117c8ab49e75bbf0
+      projects/site/src/app/pages/docs/components/demos/input-chips-accessibility.demo.ts: 6d96a8488a6ffb16a320faf7c15656643e16707e15f01e27440064a286327420
+      projects/site/src/app/pages/docs/components/demos/input-chips-add-on-tab.demo.html: 4688bbd9c5c0216ce02cb91ffe099612ece248e172276e8f837b1a2c1cae6e8e
+      projects/site/src/app/pages/docs/components/demos/input-chips-add-on-tab.demo.ts: 6357a19ddc2b17d7611de233e9f1366c344ac88dd0ed41924edb23bd4682029a
+      projects/site/src/app/pages/docs/components/demos/input-chips-allow-duplicates.demo.html: 502dd3603fe3c5ddb29f0412aa0bc23ccbc91b61392386f8fe03516f17184a27
+      projects/site/src/app/pages/docs/components/demos/input-chips-allow-duplicates.demo.ts: 2e4a3509d0dd49b4ba873661aab028f8a96a66cf5e1f1a70a5f06f5dff90f7b5
+      projects/site/src/app/pages/docs/components/demos/input-chips-disabled.demo.html: 31526f349120f09ade78054e8f5443c3574cb4673130c4e7c215a582f143fdbc
+      projects/site/src/app/pages/docs/components/demos/input-chips-disabled.demo.ts: d11236693febb7f1e0150378aec20cfc790e7373242515951ec0888bd3cb0055
+      projects/site/src/app/pages/docs/components/demos/input-chips-invalid.demo.html: 9cf7b09cefdbf73490f737e8cac3de247c3f2596c2eb126d409b1258d5a31990
+      projects/site/src/app/pages/docs/components/demos/input-chips-invalid.demo.ts: bb3462d41c758ce35dd924ffe742c17667e0143d784e493327ea2d2be054b632
+      projects/site/src/app/pages/docs/components/demos/input-chips-max.demo.html: b85175f46804caa05b7cd2a352432ed7365fa557298948ce30ab92e9a889e6f5
+      projects/site/src/app/pages/docs/components/demos/input-chips-max.demo.ts: 5be32ee3430c5ee782ee80f8a97f14d94279991a19566818462f4b748878b069
+      projects/site/src/app/pages/docs/components/demos/input-chips-reactive-forms.demo.html: c2512033a2fda9e6920a0d81358d0148c95b1cfe2ea3f0e6907d8d46f2b72b19
+      projects/site/src/app/pages/docs/components/demos/input-chips-reactive-forms.demo.ts: 09aac99a27ce4ba76492602b1da60fc7309e5812599aaff49877a46eab7cb3f2
+      projects/site/src/app/pages/docs/components/demos/input-chips-separator.demo.html: 482197abefed8a768fe21a321b239f0a0b57a412c7736429153056165854b6c6
+      projects/site/src/app/pages/docs/components/demos/input-chips-separator.demo.ts: 00405c8b6df693c1c43dcd50d4a69c34d5de2e036092d8d802e2bd8f1f273a56
+      projects/site/src/app/pages/docs/components/demos/input-chips-signal-forms.demo.html: a1ca19138a1aba108df67dc52d4fd0038757fdb6ef5ce5569153d9acdaab46c8
+      projects/site/src/app/pages/docs/components/demos/input-chips-signal-forms.demo.ts: bd8bc7c0088f2afeaa207398982868120aae2b4f1b3a3abf874b5ce9e3b1e68c
+      projects/site/src/app/pages/docs/components/demos/input-chips-sizes.demo.html: f80ae3ffaee053e2207f5b5e3cb37f125a19e4547de6f39659d9bf460cab4592
+      projects/site/src/app/pages/docs/components/demos/input-chips-sizes.demo.ts: d0cb124502357bf454e4f6761c02177c22780ae6c24db5ae9ec9d4c516531070
+      projects/site/src/app/pages/docs/components/demos/input-chips-template-driven.demo.html: bc5dc8fa10bf9ab983a334d6eecd0650011f7ad57edcf255abbe3ebac2c17c62
+      projects/site/src/app/pages/docs/components/demos/input-chips-template-driven.demo.ts: 9e389207204aab746bb437ee4bce2e06c916ca40520c805b51b5449b4ccd20ed
+      projects/site/src/app/pages/docs/components/input-chips.page.ts: 15969bd711b66ea61968c5530b806c7de60547827c03b4fe039354b85f5fa145
+      projects/site/src/content/docs/input-chips-accessibility.txt: 2319611f8d065deedd5dc3fbd86f3a7b9bfa18da0c61b92a2b5c6dfdff5a6306
+      projects/site/src/content/docs/input-chips-add-on-tab.txt: dc10d84fd24302307bf49843428d7416c5d11e84449815caaa0332ab459baddf
+      projects/site/src/content/docs/input-chips-allow-duplicates.txt: f2efd1f9ff3faafdf732238c00a5f311a2524fc1a5416399f80a2a86923cb936
+      projects/site/src/content/docs/input-chips-basic.txt: b0288bd1d2754f74fcfb3fc2dc94883663aac077f186dcce8b1cb2d73110dfc6
+      projects/site/src/content/docs/input-chips-disabled.txt: cfddb79cae1c7d7fa9697f2931c4c823e09065e1144890b1779ac176d5cfad30
+      projects/site/src/content/docs/input-chips-invalid.txt: b79df9bd1285f96f599bb0d55997693d7eb4a1bd6565723776ca55bbd447d82f
+      projects/site/src/content/docs/input-chips-max.txt: effaed6f02d246a8df6102184132ea7e1b08a24a48325f431d7e5a89853f83e9
+      projects/site/src/content/docs/input-chips-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/input-chips-separator.txt: 852e61016d6a13637729803c908ded81e415b7ae64cd65ae56853f99d14df4fe
+      projects/site/src/content/docs/input-chips-signal-forms.txt: e0084921b9e3d2c4c1dfe860019e53a1f804b81372ce69b29491df1ab0387584
+      projects/site/src/content/docs/input-chips-sizes.txt: 4d1609cffd2dbc8b23182082511704f316b9a3ac1745d53115f6d30cbfc9401c
+      projects/site/src/content/docs/input-chips-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+archived:
+  at: 2026-11-29
+  sequence: 60

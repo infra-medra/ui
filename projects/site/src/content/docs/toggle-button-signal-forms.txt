@@ -1,0 +1,1 @@
+Bind `ToggleButtonComponent` to Angular Signal Forms via `[formField]` through its public `checked` model.

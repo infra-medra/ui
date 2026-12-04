@@ -1,0 +1,7 @@
+<form (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <med-rating name="rating" [(ngModel)]="rating" required #ratingCtrl="ngModel" ariaLabel="Product rating" />
+  @if (ratingCtrl.invalid && (ratingCtrl.touched || submitted())) {
+    <span class="text-xs text-danger-500">Please select a rating.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

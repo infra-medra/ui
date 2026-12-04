@@ -1,0 +1,5 @@
+<div class="flex flex-wrap items-center gap-2">
+  @for (tag of tags(); track tag) {
+    <med-chip [label]="tag" removable [removeLabel]="'Remove ' + tag + ' tag'" (removed)="removeTag(tag)" />
+  }
+</div>

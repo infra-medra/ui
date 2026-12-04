@@ -1,0 +1,1 @@
+`Knob` renders an interactive SVG with `role="slider"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-label`. Use `ArrowUp`/`ArrowRight` and `ArrowDown`/`ArrowLeft` to step, and `Home`/`End` to jump to `min`/`max`.

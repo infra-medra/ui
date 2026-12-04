@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
 import { OrgChartHost } from './organization-chart.tokens';
-import { OrgChartNode } from './organization-chart.types';
+import { OrgChartCheckboxIconContext, OrgChartCollapseButtonContext, OrgChartNode, OrgChartNodeTemplateContext } from './organization-chart.types';
+
+let nextGroupId = 0;
 
 /** Connector line above a child `<li>`: only the segment between siblings is drawn, never past the outermost children (the classic pure-CSS org-chart technique). */
 function connectorClass(first: boolean, last: boolean): string {
@@ -29,13 +32,18 @@ function connectorClass(first: boolean, last: boolean): string {
  * shadow map keyed by node identity on the top-level component: because a
  * child node's identity change already remounts this component fresh
  * (`@for` in the parent tracks by the node object itself), there's no
- * cross-render state to lose by keeping `expanded` this simple.
+ * cross-render state to lose by keeping `expanded` this simple. It re-seeds from
+ * `OrgChartHost.isExpanded()`, so `collapsible` and a keyed node's `collapsedKeys` entry drive it from
+ * outside while unkeyed nodes keep their local toggling.
  *
- * **The node box is a `<div role="button">` re-implementation, not a real
- * `<button>`**, when `selectable` — same trade-off `SelectComponent`'s
- * trigger already documents: it has to contain a real nested `<button>`
- * (the expand/collapse toggle), and a `<button>` can't nest another
- * `<button>`.
+ * **The node box is a `<div role="treeitem">`**, not a `<button>`: it has to contain a real nested
+ * `<button>` (the collapse toggle), and its children row is a DOM sibling inside this node's column,
+ * so the box points at that row's `role="group"` with `aria-owns` (plan D-01). Only selectable nodes
+ * get `tabindex="0"`; `aria-level` comes from the `level` input, incremented per recursion.
+ * The toggle area is wrapped in a span that stops `click` and `keydown` from reaching the box, so the
+ * built-in or `#collapseButton` toggle never selects the node, and the built-in button handles
+ * Enter and Space itself. The `#node`, `#togglerIcon`, `#collapseButton` and `#checkboxIcon`
+ * templates come from `OrgChartHost`, so no recursive input threads them down.
  *
  * **Arrow-key navigation (Wave 2 fix — 2026-08-19)**: unlike `TreeNodeComponent`
  * (a vertical list, where Up/Down/Home/End walk the whole flattened visible
@@ -53,7 +61,7 @@ function connectorClass(first: boolean, last: boolean): string {
  * structural ancestor (the enclosing `<li>`/`<ul>` pair, or — for the
  * parent — the nearest ancestor `<med-org-chart-node>`), rather than
  * threading parent/sibling references through the recursive component tree.
- * Every query additionally scopes to `[role="button"]` boxes, which only
+ * Every query additionally scopes to focusable treeitems (`[role="treeitem"][tabindex]`), which only
  * selectable nodes render, so a `selectable: false` node (e.g. a vacant
  * position) is transparently skipped as a navigation target — consistent
  * with it never being reachable by Tab either.
@@ -67,52 +75,75 @@ function connectorClass(first: boolean, last: boolean): string {
 @Component({
   selector: 'med-org-chart-node',
   standalone: true,
-  imports: [IconComponent, OrgChartNodeComponent],
+  imports: [NgTemplateOutlet, IconComponent, OrgChartNodeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
     <div class="flex flex-col items-center">
       <div
         #boxEl
+        role="treeitem"
+        [attr.aria-labelledby]="labelId"
         [class]="nodeBoxClass()"
-        [attr.role]="isSelectable() ? 'button' : null"
+        [attr.aria-level]="level()"
+        [attr.aria-expanded]="hasChildren() ? expanded() : null"
+        [attr.aria-owns]="hasChildren() && expanded() ? groupId : null"
         [attr.tabindex]="isSelectable() ? 0 : null"
-        [attr.aria-pressed]="isSelectable() && mode() !== 'checkbox' ? isSelected() : null"
+        [attr.aria-selected]="isSelectable() && mode() !== 'checkbox' ? isSelected() : null"
         [attr.aria-checked]="isSelectable() && mode() === 'checkbox' ? (isIndeterminate() ? 'mixed' : isSelected()) : null"
         (click)="onSelect()"
         (keydown)="onKeydown($event)"
       >
         @if (mode() === 'checkbox' && isSelectable()) {
-          <span [class]="checkboxBoxClass()" aria-hidden="true">
-            @if (isSelected()) {
-              <med-icon name="check" variant="solid" class="size-3" />
+          <span data-org-chart-checkbox [class]="checkboxBoxClass()" aria-hidden="true">
+            @if (checkboxIconTemplate(); as checkboxIconTpl) {
+              <ng-container [ngTemplateOutlet]="checkboxIconTpl" [ngTemplateOutletContext]="checkboxIconContext()" />
+            } @else if (isSelected()) {
+              <med-icon name="fa-solid fa-check" class="size-3" />
             } @else if (isIndeterminate()) {
-              <med-icon name="minus" variant="solid" class="size-3" />
+              <med-icon name="fa-solid fa-minus" class="size-3" />
             }
           </span>
         }
-        <span class="truncate">{{ node().label }}</span>
-        @if (hasChildren()) {
-          <button
-            type="button"
-            class="ml-1 shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
-            [attr.aria-expanded]="expanded()"
-            [attr.aria-label]="expanded() ? collapseLabel() : expandLabel()"
-            (click)="toggleExpanded($event)"
-          >
-            <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="expanded() ? '' : '-rotate-90'" />
-          </button>
+        @if (nodeTemplate(); as nodeTpl) {
+          <span class="min-w-0" [id]="labelId"><ng-container [ngTemplateOutlet]="nodeTpl" [ngTemplateOutletContext]="nodeContext()" /></span>
+        } @else {
+          <span class="truncate" [id]="labelId">{{ node().label }}</span>
+        }
+        @if (hasToggle()) {
+          <!-- The toggle area keeps its clicks and keys from reaching the box, which would select the node (plan D-01). -->
+          <span class="ml-1 inline-flex shrink-0" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+            @if (collapseButtonTemplate(); as collapseTpl) {
+              <ng-container [ngTemplateOutlet]="collapseTpl" [ngTemplateOutletContext]="collapseButtonContext()" />
+            } @else {
+              <button
+                type="button"
+                class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
+                [attr.aria-expanded]="expanded()"
+                [attr.aria-label]="expanded() ? collapseLabel() : expandLabel()"
+                (click)="toggleExpanded($event)"
+                (keydown)="onToggleKeydown($event)"
+                (keyup)="onToggleKeyup($event)"
+              >
+                @if (togglerIconTemplate(); as togglerTpl) {
+                  <ng-container [ngTemplateOutlet]="togglerTpl" [ngTemplateOutletContext]="{ $implicit: expanded() }" />
+                } @else {
+                  <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="expanded() ? '' : '-rotate-90'" />
+                }
+              </button>
+            }
+          </span>
         }
       </div>
 
       @if (hasChildren() && expanded()) {
-        <div class="h-4 w-px bg-surface-300 dark:bg-surface-600"></div>
-        <ul class="relative flex">
+        <span data-org-chart-connector class="block w-px bg-surface-300 dark:bg-surface-600" [style.height.px]="connectorHeight()"></span>
+        <ul role="group" class="relative flex" [id]="groupId">
           @for (child of node().children; track child; let first = $first; let last = $last) {
-            <li class="relative flex flex-col items-center px-4">
+            <li role="none" class="relative flex flex-col items-center" [style.padding-left.px]="columnPadding()" [style.padding-right.px]="columnPadding()">
               <div class="absolute top-0 h-px bg-surface-300 dark:bg-surface-600" [class]="connectorClassFor(first, last)"></div>
-              <div class="h-4 w-px bg-surface-300 dark:bg-surface-600"></div>
-              <med-org-chart-node [node]="child" />
+              <span data-org-chart-connector class="block w-px bg-surface-300 dark:bg-surface-600" [style.height.px]="connectorHeight()"></span>
+              <med-org-chart-node [node]="child" [level]="level() + 1" [expandLabel]="expandLabel()" [collapseLabel]="collapseLabel()" />
             </li>
           }
         </ul>
@@ -124,17 +155,48 @@ export class OrgChartNodeComponent {
   private readonly host = inject(OrgChartHost);
 
   readonly node = input.required<OrgChartNode>();
+  /** Depth in the chart, 1 for roots — rendered as `aria-level`. */
+  readonly level = input(1);
+  /** Id of this node's children `group`, referenced by the box's `aria-owns`. */
+  protected readonly groupId = `med-org-chart-group-${nextGroupId}`;
+  /** Id of the label span: the treeitem is named by the label alone, not by the toggle's "Expand"/"Collapse". */
+  protected readonly labelId = `med-org-chart-label-${nextGroupId++}`;
   /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly expandLabel = input('Expand');
   readonly collapseLabel = input('Collapse');
 
-  protected readonly expanded = linkedSignal(() => this.node().expanded !== false);
+  /** Local expand state, re-seeded whenever the host's answer changes (a new node, `collapsible`, or this node's entry in `collapsedKeys`). */
+  protected readonly expanded = linkedSignal(() => this.host.isExpanded(this.node()));
 
   protected readonly hasChildren = computed(() => (this.node().children?.length ?? 0) > 0);
-  protected readonly isSelectable = computed(() => this.host.mode() !== null && this.node().selectable !== false);
+  protected readonly hasToggle = computed(() => this.hasChildren() && this.host.isCollapsible());
+  protected readonly isSelectable = computed(() => this.host.canSelect(this.node()));
+  protected readonly columnPadding = computed(() => this.host.gapPx()[0] / 2);
+  protected readonly connectorHeight = computed(() => this.host.gapPx()[1] / 2);
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
   protected readonly mode = computed(() => this.host.mode());
   protected readonly isIndeterminate = computed(() => this.host.isIndeterminate(this.node()));
+
+  protected readonly nodeTemplate = computed(() => this.host.nodeTemplate());
+  protected readonly togglerIconTemplate = computed(() => this.host.togglerIconTemplate());
+  protected readonly collapseButtonTemplate = computed(() => this.host.collapseButtonTemplate());
+  protected readonly checkboxIconTemplate = computed(() => this.host.checkboxIconTemplate());
+  private readonly toggleFn = (): void => this.setExpanded(!this.expanded());
+  protected readonly nodeContext = computed<OrgChartNodeTemplateContext>(() => ({
+    $implicit: this.node(),
+    level: this.level(),
+    expanded: this.expanded(),
+    selected: this.isSelected(),
+  }));
+  protected readonly collapseButtonContext = computed<OrgChartCollapseButtonContext>(() => ({
+    $implicit: this.node(),
+    expanded: this.expanded(),
+    toggle: this.toggleFn,
+  }));
+  protected readonly checkboxIconContext = computed<OrgChartCheckboxIconContext>(() => ({
+    $implicit: this.isSelected(),
+    partial: this.isIndeterminate(),
+  }));
 
   protected readonly nodeBoxClass = computed(() =>
     mergeClasses(
@@ -220,6 +282,20 @@ export class OrgChartNodeComponent {
     }
   }
 
+  /** Enter and Space toggle from the keyboard; the native click they would fire is cancelled so it does not toggle twice. */
+  protected onToggleKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.setExpanded(!this.expanded());
+    }
+  }
+
+  protected onToggleKeyup(event: KeyboardEvent): void {
+    if (event.key === ' ') {
+      event.preventDefault();
+    }
+  }
+
   protected toggleExpanded(event: Event): void {
     event.stopPropagation();
     this.setExpanded(!this.expanded());
@@ -236,15 +312,15 @@ export class OrgChartNodeComponent {
    * Every selectable sibling box, in document order — scoped to the `<ul>`
    * that directly contains this node's own `<li>` (not the whole chart), via
    * the same `:scope >` trick `TreeNodeComponent.focusAncestorRow()` already
-   * documents. The root node has no enclosing `<li>` (it's rendered directly
-   * by `OrganizationChartComponent`, not inside a child `<ul>`), so this
-   * naturally returns `[]` for it — the root has no siblings, matching the
-   * `ArrowLeft`/`ArrowRight`/`Home`/`End` no-op that already implies.
+   * documents. Roots sit in the `<li role="none">` items of the chart's
+   * `role="tree"` list, so for a root this returns the other roots — several
+   * roots are siblings, and a single root has none, which makes
+   * `ArrowLeft`/`ArrowRight`/`Home`/`End` a no-op for it.
    */
   private siblingBoxes(): HTMLElement[] {
     const li = this.boxRef().nativeElement.closest('li');
     const ul = li?.parentElement;
-    return ul ? Array.from(ul.querySelectorAll<HTMLElement>(':scope > li > med-org-chart-node > div > [role="button"]')) : [];
+    return ul ? Array.from(ul.querySelectorAll<HTMLElement>(':scope > li > med-org-chart-node > div > [role="treeitem"][tabindex]')) : [];
   }
 
   private focusSibling(step: 1 | -1): void {
@@ -264,7 +340,7 @@ export class OrgChartNodeComponent {
   /** First selectable child box, in document order, within this node's own children `<ul>` (only rendered while `expanded()`). */
   private focusFirstChild(): void {
     const ul = this.boxRef().nativeElement.parentElement?.querySelector<HTMLElement>(':scope > ul');
-    const firstChildBox = ul?.querySelector<HTMLElement>(':scope > li > med-org-chart-node > div > [role="button"]');
+    const firstChildBox = ul?.querySelector<HTMLElement>(':scope > li > med-org-chart-node > div > [role="treeitem"][tabindex]');
     firstChildBox?.focus();
   }
 
@@ -281,7 +357,7 @@ export class OrgChartNodeComponent {
     const li = this.boxRef().nativeElement.closest('li');
     const ul = li?.parentElement;
     const parentHost = ul?.closest('med-org-chart-node');
-    const parentBox = parentHost?.querySelector<HTMLElement>(':scope > div > [role="button"]');
+    const parentBox = parentHost?.querySelector<HTMLElement>(':scope > div > [role="treeitem"][tabindex]');
     parentBox?.focus();
   }
 }

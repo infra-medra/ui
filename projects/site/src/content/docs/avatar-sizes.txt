@@ -1,0 +1,2 @@
+Four `size` presets — `sm` (`32px`), `default` (`40px`), `lg` (`48px`), and `xl` (`64px`) — scale
+the container, initials typography, and fallback icon together.

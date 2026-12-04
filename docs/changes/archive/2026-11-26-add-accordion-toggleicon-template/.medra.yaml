@@ -1,0 +1,118 @@
+change: add-accordion-toggleicon-template
+created: 2026-11-26
+track: full
+phase: archived
+diff_base: c205169
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T20:45:29Z
+    hash: cc4150000abd735d2d63afadf782359ddacdb25327d2e972fe8200508d527759
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T20:45:50Z
+    hash: 2696387e00b87435aad17c052822c07e8470edab85dd7723a17278b3069d8c47
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T20:45:51Z
+    hash: 27cd98d6751a57f4511317fc0e14f507a0f97821d05400a993da5ce9521c18ab
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-26T21:39:19Z
+    hash: ab3d0b57b526af890a9c213f6e8b81af94f3e95f60df615a999f8dbdaa8d2230
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-26T20:55:57Z
+    recorded_at: 2026-11-26T20:55:57.670Z
+    hash: 432d1a2319df36ff929d8a2df6f1504cabd781adf91abdfc58063b85e3a4f7d6
+    verdict: pass-with-findings
+    report: reviews/2026-11-26-verify-reviewer-r1.md
+track_history:
+  - from: fast
+    to: full
+    at: 2026-11-26T20:31:32Z
+    reason: "Adds new public #toggleicon template API to AccordionTabComponent"
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/accordion/accordion.component.spec.ts: 96b5fd599253d50884376266452996b6ef80b40eeb7bf87d224bd92c2ef0bf9d
+test_snapshots:
+  96b5fd599253d50884376266452996b6ef80b40eeb7bf87d224bd92c2ef0bf9d: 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
+last_task_done_at: 2026-11-26T20:50:03.770Z
+suite:
+  at: 2026-11-26T21:25:10Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 7b2eed6d10e18fa01ec492a683ddf815f4a96a59bce7445ef3b53aa5adc0a141
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/accordion-toggleicon-template.md: 6961229b1db1220527e2675b8eff2d419d7b6599483d0de334052bd0c4fc10a7
+      .changeset/toggle-switch-handle-template.md: 3608c09a883195d65d041c50d208ad41b05fbbb39b731884a97240d9aa63c5b5
+      e2e/site/accordion-docs.spec.ts: 21cf3820841f8e01a360b71c58208397c5ec7989d25a1bf962b762eae5d29e7f
+      e2e/site/toggle-switch-docs.spec.ts: 8bba7243f9aaf22834a19f6185d6f13a28c353b78ae70fa8d19a4615fa62e1a0
+      projects/medra/ui/src/lib/accordion/accordion-tab.component.ts: d8b241f95e9ab533719fb54256c47977c47be53bdeeeba280d4d5c5ab62881f6
+      projects/medra/ui/src/lib/accordion/accordion.component.spec.ts: 96b5fd599253d50884376266452996b6ef80b40eeb7bf87d224bd92c2ef0bf9d
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.spec.ts: 254bd0d2c208b4ab97a6b0a08255dd172b95038aa767b1080cf27d1edf96088f
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.component.ts: 2b50b42396eb2055e0c5a710b5636deb5ce177dadf219e272a81790ae3b5bf9b
+      projects/medra/ui/src/lib/toggle-switch/toggle-switch.styles.ts: f5953759fd729904e155f170de68426dd3494316e06f5e1fb09e5b5662ed58ae
+      projects/site/src/app/pages/docs/components/accordion.page.ts: 496ae939a03f0d2eedef2ddf319417bb39874a07137bfd5fcb1f05445c6fc1b7
+      projects/site/src/app/pages/docs/components/demos/accordion-accessibility.demo.html: d0c8cb003ef42a8591b5b67b5627eef17bdca5be9a16cbf1d012f414bb72c219
+      projects/site/src/app/pages/docs/components/demos/accordion-accessibility.demo.ts: 07c01ffb3541720e952183ffa8a6b43269ae9da98612daea6f2b8091aac3e3e8
+      projects/site/src/app/pages/docs/components/demos/accordion-controlled.demo.html: 8fb52ac9f2bf1978cdaf98bcad40ecab4b9bf4ba0c1b5ea02bb0bcd474445cfb
+      projects/site/src/app/pages/docs/components/demos/accordion-controlled.demo.ts: a4bf26e7a4e777f46585431985a40e8557bdf28b62e17a70efe5660fc63abf96
+      projects/site/src/app/pages/docs/components/demos/accordion-disabled.demo.html: f42daedf3ca3da34a2c6304351b318102d388d0e929686081344fa08cc17bfb5
+      projects/site/src/app/pages/docs/components/demos/accordion-disabled.demo.ts: 91c00b4c08c07d88ae76218e46d8ba8663c57bbf2e0c3b886fe19b454d878788
+      projects/site/src/app/pages/docs/components/demos/accordion-dynamic.demo.html: 552bdd0bdd40909e27ba3d93b5ec2c389d6147c804bc5423cf90b70b640cc107
+      projects/site/src/app/pages/docs/components/demos/accordion-dynamic.demo.ts: 83166168679c6fbbf8b417a29aa0dc987576443a562257a54ddd784a5ecf7ac3
+      projects/site/src/app/pages/docs/components/demos/accordion-events.demo.html: 38b16a8b562da9119281453e49340ce0efeff063077754fce5f8e88d562feb8e
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.html: 5e467704eb8b373643fff204b0f1915597248daf3780f3ec08544a2b43b675c1
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-accessibility.demo.ts: 672f1fafb255a82354dc3a6417730cf93bfc3cc068639e928e4d3a527f34f665
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.html: cace2387dc1a529c9b9a3e2e0ad4bbee6d939e4a9525d77dd5f39eca029f628b
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-controlled.demo.ts: 835912b57f9c2baeb6054ffae44c6bba46bda160c2409efd7e177a2049d01d75
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.html: 1c908ad266d9d72f18150f429b222f237d98af7bb776af27800db643bd41a81f
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-disabled.demo.ts: 6b75401e3103a3503ef5fe3da7909b40e504664726e978fe85b67a968bb0a8e3
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.html: ba9965d6a4ef4bce0b74fafc23ef86f65ab670601e81f6f86430522f04292a36
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-invalid.demo.ts: c521b2bc179fa91b3480c25bd771e6539e57b8e087ea9482e633a2a2f3a12029
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.html: 5453f16005125ba7ad2c36ccddcb551f7f79553c6c613ed2f21c4e01022edc03
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-reactive-forms.demo.ts: ca61bd57f45012648807ef745831f45e56f12fb9d3a5ef369df22e44b05eed6c
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.html: f926756883f369f75bbf666dbb759c379e538ebfc5e95ec17c14ec9ba0390ad5
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-signal-forms.demo.ts: 6286e502083338faa6c5443c94b9412fec3594f2ebd83e97c7f3d498aafab50d
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.html: 7e101290e7fd6b7fc48e3fe7b338f31412ec79b743d338712fa12eed1dfa53d7
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template-driven.demo.ts: 14b02a491f30ee72ed0edc002508013e79a152f19f405048f1fd5267d3ede791
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template.demo.html: 310ba29b16f30ba9c4c0eae89a5cd34ad42181d6911e1dbb103802c5ff8ab768
+      projects/site/src/app/pages/docs/components/demos/toggle-switch-template.demo.ts: ffdf43344513f307b94c48c524e217576e410fed86a9e2864cf66d8543b0dbc3
+      projects/site/src/app/pages/docs/components/toggle-switch.page.ts: 6e2de5385898caa0aceeb305f14dd79bd88c4c2c0f7c19801130b84c5be2269a
+      projects/site/src/content/docs/accordion-accessibility.txt: 9ed2784b72990465956a9a081e969c10d524b9851a3f47bf70f5607616269ff6
+      projects/site/src/content/docs/accordion-basic.txt: d96f5a132c0d248761ea89314292272b5bd602fd6b67c2c36335e5462860ce6f
+      projects/site/src/content/docs/accordion-controlled.txt: 81a3c24d09318704e2d7a79fa0e8a9c1a9dd18228dedeea1ac429fbb3807ca11
+      projects/site/src/content/docs/accordion-disabled.txt: 6eb39364cfe12c3b2a9a8beec7e357fe6682b8fc49f69061dd52097765dc14c6
+      projects/site/src/content/docs/accordion-dynamic.txt: fd1fd35e56ed3b33fe7557f8882bac666887a3e14033d84bc9bd958437d80885
+      projects/site/src/content/docs/accordion-events.txt: f03706faec941b5d3749ed5e9c089fcc682179eeecf80b8fcbfd562a73390f97
+      projects/site/src/content/docs/accordion-multiple.txt: 7959b5c8e29b2aed24b27636dcdd670128d79ff1602dc6d49a39c6ccd6a1d748
+      projects/site/src/content/docs/accordion-rich-header.txt: 33a4467d2f316547830ca7f3bb3187bb0d33378351442698a359457aca300636
+      projects/site/src/content/docs/toggle-switch-accessibility.txt: 3c9e51841c522c4493eddf4dadf1854e48e12e4654793f0dea815b6a6f921ed6
+      projects/site/src/content/docs/toggle-switch-basic.txt: 95d9c76b994f02588e0b799f2b4c9b0f1103ee4550a9e636de297d3ee797482f
+      projects/site/src/content/docs/toggle-switch-controlled.txt: aaba62295730183386781d72ed29be9fc3da4aaaea33421f9dccd6a7c54ada54
+      projects/site/src/content/docs/toggle-switch-disabled.txt: f77250906729344855baecb298201ec85bfd65d0844932ab728afc5cfcff6d03
+      projects/site/src/content/docs/toggle-switch-invalid.txt: d7766f82c11ae2631f28a8d4a656e89810dcb594bd38df1ebc378c2a6d6f8b35
+      projects/site/src/content/docs/toggle-switch-reactive-forms.txt: 91ca2245b94f83be571b02fcce879d815d5c2fc0fc193422aec165e16fa9c4c4
+      projects/site/src/content/docs/toggle-switch-signal-forms.txt: 2e00742c70f58c50f6fcea134d7292593b4599888c29ab5e5d7c921ba7cef312
+      projects/site/src/content/docs/toggle-switch-template-driven.txt: 9a51e10175e324d2446b8ea2045b4248248b4355b140760afdaeec9fd8eb2543
+      projects/site/src/content/docs/toggle-switch-template.txt: f7f486147c7abe3582fa595b4562119ddc2e9c05c0d6b0576821e24a97a6ba20
+archived:
+  at: 2026-11-26
+  sequence: 44

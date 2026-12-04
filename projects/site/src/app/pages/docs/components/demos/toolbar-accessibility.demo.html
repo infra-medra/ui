@@ -1,0 +1,36 @@
+<h3
+  id="toolbar-format-title"
+  class="mb-2 text-sm font-medium text-surface-700 dark:text-surface-200"
+>
+  Text formatting
+</h3>
+<med-toolbar ariaLabelledBy="toolbar-format-title" class="max-w-md">
+  <div medToolbarStart class="flex gap-1">
+    @for (style of styles; track style.label) {
+      <button
+        medButton
+        [variant]="active().includes(style.label) ? 'filled' : 'text'"
+        [severity]="active().includes(style.label) ? 'contrast' : 'secondary'"
+        size="sm"
+        type="button"
+        [attr.aria-label]="style.label"
+        [attr.aria-pressed]="active().includes(style.label)"
+        (click)="toggle(style.label)"
+      >
+        <med-icon [name]="style.icon" class="size-4" />
+      </button>
+    }
+  </div>
+  <div medToolbarEnd>
+    <button
+      medButton
+      variant="text"
+      severity="secondary"
+      size="sm"
+      type="button"
+      (click)="active.set([])"
+    >
+      Clear
+    </button>
+  </div>
+</med-toolbar>

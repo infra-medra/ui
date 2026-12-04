@@ -1,7 +1,7 @@
 import { DestroyRef, Directive, ElementRef, Renderer2, booleanAttribute, computed, effect, inject, input } from '@angular/core';
 import { mergeClasses } from '../utils/merge-classes';
 import { RippleDirective } from '../ripple/ripple.directive';
-import { ButtonSeverity, ButtonSize, ButtonStyleVariant, INVALID_RING_CLASS, PLAIN_CLASS, RAISED_CLASS, SOLID_SEVERITY_BG, buttonVariants } from './button.styles';
+import { ButtonSeverity, ButtonSize, ButtonStyleVariant, INVALID_RING_CLASS, PLAIN_CLASS, RAISED_CLASS, SOLID_SEVERITY_LABEL_CLASSES, buttonVariants } from './button.styles';
 
 /**
  * Button primitive (Trilha 3, pilot component #1). Implemented as an
@@ -95,19 +95,22 @@ export class ButtonDirective {
       }
 
       if (!this.badgeEl) {
-        this.badgeEl = this.renderer.createElement('span') as HTMLSpanElement;
-        this.renderer.setAttribute(this.badgeEl, 'data-med-button-badge', '');
-        this.renderer.appendChild(this.el.nativeElement, this.badgeEl);
+        const existing = this.el.nativeElement.querySelector?.(':scope > [data-med-button-badge]') as HTMLSpanElement | null;
+        if (existing) {
+          this.badgeEl = existing;
+        } else {
+          this.badgeEl = this.renderer.createElement('span') as HTMLSpanElement;
+          this.renderer.setAttribute(this.badgeEl, 'data-med-button-badge', '');
+          this.renderer.appendChild(this.el.nativeElement, this.badgeEl);
+        }
       }
 
-      const textClass = severity === 'contrast' ? 'text-surface-0 dark:text-surface-950' : 'text-white';
       this.renderer.setAttribute(
         this.badgeEl,
         'class',
         mergeClasses(
           'inline-flex items-center justify-center rounded-full px-1.5 min-w-5 h-5 text-xs font-semibold leading-none',
-          SOLID_SEVERITY_BG[severity],
-          textClass,
+          SOLID_SEVERITY_LABEL_CLASSES[severity],
         ),
       );
       this.badgeEl.textContent = value;
@@ -117,8 +120,9 @@ export class ButtonDirective {
   }
 
   private removeBadge(): void {
-    if (this.badgeEl) {
-      this.renderer.removeChild(this.el.nativeElement, this.badgeEl);
+    const target = this.badgeEl ?? (this.el.nativeElement.querySelector?.(':scope > [data-med-button-badge]') as HTMLSpanElement | null);
+    if (target) {
+      this.renderer.removeChild(this.el.nativeElement, target);
       this.badgeEl = null;
     }
   }

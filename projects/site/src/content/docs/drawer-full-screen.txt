@@ -1,0 +1,1 @@
+`fullScreen` makes the drawer cover the whole screen whatever its `position`. A full-screen drawer fades in instead of sliding, since there is no edge left to slide from.

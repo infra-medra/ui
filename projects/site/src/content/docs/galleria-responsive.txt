@@ -1,0 +1,1 @@
+Pass `responsiveOptions` to adjust `numVisible` on the thumbnail strip across viewport breakpoints.

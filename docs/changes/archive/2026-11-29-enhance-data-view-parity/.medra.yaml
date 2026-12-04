@@ -1,0 +1,154 @@
+change: enhance-data-view-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: "5376372"
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T00:48:36Z
+    hash: db8b88fe6df2839d98dc3fbafcfc54504fb05bf7722014450db90d66adce06bb
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T00:48:37Z
+    hash: 62efaf81739763f6b11c83de4e451d03a81cec3f6550e1cff740ac7026369890
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T00:48:38Z
+    hash: e7a98f3307b1605080069709acb8ef85216240aa27b04af0da32f39a115e7c3d
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T01:34:52Z
+    hash: 0ad504ff1b60bfd585ff62e4c311b337609444fc69956d854ce3caeae50b74a1
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T00:39:18Z
+    recorded_at: 2026-11-30T00:39:18.171Z
+    hash: 22af33de521e1a33f9c2f4f0b98aa8883e28ddc81c99ccc03cab4be59bbfb4db
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer agent
+    at: 2026-11-30T01:03:01Z
+    recorded_at: 2026-11-30T01:03:01.228Z
+    hash: 656b6ac7316a1a8a21c90690188c0ba4667e3bfd0f088b95f4cc3d745bb64732
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/data-view/data-view.component.spec.ts: 2929d7323598db371be77161b917539daed61eaf0d254a289f8589b202a80b2e
+  T002:
+    e2e/site/data-view-docs.spec.ts: e014f2ac716941b338cd53e37e740ce34e220ed27cb8254d623aaacc56bf5f8e
+  T008:
+    projects/medra/ui/src/lib/data-view/data-view.component.spec.ts: 2929d7323598db371be77161b917539daed61eaf0d254a289f8589b202a80b2e
+test_snapshots:
+  e014f2ac716941b338cd53e37e740ce34e220ed27cb8254d623aaacc56bf5f8e: H4sIAAAAAAAAA61Y224bNxB991cMXAO7QnRzGqeFDBWNkzQ1YDit7aQPhlFTu6NdQhS5ISnJsqIP63N/rCC5V2lXius8GLbJ4czhnLkt6TQRUsMK8CHBQLdBo9KwhrEUU/B+TRhZLiSNYt0zG97pwUEguNJw/f7tzfnHy7/P313DEG4PADx8INOEYWdEFA28dnkpIRHlRFPBq+tKSE15VF1kZClmemNNkHBLUOM0YUSjqi6PKdMoN3U+LqsrJAhQKTqijGqzdXd6cGCu2A1RBZKO0PfeEU0+U1xAKAIFCYnQa4PfguEvsDoA6ynfe/fmptP/6cfu9fEAcI5yCakFUBiYGwNVIJEEMRkxhAXVMSRSKGwDgYWQE8ojCHEqgPAQCAQiRBgxEUy8NhC15AH4K2sc1rlpAMcCSimkGoDSkvLo9s5QcXdqBcyJruC+Z/6wcgY8SmmVuIPdZKZis9adolIkwlZr47AxI5i991RFJfsAdGzXunqZoHHKcAieswNfv0Lv8kP/pH/b75zcfY2XobTk92jXOs0ewwftt1qtXB9UQJVETlOBtf29bp0e2D/IglDtkEZCC9/rGZp6gZgmgiPXqhcSTTpziguvDSsw4p+4pmwAHkdtXR8y9KzGQqHLA9/pRX22vBIMfS/GNABhBZxMcQB5eHhtYDhHNoBjWLdaXS3O8DNVdMTQz8A6urQILskchg41EwHRQvoeJ/NbIinpMDJCNjz8yEHH1EXc4Z2XwhsLCb7TQ0MQ43IKFl7cvkRm5j5++cPRiobr+22M7qxTziifwDDFWpwmt7HE8dHw0Ck5vLvPz1VsmuMN+p2cEegGjAaTzZ0SaqPhdzLHT1cXPscFXGH0/iHx753xo/tW89HmC59zQ5epd5nltWOn14NzrqWAFyA4uvR0OQgJyiyRT+HcFUsnVSRqWajbEEo52SRJOtaA18ou+VbMuPZLdHYZ8kjH8AKOG2OzotBg6bii8RSt3xZSTkCxWQRDoGFXYsJIgH5eSr02eN63EGKg5knZOVoZneuOLX5TDIut+1Z3TKUyyV8XSQVrZ6bVDCwdUiwsDxIDmmAbqEkihIjOkYOQIcpuKRNtj9pKxCo+K2PReXUs2G1XIm5Q6fPQ9zbPUo3TTUJeP0tX2S9vBdeE8htTJb0LNKUNlJglXlZ0ej34I2+8AxiLmbQuMpduwyU+aFCxWCjrKIWB4KFzSMlRRefe461CsNllhUzTXUta6pz3arfWLa9cx2Jh+utx55UJ7+OXVVibeFypH820NoNKUemtq2z/h3WrWrueiuSk83OBJGPp2o1BA0eEKTFqQXUQg0QbuQpGSwiEsLOCptMKQ+kMtYeeVKrCTeX8DdUMFQyz/5sYyhRpI191Z+Wk86UkIRVlV/45o8HEjJg2kPf4swKtHPomIpxf38xFQEIBWhClnw7nQvDoO6I5QxyDJNG//5TpvbAD7QAI2AbPMASFDAMNLtSyWmVmDNNJLPeogFGl7VQYSRqWKXcT8h7GnVAd4U6/hGGqaMtDkTRlpOwmN5LXj0qZvtpaXZ0NSua2IysFbG7t1Rf+lNfU3k5iP0gagp39dpP6TZCM/3dC+n/3K+pa/+kXvDDB8b0u2ODzPIDd19cA1AQZasEVLGLKENLPsnbadRUIHrhVrAask9sXsU6qpn+kO7ur9BUasQzKPrekGnMoZgDJruftnj9qFTU5OL3Tdvsu1K5sTbcl4qTf79dn2R7A2/GUkXeTfSUP0gLThrEQGqUtLabu4DTRS8i+psu85V/Ye5jL5Zp7fy7S5KlCh4PpbdTWvxAn3LxE5Aw/04zzgrc9S72ut7ChuikM3zIk0vrVZtXuMHwCXMvSjiT9zT57pDMEEhnEMBIPwImUZsYbLcG2bBASghlVlFeYdo8me2h2QnUtxdkbpmrKDnJbI/FQ9tG1ky+laqX+2d3umDLme1QTRgmvJbtsbdt1Kdq6OfJls73va+h1ZQx4XGb0yHk6h0MQEzOC5Mko8cvMTCT21ch8bm5UUvK43Nv4H5fNeWh2m7vB47KTAqjJC1u8oL9RmnN9z52en43s5P9deFdpLtH3pvxgOChGOU7mNHJfSIzwcErkRNkva8OmFolldiS0FtPsg8O8cpU4JcfH+zitvFY2k2s0lckosFUbpU27tkHn1T1ZPVevu22taqs71ere+4zI+y8zwvzbO2vbFAPz8x+FuPnHmxYAAA==
+  2929d7323598db371be77161b917539daed61eaf0d254a289f8589b202a80b2e: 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
+last_task_done_at: 2026-11-30T00:51:27.548Z
+suite:
+  at: 2026-11-30T01:05:25Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: d2aa3106f0fd3bc11df48ca0728f72a7d1bce0a160a09d5d682ecf9e1206e77f
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/data-view-parity.md: a077438c2cfee3003b20e0bfb9bf4c471a786422e64ba146d56544f3813182f0
+      e2e/site/data-view-docs.spec.ts: e014f2ac716941b338cd53e37e740ce34e220ed27cb8254d623aaacc56bf5f8e
+      projects/medra/ui/src/lib/data-view/data-view.component.spec.ts: a3fb117bd0999c2f1e00196687b937e978631ab5cd17a4c524181d70b98e87ca
+      projects/medra/ui/src/lib/data-view/data-view.component.ts: e93ee36710381d9d7f6302f1ecf4605e6c6fe9eb1abfce6ad71a6fe3b5d5231c
+      projects/medra/ui/src/lib/data-view/data-view.types.ts: 842279c671688278911c3c38004c09003789d4d29db760c9a70e8681202f69c3
+      projects/medra/ui/src/public-api.ts: 900edfa0f405679f9d930145bb575494a077de592252248dd73340a21a434f61
+      projects/site/src/app/pages/docs/components/data-view.page.ts: bfcc63de22a06dd4c26eca03f37965f4b873a32c34880a6aa3df5141240ca206
+      projects/site/src/app/pages/docs/components/demos/data-view-accessibility.demo.html: ce23d7668555d3d9555c281a940b95768f599830bf632e5a2c1498639df7e3fe
+      projects/site/src/app/pages/docs/components/demos/data-view-accessibility.demo.ts: c35e5d9a36a41bc38b6bef8581876ac7505330b589a6af3fedac29d0571073a5
+      projects/site/src/app/pages/docs/components/demos/data-view-basic.demo.html: cab6d1991d8b136ff559473b4f605f471bb0c9d9cd33afe99c1eca17a80293a0
+      projects/site/src/app/pages/docs/components/demos/data-view-basic.demo.ts: 5ee1f269461a953f6f161475fc1f04814857e57a0f1cb9bec5a0cf5bdef1adce
+      projects/site/src/app/pages/docs/components/demos/data-view-filter.demo.html: 8ea6bbc0909ae76eefab5e4f174448acb7a5c8f18b45693fb55a826acbe0c15a
+      projects/site/src/app/pages/docs/components/demos/data-view-filter.demo.ts: de753827b79b26cec9ff2cd056db434aeb9eb52659bf64c3e12d41a8c85d16d0
+      projects/site/src/app/pages/docs/components/demos/data-view-layout.demo.html: e2e378cab9e5f045ef4967dee44b69ee41409e0f476f94d38eb21fa6ba5f97ec
+      projects/site/src/app/pages/docs/components/demos/data-view-layout.demo.ts: cf56bbd4469638db90202fd4c07c5e5f46fe08be970a75f0ddfe19f6b093c884
+      projects/site/src/app/pages/docs/components/demos/data-view-lazy.demo.html: 1124d8beb42cd8371d50ad43cef321111ec2b5d3cb72bb15d323441654bcacaa
+      projects/site/src/app/pages/docs/components/demos/data-view-lazy.demo.ts: 96c17139c5a13cae378eb458862ae061bfc103d402141dae03359af278122960
+      projects/site/src/app/pages/docs/components/demos/data-view-loading.demo.html: b9f3b2575d75d99e79905fcdecc0f527eeed4e960957f68de2f73179a5010cb1
+      projects/site/src/app/pages/docs/components/demos/data-view-loading.demo.ts: d00d1bea681e6ace1562f5d455e543334507407fd948487858d4348f33bc0c2e
+      projects/site/src/app/pages/docs/components/demos/data-view-pagination.demo.html: ed9a9b9af2ec365399ead4d58996cfa5d65d555f664fe522e0aeecb4528af375
+      projects/site/src/app/pages/docs/components/demos/data-view-pagination.demo.ts: 04ee2b4f5777d753a4f34af5275462aa71d61dfff02ddd067a6fdb760b0c3ca7
+      projects/site/src/app/pages/docs/components/demos/data-view-recipes.ts: 2a3b51fe2bc8c6073d142eeecba17f215b98ae6d7860fb73b711a800583c25eb
+      projects/site/src/app/pages/docs/components/demos/data-view-sorting.demo.html: 780bc28442fb14f6d7c5f3a27fa664f52bdf83ad46e5b3821970f0c9bbc2ac78
+      projects/site/src/app/pages/docs/components/demos/data-view-sorting.demo.ts: e245d85eb3e619753e857201519fe18f5db8a1c7e054a4a76d7c5731c12dc4aa
+      projects/site/src/app/pages/docs/components/demos/data-view-templates-filter.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/data-view-templates-filter.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/data-view-templates.demo.html: c88c9aadfb5f434bd2779573d0d16a37c4fce29fb6bb48826e180e13ddd4b3c9
+      projects/site/src/app/pages/docs/components/demos/data-view-templates.demo.ts: 3ff08e8f9429a9adddd4df03f56683b898e14ac1fcd9d384713ba739f0e413e6
+      projects/site/src/content/docs/data-view-accessibility.txt: d06ada58eac2e124f97d161a824222b8ef193f3928a1f4fda9393e6dfaf3a495
+      projects/site/src/content/docs/data-view-basic.txt: 00d53267004508884ed865d7617d9319a40bd4844452667cbdb3e845a33dda63
+      projects/site/src/content/docs/data-view-filter.txt: 6881049f7fbd3cd13ebc7c81a2d414b0300e7f7484fd963f199b96c5dc8a985f
+      projects/site/src/content/docs/data-view-intro.txt: 37f3d989ce62f0f70db1890278fe0d703189ea5ec7d94173aab5ec0c381637e9
+      projects/site/src/content/docs/data-view-layout.txt: f46f2af77d4e600ff3eaa91272edb06f2ff2b6859c38cd70f4611c4c46beb6bf
+      projects/site/src/content/docs/data-view-lazy.txt: 94ac28c24505c5196bbc47511acdbdce7c4d07ef3316a0021fe72a496f666f06
+      projects/site/src/content/docs/data-view-loading.txt: c85941ce7e4c749dd6f321fb78434d647b3c481f368ce59e20568ccce3e94e3a
+      projects/site/src/content/docs/data-view-pagination.txt: 92ec03a7d1a9cf00909f867fd9c286830bacfa926968de2dff7bcea50f686625
+      projects/site/src/content/docs/data-view-sorting.txt: 7f013240cc5d2396392b3233e135dd73b09a5a7af0659c8bfb075d6cdb29f7e1
+      projects/site/src/content/docs/data-view-templates-filter.txt: deleted
+      projects/site/src/content/docs/data-view-templates.txt: 315317d6bab04728c18ce7f880a8349ca0b40ac7ae9c431fb11672a03a267513
+    "2":
+      .changeset/data-view-parity.md: 60990b15431d403b1108483ddad9ac5582532910be6b8d1eaf5bf0d9438112a8
+      e2e/site/data-view-docs.spec.ts: e014f2ac716941b338cd53e37e740ce34e220ed27cb8254d623aaacc56bf5f8e
+      projects/medra/ui/src/lib/data-view/data-view.component.spec.ts: 2929d7323598db371be77161b917539daed61eaf0d254a289f8589b202a80b2e
+      projects/medra/ui/src/lib/data-view/data-view.component.ts: a7d2845124bf574f7850ab33a4436730563ab80431c9949f6f01e3c9e95f48d1
+      projects/medra/ui/src/lib/data-view/data-view.types.ts: 842279c671688278911c3c38004c09003789d4d29db760c9a70e8681202f69c3
+      projects/medra/ui/src/lib/paginator/paginator-defaults.ts: 584c86587c4767dd934ef4508672a4f7bbae2b017960da8aa1e4991cc2f84ff0
+      projects/medra/ui/src/lib/paginator/paginator.component.ts: e40678355487b38ca750ccfe21f7435eb880ac88c6d9b35b46b398b7f74c6112
+      projects/medra/ui/src/public-api.ts: 900edfa0f405679f9d930145bb575494a077de592252248dd73340a21a434f61
+      projects/site/src/app/pages/docs/components/data-view.page.ts: bfcc63de22a06dd4c26eca03f37965f4b873a32c34880a6aa3df5141240ca206
+      projects/site/src/app/pages/docs/components/demos/data-view-accessibility.demo.html: ce23d7668555d3d9555c281a940b95768f599830bf632e5a2c1498639df7e3fe
+      projects/site/src/app/pages/docs/components/demos/data-view-accessibility.demo.ts: c35e5d9a36a41bc38b6bef8581876ac7505330b589a6af3fedac29d0571073a5
+      projects/site/src/app/pages/docs/components/demos/data-view-basic.demo.html: cab6d1991d8b136ff559473b4f605f471bb0c9d9cd33afe99c1eca17a80293a0
+      projects/site/src/app/pages/docs/components/demos/data-view-basic.demo.ts: 5ee1f269461a953f6f161475fc1f04814857e57a0f1cb9bec5a0cf5bdef1adce
+      projects/site/src/app/pages/docs/components/demos/data-view-filter.demo.html: 8ea6bbc0909ae76eefab5e4f174448acb7a5c8f18b45693fb55a826acbe0c15a
+      projects/site/src/app/pages/docs/components/demos/data-view-filter.demo.ts: de753827b79b26cec9ff2cd056db434aeb9eb52659bf64c3e12d41a8c85d16d0
+      projects/site/src/app/pages/docs/components/demos/data-view-layout.demo.html: 9fa4af0a0baec014ba9b3d49c81a3602f7f22bdf9bf43d82a6ce6be0abb8f9e7
+      projects/site/src/app/pages/docs/components/demos/data-view-layout.demo.ts: cf56bbd4469638db90202fd4c07c5e5f46fe08be970a75f0ddfe19f6b093c884
+      projects/site/src/app/pages/docs/components/demos/data-view-lazy.demo.html: 1124d8beb42cd8371d50ad43cef321111ec2b5d3cb72bb15d323441654bcacaa
+      projects/site/src/app/pages/docs/components/demos/data-view-lazy.demo.ts: 96c17139c5a13cae378eb458862ae061bfc103d402141dae03359af278122960
+      projects/site/src/app/pages/docs/components/demos/data-view-loading.demo.html: b9f3b2575d75d99e79905fcdecc0f527eeed4e960957f68de2f73179a5010cb1
+      projects/site/src/app/pages/docs/components/demos/data-view-loading.demo.ts: d00d1bea681e6ace1562f5d455e543334507407fd948487858d4348f33bc0c2e
+      projects/site/src/app/pages/docs/components/demos/data-view-pagination.demo.html: ed9a9b9af2ec365399ead4d58996cfa5d65d555f664fe522e0aeecb4528af375
+      projects/site/src/app/pages/docs/components/demos/data-view-pagination.demo.ts: 04ee2b4f5777d753a4f34af5275462aa71d61dfff02ddd067a6fdb760b0c3ca7
+      projects/site/src/app/pages/docs/components/demos/data-view-recipes.ts: 2a3b51fe2bc8c6073d142eeecba17f215b98ae6d7860fb73b711a800583c25eb
+      projects/site/src/app/pages/docs/components/demos/data-view-sorting.demo.html: 780bc28442fb14f6d7c5f3a27fa664f52bdf83ad46e5b3821970f0c9bbc2ac78
+      projects/site/src/app/pages/docs/components/demos/data-view-sorting.demo.ts: e245d85eb3e619753e857201519fe18f5db8a1c7e054a4a76d7c5731c12dc4aa
+      projects/site/src/app/pages/docs/components/demos/data-view-templates-filter.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/data-view-templates-filter.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/data-view-templates.demo.html: c88c9aadfb5f434bd2779573d0d16a37c4fce29fb6bb48826e180e13ddd4b3c9
+      projects/site/src/app/pages/docs/components/demos/data-view-templates.demo.ts: 3ff08e8f9429a9adddd4df03f56683b898e14ac1fcd9d384713ba739f0e413e6
+      projects/site/src/content/docs/data-view-accessibility.txt: ac926c68a658e74c16846d3a8fcdb998829694196c57fe87e3b50a1eb22ef63b
+      projects/site/src/content/docs/data-view-basic.txt: 00d53267004508884ed865d7617d9319a40bd4844452667cbdb3e845a33dda63
+      projects/site/src/content/docs/data-view-filter.txt: 6881049f7fbd3cd13ebc7c81a2d414b0300e7f7484fd963f199b96c5dc8a985f
+      projects/site/src/content/docs/data-view-intro.txt: 37f3d989ce62f0f70db1890278fe0d703189ea5ec7d94173aab5ec0c381637e9
+      projects/site/src/content/docs/data-view-layout.txt: 90bb74d817072881a9743220094241091c300ba24baea7e2e32a13769a24b2c5
+      projects/site/src/content/docs/data-view-lazy.txt: 94ac28c24505c5196bbc47511acdbdce7c4d07ef3316a0021fe72a496f666f06
+      projects/site/src/content/docs/data-view-loading.txt: c85941ce7e4c749dd6f321fb78434d647b3c481f368ce59e20568ccce3e94e3a
+      projects/site/src/content/docs/data-view-pagination.txt: 92ec03a7d1a9cf00909f867fd9c286830bacfa926968de2dff7bcea50f686625
+      projects/site/src/content/docs/data-view-sorting.txt: 7f013240cc5d2396392b3233e135dd73b09a5a7af0659c8bfb075d6cdb29f7e1
+      projects/site/src/content/docs/data-view-templates-filter.txt: deleted
+      projects/site/src/content/docs/data-view-templates.txt: 315317d6bab04728c18ce7f880a8349ca0b40ac7ae9c431fb11672a03a267513
+archived:
+  at: 2026-11-29
+  sequence: 72

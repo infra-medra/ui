@@ -1,0 +1,4 @@
+Every InlineMessage is a polite `role="status"` live region, whatever its severity, so a hint that
+appears or changes while the user types is announced without interrupting them. The icon is
+decorative, so the text must carry the meaning on its own. For an error that must interrupt, such as
+a failed submission, use Message with `severity="danger"`, which is an assertive alert.

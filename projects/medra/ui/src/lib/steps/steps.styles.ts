@@ -8,8 +8,8 @@ export const stepCircleVariants = cva(
   {
     variants: {
       state: {
-        completed: 'border-brand-500 bg-brand-500 text-white dark:border-brand-400 dark:bg-brand-400',
-        active: 'border-brand-500 bg-surface-0 text-brand-600 dark:border-brand-400 dark:bg-surface-900 dark:text-brand-400',
+        completed: 'border-brand-700 bg-brand-700 text-white',
+        active: 'border-brand-500 bg-surface-0 text-brand-700 dark:border-brand-400 dark:bg-surface-900 dark:text-brand-400',
         upcoming: 'border-surface-300 bg-surface-0 text-surface-500 dark:border-surface-600 dark:bg-surface-900 dark:text-surface-400',
       },
     },

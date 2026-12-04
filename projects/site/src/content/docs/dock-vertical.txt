@@ -1,0 +1,2 @@
+At `left` and `right` the dock stacks its items in a column and tells assistive technology it is
+vertical. The arrow keys move between items in either direction, whatever the orientation.

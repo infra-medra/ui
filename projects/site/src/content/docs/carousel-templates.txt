@@ -1,0 +1,3 @@
+`#header` and `#footer` render above and below the carousel, and `#previousicon` and `#nexticon`
+replace the arrows inside the navigation buttons. `contentClass`, `indicatorsClass` and
+`indicatorClass` add classes to the viewport, the indicator list and each indicator.

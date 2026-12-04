@@ -1,5 +1,3 @@
-## Per-node/per-type templates
-
 `[medTreeNodeTemplate]` marks a projected `<ng-template>` as the content for nodes whose own `type`
 matches its value — `<ng-template medTreeNodeTemplate="folder" let-node>` — falling back to a
 value-less `<ng-template medTreeNodeTemplate let-node>` for any node whose `type` is unset or

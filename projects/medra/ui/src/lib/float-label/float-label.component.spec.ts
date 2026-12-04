@@ -56,7 +56,7 @@ describe('FloatLabelComponent / FloatLabelTextDirective', () => {
     const fixture = create();
     const label = labelFor(fixture, 'email');
     expect(label.className).toContain('scale-75');
-    expect(label.className).toContain('-top-6');
+    expect(label.className).toContain('-top-4');
   });
 
   it('rests inside the field only when the peer is both placeholder-shown and not focused, via one compound selector (not two independently-ordered ones)', () => {
@@ -93,11 +93,11 @@ describe('FloatLabelComponent / FloatLabelTextDirective', () => {
       expect(label.className).toContain('-translate-y-1/2');
     });
 
-    it('"in" floats inside the field, transparent (no border cutout), still centered via -translate-y-1/2', () => {
+    it('"in" floats inside the field, transparent (no border cutout), anchored near the top edge', () => {
       const fixture = create();
       const label = labelFor(fixture, 'in-variant');
-      expect(label.className).toContain('top-2.5');
-      expect(label.className).toContain('-translate-y-1/2');
+      expect(label.className).toContain('top-1.5');
+      expect(label.className).toContain('translate-y-0');
       expect(label.className).toContain('bg-transparent');
       expect(label.className).not.toContain('bg-surface-0');
     });
@@ -106,7 +106,7 @@ describe('FloatLabelComponent / FloatLabelTextDirective', () => {
       const fixture = create();
       const label = labelFor(fixture, 'over-variant');
       const tokens = label.className.split(' ');
-      expect(label.className).toContain('-top-6');
+      expect(label.className).toContain('-top-4');
       expect(tokens).toContain('translate-y-0');
       // Resting state still centers via translate-y-1/2 (peer-prefixed) —
       // only the unprefixed (floating) token must be absent.
@@ -127,30 +127,30 @@ describe('FloatLabelComponent / FloatLabelTextDirective', () => {
     it('"in" auto-applies extra top/bottom padding to the projected input — no consumer guesswork', () => {
       const fixture = create();
       const wrapper = wrapperFor(fixture, 'in-variant');
-      expect(wrapper.className).toContain('[&>input]:pt-6');
-      expect(wrapper.className).toContain('[&>input]:pb-2');
+      expect(wrapper.className).toContain('[&>input]:pt-5');
+      expect(wrapper.className).toContain('[&>input]:pb-1.5');
     });
 
     it('"on"/"over" do not add input padding — the label never sits inside the padding box', () => {
       const fixture = create();
-      expect(wrapperFor(fixture, 'on-variant').className).not.toContain('[&>input]:pt-6');
-      expect(wrapperFor(fixture, 'over-variant').className).not.toContain('[&>input]:pt-6');
+      expect(wrapperFor(fixture, 'on-variant').className).not.toContain('[&>input]:pt-5');
+      expect(wrapperFor(fixture, 'over-variant').className).not.toContain('[&>input]:pt-5');
     });
 
     it('"over" reserves top margin on the wrapper itself for its own floated label', () => {
       const fixture = create();
-      expect(wrapperFor(fixture, 'over-variant').className).toContain('mt-6');
+      expect(wrapperFor(fixture, 'over-variant').className).toContain('mt-4');
     });
 
     it('"on"/"in" do not add wrapper margin — their label never leaves the field\'s own box', () => {
       const fixture = create();
-      expect(wrapperFor(fixture, 'on-variant').className).not.toContain('mt-6');
-      expect(wrapperFor(fixture, 'in-variant').className).not.toContain('mt-6');
+      expect(wrapperFor(fixture, 'on-variant').className).not.toContain('mt-4');
+      expect(wrapperFor(fixture, 'in-variant').className).not.toContain('mt-4');
     });
 
     it('defaults to "over" when unset on the wrapper', () => {
       const fixture = create();
-      expect(wrapperFor(fixture, 'email').className).toContain('mt-6');
+      expect(wrapperFor(fixture, 'email').className).toContain('mt-4');
       const label = labelFor(fixture, 'email');
       expect(label.className).toContain('translate-y-0');
     });

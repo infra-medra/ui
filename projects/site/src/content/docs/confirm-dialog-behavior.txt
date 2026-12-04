@@ -1,0 +1,1 @@
+By default Escape, a backdrop click and the close button dismiss the dialog. For a decision the user must make, set `closeOnEscape` and `dismissableMask` to `false` and hide the close button with `closable`. `modal` set to `false` removes the backdrop and the focus trap, and `breakpoints` maps a `max-width` to a dialog width, here 90% of the viewport on narrow screens.

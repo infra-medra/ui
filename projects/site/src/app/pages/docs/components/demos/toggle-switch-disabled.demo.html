@@ -1,0 +1,10 @@
+<div class="flex flex-wrap items-center gap-6">
+  <div class="flex items-center gap-2">
+    <med-toggle-switch inputId="disabled-off-toggle" [ngModel]="false" [disabled]="true" />
+    <label for="disabled-off-toggle" class="text-sm text-surface-600 dark:text-surface-400">Disabled (Off)</label>
+  </div>
+  <div class="flex items-center gap-2">
+    <med-toggle-switch inputId="disabled-on-toggle" [(ngModel)]="checked" [disabled]="true" />
+    <label for="disabled-on-toggle" class="text-sm text-surface-600 dark:text-surface-400">Disabled (On)</label>
+  </div>
+</div>

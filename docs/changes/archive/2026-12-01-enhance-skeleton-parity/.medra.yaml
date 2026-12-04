@@ -1,0 +1,134 @@
+change: enhance-skeleton-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 8e2b0bf
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T17:52:42Z
+    hash: b7b048b8e0903f357c42c047dfefb7540759992525126a913c596712d4f8b2b7
+    note: User approved skeleton proposal, plan and tasks
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T18:20:09Z
+    hash: 05d612b20e5df60b71cf0ed514d677994941d5eee40513f1987c0961e2e4d25d
+    note: "User approved r1 fix: layouts E2E"
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T18:20:10Z
+    hash: 2730fde526ef827d5705cbff542f157e2bda5056c3145e74401bdc25c535db40
+    note: User approved r1 fix task T005
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T18:27:31Z
+    hash: 82b10c8ec50111d6501b244fb33e6f613be7964d2a8bedb36f0440b4724e268d
+    note: User approved verify after r2 pass.
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T18:07:36Z
+    recorded_at: 2026-12-01T18:07:36.259Z
+    hash: cc04b993af835082c38fa7775d9a4f36a429de00338e57d734ccc16c3af59677
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T18:26:58Z
+    recorded_at: 2026-12-01T18:26:58.319Z
+    hash: 217436a6465989b101c4002530fca27b55c30eadcc5d8fa4320ad80092b5275c
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/skeleton/skeleton-parity.spec.ts: a4b3daa1354a947036f2693fa981291fa93177e1ef741e5bff752537bcd4eb3a
+  T002:
+    e2e/site/skeleton-docs.spec.ts: 621ad53ce77c8a83b055ed056e6cc85def69940233cfab512d00128e346bb10a
+    projects/medra/ui/src/lib/skeleton/skeleton-parity.spec.ts: a4b3daa1354a947036f2693fa981291fa93177e1ef741e5bff752537bcd4eb3a
+test_snapshots:
+  a4b3daa1354a947036f2693fa981291fa93177e1ef741e5bff752537bcd4eb3a: H4sIAAAAAAAAA6VVXWvbQBB816/Yuh+SwJKdhFJQ4pAmpBTaPCXQhxDI+W4lHTnduXerfNT4v5eTLFuOnWLogzH2zc7tzsxKspoZSzCHC1PNjEZNsIDcmgrCM6aLWjE74sZieBzILeg3+Uy1xSHcoKNzFLtLR4SOpC76FNcPqJCM3r41HbnlWcq7w/A4CM5W0GgeADhiWjBlNGZAtsZhANCyuwxut+jv/DlhNVOMMIP7AADgpEKRdLeBFJOBwJzVitwARqdvQJz8g2IA/msyOLJYDaBEWZQ0GRw0v96uJKnUAJiWFSNp9GSgjcZlwf0wWMQBV8w5+G4crYWZL4JAoONWTjEKu8lgxqykl3AIUQyTU/CaKCTIW0uyLZNONlhPj4MAYIq5sXjJeBmtWaBzM+VG57KoLd60Bl4ZUSuM5j2hN0jvYBEfNwzLLmCy5rLICNcebhRuVqUCCTldlEwX6KLm0BMHAHmtuZcOOmEjKTJwZKUu4gy+31z9vFRYNbI1lBaptnrFrBnJR1xC0t812pdrVMjJ2Oj+/Ye5FIv7GJjrMzXX+8tHIzhzHDWz0sC38x/J+OBzen3gg0dRuP4jgy5GQAYYHIzHH2H6Aj4eYJET04VCeJJUgitlVaEdQimFQN3uAHNOOt8oEPJSG2WKTaMBuNGOABVM1lKE3bXhUk98niGnCFXq6EVh+iQFlXFK5hyj0Hf1FrAN9AppsdpGNlH9KV0DuzCamNRRaE2tBYqkEvtWsJzQZu1S4Gphkif2iNsUBdJXIiunNWEUMitZ0goXxl23/mEQ9jOz27bD17YdZs1Og3lEa6VAB41cwLRYLvg+FjRPh730P9qp6i7918h/TnT0eqKjzKcKHVCJXdDA22PBoqg5CqhMs01+xgfEWQudKcaxNMoDuVHG/l/2dtve3py0jWRtCDor92OYFomrbc44Jofj8b5VgtmHrFf6Zav0Nk3TfvldmktFaKOINyLw1BGz5H5JKl/PEcbw6RO846nUXNUCXZfvMG4Cevm7Ziq6veu76T1jQjjQpvMlWfrSvg6eStTrtwZIj9T4ypRe8700+jdOGPdncabC/SbpNipnyuGqYf/5CwdieeA0CAAA
+  621ad53ce77c8a83b055ed056e6cc85def69940233cfab512d00128e346bb10a: H4sIAAAAAAAAA61YW2/bNhR+9684ywKQQm3ZSZehcOChTdZ1wdoUaNK+BMFCS8cSYYrUSCqJ4fq/DyRlW3LsLFnzYNghz+U798PwolTawhzwvsTEdsGisbCAiVYFkLelYLM7zbPc9t0FOe50EiWNhYv3p5dnn8//Pvv9AkZw1QEgeM+KUmBvzAxPSLd5ZHJWommfJUoovXHEdNo+EdzY9knKLOtZNhbYPs803+BlSYLG8DEX3M5It3N93Ok4I+LKIJ3DLcc7Z/sQ5nDHU5sP4eDwzaALOTp7h/BmMIAFLKIlW4om0XyMlFxMUaBVElKVGChZhqQLNILRbzDvAPT78NYkKJnmCv44+as3OBzEFwcd8M6lZH00BLxFPYMaMhhMLFcSuAGNLMmdmXDHbQ6lVga7wOBO6SmXGaRYKGAyBQaJShHGQiVT0gVmZjIBOvewYLECBRACh1orbYZgrOYyu7p20bs+9gSOI1aSEvfD0zmzUGsvJDDGZWVydxYXaAzLMIo2mJ0aJbxHCpM19APwiT+L7axE567RCEjQA9+/Q//8w+BocDXoHV1/z2epZs4VfR57p3k2vLc0iqKVPGiBapAc1wQL/+1D6H6wO8ZtQJopqyjpuwD2E1WUSqK0pm/qyJKuywrG7VdpuRgCkWi951OBxAtcywuVQ4NYtCezL0ogJTmylMvMS5KswCGs8oZ0QeAtiiEcwCKKYqtO8Bs3fCyQLrGGaFmVnLNbGAXQQiXMKk2JZLdXTHPWE2yMYrT3WYLNeUjFvWtSw5soDTTI4SmoSbNo1058aMRSzU1++PP+nKeLm4cYA28QLricwqjGuuZmV7nGyf5oLwjZu75Z8bV0OvYd8gOdI4gTwZPp5k0DtZPwJ7vFr18+Uol38AWz9/clvQnK92+i3ay7DT6T3+ousdS8CNHp9+FMWq3gFSiJoTpDCUKJelnHx3AW2mugWtdpkyjekUqrYLOy7HkFJFoaeaoqaWkjnLFAmdkcXsHBztxsCXRYeqFnPEfq01IqEBhRZTACnsYaS8ESpKvWTLpAyFMC4qAua7K3P3ciFz3X+m42UB88iM+JG0NDYGByXhTouh14GLkSKeq4UWV+Yj0ospZuT+I1Q4Hp6pxE8YRrs0qP2ohgkeeJ8ZaJilmkFIXvhhnaU1WUlcX0ws4EUhRdIMMhm1jUJIqZ5IXvfeeswCiKpbI+GSmRSiJZNoh+Hy78WHU2JlwnAv080JhYJjOBpmlimMCP2xhothm5JaUCcTsIv9SEQWWNaQS02Xddg7xEY89SSlaaAymJ4rGqpOuaJ+qeRtFPLad+YjaPtSOggT72Y7su1S3XYZBHTyuI//RCkI1pb1IJsVk0B42onLrFxgelMlYV4BedZixSnLBKWE8HI3huskTxmCXTzMPxMtpeD0pHj7rbr17bUjZw/08YjVRtmth0DdNpFz5yY7vwO7Ps0i84Lms/aJ6CYDNV2TpvW7geiZdbGrcWZuIjU6fHB43Mor7Mmfys3/9TMUGPnpkYbhcNigTfjH878/16+nitrdfYIDJstNsQ+Zu1FOv2CrD5JoLXT+Edq3QGVu9C/wTedMPLG2Vw+Eyfuq19W/DaYn9tpNC75lbvqmxcmZnzu2Vcog7bcs7TFCUI5VcwcFvhMSylm/q6NQGckEdrxlFsjY+7WMJ9Z63m48oiJX4980xdIFZX24PrCNauiY3uKSlma/sv3T5LPtZ2lFpN+DpNGsPYTN0wrjtJS+ZGUTAhaLRj+TPTXXYEh21aUs/amjus4k5CKK+ra09WL98P30QHR/HF6/abyB8NXXjQgM1xObrBNV4NGtMqwRQK5R9Jrm1MEctA2hjtUD8tH3kLvfRL4KX3iLqXv/CEeIntJOXG/VNg917ScC0WlWAWP2HKGZ0v4/fJh28IJPy9/TkVl0oIGt7UP4y0jfIHPLFt5nnhycrLzhj3+RcWYfOlWREAAA==
+last_task_done_at: 2026-12-01T18:22:50.346Z
+suite:
+  at: 2026-12-01T18:26:18Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: b5068e4ba9c324c1e44a2f3093fd69e28d8e5f8412745200fe75dc9c54357cee
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/skeleton-parity.md: 0c88bf23f5b8d5ba86b5d4c37b8b2592e44723c7c8e32b25c61326c86f287084
+      e2e/site/skeleton-docs.spec.ts: 621ad53ce77c8a83b055ed056e6cc85def69940233cfab512d00128e346bb10a
+      projects/medra/ui/src/lib/skeleton/skeleton-parity.spec.ts: a4b3daa1354a947036f2693fa981291fa93177e1ef741e5bff752537bcd4eb3a
+      projects/medra/ui/src/lib/skeleton/skeleton.component.ts: d2eeb13624a694d08faa45f587d677131a7119b59134ef82758c3c66a76f143d
+      projects/medra/ui/src/lib/skeleton/skeleton.styles.ts: 5bbef8453f5c519816e4956134e8f6c2687af1738c8a9f5706cdd044df65c294
+      projects/site/src/app/pages/docs/components/demos/skeleton-accessibility.demo.html: 0e019392683dbb469808e72cbeeea2d76ca0895a5dd0d7b050133928b45c8624
+      projects/site/src/app/pages/docs/components/demos/skeleton-accessibility.demo.ts: 5ff4ef0db2cc5c9e7aa07745879691e753ca58df3bc4a1ea6d8f95e01020e1d5
+      projects/site/src/app/pages/docs/components/demos/skeleton-basic.demo.html: 2cf3645000fa8e2a8d9be518e0d8224f8ba9704d1b010120b25dd08dd37e82bd
+      projects/site/src/app/pages/docs/components/demos/skeleton-card.demo.html: 8c62eabd7d5e91ade8436c3ab7c269a68e74e3bc31e15ff514d26331d63ce88a
+      projects/site/src/app/pages/docs/components/demos/skeleton-card.demo.ts: 1503bdd22bbbecc55b31800f56417adda1bb9f3254524cc0ac844faa5fb8bbdc
+      projects/site/src/app/pages/docs/components/demos/skeleton-color.demo.html: 1c4c152119ea02c95c61897f3c067e844db80a267a49d0a27deadf61648385d3
+      projects/site/src/app/pages/docs/components/demos/skeleton-color.demo.ts: 3e81ebb87e13ec1e8e0cd0b7348313ef01347716307831da196d7ee48c03f1f2
+      projects/site/src/app/pages/docs/components/demos/skeleton-data-table.demo.html: bd82248381e1741115d2b7f0d5d96e3b595b72681d9943424de38ecd11195257
+      projects/site/src/app/pages/docs/components/demos/skeleton-data-table.demo.ts: 41e4430d994d80f8140096b26c3f989d34b1f960089f012c7a9f21ec43326f56
+      projects/site/src/app/pages/docs/components/demos/skeleton-grid.demo.html: f0d2635806948def12c1f1097787783d21c24efbe3ee723ff2521f5c9748037a
+      projects/site/src/app/pages/docs/components/demos/skeleton-grid.demo.ts: fcda1e5e7e1cde45914c793288b211b8f14cfe7feaafef29691c88050bccd92a
+      projects/site/src/app/pages/docs/components/demos/skeleton-list.demo.html: 4f4ba1e104e0a69b57feb65ca43699bceabf9872365ef481e95197191a45276c
+      projects/site/src/app/pages/docs/components/demos/skeleton-list.demo.ts: 92301b76563a2d7a6e19e167c00d708fb2bf7043313f4bb04ddd4672152a1c16
+      projects/site/src/app/pages/docs/components/demos/skeleton-shapes.demo.html: cb4724dbee56a8d5fd56e3f8ceca48bf582025895076df58e4796719eadf2100
+      projects/site/src/app/pages/docs/components/demos/skeleton-shapes.demo.ts: d15dcda30e3f1279f7a17903faecbea5dc87795959ebcef2415b99f2bb468677
+      projects/site/src/app/pages/docs/components/skeleton.page.ts: bcc46166bc85c20a485f9b6a9fd0591acf4013f17e32d2cd00c8c7eee28b0213
+      projects/site/src/content/docs/skeleton-accessibility.txt: 7a2a488019878a07dafef8a9c5d1f99ff88a89579be95b5a8d22237fcabb7040
+      projects/site/src/content/docs/skeleton-basic.txt: de8094aa4a769d0b8d9e98690de5ec2f0fab7c2f12fcfc0b83bc5ee1b7582276
+      projects/site/src/content/docs/skeleton-card.txt: daf69a8f4b38e2de69a7e2c1af1372301f149546bf9dc4c5907ce650d3a12132
+      projects/site/src/content/docs/skeleton-color.txt: 7d54adecaf002e606533c475195563342c802d7dbb050a781e9e76c9f9d2bd6c
+      projects/site/src/content/docs/skeleton-data-table.txt: 7f8a85ed6bd3814802a788159c3f5d1a3b88aa3f5335f0d4caf8f5e3fd24462e
+      projects/site/src/content/docs/skeleton-grid.txt: 891f4781aad4e1cec25634d37893a9aeab57818d81bc98efbe1e728dabd619a2
+      projects/site/src/content/docs/skeleton-intro.txt: f1122ebbe95aa5aab6ad4f432f9848e63cdf2fb1e3ea777550daefd82db25c23
+      projects/site/src/content/docs/skeleton-list.txt: 1132b132a9a9b69ff60bfb44c696799b185218d51106fcb488f4a4632856338b
+      projects/site/src/content/docs/skeleton-shapes.txt: 10cc9d0fbdacd363f0e982578318034e9c589557285599f399ac11864e8f9456
+    "2":
+      .changeset/skeleton-parity.md: 0c88bf23f5b8d5ba86b5d4c37b8b2592e44723c7c8e32b25c61326c86f287084
+      e2e/site/skeleton-docs.spec.ts: 621ad53ce77c8a83b055ed056e6cc85def69940233cfab512d00128e346bb10a
+      e2e/site/skeleton-layouts.spec.ts: 91027276f45e7021f0fadeb1441f2792edcbaa0b1dcb3611c1918c487afff5f7
+      projects/medra/ui/src/lib/skeleton/skeleton-parity.spec.ts: a4b3daa1354a947036f2693fa981291fa93177e1ef741e5bff752537bcd4eb3a
+      projects/medra/ui/src/lib/skeleton/skeleton.component.ts: d2eeb13624a694d08faa45f587d677131a7119b59134ef82758c3c66a76f143d
+      projects/medra/ui/src/lib/skeleton/skeleton.styles.ts: 5bbef8453f5c519816e4956134e8f6c2687af1738c8a9f5706cdd044df65c294
+      projects/site/src/app/pages/docs/components/demos/skeleton-accessibility.demo.html: 0e019392683dbb469808e72cbeeea2d76ca0895a5dd0d7b050133928b45c8624
+      projects/site/src/app/pages/docs/components/demos/skeleton-accessibility.demo.ts: 5ff4ef0db2cc5c9e7aa07745879691e753ca58df3bc4a1ea6d8f95e01020e1d5
+      projects/site/src/app/pages/docs/components/demos/skeleton-basic.demo.html: 2cf3645000fa8e2a8d9be518e0d8224f8ba9704d1b010120b25dd08dd37e82bd
+      projects/site/src/app/pages/docs/components/demos/skeleton-card.demo.html: 8c62eabd7d5e91ade8436c3ab7c269a68e74e3bc31e15ff514d26331d63ce88a
+      projects/site/src/app/pages/docs/components/demos/skeleton-card.demo.ts: 1503bdd22bbbecc55b31800f56417adda1bb9f3254524cc0ac844faa5fb8bbdc
+      projects/site/src/app/pages/docs/components/demos/skeleton-color.demo.html: 1c4c152119ea02c95c61897f3c067e844db80a267a49d0a27deadf61648385d3
+      projects/site/src/app/pages/docs/components/demos/skeleton-color.demo.ts: 3e81ebb87e13ec1e8e0cd0b7348313ef01347716307831da196d7ee48c03f1f2
+      projects/site/src/app/pages/docs/components/demos/skeleton-data-table.demo.html: bd82248381e1741115d2b7f0d5d96e3b595b72681d9943424de38ecd11195257
+      projects/site/src/app/pages/docs/components/demos/skeleton-data-table.demo.ts: 41e4430d994d80f8140096b26c3f989d34b1f960089f012c7a9f21ec43326f56
+      projects/site/src/app/pages/docs/components/demos/skeleton-grid.demo.html: f0d2635806948def12c1f1097787783d21c24efbe3ee723ff2521f5c9748037a
+      projects/site/src/app/pages/docs/components/demos/skeleton-grid.demo.ts: fcda1e5e7e1cde45914c793288b211b8f14cfe7feaafef29691c88050bccd92a
+      projects/site/src/app/pages/docs/components/demos/skeleton-list.demo.html: 4f4ba1e104e0a69b57feb65ca43699bceabf9872365ef481e95197191a45276c
+      projects/site/src/app/pages/docs/components/demos/skeleton-list.demo.ts: 92301b76563a2d7a6e19e167c00d708fb2bf7043313f4bb04ddd4672152a1c16
+      projects/site/src/app/pages/docs/components/demos/skeleton-shapes.demo.html: cb4724dbee56a8d5fd56e3f8ceca48bf582025895076df58e4796719eadf2100
+      projects/site/src/app/pages/docs/components/demos/skeleton-shapes.demo.ts: d15dcda30e3f1279f7a17903faecbea5dc87795959ebcef2415b99f2bb468677
+      projects/site/src/app/pages/docs/components/skeleton.page.ts: bcc46166bc85c20a485f9b6a9fd0591acf4013f17e32d2cd00c8c7eee28b0213
+      projects/site/src/content/docs/skeleton-accessibility.txt: 7a2a488019878a07dafef8a9c5d1f99ff88a89579be95b5a8d22237fcabb7040
+      projects/site/src/content/docs/skeleton-basic.txt: de8094aa4a769d0b8d9e98690de5ec2f0fab7c2f12fcfc0b83bc5ee1b7582276
+      projects/site/src/content/docs/skeleton-card.txt: daf69a8f4b38e2de69a7e2c1af1372301f149546bf9dc4c5907ce650d3a12132
+      projects/site/src/content/docs/skeleton-color.txt: 7d54adecaf002e606533c475195563342c802d7dbb050a781e9e76c9f9d2bd6c
+      projects/site/src/content/docs/skeleton-data-table.txt: 7f8a85ed6bd3814802a788159c3f5d1a3b88aa3f5335f0d4caf8f5e3fd24462e
+      projects/site/src/content/docs/skeleton-grid.txt: 891f4781aad4e1cec25634d37893a9aeab57818d81bc98efbe1e728dabd619a2
+      projects/site/src/content/docs/skeleton-intro.txt: f1122ebbe95aa5aab6ad4f432f9848e63cdf2fb1e3ea777550daefd82db25c23
+      projects/site/src/content/docs/skeleton-list.txt: 1132b132a9a9b69ff60bfb44c696799b185218d51106fcb488f4a4632856338b
+      projects/site/src/content/docs/skeleton-shapes.txt: 10cc9d0fbdacd363f0e982578318034e9c589557285599f399ac11864e8f9456
+archived:
+  at: 2026-12-01
+  sequence: 94

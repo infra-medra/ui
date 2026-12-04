@@ -20,14 +20,11 @@ import { ConfirmDialogData } from './confirm-dialog.types';
  * consistency with `ConfirmPopupContentComponent`'s own Reject-default —
  * same "dismissal is the safe default" reasoning: an accidental Enter-press
  * lands on Reject, not on an `acceptSeverity: 'danger'` action.
- * `DialogShellComponent`'s host also runs a focus trap
- * (`OverlayService.openWithStrategy` /
- * `FocusTrapFactory.focusInitialElementWhenReady()`), which independently
- * focuses the first tabbable element inside the trap zone once the view is
- * stable — the reject button being first in DOM order makes that trap
- * behavior agree with this deliberate `focus()` call rather than fight it,
- * but this call is what makes the choice explicit and tested instead of an
- * accident of markup order.
+ * `DialogShellComponent`'s host also runs a CDK focus trap, whose
+ * `focusInitialElementWhenReady()` runs after this component's
+ * `ngAfterViewInit` and would focus the first tabbable element, the header
+ * close button. The chosen control is therefore marked with
+ * `cdkFocusInitial`, which the trap honors, as well as focused directly.
  *
  * **`defaultFocus`** makes that choice configurable —
  * `'accept'`/`'reject'`/`'close'`/`'none'` — but the default value itself
@@ -62,21 +59,35 @@ import { ConfirmDialogData } from './confirm-dialog.types';
       <div class="flex items-start gap-3">
         <med-icon [name]="data.iconName" variant="solid" [class]="'size-6 shrink-0 ' + data.iconClass" />
         @if (data.messageTemplate; as tpl) {
-          <div class="flex-1 text-sm text-surface-700 dark:text-surface-200">
+          <div [id]="data.messageId" class="flex-1 text-sm text-surface-700 dark:text-surface-200">
             <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: data }" />
           </div>
         } @else {
-          <p class="flex-1 text-sm text-surface-700 dark:text-surface-200">{{ data.message }}</p>
+          <p [id]="data.messageId" class="flex-1 text-sm text-surface-700 dark:text-surface-200">{{ data.message }}</p>
         }
       </div>
       <div class="mt-4 flex justify-end gap-2">
         @if (data.rejectVisible) {
-          <button #rejectButton medButton type="button" variant="text" [severity]="data.rejectSeverity" (click)="reject()">
+          <button
+            #rejectButton
+            medButton
+            type="button"
+            [attr.cdkFocusInitial]="initialFocus === 'reject' ? '' : null" variant="text" [severity]="data.rejectSeverity" (click)="reject()">
+            @if (data.rejectIcon) {
+              <med-icon [name]="data.rejectIcon" variant="mini" class="size-4" [attr.data-icon]="data.rejectIcon" />
+            }
             {{ data.rejectLabel }}
           </button>
         }
         @if (data.acceptVisible) {
-          <button #acceptButton medButton type="button" [severity]="data.acceptSeverity" (click)="accept()">
+          <button
+            #acceptButton
+            medButton
+            type="button"
+            [attr.cdkFocusInitial]="initialFocus === 'accept' ? '' : null" [severity]="data.acceptSeverity" (click)="accept()">
+            @if (data.acceptIcon) {
+              <med-icon [name]="data.acceptIcon" variant="mini" class="size-4" [attr.data-icon]="data.acceptIcon" />
+            }
             {{ data.acceptLabel }}
           </button>
         }
@@ -89,23 +100,48 @@ export class ConfirmDialogContentComponent implements AfterViewInit {
   protected readonly dialogRef = inject<DialogRef<boolean>>(DIALOG_REF);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  /**
+   * The control that gets initial focus: `defaultFocus`, falling back to whichever button is
+   * visible when the requested one is hidden. It is marked with `cdkFocusInitial` because the
+   * modal's CDK focus trap runs its own initial focus after this component's `ngAfterViewInit`
+   * and would otherwise move focus to the first tabbable element, the header close button.
+   */
+  protected readonly initialFocus = this.resolveInitialFocus();
+
   private readonly rejectButtonRef = viewChild<ElementRef<HTMLButtonElement>>('rejectButton');
   private readonly acceptButtonRef = viewChild<ElementRef<HTMLButtonElement>>('acceptButton');
 
   ngAfterViewInit(): void {
-    const focus = this.data.defaultFocus;
-    if (focus === 'none') {
-      return;
+    switch (this.initialFocus) {
+      case 'close': {
+        const close = this.elementRef.nativeElement.closest('med-dialog-shell')?.querySelector<HTMLElement>('[data-dialog-close]');
+        close?.setAttribute('cdkFocusInitial', '');
+        close?.focus();
+        return;
+      }
+      case 'accept':
+        this.acceptButtonRef()?.nativeElement.focus();
+        return;
+      case 'reject':
+        this.rejectButtonRef()?.nativeElement.focus();
+        return;
     }
-    if (focus === 'close') {
-      this.elementRef.nativeElement.closest('med-dialog-shell')?.querySelector<HTMLElement>('[data-dialog-close]')?.focus();
-      return;
+  }
+
+  private resolveInitialFocus(): 'accept' | 'reject' | 'close' | 'none' {
+    const { defaultFocus, acceptVisible, rejectVisible, headlessTemplate } = this.data;
+    if (defaultFocus === 'none' || defaultFocus === 'close') {
+      return defaultFocus;
     }
-    const target = focus === 'accept' ? this.acceptButtonRef() : this.rejectButtonRef();
-    // Falls back to whichever button actually exists (visible) if the
-    // requested one isn't rendered — e.g. `defaultFocus: 'reject'` with
-    // `rejectVisible: false`.
-    (target ?? this.acceptButtonRef() ?? this.rejectButtonRef())?.nativeElement.focus();
+    if (headlessTemplate) {
+      return 'none';
+    }
+    const visible = { accept: acceptVisible, reject: rejectVisible };
+    if (visible[defaultFocus]) {
+      return defaultFocus;
+    }
+    const other = defaultFocus === 'accept' ? 'reject' : 'accept';
+    return visible[other] ? other : 'none';
   }
 
   protected readonly accept = (): void => this.dialogRef.close(true);

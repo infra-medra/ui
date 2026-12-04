@@ -1,0 +1,37 @@
+<button
+  type="button"
+  class="mb-3 rounded-md border border-surface-300 px-3 py-1.5 text-sm text-surface-700 hover:bg-surface-50 dark:border-surface-600 dark:text-surface-200 dark:hover:bg-surface-800"
+  (click)="reload()"
+>
+  Reload recipes
+</button>
+<div class="grid gap-6 md:grid-cols-2">
+  <med-data-view [value]="recipes()">
+    <ng-template #list let-items>
+      <ul class="flex flex-col divide-y divide-surface-200 dark:divide-surface-700">
+        @for (recipe of items; track $index) {
+          <li class="flex items-center justify-between gap-3 p-3">
+            @if (recipe) {
+              <span data-testid="data-view-loading-item" class="font-display text-surface-900 dark:text-surface-50">{{ recipe.title }}</span>
+              <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe.minutes }} min</span>
+            } @else {
+              <med-skeleton width="9rem" />
+              <med-skeleton width="3rem" />
+            }
+          </li>
+        }
+      </ul>
+    </ng-template>
+  </med-data-view>
+  <med-data-view [value]="recipes()" [loading]="loading()" loadingLabel="Fetching recipes...">
+    <ng-template #loadingIcon>
+      <med-icon name="fa-solid fa-rotate" class="size-5 animate-spin text-brand-500" />
+    </ng-template>
+    <ng-template #item let-recipe>
+      <div class="flex items-center justify-between gap-3 p-3">
+        <span class="font-display text-surface-900 dark:text-surface-50">{{ recipe?.title }}</span>
+        <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe?.minutes }} min</span>
+      </div>
+    </ng-template>
+  </med-data-view>
+</div>

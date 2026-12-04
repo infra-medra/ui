@@ -73,6 +73,14 @@ body {
   }
 }
 
+/* Ensure every component example anchor clears the sticky site header even
+ * on pages whose headings omit `scroll-mt-24`. */
+@layer base {
+  [id^="example-"] {
+    scroll-margin-top: 6rem;
+  }
+}
+
 /* Minimalist internal scrollbars: thin, transparent track, thumb from the
  * surface tokens of the active theme. The page's own scrollbar (html) is left
  * to the browser. Standard properties only. */

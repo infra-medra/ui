@@ -1,0 +1,1 @@
+Bind `[(activeIndex)]` for two-way programmatic control of the currently displayed slide.

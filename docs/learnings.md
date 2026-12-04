@@ -2,13 +2,77 @@
 
 ## Active
 
-### L-026 [lesson] Scope Playwright bound-value assertions to the output element
+### L-029 [lesson] Pass { read: TemplateRef } to contentChild template queries
 
-**Statement:** Assert interactive model updates on the specific bound output element (such as a Selected paragraph) and confirm the new value is absent before interaction, rather than calling toContainText on the whole demo container. Container-wide checks pass silently against static checkbox or option labels even when binding fails.
-**Scope:** paths: e2e/** · stages: tasks, apply, verify
-**Evidence:** document-checkbox-parity
+**Statement:** Always pass { read: TemplateRef } to contentChild template queries because TypeScript generics are erased at runtime. Without it, a plain HTML element with that template ref resolves to ElementRef and throws a TypeError in ngTemplateOutlet.
+**Scope:** paths: projects/medra/ui/** · stages: apply, verify
+**Evidence:** enhance-avatar-parity
 **Occurrences:** 1
-**Last seen:** 33
+**Last seen:** 113
+
+### L-030 [lesson] Verify IconComponent missing-icon placeholders via svg rect[stroke-dasharray]
+
+**Statement:** Check for missing-icon placeholders using med-icon svg rect[stroke-dasharray] instead of invented selectors like [data-med-icon-missing]. Confirm selector attributes in the component source before writing E2E assertions so toHaveCount(0) cannot pass silently on a non-existent selector.
+**Scope:** paths: e2e/** · stages: tasks, apply, verify
+**Evidence:** enhance-badge-parity
+**Occurrences:** 1
+**Last seen:** 114
+
+### L-031 [lesson] Verify aria-label via accessibility tree, not CSS attribute selectors
+
+**Statement:** Pair aria-label on a roleless host or wrapper with an explicit ARIA role (such as role="img"), because Chromium drops aria-label from generic elements in the accessibility tree. Assert accessible names in Playwright using getByRole() or ariaSnapshot() rather than [aria-label] CSS attribute selectors.
+**Scope:** paths: e2e/**, projects/site/** · stages: tasks, apply, verify
+**Evidence:** enhance-avatar-group-parity
+**Occurrences:** 1
+**Last seen:** 116
+
+### L-032 [lesson] Omit flex-1 on vertical flex children that bind an explicit height
+
+**Statement:** Do not apply flex-1 alongside an explicit [style.height] inside an auto-height column flex container, because flex-basis: 0% resolves size from content instead of the bound height. Verify constrained viewport heights in a real browser rather than jsdom.
+**Scope:** paths: projects/medra/ui/**, projects/site/** · stages: apply, verify
+**Evidence:** fix-ui-visual-polish
+**Occurrences:** 1
+**Last seen:** 120
+
+### L-033 [lesson] Use box-content when adding padding to computed pixel-sized strips
+
+**Statement:** Add box-content (or move padding to an outer wrapper) whenever adding padding to an element with a computed style.width or style.height under Tailwind border-box, or items will overflow by the padding amount. Assert scrollWidth <= clientWidth in a real browser when item count equals visible count.
+**Scope:** paths: projects/medra/ui/** · stages: apply, verify
+**Evidence:** fix-ui-visual-polish
+**Occurrences:** 1
+**Last seen:** 120
+
+### L-034 [lesson] Wrap projected item templates in min-w-0 flex-1 inside flex rows
+
+**Statement:** When making a list or option row a flex container (such as to align a checkbox), wrap the projected or fallback template slot in <div class="min-w-0 flex-1">. Otherwise full-width templates using justify-between shrink to their intrinsic content width.
+**Scope:** paths: projects/medra/ui/** · stages: apply, verify
+**Evidence:** fix-ui-visual-polish
+**Occurrences:** 1
+**Last seen:** 120
+
+### L-035 [lesson] Put sticky positioning on the Angular host element and test after scroll
+
+**Statement:** Apply sticky classes on the Angular component host (for example host: { class: 'sticky top-0 block' }) rather than only an inner wrapper whose host matches its height. Assert sticky positions after window.scrollTo in Playwright because scrollY = 0 cannot detect unpinned hosts.
+**Scope:** paths: projects/site/**, projects/medra/ui/**, e2e/** · stages: apply, verify
+**Evidence:** redesign-docs-layout
+**Occurrences:** 1
+**Last seen:** 121
+
+### L-036 [lesson] Configure ViewportScroller offset or scrollIntoView for anchor clearance
+
+**Statement:** Do not rely on CSS scroll-mt-* alone with Angular anchorScrolling, because ViewportScroller.scrollToAnchor ignores scroll-margin-top. Call ViewportScroller.setOffset or scrollIntoView and click anchor links in Playwright to verify clearance below sticky headers.
+**Scope:** paths: projects/site/**, e2e/** · stages: apply, verify
+**Evidence:** redesign-docs-layout
+**Occurrences:** 1
+**Last seen:** 121
+
+### L-037 [lesson] Use brand-700 and surface-600 for normal light-mode text contrast
+
+**Statement:** Use text-brand-700 instead of text-brand-600 on white surfaces (3.71:1 fails 4.5:1 AA) and text-surface-600 instead of text-surface-500 on bg-surface-100 (4.35:1 fails 4.5:1 AA). Check computed light and dark contrast ratios for normal-sized labels and kbd hints.
+**Scope:** paths: projects/site/**, projects/medra/ui/** · stages: apply, verify
+**Evidence:** redesign-docs-layout
+**Occurrences:** 1
+**Last seen:** 121
 
 ## Promoted
 
@@ -237,4 +301,31 @@
 **Evidence:** document-input-number-parity
 **Occurrences:** 1
 **Last seen:** 28
+**Retired:** stale
+
+### L-026 [lesson] Scope Playwright bound-value assertions to the output element
+
+**Statement:** Assert interactive model updates on the specific bound output element (such as a Selected paragraph) and confirm the new value is absent before interaction, rather than calling toContainText on the whole demo container. Container-wide checks pass silently against static checkbox or option labels even when binding fails.
+**Scope:** paths: e2e/** · stages: tasks, apply, verify
+**Evidence:** document-checkbox-parity
+**Occurrences:** 1
+**Last seen:** 33
+**Retired:** stale
+
+### L-027 [lesson] Check that an input changes rendering before triaging it as supported
+
+**Statement:** During parity triage, confirm in the component source and its tests that an input actually changes layout or behavior, not just an ARIA attribute, before classifying the feature as already supported. Slider orientation="vertical" only set aria-orientation, which forced a mid-change switch from fast to full track.
+**Scope:** stages: propose, tasks
+**Evidence:** document-slider-parity
+**Occurrences:** 1
+**Last seen:** 41
+**Retired:** stale
+
+### L-028 [lesson] Disable reactive-form test hosts through the FormControl only
+
+**Statement:** In test hosts that bind [formControl], disable the control with new FormControl({ value, disabled: true }) instead of a static disabled attribute on the same element. The attribute also binds FormControlDirective's disabled input and logs a dev-mode warning on every run, which hides real warnings.
+**Scope:** paths: **/*.spec.ts · stages: tasks, apply, verify
+**Evidence:** document-slider-parity
+**Occurrences:** 1
+**Last seen:** 41
 **Retired:** stale

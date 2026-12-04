@@ -1,0 +1,1 @@
+Render `<med-accordion-tab>` items dynamically with `@for`; `AccordionComponent` tracks projected tabs automatically via `contentChildren`.

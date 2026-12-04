@@ -1,0 +1,2 @@
+Set `legend` and put your controls inside. The legend names the group, so a screen reader announces
+"Shipping address" before each field in it.

@@ -1,0 +1,2 @@
+Pass a full name or short code to `label` to display up to two uppercase initials. `severity`
+sets the solid background color behind the initials.

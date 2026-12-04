@@ -1,0 +1,1 @@
+Enable `filterable` and customize `filterPlaceholder` to search across all column values while preserving ancestor rows for matching descendants.

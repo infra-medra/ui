@@ -1,0 +1,11 @@
+<med-inplace class="max-w-sm">
+  <span medInplaceDisplay class="text-sm text-surface-700 dark:text-surface-200"
+    >Click to edit</span
+  >
+  <ng-template #content let-closeCallback="closeCallback">
+    <div class="flex items-center gap-2">
+      <input medInputText aria-label="Note" />
+      <button medButton size="sm" type="button" (click)="closeCallback($event)">Done</button>
+    </div>
+  </ng-template>
+</med-inplace>

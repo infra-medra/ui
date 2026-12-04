@@ -1,0 +1,1 @@
+Multiple items stack side by side in a single track, each sized by its share of `max` and labeled in `unit`. When an item omits `severity`, `MeterGroup` rotates through the severity palette automatically in list order.

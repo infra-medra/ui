@@ -1,0 +1,11 @@
+<div class="flex flex-col items-start gap-2">
+  <p class="text-sm text-surface-600 dark:text-surface-300">
+    Focus the trigger and press ArrowDown or Enter to open the tree panel, or Escape to close it.
+  </p>
+  <med-tree-select
+    [options]="bins"
+    [(ngModel)]="selectedBin"
+    placeholder="Use ArrowDown or Enter to open"
+    class="w-64"
+  />
+</div>

@@ -1,0 +1,5 @@
+`autoplayInterval` changes page every given number of milliseconds and wraps to the first page at the
+end. A pause and play button is always shown with it, so anyone, including keyboard and touch users,
+can stop the motion. Moving focus into the carousel, for example to an indicator, also pauses it
+until Play is pressed. While autoplay runs, page changes are not announced to screen readers; once
+paused, they are again. On the server the first page renders and no timer starts.

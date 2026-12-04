@@ -1,0 +1,11 @@
+<med-data-view [value]="recipes" [sortField]="sortField()" [sortOrder]="sortOrder()">
+  <ng-template #header>
+    <med-select-button [options]="sortOptions" [ngModel]="choice()" (ngModelChange)="choice.set($event)" [allowEmpty]="false" size="sm" ariaLabel="Sort recipes" />
+  </ng-template>
+  <ng-template #item let-recipe>
+    <div class="flex items-center justify-between gap-3 p-3">
+      <span data-testid="data-view-sorting-title" class="font-display text-surface-900 dark:text-surface-50">{{ recipe.title }}</span>
+      <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe.minutes }} min</span>
+    </div>
+  </ng-template>
+</med-data-view>

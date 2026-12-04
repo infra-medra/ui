@@ -1,0 +1,1 @@
+Two-way bind a boolean state using `[(checked)]` or `[(ngModel)]`. Clicking the button toggles `aria-pressed` and swaps between `onLabel`/`onIcon` and `offLabel`/`offIcon`.

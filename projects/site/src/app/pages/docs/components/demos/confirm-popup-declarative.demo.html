@@ -1,0 +1,26 @@
+<button
+  medButton
+  #trigger
+  severity="secondary"
+  variant="outlined"
+  (click)="confirmDiscard(trigger)"
+>
+  Discard comment
+</button>
+
+<med-confirm-popup
+  key="discard-comment"
+  severity="warn"
+  acceptLabel="Discard"
+  rejectLabel="Keep"
+  acceptIcon="fa-solid fa-trash"
+>
+  <ng-template #content let-data>
+    <p
+      class="text-sm text-surface-700 dark:text-surface-200"
+      data-testid="confirm-popup-declarative-content"
+    >
+      Your reply to <strong>{{ data.message }}</strong> has not been sent.
+    </p>
+  </ng-template>
+</med-confirm-popup>

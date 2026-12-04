@@ -1,0 +1,1 @@
+SplitButton exposes `aria-haspopup="menu"`, `aria-expanded`, and a configurable `toggleLabel` on the dropdown trigger, and supports keyboard navigation inside the opened menu.

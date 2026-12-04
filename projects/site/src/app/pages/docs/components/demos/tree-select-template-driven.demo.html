@@ -1,0 +1,15 @@
+<form #locationForm="ngForm" (ngSubmit)="locationForm.valid" class="flex flex-col items-start gap-3">
+  <med-tree-select
+    [options]="bins"
+    [(ngModel)]="selectedBin"
+    name="location"
+    required
+    [invalid]="locationForm.submitted && !selectedBin"
+    placeholder="Select location"
+    class="w-64"
+  />
+  @if (locationForm.submitted && !selectedBin) {
+    <span class="text-xs text-danger-600 dark:text-danger-400">Please select a location.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

@@ -317,3 +317,44 @@ Clicking the link button SHALL open a panel with a focused URL input (label `url
 - **Given** a text input inside `med-fluid`
 - **When** it renders
 - **Then** the input uses the fluid layout
+
+### REQ UTL-015: FileUpload model binding and Signal Forms
+
+`FileUploadComponent` SHALL expose `value = model<File[]>([])` so consumers can bind `[(value)]` and Angular Signal Forms `[formField]` while keeping `ControlValueAccessor` (`ngModel` and `FormControl`) synchronized.
+
+#### Scenario UTL-015.S1: Two-way value model and Signal Forms
+
+- **Given** a `med-file-upload` bound via `[(value)]` or `[formField]`
+- **When** files are selected or removed, or `value` is updated programmatically
+- **Then** the pending file list and bound `value` model stay synchronized
+
+### REQ UTL-016: Editor model binding and Signal Forms
+
+`EditorComponent` SHALL expose `value = model('')` so consumers can bind `[(value)]` and Angular Signal Forms `[formField]` while keeping `ControlValueAccessor` (`ngModel` and `FormControl`) and HTML sanitization synchronized.
+
+#### Scenario UTL-016.S1: Two-way value model and Signal Forms
+
+- **Given** a `med-editor` bound via `[(value)]` or `[formField]`
+- **When** the user edits content or `value` is updated programmatically
+- **Then** the rendered `contenteditable` DOM and bound `value` model stay synchronized
+
+### REQ UTL-017: Editor read-only state
+
+`EditorComponent` SHALL support `readonly` (`boolean`) so `contenteditable` is `"false"` and toolbar formatting actions are blocked while keeping `aria-readonly="true"` without disabled styling.
+
+#### Scenario UTL-017.S1: Read-only mode blocks editing
+
+- **Given** a `med-editor` with `[readonly]="true"`
+- **When** it renders
+- **Then** the editor surface has `contenteditable="false"` and `aria-readonly="true"`
+
+### REQ UTL-018: Library DOM access through the injected document
+
+Source files of `@medra.dev/ui` (excluding specs) SHALL reach the document only through Angular's injected `DOCUMENT`, and window APIs only through that document's `defaultView`. They SHALL NOT read the global `document` or `window`, nor call the global `getComputedStyle`, `matchMedia`, `requestAnimationFrame`, `cancelAnimationFrame`, `localStorage` or `sessionStorage`. Comments, string literals and property names that merely share those names are not global accesses.
+
+#### Scenario UTL-018.S1: Library sources use no browser globals
+
+- **Given** every non-spec TypeScript source file under `projects/medra/ui/src/lib/`
+- **When** the static architecture test scans them, ignoring comments and string literals
+- **Then** no file reads the global `document` or `window`
+- **And** no file calls one of the listed window-only functions as a global

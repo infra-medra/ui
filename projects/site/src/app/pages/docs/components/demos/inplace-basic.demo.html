@@ -1,4 +1,12 @@
-<med-inplace closable>
-  <span medInplaceDisplay class="cursor-pointer">{{ name() || 'Click to set a name' }}</span>
-  <input medInplaceContent [ngModel]="name()" (ngModelChange)="name.set($event)" />
+<med-inplace closable [displayAriaLabel]="label()" class="max-w-xs">
+  <span medInplaceDisplay class="text-sm text-surface-700 dark:text-surface-200">{{
+    name() || 'Not set'
+  }}</span>
+  <input
+    medInplaceContent
+    medInputText
+    aria-label="Name"
+    [ngModel]="name()"
+    (ngModelChange)="name.set($event)"
+  />
 </med-inplace>

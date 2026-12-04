@@ -1,5 +1,7 @@
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
+import { FormField, form } from '@angular/forms/signals';
 import { ColorPickerComponent } from './color-picker.component';
 
 function trigger(fixture: { nativeElement: HTMLElement }): HTMLButtonElement {
@@ -276,6 +278,45 @@ describe('ColorPickerComponent', () => {
       fixture.detectChanges();
 
       expect(onChange).toHaveBeenCalledWith('#ff0000');
+    });
+  });
+
+  describe('parity enhancements (CHO-100)', () => {
+    it('[CHO-100.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
+      @Component({
+        standalone: true,
+        imports: [ColorPickerComponent, FormField],
+        template: `
+          <med-color-picker [(value)]="twoWay" />
+          <med-color-picker [formField]="cpForm.color" />
+        `,
+      })
+      class HostComponent {
+        readonly twoWay = signal('#3b82f6');
+        private readonly model = signal({ color: '#10b981' });
+        readonly cpForm = form(this.model);
+        readonly currentColor = () => this.model().color;
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
+      expect(buttons[0].style.background).toBe('rgb(59, 130, 246)');
+      expect(buttons[1].style.background).toBe('rgb(16, 185, 129)');
+
+      fixture.componentInstance.twoWay.set('#ef4444');
+      fixture.detectChanges();
+      expect(buttons[0].style.background).toBe('rgb(239, 68, 68)');
+
+      buttons[1].click();
+      fixture.detectChanges();
+      const input = panelHexInput()!;
+      input.value = '#ff0000';
+      input.dispatchEvent(new Event('input'));
+      input.dispatchEvent(new Event('blur'));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.currentColor()).toBe('#ff0000');
     });
   });
 });

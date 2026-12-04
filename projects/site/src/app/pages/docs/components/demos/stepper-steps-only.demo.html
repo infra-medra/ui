@@ -1,0 +1,27 @@
+<!-- A progress indicator alone: med-steps without panels. -->
+<med-steps
+  class="block max-w-xl"
+  ariaLabel="Project stages"
+  [items]="stages"
+  [(activeIndex)]="stage"
+/>
+<div class="mt-4 flex gap-2">
+  <button
+    medButton
+    type="button"
+    variant="outlined"
+    severity="secondary"
+    [disabled]="stage() === 0"
+    (click)="stage.set(stage() - 1)"
+  >
+    Previous stage
+  </button>
+  <button
+    medButton
+    type="button"
+    [disabled]="stage() === stages.length - 1"
+    (click)="stage.set(stage() + 1)"
+  >
+    Next stage
+  </button>
+</div>

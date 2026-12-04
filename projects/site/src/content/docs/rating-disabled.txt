@@ -1,0 +1,1 @@
+When `disabled` is `true`, rating options cannot be activated or changed.

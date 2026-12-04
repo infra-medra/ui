@@ -1,0 +1,1 @@
+Use `size` (`'sm'`, `'default'`, or `'lg'`) to adjust the thickness of the meter track while keeping segment proportions unchanged.

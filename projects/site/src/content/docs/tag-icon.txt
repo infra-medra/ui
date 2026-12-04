@@ -1,0 +1,1 @@
+Pass a registered `mini` icon name to the `icon` input to render a leading icon before the tag label.

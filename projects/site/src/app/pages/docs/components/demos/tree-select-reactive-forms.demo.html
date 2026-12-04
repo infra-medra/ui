@@ -1,0 +1,13 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <med-tree-select
+    [options]="bins"
+    formControlName="location"
+    [invalid]="(form.controls.location.invalid && (form.controls.location.touched || submitted))"
+    placeholder="Select location"
+    class="w-64"
+  />
+  @if (form.controls.location.invalid && (form.controls.location.touched || submitted)) {
+    <span class="text-xs text-danger-600 dark:text-danger-400">Location is required.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

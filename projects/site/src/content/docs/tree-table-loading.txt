@@ -1,0 +1,1 @@
+Bind `loading` to display a translucent overlay mask with `role="status"` and mark the underlying table as `inert` and `aria-busy="true"` while data loads.

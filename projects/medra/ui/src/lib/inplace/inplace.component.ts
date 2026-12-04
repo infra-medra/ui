@@ -1,65 +1,89 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, afterRenderEffect, booleanAttribute, computed, contentChild, input, model, output, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  TemplateRef,
+  afterRenderEffect,
+  booleanAttribute,
+  computed,
+  contentChild,
+  input,
+  model,
+  output,
+  viewChild,
+} from '@angular/core';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
 import { InplaceContentDirective, InplaceDisplayDirective } from './inplace.directives';
 
+/** Context of Inplace's `#content` template. */
+export interface InplaceContentTemplateContext {
+  /** Closes the inplace, passing the event on to `deactivate`. */
+  closeCallback: (event?: Event) => void;
+}
+
 /**
- * Inplace primitive (Tier 3): click-to-edit toggle between a compact
- * display view and a richer content view (typically a form control),
- * `<med-inplace><span medInplaceDisplay>{{ value }}</span><input
- * medInplaceContent [(ngModel)]="value" /></med-inplace>`. Two named
- * content-projection slots (`InplaceDisplayDirective`/`InplaceContentDirective`,
- * same trivial marker-directive shape as Card's header/footer — see that
- * file's doc) rather than one default + one named slot: the two views are
- * mutually exclusive by construction, so there's no "leftover" content that
- * would need a catch-all `<ng-content>`.
+ * Inplace primitive (Tier 3): click-to-edit toggle between a compact display view and a richer
+ * content view, typically a form control:
+ * `<med-inplace><span medInplaceDisplay>{{ value }}</span><input medInplaceContent /></med-inplace>`.
  *
- * The display view is a real `<button>` (not a `div role="button"`
- * reimplementation) — unlike Select's clear affordance, there's no need to
- * nest another interactive element inside it, so a native button gets
- * Enter/Space activation and focus styling for free. Both views stay in the
- * DOM (`[hidden]`, not `@if`), same reasoning `PanelComponent` already
- * documents for its own collapsible body: a `medInplaceContent` form
- * control (e.g. an `<input>`) keeps whatever the consumer typed across a
- * close/reopen instead of losing it to re-instantiation.
+ * **Views**: the display view is a native `<button>` holding the `medInplaceDisplay` content, so
+ * Enter and Space open it. The content view holds the `medInplaceContent` content and, when given,
+ * a `#content` template. Projected content stays in the DOM while closed (toggled with `hidden`),
+ * so a form control keeps what was typed across a close and reopen. A `#content` template is
+ * rendered on the first activation and kept afterwards, so it can hold content that should only
+ * load once the user asks for it; its context's `closeCallback(event)` closes the inplace.
  *
- * `active` is a `model()` (`[(active)]`) — local UI state, not a value the
- * consumer submits, same precedent `PanelComponent.collapsed`/
- * `DrawerComponent.visible` already established. `closable` adds a small
- * close button inside the content view for convenience; there's no
- * auto-close on blur or Enter — same "reacts to whatever the consumer's own
- * UI drives" scope cut already applied to FileUpload/DataView/Toast, since
- * this component can't know whether the consumer's content is a
- * single-field edit (Enter = done) or something with its own internal focus
- * moves (a dropdown, a multi-field form) where guessing "done editing"
- * would be wrong.
+ * **Opening and closing**: clicking the display button opens it unless `disabled` or
+ * `preventClick`. `open()` and `close()` do the same from code: `open()` does nothing while
+ * `disabled` or already open, `preventClick` does not block it, and `close()` does nothing while
+ * closed. `activate` and `deactivate` are emitted only when the state changes, through the display
+ * button, the close button, Escape, the methods or `closeCallback`; writing `active` directly emits
+ * nothing. Opening moves focus to the first focusable element in the content; closing returns it to
+ * the display button. With `closable`, a close button (labeled by `closeLabel`) is shown and Escape
+ * inside the content closes it, unless a nested element already handled the key; an Escape it
+ * handles does not propagate, so it does not also close an enclosing dialog or drawer.
  *
- * `class` sizes the host, not either inner view directly — the display
- * button and the content div are mutually exclusive (only one is ever
- * visible), so there's no single one of them a consumer's width/margin
- * class unambiguously belongs to; the host is the one element always
- * present. Also sidesteps the same static-`class`-leaks-to-host issue
- * `ScrollPanel`'s own doc describes: routing `class` only to an inner view
- * while the host stayed bare would have put the same class on both anyway,
- * just via two different, uncoordinated paths.
+ * **Name and classes**: the display button is named by its content, or by `displayAriaLabel`
+ * when the content alone does not say it edits something. The label replaces the content as the
+ * name, so include the displayed value in it (e.g. "Edit name, Jane Doe"): screen reader users
+ * then still hear the value, and speech input users can say what they see. `class` sizes the host,
+ * the one element always present; `displayClass` and `contentClass` are merged into the display
+ * button and the content region.
  */
 @Component({
   selector: 'med-inplace',
   standalone: true,
-  imports: [NgTemplateOutlet, ButtonDirective, IconComponent, InplaceDisplayDirective, InplaceContentDirective],
+  imports: [
+    NgTemplateOutlet,
+    ButtonDirective,
+    IconComponent,
+    InplaceDisplayDirective,
+    InplaceContentDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },
   template: `
-    <button #displayButton type="button" [hidden]="active()" [disabled]="effectiveDisabled()" [attr.aria-expanded]="active()" [class]="displayClass()" (click)="open($event)">
+    <button
+      #displayButton
+      type="button"
+      [hidden]="active()"
+      [disabled]="disabled()"
+      [attr.aria-label]="displayAriaLabel()"
+      [class]="displayClasses()"
+      (click)="onDisplayClick($event)"
+    >
       <ng-content select="[medInplaceDisplay]" />
     </button>
-    <div [hidden]="!active()" [class]="contentClass">
+    <div [hidden]="!active()" [class]="contentClasses()" (keydown)="onContentKeydown($event)">
       <div #contentWrapper class="min-w-0 flex-1" tabindex="-1">
         <ng-content select="[medInplaceContent]" />
-        @if (contentTemplate(); as tpl) {
-          <ng-container *ngTemplateOutlet="tpl; context: contentTemplateContext" />
+        @if (contentRendered()) {
+          @if (contentTemplate(); as tpl) {
+            <ng-container *ngTemplateOutlet="tpl; context: contentTemplateContext" />
+          }
         }
       </div>
       @if (closable()) {
@@ -73,55 +97,79 @@ import { InplaceContentDirective, InplaceDisplayDirective } from './inplace.dire
           [attr.aria-label]="closeLabel()"
           (click)="close($event)"
         >
-          <med-icon name="x-mark" variant="mini" />
+          <med-icon name="fa-solid fa-xmark" />
         </button>
       }
     </div>
   `,
 })
 export class InplaceComponent {
+  /** Whether the content view is shown; two-way bindable. */
   readonly active = model(false);
+  /** Shows a close button in the content view and lets Escape close it. */
   readonly closable = input(false, { transform: booleanAttribute });
+  /** Disables the display button and `open()`. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Stops a click on the display button from opening it; `open()` still works. */
   readonly preventClick = input(false, { transform: booleanAttribute });
+  /** Accessible name of the display button, replacing its content; include the displayed value. */
+  readonly displayAriaLabel = input<string | null>(null);
+  /** Accessible name of the close button. Default is English, see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
+  readonly closeLabel = input('Close');
+  /** Classes merged into the host. */
+  readonly class = input('', { alias: 'class' });
+  /** Classes merged into the display button. */
+  readonly displayClass = input('');
+  /** Classes merged into the content region. */
+  readonly contentClass = input('');
 
+  /** Emitted when the inplace opens, with the triggering event when there is one. */
   readonly activate = output<Event | void>();
+  /** Emitted when the inplace closes, with the triggering event when there is one. */
   readonly deactivate = output<Event | void>();
 
-  protected readonly contentTemplate = contentChild<TemplateRef<{ closeCallback: () => void }>>('content');
-  protected readonly contentTemplateContext = { closeCallback: () => this.close() };
-  protected readonly effectiveDisabled = computed(() => this.disabled());
+  /** Content template, rendered from the first activation, with `closeCallback` in its context. */
+  protected readonly contentTemplate =
+    contentChild<TemplateRef<InplaceContentTemplateContext>>('content');
+  protected readonly contentTemplateContext: InplaceContentTemplateContext = {
+    closeCallback: (event?: Event) => this.close(event),
+  };
 
-  /** Default is English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
-  readonly closeLabel = input('Close');
-  readonly class = input('', { alias: 'class' });
+  private everActive = false;
+  /** True from the first activation on, so the `#content` template is kept once rendered. */
+  protected readonly contentRendered = computed(() => {
+    if (this.active()) {
+      this.everActive = true;
+    }
+    return this.everActive;
+  });
 
   protected readonly hostClass = computed(() => mergeClasses('block', this.class()));
 
-  protected readonly displayClass = computed(() =>
+  protected readonly displayClasses = computed(() =>
     mergeClasses(
       'block w-full rounded-md px-2 py-1 text-left transition-colors duration-(--transition-duration-base)',
       'hover:bg-surface-100 dark:hover:bg-surface-800',
-      'focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-offset-(--focus-ring-offset) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400',
+      'focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-brand-500 dark:focus-visible:ring-brand-400',
       'disabled:pointer-events-none disabled:opacity-(--opacity-disabled)',
       'cursor-pointer',
+      this.displayClass(),
     ),
   );
-  protected readonly contentClass = 'flex items-start gap-1';
 
-  private readonly displayButtonRef = viewChild.required<ElementRef<HTMLButtonElement>>('displayButton');
-  private readonly contentWrapperRef = viewChild.required<ElementRef<HTMLElement>>('contentWrapper');
+  protected readonly contentClasses = computed(() =>
+    mergeClasses('flex items-start gap-1', this.contentClass()),
+  );
+
+  private readonly displayButtonRef =
+    viewChild.required<ElementRef<HTMLButtonElement>>('displayButton');
+  private readonly contentWrapperRef =
+    viewChild.required<ElementRef<HTMLElement>>('contentWrapper');
   private wasActive = false;
 
   constructor() {
-    // Focus management (Wave 2 fix): opening had no focus handoff at all —
-    // the just-hidden display button silently dropped focus to <body> for
-    // keyboard users, with no way to tell the content view had opened.
-    // `afterRenderEffect`, not a plain `effect()`, for the same "wait for
-    // the DOM to actually reflect the new `active` value before touching
-    // it" reasoning `TerminalComponent`'s own scroll-into-view already
-    // documents — `[hidden]` has to have actually flipped before a focus()
-    // call on either side would land on a visible, focusable element.
+    // Moves focus into the content on opening and back to the display button on closing, after
+    // the DOM reflects the new `active` value, so the target is visible and focusable.
     afterRenderEffect(() => {
       const active = this.active();
       if (active === this.wasActive) {
@@ -140,16 +188,38 @@ export class InplaceComponent {
     });
   }
 
-  protected open(event?: Event): void {
-    if (this.preventClick()) {
+  /** Opens the content view, unless disabled or already open, and emits `activate`. */
+  open(event?: Event): void {
+    if (this.disabled() || this.active()) {
       return;
     }
     this.active.set(true);
     this.activate.emit(event);
   }
 
-  protected close(event?: Event): void {
+  /** Closes the content view, unless already closed, and emits `deactivate`. */
+  close(event?: Event): void {
+    if (!this.active()) {
+      return;
+    }
     this.active.set(false);
     this.deactivate.emit(event);
+  }
+
+  protected onDisplayClick(event: Event): void {
+    if (this.preventClick()) {
+      return;
+    }
+    this.open(event);
+  }
+
+  protected onContentKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Escape' || !this.closable() || event.defaultPrevented) {
+      return;
+    }
+    event.preventDefault();
+    // Keeps the Escape the inplace consumed from also closing an enclosing dialog or drawer.
+    event.stopPropagation();
+    this.close(event);
   }
 }

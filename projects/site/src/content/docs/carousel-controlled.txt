@@ -1,0 +1,3 @@
+Bind `[(page)]` to control the page from outside: setting it shows that page, and navigating inside
+the carousel writes the new page back. `pageChange` emits only when the carousel itself changes
+the page, not when you set it.

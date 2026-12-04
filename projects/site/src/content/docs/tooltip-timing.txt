@@ -1,0 +1,1 @@
+`showDelay` waits before opening (default 0 ms) and `hideDelay` waits before closing (default 150 ms); leaving before the show delay ends cancels it. `life` closes the tooltip after that many milliseconds even while it is still hovered or focused.

@@ -1,0 +1,1 @@
+`loading` marks the list `aria-busy` and, by default, adds a spinner row at the end. Add `showLoader` to show the loading state over the rows instead: an overlay with a spinner labelled by `loadingLabel` (or your own `#loaderIcon` template, which receives that label), or, when you project a `#loader` template, skeleton rows in place of every visible row. Press Reload to see both.

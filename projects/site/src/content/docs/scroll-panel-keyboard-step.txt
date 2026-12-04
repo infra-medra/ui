@@ -1,0 +1,2 @@
+By default the arrow keys scroll the panel by the browser's own step. Set `step` to scroll by a fixed
+number of pixels instead; here each arrow key moves the text by 80 pixels.

@@ -1,0 +1,3 @@
+Place the message under its field and point the field's `aria-describedby` at the message's `id`,
+so screen readers read the hint with the field. Long messages wrap, with the icon on the first line,
+so the whole hint stays readable.

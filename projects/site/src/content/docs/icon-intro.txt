@@ -1,28 +1,29 @@
-O componente Icon renderiza ícones de três formas complementares no ecossistema Medra UI:
+The Icon component renders icons in three complementary ways, with **Font Awesome 7 CSS classes** as the default across all MedraUi components:
 
-1. **Ícones via CDN (CSS / Webfonts — 0 KB no bundle JS)**:
-Carregue qualquer biblioteca de fontes CSS via CDN no seu `index.html` ou `@import` no seu CSS global (ex.: Font Awesome, Remix Icon):
+1. **CDN icon fonts (default, 0 KB JS bundle).** Load Font Awesome 7 CSS (v7.3.1) via CDN in your `index.html` or `@import` it in your global CSS, then reference classes through `fontIcon` or `name` (e.g. `fa-solid fa-house`), which all MedraUi components use by default:
 
 ```html
-<!-- No index.html -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-```
-Ou no seu `styles.css`:
-```css
-@import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css';
+<!-- In index.html -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 ```
 
-Use diretamente via `fontIcon` ou na propriedade `name` / `icon`:
+Or in `styles.css`:
+
+```css
+@import 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css';
+```
+
+Use icon classes directly via `fontIcon`, `name`, or component `icon` inputs:
+
 ```html
 <med-icon fontIcon="fa-solid fa-house" />
 <med-icon name="fa-solid fa-coffee" />
 <button medButton><med-icon name="fa-solid fa-download" /> Download</button>
-<med-tag icon="fa-solid fa-tag" value="Novidade" />
+<med-tag icon="fa-solid fa-tag" value="New" />
 ```
-Essa abordagem não requer pacotes npm no `package.json` e resulta em 0 KB de impacto no seu bundle JavaScript.
 
-2. **Ícones SVG Registrados**:
-Registre conjuntos de ícones na inicialização da aplicação via `provideIcons(...)` e selecione as variantes `outline`, `solid`, `mini` ou `micro`.
+This requires no npm packages in `package.json` and adds 0 KB to your JavaScript bundle.
 
-3. **Definições Diretas de Ícones SVG**:
-Passe definições SVG diretamente através do input `[icon]`.
+2. **Registered SVG icons (`provideIcons()`).** Optionally register custom SVG strings, `CustomIconData`, or `FontAwesomeIconDefinition` objects at startup via `provideIcons(...)` for custom icon sets.
+
+3. **Direct SVG definitions (`[icon]`).** Pass a `CustomIconData`, `FontAwesomeIconDefinition`, or inline SVG string straight to the `[icon]` input.

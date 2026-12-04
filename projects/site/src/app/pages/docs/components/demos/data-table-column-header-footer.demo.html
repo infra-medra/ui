@@ -9,7 +9,7 @@
   <med-table-column field="price" header="Price" [sortable]="true" width="260px">
     <ng-template #header>
       <span class="inline-flex items-center gap-2">
-        <med-icon name="tag" variant="mini" class="size-4 text-brand-500" />
+        <med-icon name="fa-solid fa-tag" class="size-4 text-brand-500" />
         <span>Price (USD)</span>
         <button
           type="button"
@@ -18,7 +18,7 @@
           (click)="toggleHint()"
           class="rounded p-0.5 text-surface-600 focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-offset-(--focus-ring-offset) focus-visible:ring-brand-500 dark:text-surface-300 dark:focus-visible:ring-brand-400"
         >
-          <med-icon name="magnifying-glass" variant="mini" class="size-4" />
+          <med-icon name="fa-solid fa-magnifying-glass" class="size-4" />
         </button>
       </span>
     </ng-template>

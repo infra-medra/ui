@@ -1,0 +1,1 @@
+`messageTemplate` replaces the plain message with your own markup while keeping the icon and buttons; its context's `$implicit` is the resolved dialog data, so `data.message` is still available. `icon` replaces the severity icon, and `acceptIcon` and `rejectIcon` add an icon before each button's label.

@@ -1,0 +1,89 @@
+change: document-tree-table-parity
+created: 2026-11-27
+track: fast
+phase: archived
+diff_base: 9ba87e6
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-28T23:58:56Z
+    hash: 87abddcd0f74d9001f8de7c1a322bc8c607e54e7af610d6f08d671900eab9ddb
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T01:11:53Z
+    hash: 0fb6cf9debcab634e8b84906d973d97285af5e2438b07be1242578240348dc1d
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T00:15:21Z
+    recorded_at: 2026-11-29T00:15:21.845Z
+    hash: 6e6887d27ee73f514437bdc600728849bbcdf9d89db81b6da1e1919db3ea0969
+    verdict: pass-with-findings
+    report: reviews/2026-11-28-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/tree-table-docs.spec.ts: 74511e56d118e9cc4f9a88aec3a3dd4456ddca57554f048a0cb1cc9c30675b62
+test_snapshots:
+  74511e56d118e9cc4f9a88aec3a3dd4456ddca57554f048a0cb1cc9c30675b62: H4sIAAAAAAAAA7VXW28iNxR+51ccpSt5kGAIbfeFiKqbS3dXqpJqk/YFoa7xHMCKx57aBwib5b9XtpkwMwE2m6oPiJHH5zu371xG5oWxBI+ADwUK6gChI9jA1Joc2K+F4uuVlbM59fwLdtZqCaMdwe3Vxd3Hm+u/P17ewhBGLQCGDzwvFHYn3EnBOtWjbK15LkVXGLXItau/JMwLxQnrp8JoskYpzOrnBZ9JzcnY+rEzlhonqFCQNLqJ603oWnTyS0PlUlpacNV1wituiKFSXcxkQ8nUmi+o9/uFeUHrrqNnrnEh0Dk5kUrSmnVa47NWy0c3zdAJKyeYsDuLeMcnCiEzwkHBZ8g6kLRh+As8tiBkKWEWdYbWAVcK/rAyx+v3UHAraQ0u+u46cHdzAUrqe9eBwhqHHRAmQ5goI/wZ1xlITWi5ILlEyDA3jnWAu7UWkDwG3bB50gwQCYDWGusG4MhKPRuNPQvGZ+GCl0iNTph/CPe87WhtAImCabFwc3+W5ugcn2G73RD2aowKbuduVtEPIKfhLKV1gT4mwyGwqAe+foXe9fvTt6ej0+7b8df5OrPcB6In0xCzIIYPlLTb7Sc8qBlVuXK2vbAJ/5v2WSs88BWXFC2dGTIJ6/ks9YTJC6NRk+uRReySTyDrwCP4+39qkmoATCOtjL2XmUIWIHeIsQaTCIx0vv5kFCZsjjyTehaQNM9xADt+sA4oXKIaQB827XZK5hz/kk5OFCaluTFhZMQ1X8Iw2q2M8EWUMM2XI24l7yo+QTU8udFAcxkpdzJmW/umxkIScWQGZlqt/10cn3tRqvk8//GHN48y23x+buMe2WjrTpqP5hanb4YnEeRkfABm0zoQzSd3eVF0QxmwgPCBL/HCLDQl/Z8PpmKfcDqV1nmK7DPjGxC+/rqh/l5rRBXhoCUvAdrxNLbtri9/GFmjcHjiX86szDwNXuNnBbwxAKIamjf9/+m7gcvhERAj3IXRxKW+8yXMJGHuWL0SdqPl0pvRrIiGht3trY6qiXWoatFOFkR+9uxq9sIoxQuHvl2zDuADFzQAsgvfXlOhpLjfG9h9OqJzn4zJoX/aL9PzQWYZ6uTVFl49FH4c/G/2vZ6cT1M/MifHrLIIHG17fjF4SZr9vT0JLsWrgYsk9l0ZbSV8vd89tJ81x+P1WsiyVN4RWTlZECYsNO64+gDjTqAOg6IRAVQvCkC5L9WiECFCi/lkVjAs0XYwNDHZGsjuOlHV51LySDzKKwf9C4b5PRCYZyPbG9Ro1rP6v90KD+B8IZWPDrxj38+/2tZYa5IOC269jO+S/2UqVLQFNeGpvpJGxSK7b54vJa78Hn+8FPz6+hIm+HvlZvu8IkqUYwyovMtYO9U0T/rtNJuowyx4Dit1saCR3/GGJ3qRT9B+axC9ECItLDqXsCsneIGvYEN9698Ns2r6w1C7vU1YYZyMnyHAHElxv95L4OMZ2X1KHBp01wbUtlk44EsulZdMG72A9/vrWMdH9dW+ULb+HS3zLW46NWLh9r/aBv2dtWZ1aVb6+6Nw3KpIskiP37wZmD3xv+RY2PL9lat/Flwlo3GwwS/h/vcvtwXF2AwPAAA=
+last_task_done_at: 2026-11-29T00:12:00.305Z
+suite:
+  at: 2026-11-29T01:11:47Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 3b6d2e8df74e6fe3a79a8eae2c368a03f3661f1052927e6a4263d217d04d11c1
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/component-toc.spec.ts: a50b1eebcf6c46cc4c4d474ec095970291a63e2a92b0c14a4dfda00dd2dbc05b
+      e2e/site/tree-table-docs.spec.ts: f64e4129748ab6d4a30209b68fb70c72f098ffcd718204038d0633228ab23c24
+      projects/site/src/app/pages/docs/components/demos/tree-table-accessibility.demo.html: b5c56365e790b96edc12c08bce745d4c1f9c47a9027282ebaee793ccfdab9673
+      projects/site/src/app/pages/docs/components/demos/tree-table-accessibility.demo.ts: a13dedfd50eed766cd8f27a0b05568af5e2400dcf859891162d83d59fb5eef6e
+      projects/site/src/app/pages/docs/components/demos/tree-table-column-resize.demo.html: 7d82f4a29e1bef83eacf2f966f80db3c583846587812ae2c4f7c11fe27483b47
+      projects/site/src/app/pages/docs/components/demos/tree-table-column-resize.demo.ts: 51a645c567cf015351c7605c3c421614bbbd53467084846bacf889eefa28361a
+      projects/site/src/app/pages/docs/components/demos/tree-table-controlled.demo.html: 88525f1f61469a3d64820b89d826bb7b05575e254916003e49e6676b0f005394
+      projects/site/src/app/pages/docs/components/demos/tree-table-controlled.demo.ts: e9131c2af0a059d2e355cb33f2eb74088669ff413fdc8f95174912ee9efc1251
+      projects/site/src/app/pages/docs/components/demos/tree-table-dynamic-columns.demo.html: bf219e263761022e865cb0c40b4c17d65f976cd1d638372aec244b115089055d
+      projects/site/src/app/pages/docs/components/demos/tree-table-dynamic-columns.demo.ts: 8047bbfc09561da82d9ad605eac0020ed73420f703a8b863947f2198d3a037d2
+      projects/site/src/app/pages/docs/components/demos/tree-table-empty-state.demo.html: aa211fffd6f6af83031539cf3ae7922747f386529ef4c2594b73a7913fc6a2a7
+      projects/site/src/app/pages/docs/components/demos/tree-table-empty-state.demo.ts: 42a2bc64789d92b2e8f1e1fc5898e92aa5a0805d0d301956ee8ea92aa5f39e3b
+      projects/site/src/app/pages/docs/components/demos/tree-table-frozen-columns.demo.html: 8e81869bd1c1f727befcbedf9633c1e0818a18f2186d778272489c0f1eb62249
+      projects/site/src/app/pages/docs/components/demos/tree-table-frozen-columns.demo.ts: 5a4578caa1ae93073c33e6e1f4e0f1bd6fe84080096f3dafff847d686d5b58a7
+      projects/site/src/app/pages/docs/components/demos/tree-table-paginator.demo.html: 152e76e504803d64de0988a2164a08b2c9dada628b4a99105d488416c2962de1
+      projects/site/src/app/pages/docs/components/demos/tree-table-paginator.demo.ts: 9e24a42b59f2d4dc8b5d9b5338e2e4f1c5a1629ffe92da0ba0605af59ff5f06f
+      projects/site/src/app/pages/docs/components/demos/tree-table-selection.demo.html: bff8bc85693109f40f7dc8b42811e49c26417c66cbd0cf3d4e298ec266a6f020
+      projects/site/src/app/pages/docs/components/demos/tree-table-selection.demo.ts: 9441c86613fd17bc21adad7a8a24bd12bf2e3121da452ec5f671b102a0f1b2e8
+      projects/site/src/app/pages/docs/components/demos/tree-table-sort.demo.html: 5a78d52b3a852173c64097e563b16f1e5981f96c194a197a637a86da67cda5c8
+      projects/site/src/app/pages/docs/components/demos/tree-table-sort.demo.ts: e73e280b625f96945734d61c262253ebe0bc653bd0942e0e108da60a28215840
+      projects/site/src/app/pages/docs/components/demos/tree-table-template.demo.html: 4fff206ab777113dcba92ef8a9d4ec3f84dc071dccdace20461c682aa4177245
+      projects/site/src/app/pages/docs/components/demos/tree-table-template.demo.ts: 5e9d36ec4aadfceee9f48349f9113165accf3ddd17e38cd0909f712675d717b7
+      projects/site/src/app/pages/docs/components/tree-table.page.ts: 153ea311d9b2a57ad3ede3a94f4c8a5acf142cb2e231456ae130480bde7cb0b7
+      projects/site/src/content/docs/tree-table-accessibility.txt: af1aa3a7627db58e25d84d8b877af125e2e6b1ed0339c4c6a50f350238139576
+      projects/site/src/content/docs/tree-table-basic.txt: 0e7d42fc5e803ef85ac2b002118ac0bdc3579bfd385f07bd81df766d2b45be5e
+      projects/site/src/content/docs/tree-table-column-resize.txt: 1d345de4e517c734b6112a0f116ea131ccb7e56f9ebc4f881c6c9d6132d6338c
+      projects/site/src/content/docs/tree-table-controlled.txt: 21e044688105b7efe6b3dfc7709f1c4822af5fd9c5c092314c53d00e168d3466
+      projects/site/src/content/docs/tree-table-dynamic-columns.txt: f21fe4451292b4333b647d84976e9f8ca420836ac797c059271084d7ebce455f
+      projects/site/src/content/docs/tree-table-edit-frozen.txt: 56012215224082b0e32bc01dec6f1d4a4b881352dda6dfc8ea0e28ff14027c04
+      projects/site/src/content/docs/tree-table-empty-state.txt: 1fe3444b198f9b04800fc9f3260d292d343d798262b34317688402cddaa7c2c0
+      projects/site/src/content/docs/tree-table-frozen-columns.txt: fbb27fba2a5ede9a7ccbe5418eb0be1aeeca136dd84eeeaefd5fb04bfd94f5dc
+      projects/site/src/content/docs/tree-table-paginator.txt: 1b3cbcf2e8bb8c0ff9d0c2e6650d75aa489ddbb405c69d3f4800a1740e2afa8a
+      projects/site/src/content/docs/tree-table-resizable-virtual-scroll.txt: e4aa8d1d09b966d6d685965f3546b8f9ffb411c36f5e444e9461d7f0661cd487
+      projects/site/src/content/docs/tree-table-selection.txt: 2aca0e31df9dbe64ac16e0e8127048adc3f97376d23391499569bcc0cf61a329
+      projects/site/src/content/docs/tree-table-sort.txt: 183f97eb4f986b39a4b5fe920d5647a93463891963cd18ca6ee868f1f3afb317
+      projects/site/src/content/docs/tree-table-template.txt: ddd0adc565e1ea1ef1bf275cbe610865be8df2068ae55b5454f357e23b40a489
+archived:
+  at: 2026-11-28
+  sequence: 53

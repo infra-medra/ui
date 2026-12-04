@@ -1,0 +1,1 @@
+Two-way bind a color string using `[(value)]` or `[(ngModel)]`. Clicking the swatch opens a connected overlay panel with saturation/brightness, hue, and hex controls.

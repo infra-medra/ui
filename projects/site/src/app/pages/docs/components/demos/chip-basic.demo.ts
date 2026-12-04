@@ -6,10 +6,4 @@ import { ChipComponent } from '@medra.dev/ui';
   imports: [ChipComponent],
   templateUrl: './chip-basic.demo.html',
 })
-export class ChipBasicDemo {
-  protected tags = ['Design', 'Frontend', 'Remote'];
-
-  protected removeTag(tag: string): void {
-    this.tags = this.tags.filter((current) => current !== tag);
-  }
-}
+export class ChipBasicDemo {}

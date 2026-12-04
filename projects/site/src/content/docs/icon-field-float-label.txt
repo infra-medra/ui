@@ -1,0 +1,1 @@
+Combine `<med-icon-field>` inside `<med-float-label>` to render a leading or trailing icon alongside a floating label.

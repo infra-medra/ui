@@ -1,0 +1,142 @@
+change: document-knob-parity
+created: 2026-11-27
+track: fast
+phase: archived
+diff_base: cf8a5b6
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T17:59:54Z
+    hash: a02bdec48e38fa036752dfb6ec20b8a705eef0c63dfa6cfb4b310988ab47768a
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T18:36:32Z
+    hash: 9a5b380efad60b802a43173d9764339955e289382fc881bacf039c7bbf002dfc
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-27T18:17:01Z
+    recorded_at: 2026-11-27T18:17:01.027Z
+    hash: d0dc6e4a8c87378efd97c6a916e9a295724cdb29f84347dbe70c871c93b0eb0b
+    verdict: fail
+    report: reviews/2026-11-27-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-27T18:25:27Z
+    recorded_at: 2026-11-27T18:25:27.586Z
+    hash: a0a8b8dbafd33db7fad27ae283952f77f3324346a8ec8cee6ff93e367b744f41
+    verdict: pass
+    report: reviews/2026-11-27-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-27T18:21:35.808Z
+test_hashes:
+  T001:
+    e2e/site/knob-docs.spec.ts: 4fcbddde797f53cc0424e34139786765e2065524e2f6c057e97330d0f8670b13
+test_snapshots:
+  4fcbddde797f53cc0424e34139786765e2065524e2f6c057e97330d0f8670b13: H4sIAAAAAAAAA7VY227jNhB991cM0i0oo75um5cYLrqbTTeLoknRZPfFMLqUNLaJUKRK0rd1/E/9hn5ZQcq2JEeK7NR5CGKMOGfOzJkRx2ZRLJWBFeAixsA0wKA2sIaRkhGQX2JOl3PFxhPTtg9Ir1YLpNAG7q4u7z/d3vz16cMd9GFQAyC4oFHMselTzQLSyJoiJpoRXeSN2mCctxiMYk4N7p9T8mHfxr7tWQLJpcqbFNLAsBk+sYZS8GXeGjJNfY5hMaFmqNgMRTF8cyRVpPf5jQXlRU9oEKDWzGecGcth2KvVbGlbIepAMR898puQPoQy0BDTMZIGeHXo/wyrGjh1PKJQhKg0UM7hD8UivPkIMVXMLEFjYJgUugH3t5fAmXjQDYiV1NiAQIYIPpeBtVERAhMGVZIEhBhJTRpA9VIE4K1cbFjvIgMkwqNSUukL0EYxMR4MrfrDnjtgPVpSeMR+cOcsd1TKgSSOrXiqJ9bWilBrOsZ6fc/ZhpHcpR3pcSY+ABs5W8ssY7Q16feBJHHg8RHaNx87551Bp3k+fJwsQ0VtIdqs5Wrm3HBhvHq9vsODHKnMkd7mwNr9X9d7NfeBzikzCdOxNNIjbatSO5BRLAUKo9sPQvqkASuwJz8Lw/gFEIFmLtUDCzkSB5ZiJVPnJZBo3i//lBw9MkEaMjF2SIJGeAGuKUgDOM6QX0AX1vV6y8j3+IVp5nP0thwTlYwMbugM+glZLgNqpPKIoLMBVYw2OfWR989uBZgJS/rsbEg21EZSgZfgsBDkKDvsafGeJrAN83Xy9rs3Kxauvz7lWOCbcE296WCicPSmf5aAnA1LYNa1kkLu0qVx3HS9TxzCNZ3hpZwK43XPS1Uocm6NmNK2L4poVEDYoWu6oXspiSxCKZOM9u79e8dZiOpJA1g826PJS7pphx4GSnLsn2nnkXZBjlUGc5vEO2MU86cGPeJaakb5FIWckwaQnzp5lIx7aySDqfZKH8cKtfbIO6Xk/HN8EjJdki9QxMTvdFFVoc2ddXiNsrDP8oqYsLya553/iWNvVCAJTCY/e7FWZWfPHJ5ainhIwd/u5ZV6F4mfeXqA9scx+TEtTcWQuaKk1z1GMhnXSykMZeLe3gvk+0JKpRW2a0tSYz0bQ0zNJD/Ae+w3DnMWmonT9aho7FsaixTB73C7+9P5PLJbrHRlbf7953KvDbf70QfLqrQRd1tUgtsrANj1chYxhXq2gXMumRvWnxojRfaC/YE0ABc0MBdg1NSuPq2As+Ch8D2fp3ZIK3Y7LyXWfF1ix43IdnsueXeUBUyXbiA2iWMacLuaHxky3ejTkNkNKfxVqqi8L/dW/1x7JqwThOe1u5v6ETPHCJhFTSbrixULoqm92hGoAY5UG+h2WuSAjWSDVz4tZfVjYkY5C4sVq0QtetNXOx1wAbykPtcsDFHsrUlq9HwD5L/eFeifAJxa/yzqKfTf4J1Y/0rUIv2rnQ7Q/yX1KdRfV+if/QpfoL5+FfX1idXXr6J+JWrhnncK9V9Sn0L1abe7rNqRcz/VHLAsp5hF+WeebhK9EmFhkunJwxaLTimNTaBrGRXfuMdFSjeFjXvy64l1vfp7Srk3GLog9icO+/cfUN9zg1wUAAA=
+last_task_done_at: 2026-11-27T18:08:59.380Z
+suite:
+  at: 2026-11-27T18:21:34Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 7fa41ee25df4f01c8e4f82504884c9cf2e1203c53568073592787af829cee083
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/knob-docs.spec.ts: 0c4e073bbebb94a680076bdaf212f1d1e7065dad15cdb3462f61847aa0dfc432
+      projects/site/src/app/pages/docs/components/demos/knob-accessibility.demo.html: de8c74d5ae17ca9fe33a0a4bc013df33e0275d0970ff82b6acbde7cb79086a08
+      projects/site/src/app/pages/docs/components/demos/knob-accessibility.demo.ts: acaf2a0c14e8c624f04e92fc123cfc7ae73ac6782c5dd7125c0a8b0154a59079
+      projects/site/src/app/pages/docs/components/demos/knob-disabled.demo.html: 2d47ff50b93c7eb90f86f856f8808dd72cf649221aef5e272f263ea30ccfbe95
+      projects/site/src/app/pages/docs/components/demos/knob-disabled.demo.ts: b2c93331d187b5200dd49c26a2a5d153882dc80b7905e21c38ddae1339c76ea1
+      projects/site/src/app/pages/docs/components/demos/knob-min-max.demo.html: 303e2f1fdaee877cb08f05b6ef11284ba1dff8fb6807c00d8e75a41356030fc8
+      projects/site/src/app/pages/docs/components/demos/knob-min-max.demo.ts: 031ae415f735cd4a8edde817312a390be4eccff586bd7af54ee53ac655000448
+      projects/site/src/app/pages/docs/components/demos/knob-reactive-forms.demo.html: cbbbb941c811d4c2fe912cfb4ea188603e0b20f5adbcc53077924644e820ec98
+      projects/site/src/app/pages/docs/components/demos/knob-reactive-forms.demo.ts: 8219e1dd348548338c3a3401bf0d5356af32e509118fee2f69239ee609684bf7
+      projects/site/src/app/pages/docs/components/demos/knob-reactive.demo.html: a61d59b93df64b70d896e1089e88dd217344ab0ef749fa79af21d3f23d063f5d
+      projects/site/src/app/pages/docs/components/demos/knob-reactive.demo.ts: 76a53898b4b7a17c23324ecf4449e7b8830674fd1447461bcca9bd0857549313
+      projects/site/src/app/pages/docs/components/demos/knob-readonly.demo.html: c385440c8ac4d0cd2389c7d5823e2cafb6b000eb6940a16614e4514e8cfa26fd
+      projects/site/src/app/pages/docs/components/demos/knob-readonly.demo.ts: 99165bf76a1500a95d4af5b4196b4f4b11072131d023bac685a56c0e7b73d1e9
+      projects/site/src/app/pages/docs/components/demos/knob-signal-forms.demo.html: e4a686bf172256f5734517f92ccc26d7f838e8aad247ed7ddf82987566ad1408
+      projects/site/src/app/pages/docs/components/demos/knob-signal-forms.demo.ts: b6ab7831c3abb2fe6489cb5d72ebd5c5a89b179d73d955d857da3ff5848141fe
+      projects/site/src/app/pages/docs/components/demos/knob-size.demo.html: 28a5663cf7c485d332211668f4ce867e4f2599bf7e052af6cd3d39e372dc0746
+      projects/site/src/app/pages/docs/components/demos/knob-size.demo.ts: 864a0ef43b8a06d6a45a055d7098b62e9c75428bf57abdfae14d18c88f47806c
+      projects/site/src/app/pages/docs/components/demos/knob-step.demo.html: 22d4300b8c39037a48feab03004f6a53cd69612b7c1e473e9583e4aa298187e5
+      projects/site/src/app/pages/docs/components/demos/knob-step.demo.ts: 040b4b4924c49f058ccab8ba380e452de569ae9ee593693cea2af0479ccd5d9e
+      projects/site/src/app/pages/docs/components/demos/knob-stroke.demo.html: acb8be0eb0024405fbf63253f7ae02d67bf8c2f747b4a5bf2cad902bbb437fda
+      projects/site/src/app/pages/docs/components/demos/knob-stroke.demo.ts: be70640f898cb513f7d6b33bb8ceb11ecde3e87353e9d7131dd0de41283b024b
+      projects/site/src/app/pages/docs/components/demos/knob-template-driven.demo.html: 56f7d8c28c2e3617e5726ad1b8ff21137d57f367c40f3fe820c4c10d2d7ff78e
+      projects/site/src/app/pages/docs/components/demos/knob-template-driven.demo.ts: ff84cd195e204cc9fe1ea8a42fde10f94cc53d0a4cfcc52b6fada521208681d4
+      projects/site/src/app/pages/docs/components/demos/knob-template.demo.html: db08d1979b870c706b19bc7dd9dd05c97c32ca69d7a6420ca1b116079082a5d7
+      projects/site/src/app/pages/docs/components/demos/knob-template.demo.ts: d3bade154a3ab8a618aecf02b66e0bf4cfb9d5a37e1c5b906576dbbcad7a9b5c
+      projects/site/src/app/pages/docs/components/knob.page.ts: fe625a4442662bcabf515c4b1671f7d5b32c32d72a9e3c02e1233a551094c3a4
+      projects/site/src/content/docs/knob-accessibility.txt: 7b5a65b00be1165947c2547552c7899e19be788a714c409ac6538bf040506187
+      projects/site/src/content/docs/knob-basic.txt: ac63ee388d6df516a416055bf5837925c009b03131665affd30e0953ca18ccf1
+      projects/site/src/content/docs/knob-colors-template.txt: 7f4bfd7c4ddd012e2b0a76fd1def19a4c6d4d37b5e236ed5b6d7d1ed41fd12fe
+      projects/site/src/content/docs/knob-disabled.txt: 26a165960f25f3b63174b09931bf832f6cfbfcefcc16459f0c7a0eebc0b62768
+      projects/site/src/content/docs/knob-min-max.txt: 201c0705082c50e7d883318d2d5ed61a9bb9f84e4db52590ef6fd3580b8b8645
+      projects/site/src/content/docs/knob-reactive-forms.txt: bac3cf31a72970a9abc21cfac97f3833f6c46f69b95729272a62fa3309d59c61
+      projects/site/src/content/docs/knob-reactive.txt: e64761e7a77268e5452b4cc5cc145236027eef7df946b9a04640e480a6ba3828
+      projects/site/src/content/docs/knob-readonly.txt: 04479d6b45e4e602f56ce8495269e73bf39da83b3988351017ed02f55e081070
+      projects/site/src/content/docs/knob-signal-forms.txt: 7472cf4243c0fbab18499e5b74644457b550867c4dc90c06c803fcd36c04eebd
+      projects/site/src/content/docs/knob-size.txt: ca491107d050c85e782a2b7de792cacdf3fc4a7a82d39c3341efbcf358167261
+      projects/site/src/content/docs/knob-step.txt: b0ac74a5ddd762015697d357e1ba1fccfaed40e054eab03be0e5e6bca984b4a6
+      projects/site/src/content/docs/knob-stroke.txt: f23cf130edc4403b707a076e9f53e2bd81a216894d5f94e7422d1527da89e9b0
+      projects/site/src/content/docs/knob-template-driven.txt: 294acf8df7fc6ca0c90eb9f1cfdfeb032d1517a5d7feaa04bd2df6433c2b4140
+      projects/site/src/content/docs/knob-template.txt: 30bf6576b27e36cb20f3ec75f786165f9349543eb646e436ceea2206cfbbd3a0
+    "2":
+      e2e/site/component-toc.spec.ts: c7eaa3bb799b21771f125c8b58c1f7e94596946af84b3ead9018ec9aa37ff473
+      e2e/site/knob-docs.spec.ts: 3b9eb383c511f5ede725b92f357fb59f415be55377ca62d3775c1f7fefacec49
+      projects/site/src/app/pages/docs/components/demos/knob-accessibility.demo.html: de8c74d5ae17ca9fe33a0a4bc013df33e0275d0970ff82b6acbde7cb79086a08
+      projects/site/src/app/pages/docs/components/demos/knob-accessibility.demo.ts: acaf2a0c14e8c624f04e92fc123cfc7ae73ac6782c5dd7125c0a8b0154a59079
+      projects/site/src/app/pages/docs/components/demos/knob-disabled.demo.html: 2d47ff50b93c7eb90f86f856f8808dd72cf649221aef5e272f263ea30ccfbe95
+      projects/site/src/app/pages/docs/components/demos/knob-disabled.demo.ts: b2c93331d187b5200dd49c26a2a5d153882dc80b7905e21c38ddae1339c76ea1
+      projects/site/src/app/pages/docs/components/demos/knob-min-max.demo.html: 303e2f1fdaee877cb08f05b6ef11284ba1dff8fb6807c00d8e75a41356030fc8
+      projects/site/src/app/pages/docs/components/demos/knob-min-max.demo.ts: 031ae415f735cd4a8edde817312a390be4eccff586bd7af54ee53ac655000448
+      projects/site/src/app/pages/docs/components/demos/knob-reactive-forms.demo.html: cbbbb941c811d4c2fe912cfb4ea188603e0b20f5adbcc53077924644e820ec98
+      projects/site/src/app/pages/docs/components/demos/knob-reactive-forms.demo.ts: 8219e1dd348548338c3a3401bf0d5356af32e509118fee2f69239ee609684bf7
+      projects/site/src/app/pages/docs/components/demos/knob-reactive.demo.html: a61d59b93df64b70d896e1089e88dd217344ab0ef749fa79af21d3f23d063f5d
+      projects/site/src/app/pages/docs/components/demos/knob-reactive.demo.ts: 76a53898b4b7a17c23324ecf4449e7b8830674fd1447461bcca9bd0857549313
+      projects/site/src/app/pages/docs/components/demos/knob-readonly.demo.html: c385440c8ac4d0cd2389c7d5823e2cafb6b000eb6940a16614e4514e8cfa26fd
+      projects/site/src/app/pages/docs/components/demos/knob-readonly.demo.ts: 99165bf76a1500a95d4af5b4196b4f4b11072131d023bac685a56c0e7b73d1e9
+      projects/site/src/app/pages/docs/components/demos/knob-signal-forms.demo.html: e4a686bf172256f5734517f92ccc26d7f838e8aad247ed7ddf82987566ad1408
+      projects/site/src/app/pages/docs/components/demos/knob-signal-forms.demo.ts: b6ab7831c3abb2fe6489cb5d72ebd5c5a89b179d73d955d857da3ff5848141fe
+      projects/site/src/app/pages/docs/components/demos/knob-size.demo.html: 28a5663cf7c485d332211668f4ce867e4f2599bf7e052af6cd3d39e372dc0746
+      projects/site/src/app/pages/docs/components/demos/knob-size.demo.ts: 864a0ef43b8a06d6a45a055d7098b62e9c75428bf57abdfae14d18c88f47806c
+      projects/site/src/app/pages/docs/components/demos/knob-step.demo.html: 22d4300b8c39037a48feab03004f6a53cd69612b7c1e473e9583e4aa298187e5
+      projects/site/src/app/pages/docs/components/demos/knob-step.demo.ts: 040b4b4924c49f058ccab8ba380e452de569ae9ee593693cea2af0479ccd5d9e
+      projects/site/src/app/pages/docs/components/demos/knob-stroke.demo.html: acb8be0eb0024405fbf63253f7ae02d67bf8c2f747b4a5bf2cad902bbb437fda
+      projects/site/src/app/pages/docs/components/demos/knob-stroke.demo.ts: be70640f898cb513f7d6b33bb8ceb11ecde3e87353e9d7131dd0de41283b024b
+      projects/site/src/app/pages/docs/components/demos/knob-template-driven.demo.html: 56f7d8c28c2e3617e5726ad1b8ff21137d57f367c40f3fe820c4c10d2d7ff78e
+      projects/site/src/app/pages/docs/components/demos/knob-template-driven.demo.ts: ff84cd195e204cc9fe1ea8a42fde10f94cc53d0a4cfcc52b6fada521208681d4
+      projects/site/src/app/pages/docs/components/demos/knob-template.demo.html: db08d1979b870c706b19bc7dd9dd05c97c32ca69d7a6420ca1b116079082a5d7
+      projects/site/src/app/pages/docs/components/demos/knob-template.demo.ts: d3bade154a3ab8a618aecf02b66e0bf4cfb9d5a37e1c5b906576dbbcad7a9b5c
+      projects/site/src/app/pages/docs/components/knob.page.ts: fe625a4442662bcabf515c4b1671f7d5b32c32d72a9e3c02e1233a551094c3a4
+      projects/site/src/content/docs/knob-accessibility.txt: 7b5a65b00be1165947c2547552c7899e19be788a714c409ac6538bf040506187
+      projects/site/src/content/docs/knob-basic.txt: ac63ee388d6df516a416055bf5837925c009b03131665affd30e0953ca18ccf1
+      projects/site/src/content/docs/knob-colors-template.txt: 5bfd62be9915e8872f79dd0d142b826cc74d61c965561dbb35b1265b87c77d40
+      projects/site/src/content/docs/knob-disabled.txt: 26a165960f25f3b63174b09931bf832f6cfbfcefcc16459f0c7a0eebc0b62768
+      projects/site/src/content/docs/knob-min-max.txt: 201c0705082c50e7d883318d2d5ed61a9bb9f84e4db52590ef6fd3580b8b8645
+      projects/site/src/content/docs/knob-reactive-forms.txt: bac3cf31a72970a9abc21cfac97f3833f6c46f69b95729272a62fa3309d59c61
+      projects/site/src/content/docs/knob-reactive.txt: e64761e7a77268e5452b4cc5cc145236027eef7df946b9a04640e480a6ba3828
+      projects/site/src/content/docs/knob-readonly.txt: 04479d6b45e4e602f56ce8495269e73bf39da83b3988351017ed02f55e081070
+      projects/site/src/content/docs/knob-signal-forms.txt: 7472cf4243c0fbab18499e5b74644457b550867c4dc90c06c803fcd36c04eebd
+      projects/site/src/content/docs/knob-size.txt: ca491107d050c85e782a2b7de792cacdf3fc4a7a82d39c3341efbcf358167261
+      projects/site/src/content/docs/knob-step.txt: b0ac74a5ddd762015697d357e1ba1fccfaed40e054eab03be0e5e6bca984b4a6
+      projects/site/src/content/docs/knob-stroke.txt: f23cf130edc4403b707a076e9f53e2bd81a216894d5f94e7422d1527da89e9b0
+      projects/site/src/content/docs/knob-template-driven.txt: 294acf8df7fc6ca0c90eb9f1cfdfeb032d1517a5d7feaa04bd2df6433c2b4140
+      projects/site/src/content/docs/knob-template.txt: 30bf6576b27e36cb20f3ec75f786165f9349543eb646e436ceea2206cfbbd3a0
+archived:
+  at: 2026-11-27
+  sequence: 50

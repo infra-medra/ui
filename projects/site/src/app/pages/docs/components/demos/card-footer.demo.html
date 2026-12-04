@@ -1,0 +1,16 @@
+<med-card title="Pro plan" subtitle="Everything a growing team needs" class="max-w-sm">
+  <p>Unlimited projects, 500 GB of storage, audit logs and priority support from our team.</p>
+  <div medCardFooter class="flex items-center justify-between gap-4">
+    <span class="text-sm text-surface-700 dark:text-surface-200">
+      <span class="text-lg font-semibold text-surface-900 dark:text-surface-50">$24</span> / month
+    </span>
+    <button medButton size="sm" type="button" (click)="upgraded.set(true)">Upgrade</button>
+  </div>
+</med-card>
+<p
+  data-testid="card-status"
+  aria-live="polite"
+  class="mt-3 text-sm text-surface-500 dark:text-surface-400"
+>
+  {{ upgraded() ? 'Upgraded to Pro' : 'On the Starter plan' }}
+</p>

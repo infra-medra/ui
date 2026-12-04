@@ -1,0 +1,1 @@
+`TreeSelectComponent` implements `ControlValueAccessor` and integrates with `FormsModule` (`[(ngModel)]`, `required`, and template validation).

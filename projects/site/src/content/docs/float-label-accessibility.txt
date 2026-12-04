@@ -1,0 +1,1 @@
+Always associate `<label medFloatLabelText for="...">` with the matching `id` on the input so screen readers announce the label in both resting and floated positions.

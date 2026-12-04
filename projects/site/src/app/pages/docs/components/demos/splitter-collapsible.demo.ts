@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { SplitterComponent, SplitterGutterComponent, SplitterPanelComponent } from '@medra.dev/ui';
 
 @Component({
@@ -6,4 +6,6 @@ import { SplitterComponent, SplitterGutterComponent, SplitterPanelComponent } fr
   imports: [SplitterComponent, SplitterGutterComponent, SplitterPanelComponent],
   templateUrl: './splitter-collapsible.demo.html',
 })
-export class SplitterCollapsibleDemo {}
+export class SplitterCollapsibleDemo {
+  protected readonly collapsed = signal(false);
+}

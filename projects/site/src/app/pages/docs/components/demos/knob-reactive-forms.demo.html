@@ -1,0 +1,12 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <med-knob
+    formControlName="value"
+    [step]="10"
+    [invalid]="form.controls.value.invalid && (form.controls.value.touched || submitted)"
+    ariaLabel="Level"
+  />
+  @if (form.controls.value.invalid && (form.controls.value.touched || submitted)) {
+    <span class="text-xs text-danger-600 dark:text-danger-400">Value must be at least 10.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

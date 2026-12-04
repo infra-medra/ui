@@ -1,0 +1,39 @@
+<button medButton type="button" variant="outlined" (click)="visible.set(true)">Open account</button>
+
+<med-drawer [(visible)]="visible" position="right">
+  <ng-template #header>
+    <div data-testid="drawer-template-header" class="flex items-center gap-3">
+      <med-avatar label="Lena Ortiz" shape="circle" />
+      <div class="flex flex-col">
+        <span class="font-semibold text-surface-900 dark:text-surface-50">Lena Ortiz</span>
+        <span class="text-xs text-surface-500 dark:text-surface-400">Workspace admin</span>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #closeIcon>
+    <med-icon data-testid="drawer-template-close-icon" name="fa-solid fa-arrow-right" />
+  </ng-template>
+
+  <ul class="flex flex-col gap-2 text-sm text-surface-600 dark:text-surface-300">
+    <li>Profile and preferences</li>
+    <li>Billing and invoices</li>
+    <li>Connected apps</li>
+  </ul>
+
+  <ng-template #footer>
+    <div class="flex gap-2">
+      <button medButton type="button" variant="outlined" class="flex-1 justify-center">
+        Account
+      </button>
+      <button
+        medButton
+        type="button"
+        severity="danger"
+        class="flex-1 justify-center"
+        (click)="visible.set(false)"
+      >
+        Log out
+      </button>
+    </div>
+  </ng-template>
+</med-drawer>

@@ -39,7 +39,7 @@ import { mergeClasses } from '../utils/merge-classes';
  * case now that this bubbles up through `removed` either way.
  *
  * **`#removeicon`**: a named `TemplateRef<void>` slot (exact same name, no
- * context), replacing the fixed `x-mark` icon when projected — same
+ * context), replacing the fixed `fa-solid fa-xmark` icon when projected — same
  * named-`contentChild` idiom Carousel's `#previousicon`/`#nexticon`
  * already use.
  */
@@ -75,7 +75,7 @@ import { mergeClasses } from '../utils/merge-classes';
           @if (removeIconTemplate(); as tpl) {
             <ng-container [ngTemplateOutlet]="tpl" />
           } @else {
-            <med-icon name="x-mark" variant="mini" class="size-3.5" />
+            <med-icon name="fa-solid fa-xmark" class="size-3.5" />
           }
         </button>
       }

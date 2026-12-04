@@ -1,0 +1,1 @@
+Pass the root node to `value` and the chart renders every expanded descendant below it. Without a `selectionMode` the chart is read-only: no box is focusable, and the arrows on parent boxes only open and close their teams.

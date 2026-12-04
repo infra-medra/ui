@@ -1,0 +1,1 @@
+Use two-way binding or programmatic state updates to control the ToggleSwitch value from external actions or parent state.

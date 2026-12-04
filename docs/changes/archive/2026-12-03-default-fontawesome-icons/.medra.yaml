@@ -1,0 +1,67 @@
+change: default-fontawesome-icons
+created: 2026-12-03
+track: full
+phase: archived
+diff_base: abb0287
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T23:25:31Z
+    hash: f94952467a6d59a965a39df6e715f4433127a33e97ec74894474e6678a5e6cdc
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T23:27:00Z
+    hash: e80c87281bc67dc1c2c395f6d6e55b51c7d8ba966dd42cb3fb60f759643d43a1
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T23:29:20Z
+    hash: 195f31f589bd8e98ccb1ee11c52908579c944f56c2dc458e95e4ca77db9e9623
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T01:40:22Z
+    hash: 43a5bebd8e0a14b80a314bc359673f10e82bfc82123992793468b5a20bac589e
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T01:05:10Z
+    recorded_at: 2026-12-04T01:05:10.777Z
+    hash: d86bce686d67081c1888aff832bca23b9a471278bde16c9ed18205a56144efd3
+    verdict: fail
+    report: reviews/2026-12-03-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T01:34:37Z
+    recorded_at: 2026-12-04T01:34:37.811Z
+    hash: 55b384c8ac57f20af2d8fb193960a2f8607fada7c77becafdf45608e7068636d
+    verdict: pass-with-findings
+    report: reviews/2026-12-03-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-12-04T01:05:47.057Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/icon/icon.component.spec.ts: b0f32eb3b11e5785de49c23eb5ac1f2c703023c16eb0583fd707c03d4d902510
+  T002:
+    projects/medra/ui/src/lib/icon/icon.component.spec.ts: b0f32eb3b11e5785de49c23eb5ac1f2c703023c16eb0583fd707c03d4d902510
+test_snapshots:
+  b0f32eb3b11e5785de49c23eb5ac1f2c703023c16eb0583fd707c03d4d902510: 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
+last_task_done_at: 2026-12-04T00:48:40.102Z
+suite:
+  at: 2026-12-04T01:39:56Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 15f59d0b93054b4cf5ed9709072507d9fc22a115f6827dae60f0730dd85c1667
+archived:
+  at: 2026-12-03
+  sequence: 122

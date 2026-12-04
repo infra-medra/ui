@@ -1,0 +1,1 @@
+Set `selectionMode="checkbox"` to render checkboxes next to each node and pair with `display="chip"` to show selected items as chips in the trigger.

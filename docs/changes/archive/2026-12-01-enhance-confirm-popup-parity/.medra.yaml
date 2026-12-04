@@ -1,0 +1,149 @@
+change: enhance-confirm-popup-parity
+created: 2026-11-30
+track: full
+phase: archived
+diff_base: ac99cde
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T10:59:12Z
+    hash: 98e7ee98e17f46d284ed9c7d93dbc573646b5fda42029beaa3a8e83f0045aa85
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T11:35:13Z
+    hash: 73996518f347e66cbae937096eaeaa20be2579dde8360e4a33a06b67e644f4fe
+    note: "Re-approved by the user after review r1: D-05 one popup per trigger."
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T11:35:14Z
+    hash: 9476f1b3db25f8b23d915715dd996b6b4d8ca78890a303ab02bddfc87d995a96
+    note: "Re-approved by the user after review r1: T007 review fixes."
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T11:51:18Z
+    hash: cd77f9574900d445fb9deaee708c5a126b8e7b76aef40d98e1d43e3a03b00db2
+    note: Approved by the user after review r2. T005's npm run build:ui passed in review r1 and after T007; only the Jest run was recorded at checkpoint.
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T11:17:01Z
+    recorded_at: 2026-12-01T11:17:01.011Z
+    hash: ce4fae1f971e1e878b505f5a404d5e71c175cf72276755959ada73a2fd144da5
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T11:42:23Z
+    recorded_at: 2026-12-01T11:42:23.252Z
+    hash: aafb4d22632846fc566171fe0f3e217d95b7603ca3d9016c243497eda21993ae
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/confirm-popup/confirm-popup-focus.spec.ts: ad027887e99c00d51ede89695c756a581bc525149b3646bbb1318a0b9ea6a441
+    projects/medra/ui/src/lib/confirm-popup/confirm-popup-parity.spec.ts: a08053cd31a9873a8ccbb85a0b1926098e565231afde8e70cf793f668dc09344
+  T002:
+    e2e/site/confirm-popup-docs.spec.ts: ade42eac821c27f75ddd3c936fffb5a3dd8403cddee397a89b38b2bd870b01b8
+test_snapshots:
+  a08053cd31a9873a8ccbb85a0b1926098e565231afde8e70cf793f668dc09344: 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
+  ade42eac821c27f75ddd3c936fffb5a3dd8403cddee397a89b38b2bd870b01b8: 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
+  ad027887e99c00d51ede89695c756a581bc525149b3646bbb1318a0b9ea6a441: H4sIAAAAAAAAA6VW227bRhB951dMXCAkDYpK+tAHynLsOEkTNKmD2DBQBAGyJEfixqtdZncoWXD878VeqIsttXH7YMjcuezMmZkzy2et0gS3cNq2gleMuJKfcJLBmZq1SqKkDF4LnKEkd3zFcXHWcFHDHUy0mkF8wuS0E0wPK6UxHkW893iJhl7iHsUhoSEup5sG53PUgi0/qLoTuMOsvh4qr7Jp9UZVnbnUrH3DKlJ6mcE7SahZRXzOaXnWYHWNerc79vz5lq8zJSdczz6qtmsvUM95tY4jH1ZeOmitODdevs/8vLVQmr3mtGzRxKMoGh4eRnAI30ytZtAwA1KBYEvVUQZGATUIZ6/+iA3MueElF5yWUNmkDGj8hhUBzlEvAX2VcuvssuEGDHUlkEZGBlCyUmANZUdko2IGiJWlPQQma2BySQ2XU1hwaoBZIZc13lhnzMDEYmyVM1g0vGqAG1g0jIBBqdXCoAaNFgSrql3MPssIDodRpaQhHzPqC+rKAj4yTZyJo12lOoYx3EYA3Lzi7tK6gARFAW8vP7wPvZjC+BhQ5A0zp0Salx1hEtdBP04zZ39lERNYQOL0SXfoBW/6fPZ4TlAAl4aYrFBNnPilQy4owdOn8ARF3l+Ywo8fD8PpQezDuQyI703nUXdm0d0oik5Wc5pYzKx5zYSSWKzSJZy1ghEW8PXI1x9+Ic2nU9Rgu3B84E8Pjl+hQMKjof8+/ppFd2lUCWYMvFWGVle58pysqCCJg7s4hfDfk2KDNY4e5HI8iu6iaNLJyg5J6MpEsNLiYkhzOU2LHRDYe0M3KUmMS9QwhlpVnWv97x3q5QUKtESQxHlVXw8CYwxWBnFqO3oD/FEEoJE6LeFznucrxW13p0IksQ80Tr/kEy7rJCld4cqc8IbOlCSU9CInzWe24cZjcBmt7tvKxSFQo6k0LzGJdzEPl9wOiZ8+6GSNfrT8N2nWxllobQuMQIJASsUuJhsFnUYZKrYL2otY237CSXFvGfRSWpNs8YB2R1EEUOJEaXzNqiZZxwX9JsgdA047jZee/D3TJ14JwPOoKeDz1ibItmP9kgX1Vqs5r1Fbg9v+q9jJ/hl0Bq+Y6LDY5CG4C87u0pH7DfDBeBUyl5Zikx1wBhMP2UOLbQiD8gaCDy3uIxpsfL9P+A11ejOyyjI7rsd/C6RgG6zyGgkrOmuYnKJJgtD2AYxXOlVv+y6QkNWywEQAbEKoH5R199y5Qdk3evlEBT92LjyHa5ypOSZpunHh8PAQzlu0m8pvksx2vgTdSeNmwHW/uTcizMv6lVQrNKBkhe50znEBbi1a+sztYgJYUZBqUZ7K+lMnbQUS5bd3sWulpyF9X5iGyVrYuoTeycOaTyy8eaDDXDLicwyjn0Fwnz7Z7KGceHW9WZzd1rnLNdnqjpZJ/FkitLo7ObB3ZqGF8Wavhl5LrOlGJ/tI3vkSBEfJprxGQ1ot+7NAsh4xV2xX6iGcmAol01zB+dX7wbPnv+YXv9mNSUm8Pihs8WaqZsK9WK4R2/AwASVdhcNzKOy4cgk1TlgnLN7a6rCqwpb8EyeI3MzBgZccbNHpevK0m5N7HXILMzSGTbGA2O9NH4NavIhXfBKqY5vnH8ozw3qw9Th0E4OS9pQJb1rLF/6FNUXaeHIwzdnAgRSnaU7qpX2G6A7jdMt0FYnjyb6zgkHYxvGfKk79NIIHIa+EMpj0Z48AJNvCu4DYA74G6jFx/YUm3iIL2yeuEdCsn57AyaCY7Kq2VBLv1/r/JGP9xX0wP5fLf2iF+xkrR482qjDZ/dt9z/MAHsVQP9Xe93hrZ/b/shscc7kTF/bAhj1gsmqUzvacx2kuUE6p8Vj+7rhJXzZMJs9WINm/vwELM5oQ3A4AAA==
+last_task_done_at: 2026-12-01T11:39:42.416Z
+suite:
+  at: 2026-12-01T11:41:32Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: e01b1adb4205294849d6cc6e2fdb560b098cc8f005d3212779d78aa37e8c329e
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/confirm-popup-parity.md: 4308e11123290a197db2ef843e54674ce2f70e787b17c4334c1796d6272226e4
+      e2e/site/confirm-popup-docs.spec.ts: ade42eac821c27f75ddd3c936fffb5a3dd8403cddee397a89b38b2bd870b01b8
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-content.component.ts: 1cd05fd5fdccb9afa920b84f1c455594104265df1205bde3948fc17adf61554b
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-focus.spec.ts: ad027887e99c00d51ede89695c756a581bc525149b3646bbb1318a0b9ea6a441
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-parity.spec.ts: a08053cd31a9873a8ccbb85a0b1926098e565231afde8e70cf793f668dc09344
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup.component.ts: 9370360e2925ca94c8f9cbf2a0e3d872105fdc28ea33f360e19e3f6af3aa60b4
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup.service.ts: fb7f67b0b21f671ea4de8d423c35d50dcf2989135664bd3f6cdbf63ddc05b920
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup.types.ts: e17520b61c2c587756402a32b7fd4a8f20585656d75ce8e276a818cfcc22b7bb
+      projects/site/src/app/pages/docs/components/confirm-popup.page.ts: c4461a65d790430e25f8044a1086161d88b4ab30923234f60cf547d4517d43e2
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accept-only.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accept-only.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accessibility.demo.html: 8bf3eb7deec4e57f2b3a7a63a363d59090d14b5ac554adb0db498605d610f296
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accessibility.demo.ts: c0f8cdfc08eb01c85dabf03bf0ef24233a9600d835f5454556c0d5e6ec76b517
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-basic.demo.html: ea2fad69ce2963af8057c2ff82abd9f138505a437c23d965ea6fc3c239d3732a
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-basic.demo.ts: d3bf65e97e7adffc605109cff13c4aa182dd688d15102b4c916bb5de14e07ab6
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-behavior.demo.html: 0ad911df390ef20c09d29e885f94ba0b1c995619aed5db112e414d65a40fe8b3
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-behavior.demo.ts: 3deb8b3c099f3b039c6f2a950f2580d54f1d0abde426b5d90a302901351ed92d
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-content.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-content.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-declarative.demo.html: 89823fab4d8657c2cd7ea622eb29e264c2e16353f9662db341ceba6f9c722ce3
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-declarative.demo.ts: 55e27ea428b6f121d7bb13fa2ddab500fff73d1dca1bfa7bf73ebe13f413c007
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-focus.demo.html: 1735d504af0e289b5d97444c96879c486d1f40a61b648d049996fa52aed598ac
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-focus.demo.ts: 1a885ae5d830c6481e231ed2a1ea0bd7de6f249fa92f2599e1bf3a0d58b7ada8
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-headless.demo.html: a13510709049640b376edb30c82ff442605f6538a66d20b1f62c89f9c35bef18
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-headless.demo.ts: 476c0d33f6289cbfb2dc0d1a0ef8e75969568b33f1c845e4629f0f573feb3cc3
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-template.demo.html: d120041a5658e7c2891de36de2b80594ab65fbcd87bffd0e5d24e769ea400cd0
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-template.demo.ts: 4e49e35681874aae8b6b0c4f009731e7679bfcce1aae4ec9342b0076974e598d
+      projects/site/src/content/docs/confirm-popup-accept-only.txt: deleted
+      projects/site/src/content/docs/confirm-popup-accessibility.txt: c82d54915b906e66df92dc548214c8783a052442806326fa7bf628b9e404bf93
+      projects/site/src/content/docs/confirm-popup-basic.txt: 3d864a07442121ee6d91f412ae8975bd29fd9df784d28a89a0aa46ec9e244fd5
+      projects/site/src/content/docs/confirm-popup-behavior.txt: 736da8d8e26c06e3066dc299279c97c6ae2258620c5871ca58ddc6aa5db98f20
+      projects/site/src/content/docs/confirm-popup-content.txt: deleted
+      projects/site/src/content/docs/confirm-popup-declarative.txt: 0c0b183175038cdaa8bb019ce7d5dd4ee708cc4978cc04565ac4db83e86b10f5
+      projects/site/src/content/docs/confirm-popup-focus.txt: c485905051fa56fa6818fcdd50a9813bdfa9a8392c94079ddd9044d7132bc6ed
+      projects/site/src/content/docs/confirm-popup-headless.txt: 2d314a411d8930ed9302ad193a51d8cd8ef306771534cd0b729d03186a96e605
+      projects/site/src/content/docs/confirm-popup-intro.txt: 09529e2726bfa77a98aa087a292e128e0f3f75f2254f350191610b320f4be4e3
+      projects/site/src/content/docs/confirm-popup-template.txt: a61d822b00893a0c5f1cc139420234c5060a2ecf0475d3f77c58c420549e88b7
+    "2":
+      .changeset/confirm-popup-parity.md: 4308e11123290a197db2ef843e54674ce2f70e787b17c4334c1796d6272226e4
+      e2e/site/confirm-popup-docs.spec.ts: ade42eac821c27f75ddd3c936fffb5a3dd8403cddee397a89b38b2bd870b01b8
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-content.component.ts: 1cd05fd5fdccb9afa920b84f1c455594104265df1205bde3948fc17adf61554b
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-focus.spec.ts: ad027887e99c00d51ede89695c756a581bc525149b3646bbb1318a0b9ea6a441
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-parity.spec.ts: a08053cd31a9873a8ccbb85a0b1926098e565231afde8e70cf793f668dc09344
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup-trigger.spec.ts: fbaef1cec0c8ff1e6e5f5989ceb0be1ee5829b598b4e939f725626b14899fe2e
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup.component.ts: 9370360e2925ca94c8f9cbf2a0e3d872105fdc28ea33f360e19e3f6af3aa60b4
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup.service.ts: 8a5377d16c7f3e33689949d3134820d1e2b0dce5bddc3193ca899fd0620af737
+      projects/medra/ui/src/lib/confirm-popup/confirm-popup.types.ts: e17520b61c2c587756402a32b7fd4a8f20585656d75ce8e276a818cfcc22b7bb
+      projects/site/src/app/pages/docs/components/confirm-popup.page.ts: c4461a65d790430e25f8044a1086161d88b4ab30923234f60cf547d4517d43e2
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accept-only.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accept-only.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accessibility.demo.html: 8bf3eb7deec4e57f2b3a7a63a363d59090d14b5ac554adb0db498605d610f296
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-accessibility.demo.ts: c0f8cdfc08eb01c85dabf03bf0ef24233a9600d835f5454556c0d5e6ec76b517
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-basic.demo.html: ea2fad69ce2963af8057c2ff82abd9f138505a437c23d965ea6fc3c239d3732a
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-basic.demo.ts: d3bf65e97e7adffc605109cff13c4aa182dd688d15102b4c916bb5de14e07ab6
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-behavior.demo.html: 0ad911df390ef20c09d29e885f94ba0b1c995619aed5db112e414d65a40fe8b3
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-behavior.demo.ts: 3deb8b3c099f3b039c6f2a950f2580d54f1d0abde426b5d90a302901351ed92d
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-content.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-content.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-declarative.demo.html: 89823fab4d8657c2cd7ea622eb29e264c2e16353f9662db341ceba6f9c722ce3
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-declarative.demo.ts: 55e27ea428b6f121d7bb13fa2ddab500fff73d1dca1bfa7bf73ebe13f413c007
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-focus.demo.html: 1735d504af0e289b5d97444c96879c486d1f40a61b648d049996fa52aed598ac
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-focus.demo.ts: 1a885ae5d830c6481e231ed2a1ea0bd7de6f249fa92f2599e1bf3a0d58b7ada8
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-headless.demo.html: 09b367293a402147d072170953b06e1857599f9676d0c11c77d1fa6c4533ce6d
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-headless.demo.ts: 476c0d33f6289cbfb2dc0d1a0ef8e75969568b33f1c845e4629f0f573feb3cc3
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-template.demo.html: d120041a5658e7c2891de36de2b80594ab65fbcd87bffd0e5d24e769ea400cd0
+      projects/site/src/app/pages/docs/components/demos/confirm-popup-template.demo.ts: 4e49e35681874aae8b6b0c4f009731e7679bfcce1aae4ec9342b0076974e598d
+      projects/site/src/content/docs/confirm-popup-accept-only.txt: deleted
+      projects/site/src/content/docs/confirm-popup-accessibility.txt: c82d54915b906e66df92dc548214c8783a052442806326fa7bf628b9e404bf93
+      projects/site/src/content/docs/confirm-popup-basic.txt: 3d864a07442121ee6d91f412ae8975bd29fd9df784d28a89a0aa46ec9e244fd5
+      projects/site/src/content/docs/confirm-popup-behavior.txt: 736da8d8e26c06e3066dc299279c97c6ae2258620c5871ca58ddc6aa5db98f20
+      projects/site/src/content/docs/confirm-popup-content.txt: deleted
+      projects/site/src/content/docs/confirm-popup-declarative.txt: 0c0b183175038cdaa8bb019ce7d5dd4ee708cc4978cc04565ac4db83e86b10f5
+      projects/site/src/content/docs/confirm-popup-focus.txt: c485905051fa56fa6818fcdd50a9813bdfa9a8392c94079ddd9044d7132bc6ed
+      projects/site/src/content/docs/confirm-popup-headless.txt: ba9507d1c506e062945fd5cde11d5fd385eb52f3ca19f59f751bb71743b0339a
+      projects/site/src/content/docs/confirm-popup-intro.txt: 09529e2726bfa77a98aa087a292e128e0f3f75f2254f350191610b320f4be4e3
+      projects/site/src/content/docs/confirm-popup-template.txt: a61d822b00893a0c5f1cc139420234c5060a2ecf0475d3f77c58c420549e88b7
+archived:
+  at: 2026-12-01
+  sequence: 87

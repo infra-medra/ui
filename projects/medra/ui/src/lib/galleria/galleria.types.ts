@@ -3,6 +3,8 @@ export interface GalleriaItem {
   /** Falls back to `src` itself when omitted. */
   readonly thumbnailSrc?: string;
   readonly alt?: string;
+  /** Optional title displayed in the caption overlay. */
+  readonly title?: string;
 }
 
 export type GalleriaPosition = 'bottom' | 'top' | 'left' | 'right';

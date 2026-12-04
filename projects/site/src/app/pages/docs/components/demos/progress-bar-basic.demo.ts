@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { ProgressBarComponent } from '@medra.dev/ui';
 
 @Component({
@@ -6,6 +6,4 @@ import { ProgressBarComponent } from '@medra.dev/ui';
   imports: [ProgressBarComponent],
   templateUrl: './progress-bar-basic.demo.html',
 })
-export class ProgressBarBasicDemo {
-  protected readonly value = signal(42);
-}
+export class ProgressBarBasicDemo {}

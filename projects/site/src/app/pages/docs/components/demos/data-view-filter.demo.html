@@ -1,0 +1,11 @@
+<med-data-view [value]="recipes" [filterBy]="['title', 'cuisine']" filterPlaceholder="Search recipes">
+  <ng-template #item let-recipe>
+    <div data-testid="data-view-filter-item" class="flex items-center justify-between gap-3 p-3">
+      <span class="font-display text-surface-900 dark:text-surface-50">{{ recipe.title }}</span>
+      <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe.cuisine }}</span>
+    </div>
+  </ng-template>
+  <ng-template #empty>
+    <p class="p-3 text-sm text-surface-500 dark:text-surface-400">No recipe matches that search.</p>
+  </ng-template>
+</med-data-view>

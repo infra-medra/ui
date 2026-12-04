@@ -1,0 +1,4 @@
+An `ng-template` named `#step`, placed directly inside the stepper, replaces the circle and label
+of every header step. Its context holds the item as `$implicit`, its `index`, its `state`
+(`completed`, `active` or `upcoming`) and whether it is `disabled`. The step button, its
+`aria-current` and the keyboard handling stay the stepper's, so the template only needs content.

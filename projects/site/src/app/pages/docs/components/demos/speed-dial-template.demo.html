@@ -1,0 +1,23 @@
+<div class="flex h-56 items-end justify-center">
+  <med-speed-dial
+    toggleLabel="Create"
+    buttonClass="w-auto px-5"
+    [transitionDelay]="50"
+    [items]="items"
+  >
+    <!-- #button replaces the main icon; the button itself stays the component's. -->
+    <ng-template #button let-open>
+      <med-icon [name]="open ? 'fa-solid fa-xmark' : 'fa-solid fa-plus'" class="size-5" />
+      <span data-testid="fab-label" class="text-sm font-medium">Create</span>
+    </ng-template>
+    <!-- #item replaces each action's icon. -->
+    <ng-template #item let-item>
+      <span
+        data-testid="action-chip"
+        class="flex size-full items-center justify-center rounded-full bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-400"
+      >
+        <med-icon [name]="item.icon" class="size-4" />
+      </span>
+    </ng-template>
+  </med-speed-dial>
+</div>

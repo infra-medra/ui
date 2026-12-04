@@ -1,0 +1,1 @@
+Call `toggle` with the trigger element to open the popover below it, and `hide` from inside to close it. On open, focus moves to the first control in the content, here the name field, so keyboard users can type at once.

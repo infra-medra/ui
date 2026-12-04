@@ -1,0 +1,178 @@
+change: enhance-badge-parity
+created: 2026-12-03
+track: fast
+phase: archived
+diff_base: abb0287
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T13:25:12Z
+    hash: 158b3f813a93ce514d9a9117c60a68b9dc18727da6a2fd8814097550a432b6da
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T14:15:27Z
+    hash: e8150dc35b0215b58cea0b92e5f1b888cd1ad83e518d82326cd94b65543a13ea
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-03T13:45:49Z
+    recorded_at: 2026-12-03T13:45:49.795Z
+    hash: fa96421088e4293fa55ab3ab52b71f8d808cb29b1032da07fa80e6a66a4e001c
+    verdict: fail
+    report: reviews/2026-12-03-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-03T14:14:20Z
+    recorded_at: 2026-12-03T14:14:20.400Z
+    hash: ae27825ec6fb7a240b9756def004a4cbb30af4e85d26dda0415115a6df69d2f6
+    verdict: pass
+    report: reviews/2026-12-03-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-12-03T13:46:18.736Z
+test_hashes:
+  T001:
+    e2e/site/badge-docs.spec.ts: c1455d50b56e04ba688c1505c4b509469e8e67a2def20fc2d4ee5ecb9dc1282d
+test_snapshots:
+  c1455d50b56e04ba688c1505c4b509469e8e67a2def20fc2d4ee5ecb9dc1282d: H4sIAAAAAAAAA5VXbW/bNhD+7l9xyAJIWm3J9tahUOCiS9N1wYoESPrywTUWWrxIRGhSI2k7ruv/PpCUbNmx4/ZDAOd499xzLzye2KSUysAS8LHEzLTBoDawgnslJxC8KTlZzBXLC5PYg+Cs1cqk0AZu3739eHl99e/lxS0MYNgCCPCRTEqOnTHRLAvaTZHGGSpmFjtS9g23JXKGipMdtfHUGCm2ZVSabQHJMtSajRn3bkZnrZZlHE81hkuYMZzbQFNYwpxRU6TQ67/qtqFAG1wKr7pdWMEqqs0o6kyxMYbBOaE5ApWZhpLkGLQhjGDwGpYtgCSBNzpDQRST8Nf5P51uvx/f9lrg0hgGG1EKNgULqPiCxswwKYBpUEiygow5wpyZAkolNbaBwFyqByZyoDiRQAQFApmkCGMus4egDUQvRAbh0tGC1ZoUgC8RKiWVTkEbxUQ+HNk6jc4aChOmNRP5ZSbFF6IEE/l+bYsfSxEG9odDtUlApZxL7yYup7qwsniCWpMco2jH2PqU3OVvovMG25qOwUcDA5joPLY/wwoAgN07k9gsSrS5Hwwg8DTg+3dIrt53X3aH3c7L0fdiQRWxeU1Y7CpggaJo7Qi22LrD2smq4Sz5Opwg7bBMiq+j+FchDSjMmTaokB6E3pPOg35co9kfZE6Y8UnKpZFhkNhOSzI5KaVAYXQytv0XtG3jEmY+CcN4CoFA4/qDcgwc2gbM3+TQY6I5X9xIjmFQIKFM5A5JkAmm4Fs7aAPHGfIUerCKotjIc/zMNBtzDGuWVYFkdkVmMPB0ucyIkSoMBJkNiWKkw8kY+eDkWoApmL8tJ6Og4nYvFYQeh1GQ980Jssni0whqN3dF/5fTJaOru6ccm13EmXiAQcV1Y02GhcL708GJBzkZ3a3ttnxa8wP4Xs8qxBln2cPuSYO1RfibzPDTzYdQ4BxuMH/3WIZ33vnpXXTY9HDAl+JzNcVqzytfnSSBS2GUhBcgBfoB4qcElKjqUXMGl37We63NKGkqxQf6aF1sUpYd5yCI6iDfyqkwYaOcMUeRmwJeQO9gY24BWi4dP9Z+BvXHWsoraD7NYQCMxgpLTjIM109H0IYg+JGCWKruNnZOlxZv1bGj+W6Hcu9Jcc7tg5hCZo+TGeFTBAej48blcq/mhR31u/dr49bpOKfBvsSuITa2doz5AbLD8vf6aicJ3FavcwqEc9DsEar3mm1TrF/xIyxrtcNEm0A/wPWPJlf2DVPQkzZQvCdTbtrA8zY88j0ptfvFMa7sG27x3Fi64ahhsIbZy3RfdGvjpynfdvHFbiLWhbffGG5cvQZdEhFEMdrGIQb/5DwMkWv7gFYti1zHE1JasX+RuZv7cirswH/LGQpzY5lFsdt9orYzrOg0WHs+w+7ID5wPqPXHgojmWW900Kz3jFn/sFn/GbPfRo3SX/vlMK0qDX5ZtDdfgH2qNcwYAVubao30NWp2RHVwpClq82ZfVLx9oRow202x5RjqHQL0LA+i2N3/sBrm7xUSg8oF3G0Eee6W3RT80qv9SjhB6uX75oY7ODY4nNLhgDYgG2svs4uQ/zV6JoRr9e6/KeFhvxHJhTQpUGmACcocZhWNo3TBtF15KRTMNmkzIirNkXCoNIeHS2W+57amQppwWDBKUYyi3SnT/zmwGmcXptdIwZ/Nj5IU3H6E1CXFd0ho96YPVgxadaTgiwgIlyLXjCIQoJhJu9DO7AeIaSaJ9HrH2njrk+hwvmqkPTFCXLF6LsgrWW++vtnd61pITlFpkAqqvR/m9U58bCNYX5shJYZ06n87lZcnGe9ud/SeNdzq+wYd7swh/znw5Nwu1Pbvf4wqEpUeDwAA
+last_task_done_at: 2026-12-03T13:36:10.951Z
+suite:
+  at: 2026-12-03T14:07:28Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: a935c9039af76e6d23f672f46c2460487886d197f6b2c5d5c3a758150baa92d7
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/avatar-parity.md: ef2da8938c0a9cae8bff047fe8d279ed8572e72f125a040b235cbdb483c846e6
+      e2e/site/avatar-docs.spec.ts: 4d3da1303dcc1474f6ae15ba4e7c2bbe883b1911e3c619bf1a9001d16b661d7d
+      e2e/site/badge-docs.spec.ts: c1455d50b56e04ba688c1505c4b509469e8e67a2def20fc2d4ee5ecb9dc1282d
+      projects/medra/ui/src/lib/avatar/avatar.component.spec.ts: 904720903dadc39ab85de304a40dbccc02e015909ebe8caf132efed89c3ce52a
+      projects/medra/ui/src/lib/avatar/avatar.component.ts: 621c03a8e895de68bbf89cf6085100e72576763225733e87a323a8e2745a911a
+      projects/site/src/app/pages/docs/components/avatar.page.ts: d702296a1b0f34a9bf9614adba54a578d2d519ce84e26f0e63195dc7f4654d5f
+      projects/site/src/app/pages/docs/components/badge.page.ts: 145849126d66048dad6dfbb97bdc5e8eac37469cb4699aebf8339c22843ee394
+      projects/site/src/app/pages/docs/components/demos/avatar-accessibility.demo.html: 53fa3b05281ea32ba105abe8edd3465fe43675f94930fd8aff9a0810ab40bda8
+      projects/site/src/app/pages/docs/components/demos/avatar-accessibility.demo.ts: 35cdf7a9aac71b7c8dd341a63bf7d4ccc859ff74babab9acb7d3ee76915ae924
+      projects/site/src/app/pages/docs/components/demos/avatar-avatar-group.demo.html: 484b0ceaa4383aaede42581a6202b5b06b993a4133f9bb440730de39164f5148
+      projects/site/src/app/pages/docs/components/demos/avatar-avatar-group.demo.ts: 7076e7fc79233db0d51ecd12dd99c1f882d4adbff3ef2427041ee102f1a850de
+      projects/site/src/app/pages/docs/components/demos/avatar-badge.demo.html: 390939d3776ab46168748f754dbbaad60e80aa28535f461cbb212629f6d7673f
+      projects/site/src/app/pages/docs/components/demos/avatar-badge.demo.ts: 890b7418a9ddd5ce9295fff7949d3d56a8212190f161d0cb00fc3752afc8d2a3
+      projects/site/src/app/pages/docs/components/demos/avatar-basic.demo.html: c42f3ff93d9a2614740fe6f03c431e2fc4b8ab5f40c5d1549eedb501c06d3ec6
+      projects/site/src/app/pages/docs/components/demos/avatar-basic.demo.ts: 4d0d1829c54f824307115700239bebdb53d97d12bcdfe9816356914c6c83487c
+      projects/site/src/app/pages/docs/components/demos/avatar-demo-images.ts: 584e91d9d1e9c09418bed7677d1c92d91c5e10df34a30283f957b908ab2be721
+      projects/site/src/app/pages/docs/components/demos/avatar-icon.demo.html: be644c5dd03f3c1b1bd551f46a61255bd17436b4cfc2978cab13190eab2084a5
+      projects/site/src/app/pages/docs/components/demos/avatar-icon.demo.ts: 01ae62360c1eedc03d7d98e840eceea6a56f4c7a82efc223f654b4729ba09982
+      projects/site/src/app/pages/docs/components/demos/avatar-image.demo.html: 80b5e6b408e56760cb72d5b9c45067b10cf0482807663ede712cf4c8c326f0a7
+      projects/site/src/app/pages/docs/components/demos/avatar-image.demo.ts: bb7384d20e96fddbc45b32ee60348a9d6749d22faec5d62591e20c98ba08e87c
+      projects/site/src/app/pages/docs/components/demos/avatar-shape.demo.html: 3fcdf36ef8c583eff8561eb0272ec2db64ac01c9025e9378ab10b61110642d54
+      projects/site/src/app/pages/docs/components/demos/avatar-shape.demo.ts: 3f04b370148f30da4619f57429ee5bc2607ad065b1db5897508e187bc9647652
+      projects/site/src/app/pages/docs/components/demos/avatar-sizes.demo.html: 4ff03323b90516c56343f3ad0bb56ab5b9b9965f845b89b9e9b09294eeda3be3
+      projects/site/src/app/pages/docs/components/demos/avatar-sizes.demo.ts: 30712939492c3bcd137d3e41eed124e462c84d5443e67eb38fc49435be8a307b
+      projects/site/src/app/pages/docs/components/demos/avatar-template.demo.html: f7df42292433af2fd67d521a8aa1e34633d754d2084aa7ab8c8536ac4d3834b3
+      projects/site/src/app/pages/docs/components/demos/avatar-template.demo.ts: 7f2a3bc1f51643d7fb0d3f9d9feb14a5334d6c0dc002fb2ad172a51d2fc0fd5e
+      projects/site/src/app/pages/docs/components/demos/badge-accessibility.demo.html: b50cab3b1978b0e0b63154dccb09ece58a7a78e560e620c53c43a947288e94c9
+      projects/site/src/app/pages/docs/components/demos/badge-accessibility.demo.ts: 2dc8ccac56bc2492cc0225a5b3d198923202ac676d11a01796eaa363d761d992
+      projects/site/src/app/pages/docs/components/demos/badge-basic.demo.html: ba27bf197f73ecf8f2b8d12c2c9c5aa220c3842fb6aba9170dca95fd2eb1b79f
+      projects/site/src/app/pages/docs/components/demos/badge-button.demo.html: 3431edb65c46a10cd3c559517bb1950c1208fd8718516564275a7bf243a13d64
+      projects/site/src/app/pages/docs/components/demos/badge-button.demo.ts: d125b64ddf73cca1e0f92f9882b07f5ae09793162eb60b7731650d3ef686aa2d
+      projects/site/src/app/pages/docs/components/demos/badge-dot.demo.html: 671fbd416f663f97fd182b77f7d5017253751e959caaba6d391d1bf101839fb0
+      projects/site/src/app/pages/docs/components/demos/badge-dot.demo.ts: ed950fc84e4557457338a00274cd1dfeefe720064517558feadd31a11eb7c0d7
+      projects/site/src/app/pages/docs/components/demos/badge-overlay.demo.html: db23d593300dca778b6e8636fb9fbdf9a39b35ce67e9d54eb7cf409e7c368be7
+      projects/site/src/app/pages/docs/components/demos/badge-overlay.demo.ts: 40d0ce530d8b900f30eae47e7d72dc38917b705ef8c6933010a8bc744ce1f54c
+      projects/site/src/app/pages/docs/components/demos/badge-severity.demo.html: 415d550d6cbdb103d8e2ad491cc84f3e66e212225eb2254d3175e23ec3a0060c
+      projects/site/src/app/pages/docs/components/demos/badge-severity.demo.ts: 43fcf8b0ebe55ff75133161f59f3bda98d8b2cb862c2705146aa0b4786989c4b
+      projects/site/src/app/pages/docs/components/demos/badge-size.demo.html: ea4ac25555aa1e00530ad9b4688ee28ceae0b69f13d8d2de6706d60fb50be404
+      projects/site/src/app/pages/docs/components/demos/badge-size.demo.ts: b8ff0693493024465e5512583b6218b52b65712690d0e71533a8c24af5f5fada
+      projects/site/src/content/docs/avatar-accessibility.txt: 9545fe44f76bb25b0f97833112abb2226b335f06bb4f868f8b62400e34f6ba5f
+      projects/site/src/content/docs/avatar-avatar-group.txt: bbed7076afbef2fd787b4cc17906a67e4f5bef04dee3a211c0f3b1ef858aa4f8
+      projects/site/src/content/docs/avatar-badge.txt: 459700dd86a69b6be0a5fa54d50962c4f68fd6cb0134c793eb809f9d482638fb
+      projects/site/src/content/docs/avatar-basic.txt: e4c6228ba21d33e2b5330dc99e571f29c30409e5d1e464dfa50234f640a2e2d0
+      projects/site/src/content/docs/avatar-icon.txt: 34688fb435c8090a18bb181db42eb2b6cd769a195ffbe7e2983a9f5908b37b0b
+      projects/site/src/content/docs/avatar-image.txt: 230ab6b7b4cce4429fe414c8eb79837a00f74d93bab8d4ee0fc4349fdf3ded02
+      projects/site/src/content/docs/avatar-intro.txt: d2c832fa3074fb523e5be7ca7ad398eb4b38087202c47064f4815eb59de659db
+      projects/site/src/content/docs/avatar-shape.txt: fb045bc21a4e19ecca6bfe2f1bfc9e72e4a902d371bdcd03366780f38cd05a63
+      projects/site/src/content/docs/avatar-sizes.txt: 4ebffb044028e58b70ec68b7c82c5fb21db5a91a01bc75847973e4d5c8d8eec7
+      projects/site/src/content/docs/avatar-template.txt: 1ebd8090aa5413346822b8e2ddab1d8ffc4e7215262bd34156a207e90693c416
+      projects/site/src/content/docs/badge-accessibility.txt: 64a15a9e3b08de4087423d67e8367564363608ba04ee1b82ae05b81f417cace8
+      projects/site/src/content/docs/badge-basic.txt: af2248ed174636d8a41f617ae1c173a11b46715f81d7f590fac3732ccd7a17c1
+      projects/site/src/content/docs/badge-button.txt: d82a48d084e19454a4b905e676e94fb6c2afc782f6775276854168a9623750d7
+      projects/site/src/content/docs/badge-dot.txt: 510c199aa0d470f013db95ada2a198259fb2d8d09aac2706aa6b34ac0313d6b1
+      projects/site/src/content/docs/badge-intro.txt: f66a755806e6b001bde2e63f1e84ff409a0b8e190c67bdd4f5a0c8d7925fdd12
+      projects/site/src/content/docs/badge-overlay.txt: 0025e8a36e41fc4202ac45a6d779cbe60ba15994b2432491b3770cad4ab521ac
+      projects/site/src/content/docs/badge-severity.txt: c072410ec2aea13d2d60f26101c2ab9f76c1753cfc552cf484d97ff0a7d4eeae
+      projects/site/src/content/docs/badge-size.txt: ec3a4c6d600cecaf23eeb2e8506258f0b4db7ad99c3decd940aacc857570a04a
+    "2":
+      .changeset/avatar-parity.md: ef2da8938c0a9cae8bff047fe8d279ed8572e72f125a040b235cbdb483c846e6
+      .changeset/button-badge-hydration.md: b5f9159ca8a6898ee3fd5a111c1ab472c4642a409c1c379e737548603707e1b7
+      e2e/site/avatar-docs.spec.ts: 4d3da1303dcc1474f6ae15ba4e7c2bbe883b1911e3c619bf1a9001d16b661d7d
+      e2e/site/badge-docs.spec.ts: 4b67badc2bcd726995dbcbc49b3139a32e1c1ab32a1b031e32a9c3812379f7f5
+      projects/medra/ui/src/lib/avatar/avatar.component.spec.ts: 904720903dadc39ab85de304a40dbccc02e015909ebe8caf132efed89c3ce52a
+      projects/medra/ui/src/lib/avatar/avatar.component.ts: 621c03a8e895de68bbf89cf6085100e72576763225733e87a323a8e2745a911a
+      projects/medra/ui/src/lib/button/button.directive.spec.ts: 51692c71b04d1c3143745bfb5b32efbfb20e4768a178abeb412a76efcacb4c9b
+      projects/medra/ui/src/lib/button/button.directive.ts: 75c7cde10483744f4c977b6100c2f5c314885f0bf2c64282d1554a6ac88495fd
+      projects/site/src/app/pages/docs/components/avatar.page.ts: d702296a1b0f34a9bf9614adba54a578d2d519ce84e26f0e63195dc7f4654d5f
+      projects/site/src/app/pages/docs/components/badge.page.ts: 145849126d66048dad6dfbb97bdc5e8eac37469cb4699aebf8339c22843ee394
+      projects/site/src/app/pages/docs/components/demos/avatar-accessibility.demo.html: 53fa3b05281ea32ba105abe8edd3465fe43675f94930fd8aff9a0810ab40bda8
+      projects/site/src/app/pages/docs/components/demos/avatar-accessibility.demo.ts: 35cdf7a9aac71b7c8dd341a63bf7d4ccc859ff74babab9acb7d3ee76915ae924
+      projects/site/src/app/pages/docs/components/demos/avatar-avatar-group.demo.html: 484b0ceaa4383aaede42581a6202b5b06b993a4133f9bb440730de39164f5148
+      projects/site/src/app/pages/docs/components/demos/avatar-avatar-group.demo.ts: 7076e7fc79233db0d51ecd12dd99c1f882d4adbff3ef2427041ee102f1a850de
+      projects/site/src/app/pages/docs/components/demos/avatar-badge.demo.html: 390939d3776ab46168748f754dbbaad60e80aa28535f461cbb212629f6d7673f
+      projects/site/src/app/pages/docs/components/demos/avatar-badge.demo.ts: 890b7418a9ddd5ce9295fff7949d3d56a8212190f161d0cb00fc3752afc8d2a3
+      projects/site/src/app/pages/docs/components/demos/avatar-basic.demo.html: c42f3ff93d9a2614740fe6f03c431e2fc4b8ab5f40c5d1549eedb501c06d3ec6
+      projects/site/src/app/pages/docs/components/demos/avatar-basic.demo.ts: 4d0d1829c54f824307115700239bebdb53d97d12bcdfe9816356914c6c83487c
+      projects/site/src/app/pages/docs/components/demos/avatar-demo-images.ts: 584e91d9d1e9c09418bed7677d1c92d91c5e10df34a30283f957b908ab2be721
+      projects/site/src/app/pages/docs/components/demos/avatar-icon.demo.html: be644c5dd03f3c1b1bd551f46a61255bd17436b4cfc2978cab13190eab2084a5
+      projects/site/src/app/pages/docs/components/demos/avatar-icon.demo.ts: 01ae62360c1eedc03d7d98e840eceea6a56f4c7a82efc223f654b4729ba09982
+      projects/site/src/app/pages/docs/components/demos/avatar-image.demo.html: 80b5e6b408e56760cb72d5b9c45067b10cf0482807663ede712cf4c8c326f0a7
+      projects/site/src/app/pages/docs/components/demos/avatar-image.demo.ts: bb7384d20e96fddbc45b32ee60348a9d6749d22faec5d62591e20c98ba08e87c
+      projects/site/src/app/pages/docs/components/demos/avatar-shape.demo.html: 3fcdf36ef8c583eff8561eb0272ec2db64ac01c9025e9378ab10b61110642d54
+      projects/site/src/app/pages/docs/components/demos/avatar-shape.demo.ts: 3f04b370148f30da4619f57429ee5bc2607ad065b1db5897508e187bc9647652
+      projects/site/src/app/pages/docs/components/demos/avatar-sizes.demo.html: 4ff03323b90516c56343f3ad0bb56ab5b9b9965f845b89b9e9b09294eeda3be3
+      projects/site/src/app/pages/docs/components/demos/avatar-sizes.demo.ts: 30712939492c3bcd137d3e41eed124e462c84d5443e67eb38fc49435be8a307b
+      projects/site/src/app/pages/docs/components/demos/avatar-template.demo.html: f7df42292433af2fd67d521a8aa1e34633d754d2084aa7ab8c8536ac4d3834b3
+      projects/site/src/app/pages/docs/components/demos/avatar-template.demo.ts: 7f2a3bc1f51643d7fb0d3f9d9feb14a5334d6c0dc002fb2ad172a51d2fc0fd5e
+      projects/site/src/app/pages/docs/components/demos/badge-accessibility.demo.html: b50cab3b1978b0e0b63154dccb09ece58a7a78e560e620c53c43a947288e94c9
+      projects/site/src/app/pages/docs/components/demos/badge-accessibility.demo.ts: 2dc8ccac56bc2492cc0225a5b3d198923202ac676d11a01796eaa363d761d992
+      projects/site/src/app/pages/docs/components/demos/badge-basic.demo.html: ba27bf197f73ecf8f2b8d12c2c9c5aa220c3842fb6aba9170dca95fd2eb1b79f
+      projects/site/src/app/pages/docs/components/demos/badge-button.demo.html: 3431edb65c46a10cd3c559517bb1950c1208fd8718516564275a7bf243a13d64
+      projects/site/src/app/pages/docs/components/demos/badge-button.demo.ts: d125b64ddf73cca1e0f92f9882b07f5ae09793162eb60b7731650d3ef686aa2d
+      projects/site/src/app/pages/docs/components/demos/badge-dot.demo.html: 671fbd416f663f97fd182b77f7d5017253751e959caaba6d391d1bf101839fb0
+      projects/site/src/app/pages/docs/components/demos/badge-dot.demo.ts: ed950fc84e4557457338a00274cd1dfeefe720064517558feadd31a11eb7c0d7
+      projects/site/src/app/pages/docs/components/demos/badge-overlay.demo.html: db23d593300dca778b6e8636fb9fbdf9a39b35ce67e9d54eb7cf409e7c368be7
+      projects/site/src/app/pages/docs/components/demos/badge-overlay.demo.ts: 40d0ce530d8b900f30eae47e7d72dc38917b705ef8c6933010a8bc744ce1f54c
+      projects/site/src/app/pages/docs/components/demos/badge-severity.demo.html: 415d550d6cbdb103d8e2ad491cc84f3e66e212225eb2254d3175e23ec3a0060c
+      projects/site/src/app/pages/docs/components/demos/badge-severity.demo.ts: 43fcf8b0ebe55ff75133161f59f3bda98d8b2cb862c2705146aa0b4786989c4b
+      projects/site/src/app/pages/docs/components/demos/badge-size.demo.html: ea4ac25555aa1e00530ad9b4688ee28ceae0b69f13d8d2de6706d60fb50be404
+      projects/site/src/app/pages/docs/components/demos/badge-size.demo.ts: b8ff0693493024465e5512583b6218b52b65712690d0e71533a8c24af5f5fada
+      projects/site/src/content/docs/avatar-accessibility.txt: 9545fe44f76bb25b0f97833112abb2226b335f06bb4f868f8b62400e34f6ba5f
+      projects/site/src/content/docs/avatar-avatar-group.txt: bbed7076afbef2fd787b4cc17906a67e4f5bef04dee3a211c0f3b1ef858aa4f8
+      projects/site/src/content/docs/avatar-badge.txt: 459700dd86a69b6be0a5fa54d50962c4f68fd6cb0134c793eb809f9d482638fb
+      projects/site/src/content/docs/avatar-basic.txt: e4c6228ba21d33e2b5330dc99e571f29c30409e5d1e464dfa50234f640a2e2d0
+      projects/site/src/content/docs/avatar-icon.txt: 34688fb435c8090a18bb181db42eb2b6cd769a195ffbe7e2983a9f5908b37b0b
+      projects/site/src/content/docs/avatar-image.txt: 230ab6b7b4cce4429fe414c8eb79837a00f74d93bab8d4ee0fc4349fdf3ded02
+      projects/site/src/content/docs/avatar-intro.txt: d2c832fa3074fb523e5be7ca7ad398eb4b38087202c47064f4815eb59de659db
+      projects/site/src/content/docs/avatar-shape.txt: fb045bc21a4e19ecca6bfe2f1bfc9e72e4a902d371bdcd03366780f38cd05a63
+      projects/site/src/content/docs/avatar-sizes.txt: 4ebffb044028e58b70ec68b7c82c5fb21db5a91a01bc75847973e4d5c8d8eec7
+      projects/site/src/content/docs/avatar-template.txt: 1ebd8090aa5413346822b8e2ddab1d8ffc4e7215262bd34156a207e90693c416
+      projects/site/src/content/docs/badge-accessibility.txt: 64a15a9e3b08de4087423d67e8367564363608ba04ee1b82ae05b81f417cace8
+      projects/site/src/content/docs/badge-basic.txt: af2248ed174636d8a41f617ae1c173a11b46715f81d7f590fac3732ccd7a17c1
+      projects/site/src/content/docs/badge-button.txt: d82a48d084e19454a4b905e676e94fb6c2afc782f6775276854168a9623750d7
+      projects/site/src/content/docs/badge-dot.txt: 510c199aa0d470f013db95ada2a198259fb2d8d09aac2706aa6b34ac0313d6b1
+      projects/site/src/content/docs/badge-intro.txt: f66a755806e6b001bde2e63f1e84ff409a0b8e190c67bdd4f5a0c8d7925fdd12
+      projects/site/src/content/docs/badge-overlay.txt: 0025e8a36e41fc4202ac45a6d779cbe60ba15994b2432491b3770cad4ab521ac
+      projects/site/src/content/docs/badge-severity.txt: c072410ec2aea13d2d60f26101c2ab9f76c1753cfc552cf484d97ff0a7d4eeae
+      projects/site/src/content/docs/badge-size.txt: ec3a4c6d600cecaf23eeb2e8506258f0b4db7ad99c3decd940aacc857570a04a
+archived:
+  at: 2026-12-03
+  sequence: 114

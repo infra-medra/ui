@@ -12,7 +12,12 @@ import { SkeletonAnimation, SkeletonShape, skeletonVariants } from './skeleton.s
  * loads) would otherwise read as a wall of unlabeled elements. A consumer
  * that wants the "Loading" announcement itself already has
  * `ProgressSpinner` (`role="status"`) for that; wrapping a group of
- * skeletons in one is the consumer's call, not this component's.
+ * skeletons in one is the consumer's call, not this component's. The usual
+ * pattern is a container with `aria-busy="true"` and visually hidden
+ * "Loading" text while the content loads, both removed once it arrives.
+ *
+ * The `wave` shimmer is hidden under `prefers-reduced-motion`; the
+ * placeholder color stays.
  *
  * `width`/`height`/`borderRadius` are plain CSS length strings bound via
  * `[style]`, not Tailwind classes — these mirror real, per-instance content

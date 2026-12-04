@@ -36,6 +36,10 @@ export interface DialogOptions<TData = unknown> {
   dismissableMask?: boolean;
   /** Renders the dialog as modal with a backdrop, focus trap, and `aria-modal="true"`. Default: `true`. */
   modal?: boolean;
+  /** ARIA role of the dialog element. Use `'alertdialog'` for a dialog that interrupts the user for a decision. Default: `'dialog'`. */
+  role?: 'dialog' | 'alertdialog';
+  /** Id of the element that describes the dialog, set as `aria-describedby`. Omitted when unset. */
+  ariaDescribedBy?: string;
   data?: TData;
 }
 
@@ -124,6 +128,8 @@ export class DialogService {
             restoreLabel: options.restoreLabel,
             breakpoints: options.breakpoints,
             modal: options.modal ?? true,
+            role: options.role,
+            ariaDescribedBy: options.ariaDescribedBy,
           },
         },
       ],

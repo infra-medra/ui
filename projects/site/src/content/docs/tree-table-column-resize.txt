@@ -1,0 +1,1 @@
+Enable `columnResizable` to add drag handles to column headers so users can resize column widths interactively.

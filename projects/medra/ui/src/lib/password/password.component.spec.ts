@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, form } from '@angular/forms/signals';
 import { PasswordComponent } from './password.component';
 
 function trigger(fixture: ComponentFixture<unknown>): HTMLInputElement {
@@ -249,6 +250,81 @@ describe('PasswordComponent', () => {
 
       typeText(fixture, 'typed');
       expect(fixture.componentInstance.control.value).toBe('typed');
+    });
+  });
+
+  describe('parity enhancements (TXT-020, TXT-021)', () => {
+    it('[TXT-020.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
+      @Component({
+        standalone: true,
+        imports: [PasswordComponent, FormField],
+        template: `
+          <med-password [(value)]="twoWay" [showClear]="true" />
+          <med-password [formField]="pwForm.secret" />
+        `,
+      })
+      class HostComponent {
+        readonly twoWay = signal('init');
+        private readonly model = signal({ secret: 'sig-init' });
+        readonly pwForm = form(this.model);
+        readonly currentSecret = () => this.model().secret;
+      }
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      const inputs = Array.from(fixture.nativeElement.querySelectorAll('input')) as HTMLInputElement[];
+      expect(inputs[0].value).toBe('init');
+      expect(inputs[1].value).toBe('sig-init');
+
+      inputs[0].value = 'updated';
+      inputs[0].dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay()).toBe('updated');
+
+      const clearBtn = fixture.nativeElement.querySelector('button[aria-label="Clear"]') as HTMLButtonElement;
+      clearBtn.click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.twoWay()).toBe('');
+      expect(inputs[0].value).toBe('');
+
+      fixture.componentInstance.twoWay.set('programmatic');
+      fixture.detectChanges();
+      expect(inputs[0].value).toBe('programmatic');
+
+      inputs[1].value = 'sig-updated';
+      inputs[1].dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      expect(fixture.componentInstance.currentSecret()).toBe('sig-updated');
+    });
+
+    it('[TXT-021.S1] renders custom #header and #footer templates inside the feedback panel', () => {
+      @Component({
+        standalone: true,
+        imports: [PasswordComponent],
+        template: `
+          <med-password [feedback]="true">
+            <ng-template #header>
+              <div data-testid="pw-header">Pick a password</div>
+            </ng-template>
+            <ng-template #footer>
+              <div data-testid="pw-footer">At least 8 chars</div>
+            </ng-template>
+          </med-password>
+        `,
+      })
+      class HostComponent {}
+
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.detectChanges();
+
+      trigger(fixture).dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
+
+      const panel = feedbackPanel();
+      expect(panel).not.toBeNull();
+      expect(panel!.querySelector('[data-testid="pw-header"]')?.textContent).toContain('Pick a password');
+      expect(panel!.querySelector('[data-testid="pw-footer"]')?.textContent).toContain('At least 8 chars');
     });
   });
 });

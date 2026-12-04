@@ -1,0 +1,6 @@
+<div class="mb-3 flex gap-2">
+  <button medButton type="button" variant="outlined" severity="secondary" (click)="expandAll()">Expand all</button>
+  <button medButton type="button" variant="outlined" severity="secondary" (click)="collapseAll()">Collapse all</button>
+</div>
+<med-organization-chart [value]="chart" [(collapsedKeys)]="collapsedKeys" />
+<p class="mt-3 text-sm text-surface-500 dark:text-surface-400">collapsedKeys: <code data-testid="organization-chart-controlled-keys">{{ collapsedKeys() | json }}</code></p>

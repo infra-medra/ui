@@ -1,0 +1,1 @@
+Click a row, or press Enter or Space on the focused row, to select it, then use the arrow buttons to move the selection. The double-arrow buttons move every item of a list at once. Each transfer emits `moveToTarget`, `moveAllToTarget`, `moveToSource` or `moveAllToSource` with the items that moved. Set `keepSelection` to keep moved items selected on the side they land on.

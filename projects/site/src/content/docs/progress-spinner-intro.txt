@@ -1,4 +1,3 @@
-ProgressSpinner is always indeterminate — there's no `value`/determinate mode, unlike ProgressBar;
-a spinner with a numeric percentage would just be ProgressBar's job. It's a partial ring rotated
-via a CSS animation, colored with `severity` the same solid color scale Button/ProgressBar use.
-`size` (`sm`/`default`/`lg`) picks the diameter.
+ProgressSpinner is a circular progress indicator. Without a value it turns continuously to show
+that something is loading; with a `value` it becomes a still ring that fills to show how far a task
+has gone. Use it where a ProgressBar does not fit, such as inside a button, a table or a small card.

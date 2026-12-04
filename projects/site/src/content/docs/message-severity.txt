@@ -1,0 +1,1 @@
+`severity` picks the colors and the default icon: `info` (the default), `success`, `warn`, `danger`, `secondary` for a neutral note, and `contrast` for a high-emphasis banner. All severities default to Font Awesome 7 CSS classes (`secondary` uses `fa-solid fa-comment-dots` and `contrast` uses `fa-solid fa-bullhorn`).

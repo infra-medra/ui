@@ -1,0 +1,18 @@
+<med-virtual-scroller
+  [items]="swatches"
+  [itemSize]="96"
+  orientation="horizontal"
+  ariaLabel="Hue swatches"
+  class="h-32 rounded-lg border border-surface-200 dark:border-surface-700"
+>
+  <ng-template let-swatch let-index="index">
+    <div class="flex h-full flex-col items-center justify-center gap-2 px-2">
+      <span
+        class="size-12 rounded-md"
+        [style.background-color]="'hsl(' + swatch.hue + ' 70% 55%)'"
+      ></span>
+      <span class="text-xs text-surface-600 dark:text-surface-300">#{{ index + 1 }}</span>
+      <span class="sr-only">{{ swatch.name }}</span>
+    </div>
+  </ng-template>
+</med-virtual-scroller>

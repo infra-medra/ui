@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { PaginatorComponent } from '@medra.dev/ui';
+import { PaginatorComponent, PaginatorPageEvent } from '@medra.dev/ui';
 
 @Component({
   selector: 'app-paginator-basic-demo',
@@ -8,4 +8,5 @@ import { PaginatorComponent } from '@medra.dev/ui';
 })
 export class PaginatorBasicDemo {
   protected readonly first = signal(0);
+  protected readonly state = signal<PaginatorPageEvent>({ first: 0, rows: 10, page: 0, pageCount: 12 });
 }

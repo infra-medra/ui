@@ -88,25 +88,25 @@ describe('ConfirmDialogService', () => {
   it('defaults the accept button to danger severity when severity is danger', () => {
     confirm({ message: 'Delete forever?', severity: 'danger' });
     const button = acceptButton();
-    expect(button.className).toContain('bg-danger-500');
+    expect(button.className).toContain('bg-danger-700');
   });
 
   it('defaults the accept button to primary severity for other severities', () => {
     confirm({ message: 'Proceed?', severity: 'warn' });
     const button = acceptButton();
-    expect(button.className).toContain('bg-brand-500');
+    expect(button.className).toContain('bg-brand-700');
   });
 
   it('lets acceptSeverity override the severity-derived default', () => {
     confirm({ message: 'Proceed?', severity: 'danger', acceptSeverity: 'success' });
     const button = acceptButton();
-    expect(button.className).toContain('bg-success-500');
+    expect(button.className).toContain('bg-success-700');
   });
 
   it('shows the severity icon (warn by default has no severity override, defaults to info)', () => {
     confirm({ message: 'Proceed?' });
     const container = getOverlayContainerElement();
-    expect(container.querySelector('svg')).not.toBeNull();
+    expect(container.querySelector('med-icon i')).not.toBeNull();
   });
 
   it('focuses the reject button on open (dismissal is the safe default, consistent with ConfirmPopup)', () => {

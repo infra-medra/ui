@@ -1,0 +1,6 @@
+Always describe the image in `alt`. The preview button is named by `previewLabel` followed by the
+`alt`, here "Enlarge photo, Garden path in spring", so it says both what it does and which image it
+opens. The dialog is modal and named by the `alt`, or by `previewDialogLabel` when there is none.
+Enter or Space opens it, Tab moves through the toolbar without leaving the dialog, and Escape closes
+it. The toolbar labels, `zoomInLabel`, `zoomOutLabel`, `rotateLeftLabel`, `rotateRightLabel` and
+`closeLabel`, can be translated; here the close button is named "Close preview".

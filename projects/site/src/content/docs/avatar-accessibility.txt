@@ -1,0 +1,4 @@
+Provide `alt` on image avatars or `label` on fallback avatars when the avatar itself identifies a
+person or entity (`aria-label`). When the avatar sits beside visible text that already names the
+user, leave `image`, `label`, and `alt` unset — or pass `alt=""` on an image — so screen readers
+skip the decorative graphic (`aria-hidden="true"`).

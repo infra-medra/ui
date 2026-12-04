@@ -1,0 +1,7 @@
+@if (visible()) {
+  <med-message severity="info" closable (closed)="visible.set(false)"
+    >Draft saved a minute ago.</med-message
+  >
+} @else {
+  <button medButton type="button" variant="outlined" (click)="visible.set(true)">Show again</button>
+}

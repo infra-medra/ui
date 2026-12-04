@@ -1,4 +1,2 @@
-## Sizes and severity
-
-Three track heights (`sm`/`default`/`lg`), and `severity` reuses the same solid color scale
-Button/Tag already use for the fill.
+`size` sets the bar height: `sm`, `default` and `lg`. With the value inside the fill, each size gets
+a taller bar so the text fits.

@@ -7,6 +7,6 @@ import { ButtonDirective, DrawerComponent } from '@medra.dev/ui';
   templateUrl: './drawer-behavior.demo.html',
 })
 export class DrawerBehaviorDemo {
-  protected readonly fullScreenVisible = signal(false);
+  protected readonly checkoutVisible = signal(false);
   protected readonly lockedVisible = signal(false);
 }

@@ -1,0 +1,1 @@
+Bind `TreeSelectComponent` to an Angular Signal Forms field via `[formField]`. Because `TreeSelectComponent` implements `ControlValueAccessor`, Signal Forms syncs the value and validation state automatically.

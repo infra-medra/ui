@@ -1,0 +1,89 @@
+change: document-rating-parity
+created: 2026-11-27
+track: fast
+phase: archived
+diff_base: 0c5187c
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T13:40:05Z
+    hash: 786bf5858b161d155c6bc2af4fb3f4a706a977aa8ab30e7260c21943c0687432
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-27T14:33:14Z
+    hash: a4b742e622186c31e6b0122c76a1c2f5e404602b7c1cb1546f49ba56158eb2d7
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-27T14:00:52Z
+    recorded_at: 2026-11-27T14:00:52.718Z
+    hash: 188b3356e28cf0790f135c1e4994ff8e20086f93619aa03ff29cbfb59334db2f
+    verdict: pass-with-findings
+    report: reviews/2026-11-27-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    e2e/site/rating-docs.spec.ts: 2d59ed5ee33df92a7f200ce105d38f36ee4924d1e3a8097e3b30518014f0e1f9
+test_snapshots:
+  2d59ed5ee33df92a7f200ce105d38f36ee4924d1e3a8097e3b30518014f0e1f9: H4sIAAAAAAAAA61W227jNhB991cM0gUoAbYct8mLDRfdTXfTfUmKZNsXw+jS1FhiQ5EqOXZiOP73gpQvki8xUvTBsDCcOTxnLiRlURpLsAR8KVFQGwgdwQqm1hTAfikVXzxbmeXU9Qts0GoJox3B4+ebb1/v7/76+usjDGHUAmD4wotSYWfCnRSsXTcJo8kapTBt2h1x65qmnKtpsDfNc7QkBVdNK2FRKk7YtGJh/pZNk0WeGq0WTWsqHZ8ckNqAdlIr56gPgATJOXamxhZ71J3MNFfHVrgQ6JycSCXJcxgPWi2fzyRFJ6ycYMQeOEmdQWqEg5JnyNoQxTD8GZYtCEWJmEWdonXAlYLfrSzw7hZKbiUtwKEgabRrw7f7G1BSP7k2lNY4bIMwKcJEGeFtXKcgNaGtZECKhXGsDdwttIBoGfaG1XZngKreaK2xrg+OrNTZaOyLPh4EBx+RGB0x/xH8PHe0NoBUgUk5c7m3JQU6xzOM471gv41RQXbhstr+AHIabAktSvQ5GQ6BVfvA6yt0724vry9Hl53r8Wu+SC33iejKJOQshOELRXEcb/GgQarmMlg7rML/Kh60wgd/5pIqppkhE7Gur1JXmKI0GjW5rg3FY21Ygvf9Q5NUfWAa6dnYJ5kqZAFuh1aNW1SBIn1aPBiFEcuRpxskzQvsw7oxWBsUzlH1oQerOE7IfMI/pZMThdGGZ1UpMuKOz2FYEVZGcDI2YprPR9xK3lF8gmp4ca+Bcln12sWYrclNjYWowpEpmGl9zncJPJSw2eZ7/uMPH5YyXX0/5HgktuK6i+aj3OL0w/CiArkYn4BZtU6kciuXl2Un9D8LCL/xOd6Ymaaod3WyDseCk6m0zvfGMRpnIPzgdcLg/VcSdYSTTGq1D0fvA0+lcQcN4PGqPq1O6I4ffRhZo3B4YX3Mrg0qWjW0RFMe/RQnQknxdFT+ofNG8kciKyczwoiFBhQ5iid/6AIjO0PWlLC7Kt5SsPMKMpq8d4v10ZrMiIyuT9YjElyxNuALF9QHTwZWb2msAW9J7ScwiL96j/j3E79R6O/H/5l4rb/eU7YzLbwuWLjpj7fc3mj03ge8udkb2LLI6sj7UsIR6IVcgZmRP+auoXqKNHtx8z44P1Ebz/NDtdbThD6X+91D5ejM8F5vcWvNrHyLYuMNcsgz8/EnyG7xzyb0kZN0Ux4eIxuoHccvXiUMd3zPd2OdzRYimRoxc6cWS4vOReyjteb5wT9d39Z0ZpR76wP3i98S0+2Bu4apXhLe5fM/M66i0Ths5i97//sX0M7TRV8LAAA=
+last_task_done_at: 2026-11-27T13:47:18.456Z
+suite:
+  at: 2026-11-27T14:07:31Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 6e2ad7427f4f41f9b88ab069d41da715b9f09352d604739868bb3d00c029b126
+handoff_snapshots:
+  check:
+    "1":
+      e2e/site/rating-docs.spec.ts: 2d59ed5ee33df92a7f200ce105d38f36ee4924d1e3a8097e3b30518014f0e1f9
+      projects/site/src/app/pages/docs/components/demos/rating-accessibility.demo.html: 25acdc5b21a3fa7f6b14c580f5fa5b00c4ca18be9f09903fb10a0714cad46d99
+      projects/site/src/app/pages/docs/components/demos/rating-accessibility.demo.ts: 9027db6501f27deae72818ac61ac5e1a2a075e62688618ca5432de9153d1f584
+      projects/site/src/app/pages/docs/components/demos/rating-controlled.demo.html: 5b37191f70ad13158ba3e04c9de24facc84dd0bb677759b5ef4ba253e85c15b2
+      projects/site/src/app/pages/docs/components/demos/rating-controlled.demo.ts: 841e268a64d83808ea3b3f16aff7b4387752788c7b1dda32d80d1e28723946c9
+      projects/site/src/app/pages/docs/components/demos/rating-disabled.demo.html: 9de14037d66233f840df556ace11c6aa57abfca0cbbc8aa1fa2369604b71e59e
+      projects/site/src/app/pages/docs/components/demos/rating-disabled.demo.ts: 22cf795471aa428becc0c2715c8d09b66e1ac7af6b137e9aaf809a18302646c6
+      projects/site/src/app/pages/docs/components/demos/rating-emoji.demo.html: 218691043ed3501e6e0990b4e9c8b2806efa6a120e8095095104afc5d08407b9
+      projects/site/src/app/pages/docs/components/demos/rating-emoji.demo.ts: 8eabab0c59cbe5e30c3cbfc4a5e2362b1d663e31c2ff9a257c06a9808bbe7d0f
+      projects/site/src/app/pages/docs/components/demos/rating-reactive-forms.demo.html: 3d2958a10128087cf4f2b94281197f30f0fc9b56336606219ee209012bee8684
+      projects/site/src/app/pages/docs/components/demos/rating-reactive-forms.demo.ts: d5310629c9bb7e116e16624c85d6ac0c8371cf2bfae969daa33593fcc562bd8b
+      projects/site/src/app/pages/docs/components/demos/rating-readonly.demo.html: 03b6cb51a51ef06ba6f108ed55616706819c21b9d39f5e553dae14dfb435281a
+      projects/site/src/app/pages/docs/components/demos/rating-readonly.demo.ts: a4c35710b429a83bbdd5190467e03e73b956039e0da4b397cb0cc07f0a5aeacf
+      projects/site/src/app/pages/docs/components/demos/rating-signal-forms.demo.html: 075b2d51e874629eef82b79d521845537d135494eb269ed5f2598c430ffc139b
+      projects/site/src/app/pages/docs/components/demos/rating-signal-forms.demo.ts: 3d7a020bd9533eed434e93470450edc545272e2799080c621ec4699dce06662f
+      projects/site/src/app/pages/docs/components/demos/rating-stars.demo.html: 8a3a21531d2d5ec4b5e3b7f1234a6c8857a1900c98334c1e1cec02d623b26fba
+      projects/site/src/app/pages/docs/components/demos/rating-stars.demo.ts: 6198bfd8773db5cb1def851dd025e777ad59974794051ef5d2b1c4e6693d502c
+      projects/site/src/app/pages/docs/components/demos/rating-template-driven.demo.html: 64ea9e9e542245b6bbfba796884a06ed90193c317a71a13e7059028d2f2d3c46
+      projects/site/src/app/pages/docs/components/demos/rating-template-driven.demo.ts: 2a05786367f3fa7ced3c4ff4092d755443dd5ff8b0f4785c149a9314933f3398
+      projects/site/src/app/pages/docs/components/demos/rating-template.demo.html: 22d5445a7da69f0c91117d14dd35171ba8a75b86a12435e1c6bc56d7fa7773e1
+      projects/site/src/app/pages/docs/components/demos/rating-template.demo.ts: 8f8234c85c5d59bb770311c10ab623d97980bce3ae30a6bd4c8351a0e3770194
+      projects/site/src/app/pages/docs/components/demos/rating-vertical.demo.html: b6f098758609e4c36c771ca5c325c6963a3f5824d64e905b13cd94227df25415
+      projects/site/src/app/pages/docs/components/demos/rating-vertical.demo.ts: 73fe1ee507b1a6395323fb3be8ac1a155688b0d6e10c80586946cc837e106516
+      projects/site/src/app/pages/docs/components/rating.page.ts: a87a76c70759d71f51a8cc3ea7bebd61c21caf66907d979c3ed379ffe9538ace
+      projects/site/src/content/docs/rating-accessibility.txt: 1224c7044e133e878ee343803c9d9b6fd7f0dbf721fec2dbf62977a891669bce
+      projects/site/src/content/docs/rating-basic.txt: 75416ce3bcde3030a194794d5ec9f3c1a4613e51fea05c6fefddb0264256099e
+      projects/site/src/content/docs/rating-controlled.txt: f7055985cf2504d5d5aad5ec6072340cd266e89155e7c9e890cdfb872dca7372
+      projects/site/src/content/docs/rating-disabled.txt: 92cb0958ed82a845ebfb8cf33bf5e93b4c2ed2456257ecd16e7c9de32a785902
+      projects/site/src/content/docs/rating-emoji.txt: 02c9360b9f217eb03a091ccde1c1237758e6a2843801f81195f0527fea143857
+      projects/site/src/content/docs/rating-reactive-forms.txt: bc6c49fbeaef48260b93624e73cd5b4ea5786794859e8d9afec3d0c4b9780d34
+      projects/site/src/content/docs/rating-readonly.txt: a5e615c99f05b2d036430e765737f402592f018e68cf3c1ddaaa9a63e0164693
+      projects/site/src/content/docs/rating-signal-forms.txt: 4cfd0959b770d3c35c32636994a51e566c28fbd7a02fc5b3ca15ad7f0090b23f
+      projects/site/src/content/docs/rating-stars.txt: 4213f571f2d2520f4a171c6d076200aaf912662d4f76117c8aca69f37d84d00c
+      projects/site/src/content/docs/rating-template-driven.txt: 6b0208358f41a0edca49db322e5e2c546aeed14f971dec636a6b399b4f7b3f98
+      projects/site/src/content/docs/rating-template.txt: 8bc533def79a1344f3c4c15e633f0fc92cadea457ccd2f3bb2dc7d8fb6c660fe
+      projects/site/src/content/docs/rating-vertical.txt: 042f97e7f4b2d5bacfdeb67f27cfad58fb45c45958ce9bc01f15b93b00a3388a
+archived:
+  at: 2026-11-27
+  sequence: 47

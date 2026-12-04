@@ -1,0 +1,1 @@
+Always associate `<label medIftaLabelText for="...">` with the matching `id` on the input so assistive technologies announce the in-field label clearly.

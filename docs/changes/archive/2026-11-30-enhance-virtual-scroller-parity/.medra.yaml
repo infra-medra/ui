@@ -1,0 +1,132 @@
+change: enhance-virtual-scroller-parity
+created: 2026-11-30
+track: full
+phase: archived
+diff_base: 9aecad5
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T18:55:31Z
+    hash: 0b9d8be7393e53394fb1aefe1441f9593aa83af1465fe248871cb0942dc20b00
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T19:40:42Z
+    hash: 542135477c57252531b17c9b815266dc0a8a1aed462cd4d3d6441178e17114ec
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T19:40:43Z
+    hash: 5e910beb26773d2f78d87535032e72ea4c07d787f4e4bb82e552039e30f8dc8e
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T19:56:27Z
+    hash: 3da8b48a38f2b8f8ee22e15296279816cf5d4284f502f5ecbed0a1a07b817a43
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T19:19:36Z
+    recorded_at: 2026-11-30T19:19:36.321Z
+    hash: d2b3c66fd4c982d5389c35887d2db43845c03ea607e6c63e6e2dd7ef4153692c
+    verdict: pass-with-findings
+    report: reviews/2026-11-30-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T19:43:08Z
+    recorded_at: 2026-11-30T19:43:08.008Z
+    hash: db5360cbfd64a6ac63290b161a6937dd1e9a6bff504a66cf81a8c45ede9c831f
+    verdict: pass
+    report: reviews/2026-11-30-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.component.spec.ts: 34ceb942a5e86e31ab49c292677462db2e54136004cf19fa185aa76abe0e810d
+  T002:
+    e2e/site/virtual-scroller-docs.spec.ts: 52e8efa1430a9cc9b010c0bf152132bcb5f75b2da72e2df8e52ef82544e9a783
+test_snapshots:
+  52e8efa1430a9cc9b010c0bf152132bcb5f75b2da72e2df8e52ef82544e9a783: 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
+  34ceb942a5e86e31ab49c292677462db2e54136004cf19fa185aa76abe0e810d: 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
+last_task_done_at: 2026-11-30T19:40:47.063Z
+suite:
+  at: 2026-11-30T19:42:27Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: c2e524c5242187eb48531edb9b72923f7ad462570b80e4b505f5e20d8ea056ec
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/virtual-scroller-parity.md: b342ef27879d80c90abd185ee08a646aba2d3f449fc4c5d02a94ae62c0a431d8
+      e2e/site/virtual-scroller-docs.spec.ts: 52e8efa1430a9cc9b010c0bf152132bcb5f75b2da72e2df8e52ef82544e9a783
+      projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.component.spec.ts: 69b38fc3f9dccf903c1f98c52c7178a1ecfb0c4e36c4e79aa94bbcbfbebc1855
+      projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.component.ts: f3761b6c91bcd51f980ade5b4f29f5762d57e496911f0f1589c1d89b01c5ca74
+      projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.types.ts: 61978a659b4b3f473dd305ece9a04c160b453dc90bd419ad130a77033c6cb605
+      projects/medra/ui/src/public-api.ts: 69af4d8cdcf262fd6bad63adb62f17b745e3edaf8a98b20fdc768cefaf45d8de
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-accessibility.demo.html: 0d608eb8823bbc93f022e9d910f3b1fada7bd075cf2a73b6f50a71bb6946730a
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-accessibility.demo.ts: f273939d4b8a62643cf5104d8b9d3802c5c7e0ace6ad4925482ad4cce306f113
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-basic.demo.html: 304dc4a9b272f964e43ce829adbbc5d22d5c1c730fc0f3099f495ba5423c6c23
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-horizontal.demo.html: 783ac7a6830575bcdb69b7fed4062065d0ac491943b88323f881c50ffcabf838
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-horizontal.demo.ts: e550ad9dff399a2b71a9b63913afca3ecf036cc046a300dbe28e8f6adb490090
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-infinite-scroll.demo.html: 4706f3037e5fdc4f44a0121c5a1893eab0f05411ab76ddbf8667fbcc427943f8
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-infinite-scroll.demo.ts: 085454acf0930392e319cf6c44f094e2bc1f21fdcff885719405d9ea1e4012c2
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-lazy.demo.html: 33d7d55976c20552e291dabc265c00f75d17905a1981d65b64a3cba2fcdbc9fa
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-lazy.demo.ts: a11ef69a25815e5071a6f0b174c5aed7f6926e14f32a7eebc8b0a04e9bbaa1c7
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-programmatic.demo.html: f26ad97968e7360ce25fa5cbf1f83e98ee8000837ba15486fbd9a580cda20f94
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-programmatic.demo.ts: 219b0b2fc95f9c702e2f55d34862de8bb7e2006d28f9e3d92322b83a0037c963
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-template.demo.html: 85d09b90186e997e0f1432c931cb467e085926627b253b6d2a9ad5ed002a18db
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-template.demo.ts: 821fa51c21614a8448c5f47c650b46f05aa413afbdef5ff49ca92e11bea7b951
+      projects/site/src/app/pages/docs/components/virtual-scroller.page.ts: 196210e776ff028c4e5fc03b72182c10935cf1beb633a909aae4df3fd23cf746
+      projects/site/src/content/docs/virtual-scroller-accessibility.txt: 5c7eb765f05b5fe8cd47de870806c3c22fdc4a17be6d46002326c192b0fea69e
+      projects/site/src/content/docs/virtual-scroller-basic.txt: 3b21ac57eac804ccc31e8e0b8ed0525d1aadbbdd411f3a5fd869c641d7441415
+      projects/site/src/content/docs/virtual-scroller-horizontal.txt: b0f20a58c23f53133e92bcbe6cc04738b3e20f3d44265bf02cfae6a773255d90
+      projects/site/src/content/docs/virtual-scroller-infinite-scroll.txt: 4e4b138c291a1742831ac7cb9d680f97fe4b867b70fb813f993c173452d0db02
+      projects/site/src/content/docs/virtual-scroller-intro.txt: 99137681ca2442ce6e870d8583a6646be5e36bb8b6b647ab1df82de96c02ddd9
+      projects/site/src/content/docs/virtual-scroller-lazy-load.txt: deleted
+      projects/site/src/content/docs/virtual-scroller-lazy.txt: 2f9ba06d8592c9f73b32eae5a1a62b6ce730cc938cbefaea4d158b4499b7f301
+      projects/site/src/content/docs/virtual-scroller-programmatic.txt: 1908ce078733d645fd8d9a1ae96608d310fc61324b9d197266a20806a3c8f112
+      projects/site/src/content/docs/virtual-scroller-scroll-to-index.txt: deleted
+      projects/site/src/content/docs/virtual-scroller-template.txt: 2328384c1457d304a5b4005edcf6ed60d25873f41c6b5e80c90652307f28094a
+    "2":
+      .changeset/virtual-scroller-parity.md: b342ef27879d80c90abd185ee08a646aba2d3f449fc4c5d02a94ae62c0a431d8
+      e2e/site/virtual-scroller-docs.spec.ts: 52e8efa1430a9cc9b010c0bf152132bcb5f75b2da72e2df8e52ef82544e9a783
+      projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.component.spec.ts: 34ceb942a5e86e31ab49c292677462db2e54136004cf19fa185aa76abe0e810d
+      projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.component.ts: f3761b6c91bcd51f980ade5b4f29f5762d57e496911f0f1589c1d89b01c5ca74
+      projects/medra/ui/src/lib/virtual-scroller/virtual-scroller.types.ts: 61978a659b4b3f473dd305ece9a04c160b453dc90bd419ad130a77033c6cb605
+      projects/medra/ui/src/public-api.ts: 69af4d8cdcf262fd6bad63adb62f17b745e3edaf8a98b20fdc768cefaf45d8de
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-accessibility.demo.html: 0d608eb8823bbc93f022e9d910f3b1fada7bd075cf2a73b6f50a71bb6946730a
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-accessibility.demo.ts: f273939d4b8a62643cf5104d8b9d3802c5c7e0ace6ad4925482ad4cce306f113
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-basic.demo.html: 304dc4a9b272f964e43ce829adbbc5d22d5c1c730fc0f3099f495ba5423c6c23
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-horizontal.demo.html: 783ac7a6830575bcdb69b7fed4062065d0ac491943b88323f881c50ffcabf838
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-horizontal.demo.ts: e550ad9dff399a2b71a9b63913afca3ecf036cc046a300dbe28e8f6adb490090
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-infinite-scroll.demo.html: 4706f3037e5fdc4f44a0121c5a1893eab0f05411ab76ddbf8667fbcc427943f8
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-infinite-scroll.demo.ts: 085454acf0930392e319cf6c44f094e2bc1f21fdcff885719405d9ea1e4012c2
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-lazy.demo.html: 33d7d55976c20552e291dabc265c00f75d17905a1981d65b64a3cba2fcdbc9fa
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-lazy.demo.ts: a11ef69a25815e5071a6f0b174c5aed7f6926e14f32a7eebc8b0a04e9bbaa1c7
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-programmatic.demo.html: f26ad97968e7360ce25fa5cbf1f83e98ee8000837ba15486fbd9a580cda20f94
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-programmatic.demo.ts: 219b0b2fc95f9c702e2f55d34862de8bb7e2006d28f9e3d92322b83a0037c963
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-template.demo.html: 85d09b90186e997e0f1432c931cb467e085926627b253b6d2a9ad5ed002a18db
+      projects/site/src/app/pages/docs/components/demos/virtual-scroller-template.demo.ts: 821fa51c21614a8448c5f47c650b46f05aa413afbdef5ff49ca92e11bea7b951
+      projects/site/src/app/pages/docs/components/virtual-scroller.page.ts: 196210e776ff028c4e5fc03b72182c10935cf1beb633a909aae4df3fd23cf746
+      projects/site/src/content/docs/virtual-scroller-accessibility.txt: 5c7eb765f05b5fe8cd47de870806c3c22fdc4a17be6d46002326c192b0fea69e
+      projects/site/src/content/docs/virtual-scroller-basic.txt: 3b21ac57eac804ccc31e8e0b8ed0525d1aadbbdd411f3a5fd869c641d7441415
+      projects/site/src/content/docs/virtual-scroller-horizontal.txt: b0f20a58c23f53133e92bcbe6cc04738b3e20f3d44265bf02cfae6a773255d90
+      projects/site/src/content/docs/virtual-scroller-infinite-scroll.txt: 4e4b138c291a1742831ac7cb9d680f97fe4b867b70fb813f993c173452d0db02
+      projects/site/src/content/docs/virtual-scroller-intro.txt: 99137681ca2442ce6e870d8583a6646be5e36bb8b6b647ab1df82de96c02ddd9
+      projects/site/src/content/docs/virtual-scroller-lazy-load.txt: deleted
+      projects/site/src/content/docs/virtual-scroller-lazy.txt: 2f9ba06d8592c9f73b32eae5a1a62b6ce730cc938cbefaea4d158b4499b7f301
+      projects/site/src/content/docs/virtual-scroller-programmatic.txt: 1908ce078733d645fd8d9a1ae96608d310fc61324b9d197266a20806a3c8f112
+      projects/site/src/content/docs/virtual-scroller-scroll-to-index.txt: deleted
+      projects/site/src/content/docs/virtual-scroller-template.txt: 2328384c1457d304a5b4005edcf6ed60d25873f41c6b5e80c90652307f28094a
+archived:
+  at: 2026-11-30
+  sequence: 81

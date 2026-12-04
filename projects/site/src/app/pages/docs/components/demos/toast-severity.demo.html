@@ -1,0 +1,8 @@
+<med-toast key="severity" />
+<div class="flex flex-wrap gap-2">
+  @for (s of severities; track s.value) {
+    <button medButton type="button" variant="outlined" (click)="show(s.label, s.value)">
+      {{ s.label }}
+    </button>
+  }
+</div>

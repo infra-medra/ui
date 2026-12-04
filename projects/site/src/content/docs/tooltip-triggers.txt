@@ -1,0 +1,1 @@
+`tooltipEvent` picks what opens the tooltip: `both` (the default) for hover and focus, `hover`, or `focus`, as on this input, which shows its rules only while it is being edited. `tooltipDisabled` turns the tooltip off without removing it, and an open tooltip closes as soon as it is disabled.

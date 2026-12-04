@@ -1,0 +1,1 @@
+Use `stars` to customize the total number of star options rendered.

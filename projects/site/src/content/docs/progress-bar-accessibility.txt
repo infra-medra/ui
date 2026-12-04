@@ -1,0 +1,5 @@
+The bar is named by `ariaLabel` ("Progress" by default) or, with `ariaLabelledBy`, by a visible
+element such as a heading, in which case it gets no `aria-label`. Give every bar a name that says
+what is progressing. In determinate mode the value is exposed through `aria-valuenow` from 0 to 100,
+whether or not `showValue` is set; an indeterminate bar has no value. When sighted users need to
+read the value at all times, show it below the bar, where it is never clipped.

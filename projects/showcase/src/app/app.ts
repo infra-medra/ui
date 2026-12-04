@@ -460,8 +460,8 @@ export class App {
   protected skeletonLoading = true;
 
   protected readonly contextMenuItems: TieredMenuItem[] = [
-    { label: 'Rename', icon: 'pencil', command: () => this.contextMenuLog.set('Rename clicked') },
-    { label: 'Duplicate', icon: 'document-duplicate', command: () => this.contextMenuLog.set('Duplicate clicked') },
+    { label: 'Rename', icon: 'fa-solid fa-pencil', command: () => this.contextMenuLog.set('Rename clicked') },
+    { label: 'Duplicate', icon: 'fa-regular fa-copy', command: () => this.contextMenuLog.set('Duplicate clicked') },
     {
       label: 'Export as',
       items: [
@@ -470,8 +470,8 @@ export class App {
       ],
     },
     { separator: true },
-    { label: 'Archive', icon: 'archive-box', disabled: true },
-    { label: 'Delete', icon: 'trash', command: () => this.contextMenuLog.set('Delete clicked') },
+    { label: 'Archive', icon: 'fa-solid fa-box-archive', disabled: true },
+    { label: 'Delete', icon: 'fa-solid fa-trash', command: () => this.contextMenuLog.set('Delete clicked') },
   ];
   protected contextMenuLog = signal('(none yet)');
   protected contextMenuGlobal = signal(false);
@@ -637,7 +637,7 @@ export class App {
   protected sliderDisabledMinDemoValue: SliderRange = { start: 20, end: 70 };
 
   protected readonly splitButtonItems: MenuItem[] = [
-    { label: 'Save as...', icon: 'document-duplicate', command: () => this.splitButtonLog.set('Save as... clicked') },
+    { label: 'Save as...', icon: 'fa-regular fa-copy', command: () => this.splitButtonLog.set('Save as... clicked') },
     { label: 'Save a copy', command: () => this.splitButtonLog.set('Save a copy clicked') },
     { separator: true },
     { label: 'Export', disabled: true },
@@ -658,11 +658,11 @@ export class App {
 
   @ViewChild(MenuComponent) protected fileMenu!: MenuComponent;
   protected readonly fileMenuItems: MenuItem[] = [
-    { label: 'Rename', icon: 'pencil', command: () => this.menuLog.set('Rename clicked') },
-    { label: 'Duplicate', icon: 'document-duplicate', command: () => this.menuLog.set('Duplicate clicked') },
+    { label: 'Rename', icon: 'fa-solid fa-pencil', command: () => this.menuLog.set('Rename clicked') },
+    { label: 'Duplicate', icon: 'fa-regular fa-copy', command: () => this.menuLog.set('Duplicate clicked') },
     { separator: true },
-    { label: 'Archive', icon: 'archive-box', disabled: true },
-    { label: 'Delete', icon: 'trash', command: () => this.menuLog.set('Delete clicked') },
+    { label: 'Archive', icon: 'fa-solid fa-box-archive', disabled: true },
+    { label: 'Delete', icon: 'fa-solid fa-trash', command: () => this.menuLog.set('Delete clicked') },
     { separator: true },
     { label: 'Docs', url: 'https://example.com/docs', target: '_blank', badge: 'New' },
   ];
@@ -675,8 +675,8 @@ export class App {
     {
       label: 'File',
       items: [
-        { label: 'Rename', icon: 'pencil', command: () => this.menuLog.set('Rename clicked') },
-        { label: 'Delete', icon: 'trash', command: () => this.menuLog.set('Delete clicked') },
+        { label: 'Rename', icon: 'fa-solid fa-pencil', command: () => this.menuLog.set('Rename clicked') },
+        { label: 'Delete', icon: 'fa-solid fa-trash', command: () => this.menuLog.set('Delete clicked') },
       ],
     },
     {
@@ -692,7 +692,7 @@ export class App {
   protected readonly tieredMenuItems: TieredMenuItem[] = [
     {
       label: 'File',
-      icon: 'document-duplicate',
+      icon: 'fa-regular fa-copy',
       items: [
         { label: 'New', command: () => this.tieredMenuLog.set('New clicked') },
         {
@@ -703,7 +703,7 @@ export class App {
           ],
         },
         { separator: true },
-        { label: 'Delete', icon: 'trash', command: () => this.tieredMenuLog.set('Delete clicked') },
+        { label: 'Delete', icon: 'fa-solid fa-trash', command: () => this.tieredMenuLog.set('Delete clicked') },
       ],
     },
     { label: 'Edit', items: [{ label: 'Undo' }, { label: 'Redo' }] },
@@ -759,9 +759,9 @@ export class App {
   protected panelMenuLog = signal('(none yet)');
 
   protected readonly speedDialItems: MenuItem[] = [
-    { label: 'Add', icon: 'plus', command: () => this.speedDialLog.set('Add clicked') },
-    { label: 'Edit', icon: 'pencil', command: () => this.speedDialLog.set('Edit clicked') },
-    { label: 'Delete', icon: 'trash', disabled: true },
+    { label: 'Add', icon: 'fa-solid fa-plus', command: () => this.speedDialLog.set('Add clicked') },
+    { label: 'Edit', icon: 'fa-solid fa-pencil', command: () => this.speedDialLog.set('Edit clicked') },
+    { label: 'Delete', icon: 'fa-solid fa-trash', disabled: true },
   ];
   protected speedDialLog = signal('(none yet)');
 
@@ -860,18 +860,18 @@ export class App {
   protected readonly treeNodes: TreeNode[] = [
     {
       label: 'Documents',
-      icon: 'folder',
+      icon: 'fa-solid fa-folder',
       children: [
-        { label: 'Resume.pdf', icon: 'document-duplicate' },
-        { label: 'Invoice.pdf', icon: 'document-duplicate' },
+        { label: 'Resume.pdf', icon: 'fa-regular fa-copy' },
+        { label: 'Invoice.pdf', icon: 'fa-regular fa-copy' },
       ],
     },
     {
       label: 'Photos',
-      icon: 'folder',
-      children: [{ label: 'Vacation', icon: 'folder', children: [{ label: 'beach.jpg', icon: 'photo' }] }],
+      icon: 'fa-solid fa-folder',
+      children: [{ label: 'Vacation', icon: 'fa-solid fa-folder', children: [{ label: 'beach.jpg', icon: 'fa-regular fa-image' }] }],
     },
-    { label: 'README.md', icon: 'document-duplicate' },
+    { label: 'README.md', icon: 'fa-regular fa-copy' },
   ];
   protected treeSingleSelection: TreeNode | null = null;
   protected treeCheckboxSelection: TreeNode[] = [];
@@ -985,12 +985,12 @@ export class App {
 
   protected readonly dockLog = signal('(none yet)');
   protected readonly dockItems: MenuItem[] = [
-    { label: 'Notifications', icon: 'bell', command: () => this.dockLog.set('Notifications') },
-    { label: 'Favorites', icon: 'star', command: () => this.dockLog.set('Favorites') },
-    { label: 'Photos', icon: 'photo', command: () => this.dockLog.set('Photos') },
-    { label: 'Uploads', icon: 'cloud-arrow-up', command: () => this.dockLog.set('Uploads') },
-    { label: 'Locked', icon: 'lock-closed', disabled: true },
-    { label: 'Trash', icon: 'trash', command: () => this.dockLog.set('Trash') },
+    { label: 'Notifications', icon: 'fa-regular fa-bell', command: () => this.dockLog.set('Notifications') },
+    { label: 'Favorites', icon: 'fa-regular fa-star', command: () => this.dockLog.set('Favorites') },
+    { label: 'Photos', icon: 'fa-regular fa-image', command: () => this.dockLog.set('Photos') },
+    { label: 'Uploads', icon: 'fa-solid fa-cloud-arrow-up', command: () => this.dockLog.set('Uploads') },
+    { label: 'Locked', icon: 'fa-solid fa-lock', disabled: true },
+    { label: 'Trash', icon: 'fa-solid fa-trash', command: () => this.dockLog.set('Trash') },
   ];
 
   protected onTerminalCommand(command: string, terminal: TerminalComponent): void {
@@ -1011,7 +1011,7 @@ export class App {
   }
 
   protected readonly meterGroupItems: MeterItem[] = [
-    { label: 'Documents', value: 40, severity: 'info', icon: 'document-duplicate' },
+    { label: 'Documents', value: 40, severity: 'info', icon: 'fa-regular fa-copy' },
     { label: 'Photos', value: 96, severity: 'success' },
     { label: 'Apps', value: 30, severity: 'warn' },
     { label: 'Other', value: 20, severity: 'help' },

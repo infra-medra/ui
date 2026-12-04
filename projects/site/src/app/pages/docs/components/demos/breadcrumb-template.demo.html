@@ -1,0 +1,13 @@
+<med-breadcrumb [items]="items">
+  <ng-template #item let-crumb let-current="current">
+    <span class="flex items-center gap-1.5" [class.font-semibold]="current">
+      @if (crumb.icon) {
+        <med-icon [name]="crumb.icon" class="size-4" />
+      }
+      {{ crumb.label }}
+      @if (counts[crumb.label]; as count) {
+        <med-badge data-testid="crumb-count" [value]="count" size="sm" />
+      }
+    </span>
+  </ng-template>
+</med-breadcrumb>

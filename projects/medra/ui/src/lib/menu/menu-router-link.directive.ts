@@ -3,7 +3,7 @@ import { MED_MENU_LINK_STRATEGY, MENU_ROUTER_LINK_MISSING_MESSAGE } from './menu
 import { MenuItem } from './menu.types';
 
 /** Active-item theme tokens — the same ones `TabMenu`'s own active tab uses. */
-const ACTIVE_CLASSES = ['text-brand-600', 'dark:text-brand-400'];
+const ACTIVE_CLASSES = ['text-brand-700', 'dark:text-brand-400'];
 
 /**
  * Internal (not exported from the public API): turns an `<a>` of a menu item

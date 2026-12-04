@@ -1,0 +1,1 @@
+Set `separator` (string or `RegExp`) to split typed or pasted tokens into multiple chips automatically.

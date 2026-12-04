@@ -1,0 +1,11 @@
+<button medButton (click)="confirmPublish()">Publish release</button>
+
+<ng-template #messageTpl let-data>
+  <div data-testid="confirm-template-message" class="flex flex-col gap-2">
+    <p class="font-medium text-surface-900 dark:text-surface-50">{{ data.message }}?</p>
+    <ul class="list-disc pl-5 text-surface-600 dark:text-surface-300">
+      <li>12 merged changes</li>
+      <li>Release notes are ready</li>
+    </ul>
+  </div>
+</ng-template>

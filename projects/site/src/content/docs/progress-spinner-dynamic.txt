@@ -1,0 +1,2 @@
+Bind `value` to a signal and update it as the work progresses. This demo adds 10 every 300 ms until
+it reaches 100, and Restart starts again. Clear any timer when the component is destroyed.

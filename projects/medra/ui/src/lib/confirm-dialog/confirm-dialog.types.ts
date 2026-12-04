@@ -55,6 +55,18 @@ export interface ConfirmDialogOptions {
   position?: GlobalOverlayPosition;
   /** Passed straight through to `DialogService.open()`. Drag by the header. Default: `false`. */
   draggable?: boolean;
+  /** Closes the dialog on Escape, resolving `closed$` with `undefined`. Default: `true`. */
+  closeOnEscape?: boolean;
+  /** Closes the dialog on a backdrop click, resolving `closed$` with `undefined`. Default: `true`. */
+  dismissableMask?: boolean;
+  /** Renders a backdrop and traps focus. Default: `true`. */
+  modal?: boolean;
+  /** Maps a `max-width` breakpoint to a dialog width at that breakpoint, as in `DialogOptions.breakpoints`. */
+  breakpoints?: Record<string, string>;
+  /** Icon name rendered before the accept button's label. */
+  acceptIcon?: string;
+  /** Icon name rendered before the reject button's label. */
+  rejectIcon?: string;
 }
 
 /** Internal: what `ConfirmDialogContentComponent` reads via `DIALOG_DATA`. */
@@ -69,6 +81,10 @@ export interface ConfirmDialogData {
   acceptVisible: boolean;
   rejectVisible: boolean;
   defaultFocus: 'accept' | 'reject' | 'close' | 'none';
+  acceptIcon?: string;
+  rejectIcon?: string;
+  /** Id of the element holding the message, referenced by the dialog's `aria-describedby`. */
+  messageId: string;
   messageTemplate?: TemplateRef<{ $implicit: ConfirmDialogData }>;
   headlessTemplate?: TemplateRef<{ $implicit: ConfirmDialogData; onAccept: () => void; onReject: () => void }>;
 }

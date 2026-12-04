@@ -1,0 +1,1 @@
+Bind `disabled` (or disable the enclosing form control) to prevent opening the picker overlay.

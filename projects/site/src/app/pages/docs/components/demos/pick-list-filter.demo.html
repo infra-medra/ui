@@ -1,0 +1,18 @@
+<med-pick-list
+  [(source)]="available"
+  [(target)]="assigned"
+  filterBy="name,expertise"
+  sourceHeader="Available reviewers"
+  targetHeader="Assigned reviewers"
+  sourceFilterPlaceholder="Name or expertise"
+  targetFilterPlaceholder="Name or expertise"
+  sourceFilterAriaLabel="Search available reviewers"
+  targetFilterAriaLabel="Search assigned reviewers"
+>
+  <ng-template let-reviewer>
+    <div class="flex flex-col">
+      <span>{{ reviewer.name }}</span>
+      <span class="text-xs text-surface-500 dark:text-surface-400">{{ reviewer.expertise }}</span>
+    </div>
+  </ng-template>
+</med-pick-list>

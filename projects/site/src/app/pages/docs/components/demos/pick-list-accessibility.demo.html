@@ -1,0 +1,13 @@
+<med-pick-list
+  [(source)]="available"
+  [(target)]="assigned"
+  filterBy="name"
+  sourceHeader="Available"
+  targetHeader="Assigned"
+  sourceAriaLabel="Reviewers you can assign"
+  targetAriaLabel="Reviewers on this pull request"
+  sourceFilterAriaLabel="Search reviewers you can assign"
+  targetFilterAriaLabel="Search reviewers on this pull request"
+>
+  <ng-template let-reviewer>{{ reviewer.name }}</ng-template>
+</med-pick-list>

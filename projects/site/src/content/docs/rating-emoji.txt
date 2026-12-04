@@ -1,0 +1,1 @@
+Combine `#onicon`, `#officon`, and `#cancelicon` templates with emoji or custom characters for expressive ratings.

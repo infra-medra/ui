@@ -1,0 +1,1 @@
+For validation, place a `simple` message under the field and reference it from the field with `aria-describedby`, together with `aria-invalid`. Submit the form while it is empty to see the error.

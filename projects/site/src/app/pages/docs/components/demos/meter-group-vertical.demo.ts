@@ -8,12 +8,8 @@ import { MeterGroupComponent, type MeterItem } from '@medra.dev/ui';
 })
 export class MeterGroupVerticalDemo {
   protected readonly storage: MeterItem[] = [
-    { label: 'Photos', value: 42, severity: 'info', icon: 'photo' },
-    { label: 'Videos', value: 28, severity: 'help', icon: 'video-camera' },
-    { label: 'Documents', value: 11, severity: 'success', icon: 'document-text' },
+    { label: 'Photos', value: 42, severity: 'info', icon: 'fa-solid fa-image' },
+    { label: 'Videos', value: 28, severity: 'help', icon: 'fa-solid fa-video' },
+    { label: 'Documents', value: 11, severity: 'success', icon: 'fa-solid fa-file-lines' },
   ];
-
-  protected total(items: readonly MeterItem[]): number {
-    return items.reduce((sum, item) => sum + item.value, 0);
-  }
 }

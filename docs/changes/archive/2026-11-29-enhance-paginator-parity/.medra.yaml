@@ -1,0 +1,156 @@
+change: enhance-paginator-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: 3c9bf8c
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T21:10:32Z
+    hash: 2d699d9a5d84450b77e1c44652a716982587c74b8dd2d3d692165f180c3e4d6b
+    note: Re-approved after NAV-033 pixel scroll height amendment
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:02:41Z
+    hash: b92275f431a064792f083cdde4e2baaf684d37e377960dd8199df630d482169e
+    note: Re-approved after Article V amendment for NAV-033.S2 (Jest-only coverage)
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T18:39:21Z
+    hash: d927bdd4b4ceee73f4d5a3e2d74fcb81f6ed7cf99d0f442ca492da51f801a7e9
+    note: Approved in conversation
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:08:25Z
+    hash: e561fec80db8fc5df47a7997040bac7f9d17d41de9ece26756a37172c6dc3994
+    note: Approved in conversation after reviewer round 2 pass
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T22:00:45Z
+    recorded_at: 2026-11-29T22:00:45.317Z
+    hash: 0bf9ae8ecfef0d0183712356e8262fd5c0cfe680ae6ac33d2c2e1dc0f351163d
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T22:06:32Z
+    recorded_at: 2026-11-29T22:06:32.097Z
+    hash: 06e728f22f4daa4d214d5f6a292101c64abc256a62252f4425eb4a607d2794d9
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-29T22:02:42.522Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/paginator/paginator.component.spec.ts: c973ad5105edd3dd625f81585e6647f8b9cefcfb3797639b97651011a3d13279
+  T002:
+    e2e/site/paginator-docs.spec.ts: 70cc9dc748eb303f0bf68979781b42839d9fae9f819d52f6b1f647dbc31820a5
+test_snapshots:
+  70cc9dc748eb303f0bf68979781b42839d9fae9f819d52f6b1f647dbc31820a5: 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
+  c973ad5105edd3dd625f81585e6647f8b9cefcfb3797639b97651011a3d13279: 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
+last_task_done_at: 2026-11-29T21:55:16.574Z
+suite:
+  at: 2026-11-29T22:04:43Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: ca6a6302ade9a8fae5debfc7401ab3bfe71d60adc71a7a3f8ff916bc96879701
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/paginator-parity.md: 8cacb415e0f8dfcf2bb37a136cbb585c1de93c22b4306a099bb042abcd09a37b
+      e2e/site/data-table-pagination.spec.ts: fa96dc455034cd0cd2296c84a4a0a4b91b297f0d340245bb4e8613474c852658
+      e2e/site/data-table-state.spec.ts: 9ad5b3521ed3b5b4ee9d5d419323f6cdfefaf61932691e13e0c862cd646f6a1f
+      e2e/site/paginator-docs.spec.ts: 70cc9dc748eb303f0bf68979781b42839d9fae9f819d52f6b1f647dbc31820a5
+      projects/medra/ui/src/lib/data-table/data-table-persisted-state.spec.ts: 6e8aadd04acbff03639f74d7aa1eb1e6cd3dae856f4a351294471289879c9dd8
+      projects/medra/ui/src/lib/data-table/data-table.component.spec.ts: a452f271823b0a053e137837e06f97552419baaad8dfb6506a9f37ea3624b0ee
+      projects/medra/ui/src/lib/data-view/data-view.component.spec.ts: 5e52cc5ae38d1d13ade73368449a11a3b2834b205b60658cb92e8800712f5118
+      projects/medra/ui/src/lib/paginator/paginator.component.spec.ts: c973ad5105edd3dd625f81585e6647f8b9cefcfb3797639b97651011a3d13279
+      projects/medra/ui/src/lib/paginator/paginator.component.ts: b06073d39c3a6310b249731a1869096c89b24c27fd42e8456710a85236ac269e
+      projects/medra/ui/src/lib/tree-table/tree-table.component.spec.ts: a10635a77e0f65b9751656602b023879eee30c00ec60d0c963cb264cadea8733
+      projects/site/src/app/app.config.ts: 928ca8967b55052b25a81294dd2e798884eca4f0cda456c290763ea01cfa2600
+      projects/site/src/app/pages/docs/components/demos/paginator-accessibility.demo.html: 0d2443228eb755289a1b8556df8f820eb8eda3876c7dd678c43a8766960e517c
+      projects/site/src/app/pages/docs/components/demos/paginator-accessibility.demo.ts: 01ead45aecfa2b6d18a1af9e11677405b0fe85ab5d7d2305a86ff97cdad4f7f4
+      projects/site/src/app/pages/docs/components/demos/paginator-basic.demo.html: 009403e073b9973187a4596c9e92d7cf15516f55f0ff1f3f356e2a0fb072c752
+      projects/site/src/app/pages/docs/components/demos/paginator-basic.demo.ts: ffa66734c6bfd391283fac353eeecec7edf3e3d0a9635764ef88042e97b4d65b
+      projects/site/src/app/pages/docs/components/demos/paginator-current-page-report.demo.html: 49ad03821aaa7902063161eb732201f9139135d8e652c3073579db1e22168cd0
+      projects/site/src/app/pages/docs/components/demos/paginator-current-page-report.demo.ts: 500dfbfd1edf76f47e4e05006646eb52e88ce3c51bb8e2c391235b86b6d8749b
+      projects/site/src/app/pages/docs/components/demos/paginator-first-last-jump.demo.html: 43c5d5336e8860c5ecf1e2f72bbfba2ca8480ee8e882d9af976bdc1c81b5032b
+      projects/site/src/app/pages/docs/components/demos/paginator-icons.demo.html: 887aa86e0766e49091c0737a2b49e3f3564229152e170a27cc8702f66d70ee65
+      projects/site/src/app/pages/docs/components/demos/paginator-icons.demo.ts: d510ef25aff924e1b362bffc02afcef809f39c8a02b19aab8a881975db2e221c
+      projects/site/src/app/pages/docs/components/demos/paginator-images.demo.html: 0dcb57b53458e098f1b653bfe7201b503b9cc0a76a2c9d1c70bddfe8a74781eb
+      projects/site/src/app/pages/docs/components/demos/paginator-images.demo.ts: d7eaa7f6fb003637bae7dd6aceceaca91d5dfab9d1dd8d5031e2ec4ceb6f4845
+      projects/site/src/app/pages/docs/components/demos/paginator-localization.demo.html: 84e33a7ea4c1262bf930febb6666650e64ba03129695e874addb670da951bd9c
+      projects/site/src/app/pages/docs/components/demos/paginator-localization.demo.ts: 3f49b20adc2a4c5719c032b68b18e1db8bd8e81961b5f88f1fbabd16fc1e07bf
+      projects/site/src/app/pages/docs/components/demos/paginator-page-links.demo.html: 4675a9dc7913c3a67fed52c21df4dade90678c33ef38cde2f1a61e0e1bf242a8
+      projects/site/src/app/pages/docs/components/demos/paginator-page-links.demo.ts: 35c947258e99352c4f59afddcded8c20d398edb84404c6db017ca3f70cec21fe
+      projects/site/src/app/pages/docs/components/demos/paginator-rows-per-page.demo.html: 120534415ab004c5a791e6afd18581a1faad3b5a81cdff7d6471a3bbf1ce7afb
+      projects/site/src/app/pages/docs/components/demos/paginator-rows-per-page.demo.ts: 3bdb3394d2d583a65b7b13b6a2cbb637d1e489eb34d6902b06840f3cf952e219
+      projects/site/src/app/pages/docs/components/demos/paginator-template.demo.html: b6aa6ec08257440e9672288f7fb6e901f73ccd6650ab7e28f8491cacf33e4b16
+      projects/site/src/app/pages/docs/components/demos/paginator-template.demo.ts: 72d604bd7eeb36fe1b7a679ecd3c99d4a5d95487bf39870fbf3a6e0cca69e3f5
+      projects/site/src/app/pages/docs/components/paginator.page.ts: 4830c1d606aa096c5cd59a4e17a03f2d8adcc9d5f740fbe6fcabc72960b9a1c3
+      projects/site/src/content/docs/paginator-accessibility.txt: f8008b7ce1d541b42f22184caa3402aaab67049ee15dbdec8db2fbf2167f94e1
+      projects/site/src/content/docs/paginator-basic.txt: 5886998e1e84dccc98323414e0c2d5e3d4ae725d3af7032826b21a73c875082f
+      projects/site/src/content/docs/paginator-current-page-report.txt: 4cc1cb35f8fa4b3658f6c31c206c584192719623c37770c998c6cf8b1d3316c4
+      projects/site/src/content/docs/paginator-first-last-jump.txt: 026126093720371c2745a530200a3e63130b89c5ae312e9896924872735791e7
+      projects/site/src/content/docs/paginator-icons.txt: 106cffe5ce8b63f67f38d546b9b969f303262a29fccfa4a7f0f83d8c687316e8
+      projects/site/src/content/docs/paginator-images.txt: 71f67d704e0a35f3f8e31a306b8ff7f2ad8340cf20dc8f2e7f7f12211b016b20
+      projects/site/src/content/docs/paginator-intro.txt: 11faf312359587e9ff6fbddf2884e2b7a5fd66ec0b62a9e962a0fd9199d95b37
+      projects/site/src/content/docs/paginator-localization.txt: 1e0bdc270b8207e0a8c3e4759953a78e72d4f16f0bf13ae4f8baef88048158e6
+      projects/site/src/content/docs/paginator-page-links.txt: 5df03449abd0a68783f60c1a7cc9e6ab238cf9f64dde3df9c608e1824e9a2263
+      projects/site/src/content/docs/paginator-rows-per-page.txt: 328fa9a10836302821e53cab36a9a6638e16f3f20700d6e47f40bb204176ed8e
+      projects/site/src/content/docs/paginator-template.txt: 60dc8c178a7019c8edd420b4893404d371769faf6b3a9d6b029b7e4e1934bb65
+    "2":
+      .changeset/paginator-parity.md: 8cacb415e0f8dfcf2bb37a136cbb585c1de93c22b4306a099bb042abcd09a37b
+      e2e/site/data-table-pagination.spec.ts: fa96dc455034cd0cd2296c84a4a0a4b91b297f0d340245bb4e8613474c852658
+      e2e/site/data-table-state.spec.ts: 9ad5b3521ed3b5b4ee9d5d419323f6cdfefaf61932691e13e0c862cd646f6a1f
+      e2e/site/paginator-docs.spec.ts: 70cc9dc748eb303f0bf68979781b42839d9fae9f819d52f6b1f647dbc31820a5
+      projects/medra/ui/src/lib/data-table/data-table-persisted-state.spec.ts: 6e8aadd04acbff03639f74d7aa1eb1e6cd3dae856f4a351294471289879c9dd8
+      projects/medra/ui/src/lib/data-table/data-table.component.spec.ts: e8152572d3dbb24f8887ddc6845aeb08efc6085010d835fc3e6b55be3bdd064b
+      projects/medra/ui/src/lib/data-view/data-view.component.spec.ts: 5e52cc5ae38d1d13ade73368449a11a3b2834b205b60658cb92e8800712f5118
+      projects/medra/ui/src/lib/paginator/paginator.component.spec.ts: c973ad5105edd3dd625f81585e6647f8b9cefcfb3797639b97651011a3d13279
+      projects/medra/ui/src/lib/paginator/paginator.component.ts: b06073d39c3a6310b249731a1869096c89b24c27fd42e8456710a85236ac269e
+      projects/medra/ui/src/lib/tree-table/tree-table.component.spec.ts: a10635a77e0f65b9751656602b023879eee30c00ec60d0c963cb264cadea8733
+      projects/site/src/app/app.config.ts: 928ca8967b55052b25a81294dd2e798884eca4f0cda456c290763ea01cfa2600
+      projects/site/src/app/pages/docs/components/demos/paginator-accessibility.demo.html: 0d2443228eb755289a1b8556df8f820eb8eda3876c7dd678c43a8766960e517c
+      projects/site/src/app/pages/docs/components/demos/paginator-accessibility.demo.ts: 01ead45aecfa2b6d18a1af9e11677405b0fe85ab5d7d2305a86ff97cdad4f7f4
+      projects/site/src/app/pages/docs/components/demos/paginator-basic.demo.html: 009403e073b9973187a4596c9e92d7cf15516f55f0ff1f3f356e2a0fb072c752
+      projects/site/src/app/pages/docs/components/demos/paginator-basic.demo.ts: ffa66734c6bfd391283fac353eeecec7edf3e3d0a9635764ef88042e97b4d65b
+      projects/site/src/app/pages/docs/components/demos/paginator-current-page-report.demo.html: 49ad03821aaa7902063161eb732201f9139135d8e652c3073579db1e22168cd0
+      projects/site/src/app/pages/docs/components/demos/paginator-current-page-report.demo.ts: 500dfbfd1edf76f47e4e05006646eb52e88ce3c51bb8e2c391235b86b6d8749b
+      projects/site/src/app/pages/docs/components/demos/paginator-first-last-jump.demo.html: 43c5d5336e8860c5ecf1e2f72bbfba2ca8480ee8e882d9af976bdc1c81b5032b
+      projects/site/src/app/pages/docs/components/demos/paginator-icons.demo.html: 887aa86e0766e49091c0737a2b49e3f3564229152e170a27cc8702f66d70ee65
+      projects/site/src/app/pages/docs/components/demos/paginator-icons.demo.ts: d510ef25aff924e1b362bffc02afcef809f39c8a02b19aab8a881975db2e221c
+      projects/site/src/app/pages/docs/components/demos/paginator-images.demo.html: 0dcb57b53458e098f1b653bfe7201b503b9cc0a76a2c9d1c70bddfe8a74781eb
+      projects/site/src/app/pages/docs/components/demos/paginator-images.demo.ts: d7eaa7f6fb003637bae7dd6aceceaca91d5dfab9d1dd8d5031e2ec4ceb6f4845
+      projects/site/src/app/pages/docs/components/demos/paginator-localization.demo.html: 84e33a7ea4c1262bf930febb6666650e64ba03129695e874addb670da951bd9c
+      projects/site/src/app/pages/docs/components/demos/paginator-localization.demo.ts: 3f49b20adc2a4c5719c032b68b18e1db8bd8e81961b5f88f1fbabd16fc1e07bf
+      projects/site/src/app/pages/docs/components/demos/paginator-page-links.demo.html: 4675a9dc7913c3a67fed52c21df4dade90678c33ef38cde2f1a61e0e1bf242a8
+      projects/site/src/app/pages/docs/components/demos/paginator-page-links.demo.ts: 35c947258e99352c4f59afddcded8c20d398edb84404c6db017ca3f70cec21fe
+      projects/site/src/app/pages/docs/components/demos/paginator-rows-per-page.demo.html: 120534415ab004c5a791e6afd18581a1faad3b5a81cdff7d6471a3bbf1ce7afb
+      projects/site/src/app/pages/docs/components/demos/paginator-rows-per-page.demo.ts: 3bdb3394d2d583a65b7b13b6a2cbb637d1e489eb34d6902b06840f3cf952e219
+      projects/site/src/app/pages/docs/components/demos/paginator-template.demo.html: b6aa6ec08257440e9672288f7fb6e901f73ccd6650ab7e28f8491cacf33e4b16
+      projects/site/src/app/pages/docs/components/demos/paginator-template.demo.ts: 72d604bd7eeb36fe1b7a679ecd3c99d4a5d95487bf39870fbf3a6e0cca69e3f5
+      projects/site/src/app/pages/docs/components/paginator.page.ts: 4830c1d606aa096c5cd59a4e17a03f2d8adcc9d5f740fbe6fcabc72960b9a1c3
+      projects/site/src/content/docs/paginator-accessibility.txt: f8008b7ce1d541b42f22184caa3402aaab67049ee15dbdec8db2fbf2167f94e1
+      projects/site/src/content/docs/paginator-basic.txt: 5886998e1e84dccc98323414e0c2d5e3d4ae725d3af7032826b21a73c875082f
+      projects/site/src/content/docs/paginator-current-page-report.txt: 4cc1cb35f8fa4b3658f6c31c206c584192719623c37770c998c6cf8b1d3316c4
+      projects/site/src/content/docs/paginator-first-last-jump.txt: 026126093720371c2745a530200a3e63130b89c5ae312e9896924872735791e7
+      projects/site/src/content/docs/paginator-icons.txt: 106cffe5ce8b63f67f38d546b9b969f303262a29fccfa4a7f0f83d8c687316e8
+      projects/site/src/content/docs/paginator-images.txt: 71f67d704e0a35f3f8e31a306b8ff7f2ad8340cf20dc8f2e7f7f12211b016b20
+      projects/site/src/content/docs/paginator-intro.txt: 11faf312359587e9ff6fbddf2884e2b7a5fd66ec0b62a9e962a0fd9199d95b37
+      projects/site/src/content/docs/paginator-localization.txt: 1e0bdc270b8207e0a8c3e4759953a78e72d4f16f0bf13ae4f8baef88048158e6
+      projects/site/src/content/docs/paginator-page-links.txt: 5df03449abd0a68783f60c1a7cc9e6ab238cf9f64dde3df9c608e1824e9a2263
+      projects/site/src/content/docs/paginator-rows-per-page.txt: 328fa9a10836302821e53cab36a9a6638e16f3f20700d6e47f40bb204176ed8e
+      projects/site/src/content/docs/paginator-template.txt: 60dc8c178a7019c8edd420b4893404d371769faf6b3a9d6b029b7e4e1934bb65
+archived:
+  at: 2026-11-29
+  sequence: 67

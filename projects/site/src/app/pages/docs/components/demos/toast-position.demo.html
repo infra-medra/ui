@@ -1,5 +1,10 @@
-<div class="grid w-fit grid-cols-3 gap-2">
-  @for (position of positions; track position) {
-    <button medButton size="sm" variant="outlined" (click)="show(position)">{{ position }}</button>
-  }
+<med-toast key="top-left" position="top-left" />
+<med-toast key="bottom-right" position="bottom-right" />
+<div class="flex flex-wrap gap-2">
+  <button medButton type="button" variant="outlined" (click)="show('top-left', 'top left')">
+    Top left
+  </button>
+  <button medButton type="button" variant="outlined" (click)="show('bottom-right', 'bottom right')">
+    Bottom right
+  </button>
 </div>

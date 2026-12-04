@@ -1,0 +1,3 @@
+Put content inside the divider to label a section; the line runs on both sides of it. `align`
+places it at the `start`, `center` (the default) or `end` of the line, and works the same way for
+vertical dividers. `type` styles both sides of the line.

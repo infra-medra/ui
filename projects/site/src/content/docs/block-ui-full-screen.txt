@@ -1,0 +1,4 @@
+With `fullScreen`, blocking covers the whole page with a backdrop, locks scrolling and moves focus
+into the mask, where it stays. Escape and clicks on the backdrop do not unblock it: set `blocked` back
+to false when the work is done, and focus returns where it was. While any full-screen block is open,
+the `body` has `aria-busy="true"`. This demo unblocks itself after two seconds.

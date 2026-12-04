@@ -1,0 +1,97 @@
+change: enhance-color-picker-parity
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: 3cc1ddb
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T10:27:04Z
+    hash: b57b5c8b6097bb890a9b0d97bad4a5ecfdbbed2a688e2e686bf2b404973b5e5b
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T10:27:05Z
+    hash: b5a5472355b628ab45584ee44c1e0fc1e6e7ff7c23b6bf348274050a936d76e3
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T10:27:05Z
+    hash: d2e2380196cc38931ec147fb88ab7b654eed6ee5516af3a525592f68188fcb8d
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T11:25:37Z
+    hash: e9edc5ec215cd9e1ac0b844a331b646db115fbeccca95bf8ce57d853cf9f9bf7
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T10:42:33Z
+    recorded_at: 2026-11-29T10:42:33.338Z
+    hash: 5583ed3ac65f44e9d2a2d2fde8167996328ffe4e811d590dde422170d6ec6af1
+    verdict: pass
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/color-picker/color-picker.component.spec.ts: 08a93d14b09b6b3304ab0b0b0dc5da6552c0707d318b2dde4dca65c56a34514f
+  T002:
+    e2e/site/color-picker-docs.spec.ts: 1f461bbd280c0ca30ab0f98d0c6506665cdcac9c8a113846199fca7bba4753f6
+test_snapshots:
+  08a93d14b09b6b3304ab0b0b0dc5da6552c0707d318b2dde4dca65c56a34514f: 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
+  1f461bbd280c0ca30ab0f98d0c6506665cdcac9c8a113846199fca7bba4753f6: H4sIAAAAAAAAA7VWbY8aNxD+zq8YXSJ5V1peLtFVySGq9sgpzZe7qKH9glDj3R2WEV57axvuKMd/r2zDwfLSIqp+QKzGnud5PDOeMZWV0haWgM8VZjYBi8bCCsZalcB+qgRfPGkqJrbtFli30ciUNBa+3fcHXx4f/vjy6Rv0YNgAYPjMy0pgM+WGMpbsmkgKkli3jZUuua3bDP2FZt91zgXldWNOhqcC833vQnLhgfdALJaV4BabuaY5yvqiRp5ZmuMxR55laAylJMguWNIYdRsNF4hWjibTlGLE+koo/ZWyKWrIVWag4gWyBKIYej/CsgE+pBHTKHPUBrgQ8FVTiQ+foeKa7AIMZpaUNAkMHvsgSE5NApVWBhPIVI6QCpU5G5c5kLSog2LIsVSGJcDNQmYQLT03rF6ZAUK2UGulzS0Yq0kWw5FL2ajrNziPlpIRcx9+n9OOWnuQ4NiqZmbibK0SjeEFxvGes6NRwh+7NMUOPwCNva1lFxW6mPR6wAIPvLxA++Fz56Yz7DRvRi+TRa65C0SbWj5m3g2fbRTH8Sse1ETtbOmuN6z8/yruNvwHf+Jkg9JCWRWxtstSO1NlpSRK6z6F0s3Kp5AlsATn8Zu0JG6BSbRPSk8pF8g86BYzXJkoQKO9W/yqBEZsgjwnWXgkyUu8hd0aYQkInKO4hWtYxXHLqjv8nQylAqON5JA0q7IHPode0C5Uxq3SEZN8PuSaeFPwFEXv6lGCnVAou6sRWyscKw1RwKEc1Hj3wm5jeXiODc33ybs3b5eUr74fajziG7RuvflwonH8tncVQK5GJ2BWjRPxfD0ur6qmvwrMI/zC59hXM2mj6+uTyTjm3BqTNq5Mjsn4Fwh3B5v+Dl4qYhfhpJKd3PseOtBUFKgPKiAAbms2dNymawaQzqxVktVU7YK1MkHZ9Ixzl5jXSSouUbB/ip8HmOIiVVznrUqjMRG7NxmvkP03wp2Ax11otyEMFN//QGPJSZqzKqlGEEBC3C447nkkYcwdJ9k/3PsL8P3I/P/g1+O3Xlwb2J+t1ZTOLEbMd6TXWQ3M6tk5ST/g20z2Q8I7/LRei+qt/dw4bR8HHjyg9pW0nOTAjRD25n364d34h0t0770wTjJcd9KPH64vYag/U04SjG8+Yie9hKD21jkv4X4EsQTagwmWCA5B2vYmPWvaMK4dxP2fMy6i4ciLc7PU/f4GwtvBS4IKAAA=
+last_task_done_at: 2026-11-29T10:39:34.957Z
+suite:
+  at: 2026-11-29T10:41:28Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 3a62f917712b516674ed1d2795d842301a99a8b999a1247b096c029c8679cfa6
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/color-picker-parity.md: edccc63ab49eddee31bd9ab41fae67bf6a51fa1366bb15a606bf3da5f2a80151
+      e2e/site/color-picker-docs.spec.ts: f557e1d75c6429d9477a18cf96bba13d3f36bb26d6c822f536da30d728d94d01
+      projects/medra/ui/src/lib/color-picker/color-picker.component.spec.ts: fe7ad2c9cb008f34079c98d8427940e9c4885e2d9e48ed4344b3c8db8da1e9ef
+      projects/medra/ui/src/lib/color-picker/color-picker.component.ts: 36af80ad241dacbe5936e7a2eee3945ff0644497f341a5a1769fb98cd796af52
+      projects/site/src/app/pages/docs/components/color-picker.page.ts: bba2470739198b92a558799654a0232234c99eddb4dca45acc68f9ac22235b36
+      projects/site/src/app/pages/docs/components/demos/color-picker-accessibility.demo.html: e1675d5d7c498a09f3ef8cdd68ae2777b9f1f324325025aa1828805e9a3a1e4f
+      projects/site/src/app/pages/docs/components/demos/color-picker-accessibility.demo.ts: 36373c6ac333fef1ffbef25731299fb67b7763e282b4972a446a552ddb2a4f3a
+      projects/site/src/app/pages/docs/components/demos/color-picker-disabled.demo.html: 6ac5601ebe2f5a37432f0de8245ade5720fac664cafd73b197e59a5d0c221711
+      projects/site/src/app/pages/docs/components/demos/color-picker-disabled.demo.ts: 7a655c9d72072c1f0b6c909b60d701852802bde18690ee817b3f6c652fb3d261
+      projects/site/src/app/pages/docs/components/demos/color-picker-format.demo.html: 4a17ec3f558f14ff0909f45c2970690a7d155a8ba65c08291e584bfc722629df
+      projects/site/src/app/pages/docs/components/demos/color-picker-format.demo.ts: be95056d045c450a9e222f0131cf155baab963fefa442ad9db2fd6bbb121c12b
+      projects/site/src/app/pages/docs/components/demos/color-picker-inline.demo.html: ab0edb3024947042380ae27f973edd4a2bba1e3f2b7ff974f3e995db14c516cc
+      projects/site/src/app/pages/docs/components/demos/color-picker-inline.demo.ts: c173c471a5e1a03d5be9c69b10d495492f7b7e8f723632dc63d82714d1b55914
+      projects/site/src/app/pages/docs/components/demos/color-picker-invalid.demo.html: b47e642c1590bfe83696b8aeb13b288ac7d0257bf68b17d17985ec7a4a7c798d
+      projects/site/src/app/pages/docs/components/demos/color-picker-invalid.demo.ts: 47d4a53b6e3099e838c0b688defa4c5a4960a65120c3c8c66f7ba1b309ac57c1
+      projects/site/src/app/pages/docs/components/demos/color-picker-reactive-forms.demo.html: db376df7dfb24668d96952d656cf42a26e01aafcb203718a1e1dc52b0720e054
+      projects/site/src/app/pages/docs/components/demos/color-picker-reactive-forms.demo.ts: 74925a5af2d32b806e8167af504465b6d4b889b98529373861273d6554c8f882
+      projects/site/src/app/pages/docs/components/demos/color-picker-signal-forms.demo.html: 957ed53593f8b69a48c5ac62db5c1168249cfd28202c3d7925912abd4f1aef99
+      projects/site/src/app/pages/docs/components/demos/color-picker-signal-forms.demo.ts: bda1d6e3ee1ccc9e3de9c42f05daab0bf60c57ba36438921b9e2731fde74f42f
+      projects/site/src/app/pages/docs/components/demos/color-picker-sizes.demo.html: f864121e30c66e9117d6a2b03e022362626724e229ec63b125c71c0360eddfc6
+      projects/site/src/app/pages/docs/components/demos/color-picker-sizes.demo.ts: 2ca88dd1d974a4ae95bae524afcfbb25b337cfe88272749fe6ed8cc6f709d8fe
+      projects/site/src/app/pages/docs/components/demos/color-picker-template-driven.demo.html: 6add4f81b3974786cf7ed4259ccca0aebd5fe91cda53304b0e4350512f67e583
+      projects/site/src/app/pages/docs/components/demos/color-picker-template-driven.demo.ts: b00198e1512e02a562154d450235fa98deb6a79557fec7c5518ecb964120b03f
+      projects/site/src/content/docs/color-picker-accessibility.txt: e4ce2a53856d506900027e0747e5f6e58b91e56302db6fc664cf6e8b86f8cff4
+      projects/site/src/content/docs/color-picker-basic.txt: 2c6ee8f4fd329957c401a413b1e515c2f19c6bcc343133a98b4a5c462ba86a41
+      projects/site/src/content/docs/color-picker-disabled.txt: 18d6c27c23249e83b98dc06734cc424906d1b762d2d3d3eee42bc4b52c2da97e
+      projects/site/src/content/docs/color-picker-format.txt: 1d3afc2020ac76bed3043c3001105141f316e29413b29e4bfba62d132c01ec27
+      projects/site/src/content/docs/color-picker-inline.txt: def5b635b595678d29ee9d026213e187636040d36b8638a2ea34cd90472a8f40
+      projects/site/src/content/docs/color-picker-invalid.txt: 922de948f35ef13c75ab4f434272c87d293a116c61f137bc85779cc6d9bf9f75
+      projects/site/src/content/docs/color-picker-reactive-forms.txt: 9bc4f1961de28d3c73c44006d3be4509c5b4df1f082422a096fdf8405d9099c4
+      projects/site/src/content/docs/color-picker-signal-forms.txt: 410de0e16fc97a66aefe4f62dc34b833fb9517c13fe1b6299cd005b439b911a2
+      projects/site/src/content/docs/color-picker-sizes.txt: 08059c9955362b27e666d0b382438e3a10458ee92424ab88deb46803617a3a0c
+      projects/site/src/content/docs/color-picker-template-driven.txt: 459d89783b3c87d05539c98d078ad9bc66c2123ea299d6e7c1e85a5235f5c30d
+archived:
+  at: 2026-11-29
+  sequence: 58

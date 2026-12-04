@@ -1,0 +1,2 @@
+Bind `[(position)]` to read or set the divider from outside. The position is a percentage from 0 to
+100: 100 shows the whole before image and 0 the whole after image.

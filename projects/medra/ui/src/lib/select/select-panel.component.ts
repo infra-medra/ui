@@ -3,26 +3,9 @@ import { AfterViewInit, OnInit, ChangeDetectionStrategy, Component, ElementRef, 
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { IconComponent } from '../icon/icon.component';
 import { selectCheckboxIndicatorVariants, selectOptionVariants } from './select.styles';
-import { isSameOptionValue } from './select-options';
+import { isSameOptionValue, matchesFilter } from './select-options';
 import { SelectFilterMatchMode, SelectOption, SelectOptionContext } from './select.types';
 import { mergeClasses } from '../utils/merge-classes';
-
-function matchesFilter(candidate: string, text: string, mode: SelectFilterMatchMode): boolean {
-  switch (mode) {
-    case 'notContains':
-      return !candidate.includes(text);
-    case 'startsWith':
-      return candidate.startsWith(text);
-    case 'endsWith':
-      return candidate.endsWith(text);
-    case 'equals':
-      return candidate === text;
-    case 'notEquals':
-      return candidate !== text;
-    default:
-      return candidate.includes(text);
-  }
-}
 
 /** Row height in px — must match the `px-3 py-2 text-sm` row classes below; kept in sync manually since `CdkFixedSizeVirtualScroll` needs a fixed number, not a CSS value. */
 const OPTION_ROW_HEIGHT = 36;
@@ -155,9 +138,9 @@ export function buildPanelRows<T>(options: readonly SelectOption<T>[]): PanelRow
       >
         <span [class]="checkboxClass(toggleAllState() === 'true')" aria-hidden="true">
           @if (toggleAllState() === 'true') {
-            <med-icon name="check" variant="mini" class="size-2.5" />
+            <med-icon name="fa-solid fa-check" class="size-2.5" />
           } @else if (toggleAllState() === 'mixed') {
-            <med-icon name="minus" variant="mini" class="size-2.5" />
+            <med-icon name="fa-solid fa-minus" class="size-2.5" />
           }
         </span>
         <span>{{ toggleAllLabel() }}</span>
@@ -165,7 +148,7 @@ export function buildPanelRows<T>(options: readonly SelectOption<T>[]): PanelRow
     }
     @if (filterable()) {
       <div class="flex items-center gap-2 border-b border-surface-200 px-3 py-2 dark:border-surface-700">
-        <med-icon name="magnifying-glass" variant="mini" class="size-4 shrink-0 text-surface-400" />
+        <med-icon name="fa-solid fa-magnifying-glass" class="size-4 shrink-0 text-surface-400" />
         <input
           #filterInput
           type="text"
@@ -231,7 +214,7 @@ export function buildPanelRows<T>(options: readonly SelectOption<T>[]): PanelRow
                 @if (multiple()) {
                   <span [class]="checkboxClass(isSelected(row.option))" aria-hidden="true">
                     @if (isSelected(row.option)) {
-                      <med-icon name="check" variant="mini" class="size-2.5" />
+                      <med-icon name="fa-solid fa-check" class="size-2.5" />
                     }
                   </span>
                   @if (optionTemplate(); as tpl) {
@@ -248,7 +231,7 @@ export function buildPanelRows<T>(options: readonly SelectOption<T>[]): PanelRow
                     <span class="flex-1 truncate">{{ row.option.label }}</span>
                   }
                   @if (isSelected(row.option)) {
-                    <med-icon data-testid="listbox-checkmark" name="check" variant="mini" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
+                    <med-icon data-testid="listbox-checkmark" name="fa-solid fa-check" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
                   }
                 }
               </div>
@@ -284,7 +267,7 @@ export class SelectPanelComponent<T = unknown> implements OnInit, AfterViewInit 
   readonly autofocusFilter = input(true, { transform: booleanAttribute });
   readonly emptyLabel = input('No results found');
   readonly loading = input(false, { transform: booleanAttribute });
-  readonly loadingIcon = input('arrow-path');
+  readonly loadingIcon = input('fa-solid fa-arrows-rotate');
   readonly loadingLabel = input('Loading...');
   readonly lazy = input(false, { transform: booleanAttribute });
   /** Multiple mode only — see class doc. */

@@ -1,0 +1,1 @@
+Thumbnails use `role="tablist"` and `role="tab"` with roving `tabindex` (`ArrowLeft`, `ArrowRight`, `Home`, `End`), while navigator and indicator buttons expose descriptive `aria-label` and `aria-current` attributes.

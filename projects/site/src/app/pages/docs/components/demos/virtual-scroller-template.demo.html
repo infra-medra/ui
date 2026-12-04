@@ -1,0 +1,39 @@
+<med-virtual-scroller
+  [items]="stops"
+  [itemSize]="40"
+  ariaLabel="Route stops"
+  class="h-64 rounded-lg border border-surface-200 dark:border-surface-700"
+>
+  <ng-template
+    #item
+    let-stop
+    let-index="index"
+    let-count="count"
+    let-first="first"
+    let-last="last"
+    let-odd="odd"
+  >
+    <div
+      data-testid="virtual-scroller-template-row"
+      class="flex h-full items-center justify-between px-3 text-sm"
+      [class]="odd ? 'bg-surface-50 dark:bg-surface-800' : ''"
+    >
+      <span class="text-surface-900 dark:text-surface-50">{{ stop }}</span>
+      <span class="flex items-center gap-2 text-xs text-surface-500 dark:text-surface-400">
+        @if (first) {
+          <span
+            class="rounded bg-brand-100 px-1.5 py-0.5 text-brand-700 dark:bg-brand-900 dark:text-brand-200"
+            >First</span
+          >
+        }
+        @if (last) {
+          <span
+            class="rounded bg-brand-100 px-1.5 py-0.5 text-brand-700 dark:bg-brand-900 dark:text-brand-200"
+            >Last</span
+          >
+        }
+        {{ index + 1 }} of {{ count }}
+      </span>
+    </div>
+  </ng-template>
+</med-virtual-scroller>

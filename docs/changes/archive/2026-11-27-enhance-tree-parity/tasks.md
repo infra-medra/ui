@@ -1,0 +1,10 @@
+# Tasks: enhance-tree-parity
+
+- [x] T001 [TEST] [DAT-064, DAT-065, DAT-066] Add Jest unit tests in `projects/medra/ui/src/lib/tree/tree.component.spec.ts` covering `#togglericon`, `#empty`/`emptyMessage`, `loading`/`loadingMode`/`TreeNode.loading`, `nodeCollapse`, `nodeSelect`, `nodeUnselect`, and `nodeContextMenu` — verify: `npx jest projects/medra/ui/src/lib/tree/tree.component.spec.ts`
+  - evidence red 2026-11-27: `npx jest projects/medra/ui/src/lib/tree/tree.component.spec.ts` exit 1 — "✓ renders no role='button' anywhere when selectionMode is null (39 ms) | ✓ Enter selects a focused node (34 ms) | single selection"
+- [x] T002 [TEST] [after T001] Extend `e2e/site/tree-docs.spec.ts` with assertions for `Toggle Indicator`, `Loading`, `Empty`, and `Context Menu` sections — verify: `npx playwright test --reporter=list --project=site e2e/site/tree-docs.spec.ts`
+  - evidence red 2026-11-27: `npx playwright test --reporter=list --project=site e2e/site/tree-docs.spec.ts` exit 1 — "Call log: | - Expect 'toBeVisible' locator('h2#example-toggle-indicator') with timeout 5000ms | - waiting for locator('h2#example-toggle-indicator')"
+- [x] T003 [after T001] Implement `#togglericon`, `#empty`/`emptyMessage`, `loading`/`loadingMode`/`TreeNode.loading`, `nodeCollapse`, `nodeSelect`, `nodeUnselect`, and `nodeContextMenu` in `projects/medra/ui/src/lib/tree/tree.types.ts`, `tree.tokens.ts`, `tree.component.ts`, and `tree-node.component.ts`, plus `.changeset/tree-parity.md` — verify: `npx jest projects/medra/ui/src/lib/tree/tree.component.spec.ts`
+  - evidence green 2026-11-27: `npx jest projects/medra/ui/src/lib/tree/tree.component.spec.ts` exit 0
+- [x] T004 [after T003] Update `projects/site/src/app/pages/docs/components/tree.page.ts` with `Toggle Indicator`, `Loading`, `Empty`, and `Context Menu` sections, demos, and `.txt` files, and build the site — verify: `npm run build:site && npx playwright test --reporter=list --project=site e2e/site/tree-docs.spec.ts`
+  - evidence green 2026-11-27: `npx playwright test --reporter=list --project=site e2e/site/tree-docs.spec.ts` exit 0

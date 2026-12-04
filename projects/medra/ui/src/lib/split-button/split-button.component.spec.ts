@@ -229,7 +229,7 @@ describe('SplitButtonComponent', () => {
     const fixture = TestBed.createComponent(SplitButtonComponent);
     fixture.detectChanges();
     const icons = fixture.debugElement.queryAll(By.directive(IconComponent)).map((el) => (el.componentInstance as IconComponent).name());
-    expect(icons).toEqual(['chevron-down']); // only the toggle's own icon
+    expect(icons).toEqual(['fa-solid fa-chevron-down']); // only the toggle's own icon
   });
 
   it('sets a default toggle aria-label, overridable via toggleLabel', () => {

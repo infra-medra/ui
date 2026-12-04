@@ -15,8 +15,10 @@ import { ConfirmPopupService } from './confirm-popup.service';
 import { ConfirmPopupData } from './confirm-popup.types';
 
 /**
- * Declarative ConfirmPopup host (`CNF-02`), registering key-scoped templates
- * and defaults with `ConfirmPopupService` using exact `key` matching (`M-04`).
+ * Declarative ConfirmPopup host. It renders nothing; it registers its inputs and its `#content`
+ * and `#headless` templates with `ConfirmPopupService` as defaults for `confirm()` calls with the
+ * same `key` (matched exactly). Inputs left unset keep the popup's own defaults, and a call's own
+ * options override the host's.
  */
 @Component({
   selector: 'med-confirm-popup',
@@ -37,15 +39,24 @@ export class ConfirmPopupComponent implements OnInit, OnDestroy {
   readonly rejectLabel = input<string | undefined>(undefined);
   readonly acceptSeverity = input<ButtonSeverity | undefined>(undefined);
   readonly rejectSeverity = input<ButtonSeverity | undefined>(undefined);
+  /** Icon name rendered inside the accept button, before its label. */
+  readonly acceptIcon = input<string | undefined>(undefined);
+  /** Icon name rendered inside the reject button, before its label. */
+  readonly rejectIcon = input<string | undefined>(undefined);
+  /** Closes the popup on Escape. Unset leaves the popup default, `true`. */
+  readonly closeOnEscape = input<boolean | undefined>(undefined);
   readonly acceptVisible = input(true, { transform: booleanAttribute });
   readonly rejectVisible = input(true, { transform: booleanAttribute });
   /** Which control gets initial focus. Default: `'reject'`, so pressing Enter right after the popup opens dismisses instead of confirming. */
   readonly defaultFocus = input<'accept' | 'reject' | 'none'>('reject');
 
-  readonly contentTemplate = contentChild<TemplateRef<{ $implicit: ConfirmPopupData }>>('content');
+  /** An `<ng-template #content>` that replaces the icon and message. */
+  readonly contentTemplate = contentChild<string, TemplateRef<{ $implicit: ConfirmPopupData }>>('content', { read: TemplateRef });
+  /** An `<ng-template #headless>` that replaces the whole body. */
   readonly headlessTemplate = contentChild<
+    string,
     TemplateRef<{ $implicit: ConfirmPopupData; onAccept: () => void; onReject: () => void }>
-  >('headless');
+  >('headless', { read: TemplateRef });
 
   ngOnInit(): void {
     this.confirmPopupService.registerHost(this);

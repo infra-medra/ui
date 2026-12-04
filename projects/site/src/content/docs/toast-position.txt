@@ -1,0 +1,4 @@
+Each `<med-toast>` host has its own stack at its `position`: `top-right` (the default),
+`top-left`, `top`, `bottom-right`, `bottom-left`, `bottom` or `center`. Hosts at different positions
+show toasts at the same time, and destroying a host removes its stack. A call can also pass
+`position`, which moves the whole stack it targets rather than opening a second one.

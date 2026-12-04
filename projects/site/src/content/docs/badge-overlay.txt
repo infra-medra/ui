@@ -1,0 +1,1 @@
+Wrap an icon or element with `<med-overlay-badge>` to position a count or dot indicator at any corner.

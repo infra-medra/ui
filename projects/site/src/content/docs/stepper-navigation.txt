@@ -1,0 +1,4 @@
+To put the buttons inside each step, hide the built-in row with `showNavigation` set to `false`
+and call the stepper's own `next()` and `back()`. The stepper is exported as `medStepper`, so a
+template reference such as `#stepper="medStepper"` reaches it from any panel. `next()` on the last
+step emits `completed` instead of advancing, as the Finish button does.

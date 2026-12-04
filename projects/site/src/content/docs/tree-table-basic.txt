@@ -1,0 +1,1 @@
+`TreeTable` renders hierarchical `TreeTableNode<T>` rows using `<med-table-column>` definitions with automatic indentation and expand/collapse toggles on the first column.

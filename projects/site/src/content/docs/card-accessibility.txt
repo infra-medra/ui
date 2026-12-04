@@ -1,0 +1,4 @@
+A card enforces no role, since most cards are just visual grouping. When a card stands for a section
+of the page, set `role="region"` on `med-card` and name it with `aria-labelledby` pointing at its
+title, as below. `title` renders an `h3` by default; set `titleLevel` from 2 to 6 so the heading
+fits the page's outline, like the level 4 heading of the card nested here.

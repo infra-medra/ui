@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, forwardRef, inject, input, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, effect, forwardRef, inject, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
 import { mergeClasses } from '../utils/merge-classes';
@@ -158,11 +158,11 @@ export class ColorPickerComponent implements ControlValueAccessor, OnDestroy, Af
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly format = input<ColorPickerFormat>('hex');
   readonly inline = input(false, { transform: booleanAttribute });
+  readonly value = model<string>(DEFAULT_HEX);
   /** Default is English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly ariaLabel = input('Pick a color');
   readonly class = input('', { alias: 'class' });
 
-  private readonly rawValue = signal<string | undefined>(undefined);
   private readonly formsDisabled = signal(false);
   protected readonly isOpen = signal(false);
   protected readonly inlineInitialHsb = signal<Hsb>(DEFAULT_HSB);
@@ -174,8 +174,18 @@ export class ColorPickerComponent implements ControlValueAccessor, OnDestroy, Af
   private onChange: (value: string) => void = () => {};
   protected onTouched: () => void = () => {};
   protected readonly isDisabled = computed(() => this.disabled() || this.formsDisabled());
-  protected readonly hex = computed(() => this.rawValue() ?? DEFAULT_HEX);
+  protected readonly hex = computed(() => formatToHex(this.value(), this.format()) ?? DEFAULT_HEX);
   protected readonly triggerAriaLabel = computed(() => `${this.ariaLabel()}: ${this.hex()}`);
+
+  constructor() {
+    effect(() => {
+      const val = this.value();
+      if (!this.viewInitialized) {
+        const h = formatToHex(val, this.format());
+        this.inlineInitialHsb.set(hexToHsb(h ?? DEFAULT_HEX) ?? DEFAULT_HSB);
+      }
+    });
+  }
 
   protected readonly triggerClass = computed(() =>
     mergeClasses(
@@ -228,13 +238,14 @@ export class ColorPickerComponent implements ControlValueAccessor, OnDestroy, Af
 
   private commitHsb(next: Hsb): void {
     const nextHex = hsbToHex(next);
-    this.rawValue.set(nextHex);
-    this.onChange(hexToFormat(nextHex, this.format()));
+    const formatted = hexToFormat(nextHex, this.format());
+    this.value.set(formatted);
+    this.onChange(formatted);
   }
 
   writeValue(value: string | null | undefined): void {
     const hex = (value == null ? null : formatToHex(value, this.format())) ?? undefined;
-    this.rawValue.set(hex);
+    this.value.set(hex ? hexToFormat(hex, this.format()) : DEFAULT_HEX);
     if (!this.viewInitialized) {
       // Re-seeds on every pre-settle writeValue() call, not just the first —
       // see the `inline` doc comment above for why "only the first call"

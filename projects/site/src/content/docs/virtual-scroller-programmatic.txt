@@ -1,0 +1,1 @@
+Call `scrollToIndex(index, behavior?)` on the component — through `viewChild` or a template reference — to jump to a row, smoothly or at once. `scrollIndexChange` emits `{ first, last }` whenever the rendered range changes, from scrolling or from a `scrollToIndex()` call.

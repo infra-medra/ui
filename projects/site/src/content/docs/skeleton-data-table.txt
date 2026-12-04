@@ -1,0 +1,2 @@
+Keep the real table header and fill the body cells with skeletons. The header tells users what is
+loading, and the columns keep their widths when the rows arrive.

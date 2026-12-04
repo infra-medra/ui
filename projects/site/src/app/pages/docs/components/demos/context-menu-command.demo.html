@@ -1,0 +1,19 @@
+<!-- One menu for the whole list: each row opens it with show(), from a right-click or Shift+F10. -->
+<span [medContextMenu]="items" #menu="medContextMenu" (hidden)="highlighted.set(null)"></span>
+<ul
+  class="max-w-lg divide-y divide-surface-200 rounded-lg border border-surface-200 dark:divide-surface-700 dark:border-surface-700"
+>
+  @for (user of users(); track user.id) {
+    <li
+      data-testid="user-row"
+      [attr.data-highlighted]="highlighted() === user.id ? 'true' : null"
+      tabindex="0"
+      class="flex items-center justify-between px-4 py-2 text-sm text-surface-800 select-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-brand-500 focus-visible:outline-none focus-visible:ring-inset dark:focus-visible:ring-brand-400 data-highlighted:bg-brand-50 dark:text-surface-100 dark:data-highlighted:bg-brand-950"
+      (contextmenu)="open(menu, user, $event)"
+      (keydown)="openFromKeyboard(menu, user, $event)"
+    >
+      <span>{{ user.name }}</span>
+      <span class="text-surface-500 dark:text-surface-400">{{ user.role }}</span>
+    </li>
+  }
+</ul>

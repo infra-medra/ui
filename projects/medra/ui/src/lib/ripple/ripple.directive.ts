@@ -1,11 +1,12 @@
+import { DOCUMENT } from '@angular/common';
 import { Directive, ElementRef, OnDestroy, inject, input } from '@angular/core';
 
 const RIPPLE_DURATION_MS = 450;
 const RIPPLE_CONTAINER_CLASSES = ['absolute', 'inset-0', 'overflow-hidden', 'rounded-[inherit]', 'pointer-events-none'];
 const RIPPLE_CIRCLE_CLASSES = ['absolute', 'rounded-full', 'bg-current', 'opacity-25'];
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+function prefersReducedMotion(view: Window | null): boolean {
+  return view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 }
 
 /**
@@ -23,6 +24,7 @@ function prefersReducedMotion(): boolean {
   },
 })
 export class RippleDirective implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private container: HTMLElement | null = null;
 
@@ -30,7 +32,7 @@ export class RippleDirective implements OnDestroy {
 
   protected onPointerDown(event: PointerEvent): void {
     const host = this.elementRef.nativeElement;
-    if (this.medRippleDisabled() || (host as HTMLButtonElement).disabled || prefersReducedMotion()) {
+    if (this.medRippleDisabled() || (host as HTMLButtonElement).disabled || prefersReducedMotion(this.document.defaultView)) {
       return;
     }
 
@@ -40,7 +42,7 @@ export class RippleDirective implements OnDestroy {
     const x = event.clientX - rect.left - radius;
     const y = event.clientY - rect.top - radius;
 
-    const circle = document.createElement('span');
+    const circle = this.document.createElement('span');
     circle.className = RIPPLE_CIRCLE_CLASSES.join(' ');
     circle.style.width = `${diameter}px`;
     circle.style.height = `${diameter}px`;
@@ -65,12 +67,12 @@ export class RippleDirective implements OnDestroy {
     }
 
     const host = this.elementRef.nativeElement;
-    const position = getComputedStyle(host).position;
+    const position = this.document.defaultView?.getComputedStyle(host).position ?? '';
     if (position === 'static' || position === '') {
       host.style.position = 'relative';
     }
 
-    const container = document.createElement('span');
+    const container = this.document.createElement('span');
     container.className = RIPPLE_CONTAINER_CLASSES.join(' ');
     container.setAttribute('aria-hidden', 'true');
     host.insertBefore(container, host.firstChild);

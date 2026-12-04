@@ -1,0 +1,1 @@
+The `value` input sets the text displayed inside `med-tag`, or you can project custom content directly between its opening and closing tags.

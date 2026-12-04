@@ -1,0 +1,1 @@
+`Tree` renders `role="tree"` and `role="treeitem"` with `aria-expanded`, `aria-selected`/`aria-checked`, `aria-level`, `aria-posinset`, and `aria-setsize`, supporting `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Enter`, and `Space`.

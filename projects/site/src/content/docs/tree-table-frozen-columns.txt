@@ -1,0 +1,1 @@
+Set `frozen` and `alignFrozen` (`'left'` or `'right'`) on `<med-table-column>` to pin columns via `position: sticky` during horizontal scrolling.

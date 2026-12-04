@@ -1,0 +1,1 @@
+Pass the data to `items`, set `itemSize` to the row height in pixels and describe one row in a template; `let-item` gives you the item and `let-index="index"` its position. This log has 5,000 lines, yet only the rows near the visible area exist in the DOM at any time.

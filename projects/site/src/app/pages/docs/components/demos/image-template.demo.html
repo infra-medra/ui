@@ -1,0 +1,23 @@
+<med-image
+  [src]="coast"
+  alt="Rocky coastline"
+  preview
+  [width]="320"
+  [height]="192"
+  class="rounded-lg"
+>
+  <ng-template #indicator>
+    <span
+      class="flex items-center gap-1 rounded-md bg-surface-950/70 px-2 py-1 text-sm font-medium"
+    >
+      <med-icon name="fa-solid fa-eye" class="size-4" />
+      Inspect
+    </span>
+  </ng-template>
+  <ng-template #zoominicon>
+    <med-icon name="fa-solid fa-plus" />
+  </ng-template>
+  <ng-template #zoomouticon>
+    <med-icon name="fa-solid fa-minus" />
+  </ng-template>
+</med-image>

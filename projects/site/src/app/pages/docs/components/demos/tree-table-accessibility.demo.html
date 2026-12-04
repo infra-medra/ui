@@ -1,0 +1,9 @@
+<div class="flex flex-col gap-2">
+  <p class="text-sm text-surface-600 dark:text-surface-300">
+    Use Arrow keys, Home, and End to navigate rows in the treegrid.
+  </p>
+  <med-tree-table [value]="locations" selectionMode="single" ariaLabel="Accessible storage locations">
+    <med-table-column field="name" header="Location" />
+    <med-table-column field="itemCount" header="Items" />
+  </med-tree-table>
+</div>

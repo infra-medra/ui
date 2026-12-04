@@ -1,0 +1,4 @@
+`medCardHeader` takes a full-bleed banner, and `medCardTitle` and `medCardSubtitle` take rich
+markup, here two tags. `headerClass`, `bodyClass` and `footerClass` merge classes into each region:
+`headerClass="relative"` lets the avatar sit across the banner's edge, and `bodyClass="pt-12"` moves
+the body down to clear it while keeping the rest of its padding.

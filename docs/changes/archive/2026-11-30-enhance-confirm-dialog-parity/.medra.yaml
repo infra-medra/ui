@@ -1,0 +1,159 @@
+change: enhance-confirm-dialog-parity
+created: 2026-11-30
+track: full
+phase: archived
+diff_base: 8effcbd
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T23:55:03Z
+    hash: cfbe3efbf6bf0a48f6df9e3fa8aded877af7aa9b772c0e414b0146dbbe1d4b1f
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T00:21:19Z
+    hash: 2e765c14e530ace5d1a6070512d561145620954eace12ed06e844d76b6e00f4d
+    note: User approved D-04, T007 and T008 for the focus-trap initial focus fix
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T00:39:46Z
+    hash: 2ea79b665ee260de9413ed9044c09fefaf05f85797ead22b4bd1f8d57f4a56b7
+    note: User approved T009 for verify review r1 fixes
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T01:02:43Z
+    hash: c1da8cc7659728a1013142328e0ee5f01ab0e3fc9afd8efa5a90a79f3607effd
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T00:29:02Z
+    recorded_at: 2026-12-01T00:29:02.916Z
+    hash: e2c457991573a84eb67da833634bcd1ddde2d996f756a0d2aa727a361cbe8957
+    verdict: pass-with-findings
+    report: reviews/2026-11-30-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T00:46:09Z
+    recorded_at: 2026-12-01T00:46:09.730Z
+    hash: fb215405299dbccf168656918e345960035f72528e5416a21c029900fcfbf420
+    verdict: pass
+    report: reviews/2026-11-30-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-parity.spec.ts: 66edf03dfb9e7032100e539ecec9fe7779476166d6afc3745b421b3f009a5f60
+    projects/medra/ui/src/lib/dialog/dialog-role.spec.ts: 275b39848daa61c9217635704ed3a45ce06667598ec6118169642de8999f7ef6
+  T002:
+    e2e/site/confirm-dialog-docs.spec.ts: 81ead749065734807b1704be51f44a572a33a00f3d7002d40dd161c0809b10bf
+  T007:
+    projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-focus.spec.ts: 37715194a6813b4fcd93dca0178bcd3a16ae6f9d93353046b7ea097da7af2fc5
+    projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-parity.spec.ts: 66edf03dfb9e7032100e539ecec9fe7779476166d6afc3745b421b3f009a5f60
+test_snapshots:
+  66edf03dfb9e7032100e539ecec9fe7779476166d6afc3745b421b3f009a5f60: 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
+  275b39848daa61c9217635704ed3a45ce06667598ec6118169642de8999f7ef6: H4sIAAAAAAAAA52TT2/iMBDF7/4UIy5OpBC6Pa1CqfqHSntoValwW61UY0/AW8fO2g5dhPjuq8QJkJZWu3vggDPz5vk3z7IojfWwheuyVJIzL41+wjyBW1OURqP2sIPcmgLoFdPLSjE74sYiHRPZtc7R+RsUpwtHHp2Xennc8LhGq9jmwYhK4Yk28TIyoeS4ayqZMsvHsrbokvbvDO1a8oNIOhLNeerCBzom5Gp/l2hLAJxnWjBlNGbgbYUJAfBYlIp5zOD5ogQpJgNXFQWzm8HlfGURIZcKHbxKpWCBYLEwaxTpxai8fE7ILiZcMedgFppujfao/QHhdkdIXmleWwe3QqWiOINv84f7O4VFU0EALPrKahCGV/VZ+qtCu5mhQu6NjWjKxcuw5TLkRnsmNVooUAzDnYeNMo2BuWPtMdkRItBxKxcY0T43axQC0wJCQQOXJhDFMLlsTCn00LLM+szH7VdWlk+YZ28SNCYEYIG5sXjH+Co6KEIXmJQbnctlZXEeMhICEW0h7Nxl8L0XlR+wi8eNQusIJnstqX8i91HPYVscDL6v7Rtuimt9AsByj/ad7dOLuVbqo93QOM1Nq4OqUUKVhvBE8fHAfThMiToyIeNZP/JxBmsjRWumJZA2DR/kLoFWqQci9ZK/RGF6PXs0givHUTMrDUzvp8Ozs6/p7AsBkD6ih4MMHHrXJGYyYAqtD7EbNPlhVrJhlzKx2IT36FfYeeilCsJFt7BCJtBmQJ8aKuGd0aSZkgE9GkOTZsa0G3GzyYC2r5R2HAHwd1nvtn1k6RL9tfdWLiqPEa1VaRyn3txg1BNvCX3a/faKB6XOxvFKT2M9f4v1PAOBOauUd+BNS7cD+yr9CrR5B/dfWP4Xmk+prJj7Gyo5Uw73ROrfH7fc//dtBgAA
+  81ead749065734807b1704be51f44a572a33a00f3d7002d40dd161c0809b10bf: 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
+  37715194a6813b4fcd93dca0178bcd3a16ae6f9d93353046b7ea097da7af2fc5: H4sIAAAAAAAAA71WTW/bRhC981dMcwgpg6aQK1Wl9UeMBm3iwhYCFIYPy+VQ2ni1y+4OJQuG/nuxH5QlmwoSoO1BEMideTvz9s1bimWrDcETnLWtFJyR0OoGG9hCY/QS0l+ZmneSmTHXBtNJIvr4GVo6x3o4cExoSaj5fsL1Co1km0+67iQOpNUPYx1C9rOuNO/szLD2inHSZpPDR0VoGCexErS5WCB/QDMMx969O8C60KoRZnkpmNTzWzQrwZ8LKcY8LJ/Wfr2wIeAowHXruLLHAWjTok0nSTI+OUngBL7aWi9hwSwoDZJtdEc5WA20QLi4/D21sBJWVEIK2gB3jVkw+BU5Aa7QbAAlLlFR4cBmC2HBUlcBGWRkgakNoGKVxBqqjkgrYBYaR597CUzVQKyq3EMO64XgCxDWQa0XjIBBZfTaogGDrluXanxpoZvURlTrth8nXCtLoUo0t9RVJfzJDAkmfx46oPcwhacEQNhL4eupS8hQlvDb7NMfH0JfI5i+B5TFgtkzIiOqjjBL6xifjnKf/8VxJLGEzMeT6TAsXPWtHkUGoSwxxVE3fvXcNxRj4O1b+All0e8XQGeRsX8LcztJkqZT3EknEppJVjlsS0ao+agcgHHMRcK1IiYUGphCrXnn9fB3h2ZzixLdhGRpweuH0zhKp7uEdOT0sNfAJAEwSJ1RcFcUxS7wEO5MyiwNhaaj+6IRqs6yyjdfFYSPdKEVoaJfCjJi6c5kOgXf0W6/g14myTZJarTciAqzdHAkhRJOSEG80KkagxLDMxnWpnk8fseMRII4rOXgjE9iEGvbG2zKF1bXr9KzyZSvbGeSJAAVNtrgB8YX2fPu0Dth4cd/3hmcBfMLTpeFIIDgIraEuwMnvM/jemv0StRoXMRT/1QO2l0OncUvTHZY7o8gbCPYdjTx/5EVmO5qFMr5STbEUswJJL1OOSQtBu9x9jrjJYc+x5WWALCG0LxicljRXoLHRF00OuI4xQUDMbjUK8xG+xuOT07gukVlgUH0ad9L7pSlwHTKeo15ddkXEmRhrXfIWqMFrTj6tyuBa/Bm7Ga8cOYIsJtx3aI6U/VNpxwTmQ6XRjl4lYxKWGlRRzLi4RWx2j714JgKEvwhi6+CQ7RM4feag4sd9IUezLEB0/1jLri7bjBzqXsiKDxRHwNrESjbX6/RktGb8G7rTkRQlj4gtvGSAq08nfHGi1dYtYEaG9ZJykFp6oMWyJwpcKktxtADS4CXvD/FlBLSG68OWOKyQpPmsERr2RxLSM8kPsJaSAkel3GO1hZpLyEAfGydsI9xe1czYvH2P/W13aejUaE0FaTP8XMnZc/JSyQ/4NhfLT48i9dD+lmnB1I+Qpwrt90Rtxa06KnzgwhvQsCb/46o/GDDEtKw4zcI/Fbbf6H9rr4HtDDUvV//P5v3G6Z5FPTus8V9sPwYIT8mt54w9/sHTuixWd0LAAA=
+last_task_done_at: 2026-12-01T00:43:57.521Z
+suite:
+  at: 2026-12-01T00:45:37Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: b7780756a5d0e6d3a3bd001cfc057b814993ef0177d7b48c32f25991a567a06d
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/confirm-dialog-parity.md: 7145c321c3da4e7bee932b1c674c51b55ab07e566602663cf7f37654f7881287
+      e2e/site/confirm-dialog-docs.spec.ts: 81ead749065734807b1704be51f44a572a33a00f3d7002d40dd161c0809b10bf
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-content.component.ts: f27f29bcad054f777457b005822926af1ca1d8cfa7fa26adaddac9e02f0c2710
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-focus.spec.ts: 37715194a6813b4fcd93dca0178bcd3a16ae6f9d93353046b7ea097da7af2fc5
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-parity.spec.ts: 66edf03dfb9e7032100e539ecec9fe7779476166d6afc3745b421b3f009a5f60
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog.component.ts: 322cc859dc76021603a8ad7256ac700621faa1637a2c3ac58884504379fa7cfb
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog.service.ts: 8243003c728bcd5f6433db3943f0a6740235289478cc41f47f4a7ba5851aecbd
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog.types.ts: ad89aab6c3d8184db8f2899ada98585442e0e96565a14bf1a19eca0cd328045c
+      projects/medra/ui/src/lib/dialog/dialog-role.spec.ts: 275b39848daa61c9217635704ed3a45ce06667598ec6118169642de8999f7ef6
+      projects/medra/ui/src/lib/dialog/dialog-shell.component.ts: c936a36c61d6d196e72296458468a28a3e3333d4d884d338b7b257ae2fa426b4
+      projects/medra/ui/src/lib/dialog/dialog.service.ts: 1813448143e93dc38f210ac3a3302ab22043449a249a9a4646c18123606c5f78
+      projects/medra/ui/src/lib/dialog/dialog.tokens.ts: e03445fa9ae5d3296b9801f72e7fe3e6d5a6e1466bd75f64b98415f54ab64651
+      projects/site/src/app/pages/docs/components/confirm-dialog.page.ts: 7830e1ef4ed131dc1a694778be51b758e7b988f3816dddd28845ee4b08e63668
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-accessibility.demo.html: 3fb3dfb904e66fd56d41993b6dbcd7dd0e888d08e304090742520fe24c0cfbe0
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-accessibility.demo.ts: 0044fcea8135469338547fcd21aeaa772e31e0781427adc54682bbe2e5665986
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-basic.demo.html: 33a2b719eff72c3ffaf910d1d96cbda04078c00429910146cf641482cabf41d1
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-basic.demo.ts: d69daf6368411b8d59a86dcaff56adf9d8549833201d86b1e93216cb7e4678fb
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-behavior.demo.html: e3b3f1e01a4c78d6311a7d4c7cf443ed51b499a14653bf1ef117475040c6ea47
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-behavior.demo.ts: 3bdc3d064ff16ef06734ef5d78dcf2d90c982af952ee4dd386e9fffa78383f30
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-declarative.demo.html: 7832745ae8ae5af928353057ea7e370da0a7e6d59d83ca2b8368e9cdffd38697
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-declarative.demo.ts: 1fc00d9c3d9a3a59ea142e440d32c1d58f8f8ce9bda37d1948e1b6fbdfe25c84
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-draggable.demo.html: 5ba342e6a57dcd190960f6208f403111c4b2b66c8b52f15f114bf6e854ce1bf0
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-draggable.demo.ts: 0a7fc0fd0f638d0b9dfb53bba6a8270fffb2937dc2e8127c4f5e63b3e8a92296
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-headless.demo.ts: 6fdf9df8519d93912cc21fa29ec463f4be262e472e0f055b77fd00f037a2259f
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-message.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-message.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-position.demo.html: bcf722dd7fde3cd68ddcdc22362a2648775e2a8b8185ba85a738fd17c05a8f42
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-position.demo.ts: ddec5eceeedc11cac5514bbd5ed03a7918e7d0b129a11b35587b8bb062a1b1f6
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-template.demo.html: b2199533411d188121010817253f0264d33dfb0782b30590a47e52b824918800
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-template.demo.ts: 34294d43b0a4212e70a246987778c75d0addd3d3e84ef5b338f659c6ede86833
+      projects/site/src/content/docs/confirm-dialog-accessibility.txt: 108fb7d65c422cef39ec8e3ca4944eeba9977d81127b0089924567a389bea137
+      projects/site/src/content/docs/confirm-dialog-basic.txt: 0689936e74cc860489d4ceb2e541988c7acc8b948f0d83ca9bc566242bf8d1c5
+      projects/site/src/content/docs/confirm-dialog-behavior.txt: fbd843f496c140edc8fc18dab0ae06566bf7bf003b6cd35df1b9f45b556b927d
+      projects/site/src/content/docs/confirm-dialog-declarative.txt: 15c80b97420a22ec0a44f48ba376613c998d3fda17098dabd5a044ce7dee3250
+      projects/site/src/content/docs/confirm-dialog-draggable.txt: dbd4434c4c4da49db095c519d6f7d9fb0411d4c00fa0ba20c9657c3273e6c8b3
+      projects/site/src/content/docs/confirm-dialog-headless.txt: 54f9f78a0e5fa2d2e010af3c2a45f120ccd77c47aa579e689230f4f8a7c367a6
+      projects/site/src/content/docs/confirm-dialog-intro.txt: 7a1f5487fdce5b37c160ec339559afb035d4fb6ef45fbc7c6e0dc061b4069957
+      projects/site/src/content/docs/confirm-dialog-message.txt: deleted
+      projects/site/src/content/docs/confirm-dialog-position.txt: cc5d574a52471a9f49f8e71c26fa22bca43fd520cebbfa95a32537ba54fbcecd
+      projects/site/src/content/docs/confirm-dialog-template.txt: 9ade1f1fa2657835aa717aaffde19a99568cff23b7145adf47f9a38f01296eb0
+    "2":
+      .changeset/confirm-dialog-parity.md: 7145c321c3da4e7bee932b1c674c51b55ab07e566602663cf7f37654f7881287
+      e2e/site/confirm-dialog-docs.spec.ts: 81ead749065734807b1704be51f44a572a33a00f3d7002d40dd161c0809b10bf
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-content.component.ts: a0082fe4b9e5c98409b45d37fd6e73ec9c8a418da5001de4030b7eebe5a679b2
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-focus.spec.ts: 37715194a6813b4fcd93dca0178bcd3a16ae6f9d93353046b7ea097da7af2fc5
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-parity.spec.ts: 66edf03dfb9e7032100e539ecec9fe7779476166d6afc3745b421b3f009a5f60
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog-templates.spec.ts: 037a3675c5e1ebe782dca0cddf5a0b299fb33b9315198dcaa555367745493819
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog.component.ts: 322cc859dc76021603a8ad7256ac700621faa1637a2c3ac58884504379fa7cfb
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog.service.ts: 8243003c728bcd5f6433db3943f0a6740235289478cc41f47f4a7ba5851aecbd
+      projects/medra/ui/src/lib/confirm-dialog/confirm-dialog.types.ts: ad89aab6c3d8184db8f2899ada98585442e0e96565a14bf1a19eca0cd328045c
+      projects/medra/ui/src/lib/dialog/dialog-role.spec.ts: 275b39848daa61c9217635704ed3a45ce06667598ec6118169642de8999f7ef6
+      projects/medra/ui/src/lib/dialog/dialog-shell.component.ts: c936a36c61d6d196e72296458468a28a3e3333d4d884d338b7b257ae2fa426b4
+      projects/medra/ui/src/lib/dialog/dialog.service.ts: 1813448143e93dc38f210ac3a3302ab22043449a249a9a4646c18123606c5f78
+      projects/medra/ui/src/lib/dialog/dialog.tokens.ts: e03445fa9ae5d3296b9801f72e7fe3e6d5a6e1466bd75f64b98415f54ab64651
+      projects/site/src/app/pages/docs/components/confirm-dialog.page.ts: 7830e1ef4ed131dc1a694778be51b758e7b988f3816dddd28845ee4b08e63668
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-accessibility.demo.html: 3fb3dfb904e66fd56d41993b6dbcd7dd0e888d08e304090742520fe24c0cfbe0
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-accessibility.demo.ts: 0044fcea8135469338547fcd21aeaa772e31e0781427adc54682bbe2e5665986
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-basic.demo.html: 33a2b719eff72c3ffaf910d1d96cbda04078c00429910146cf641482cabf41d1
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-basic.demo.ts: d69daf6368411b8d59a86dcaff56adf9d8549833201d86b1e93216cb7e4678fb
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-behavior.demo.html: e3b3f1e01a4c78d6311a7d4c7cf443ed51b499a14653bf1ef117475040c6ea47
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-behavior.demo.ts: 3bdc3d064ff16ef06734ef5d78dcf2d90c982af952ee4dd386e9fffa78383f30
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-declarative.demo.html: 7832745ae8ae5af928353057ea7e370da0a7e6d59d83ca2b8368e9cdffd38697
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-declarative.demo.ts: 1fc00d9c3d9a3a59ea142e440d32c1d58f8f8ce9bda37d1948e1b6fbdfe25c84
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-draggable.demo.html: 5ba342e6a57dcd190960f6208f403111c4b2b66c8b52f15f114bf6e854ce1bf0
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-draggable.demo.ts: 0a7fc0fd0f638d0b9dfb53bba6a8270fffb2937dc2e8127c4f5e63b3e8a92296
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-headless.demo.ts: 7e9daf3df39088b95fc77ad88eb9aa1890677549d9c6cd79912e6ca15ead456f
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-message.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-message.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-position.demo.html: bcf722dd7fde3cd68ddcdc22362a2648775e2a8b8185ba85a738fd17c05a8f42
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-position.demo.ts: ddec5eceeedc11cac5514bbd5ed03a7918e7d0b129a11b35587b8bb062a1b1f6
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-template.demo.html: b2199533411d188121010817253f0264d33dfb0782b30590a47e52b824918800
+      projects/site/src/app/pages/docs/components/demos/confirm-dialog-template.demo.ts: 34294d43b0a4212e70a246987778c75d0addd3d3e84ef5b338f659c6ede86833
+      projects/site/src/content/docs/confirm-dialog-accessibility.txt: 108fb7d65c422cef39ec8e3ca4944eeba9977d81127b0089924567a389bea137
+      projects/site/src/content/docs/confirm-dialog-basic.txt: 0689936e74cc860489d4ceb2e541988c7acc8b948f0d83ca9bc566242bf8d1c5
+      projects/site/src/content/docs/confirm-dialog-behavior.txt: fbd843f496c140edc8fc18dab0ae06566bf7bf003b6cd35df1b9f45b556b927d
+      projects/site/src/content/docs/confirm-dialog-declarative.txt: 15c80b97420a22ec0a44f48ba376613c998d3fda17098dabd5a044ce7dee3250
+      projects/site/src/content/docs/confirm-dialog-draggable.txt: dbd4434c4c4da49db095c519d6f7d9fb0411d4c00fa0ba20c9657c3273e6c8b3
+      projects/site/src/content/docs/confirm-dialog-headless.txt: 7a88756d76cc76f3278c2a0c82bb0b8fb24206b96e39becb630d1abd518f196c
+      projects/site/src/content/docs/confirm-dialog-intro.txt: 7a1f5487fdce5b37c160ec339559afb035d4fb6ef45fbc7c6e0dc061b4069957
+      projects/site/src/content/docs/confirm-dialog-message.txt: deleted
+      projects/site/src/content/docs/confirm-dialog-position.txt: cc5d574a52471a9f49f8e71c26fa22bca43fd520cebbfa95a32537ba54fbcecd
+      projects/site/src/content/docs/confirm-dialog-template.txt: 9ade1f1fa2657835aa717aaffde19a99568cff23b7145adf47f9a38f01296eb0
+archived:
+  at: 2026-11-30
+  sequence: 86

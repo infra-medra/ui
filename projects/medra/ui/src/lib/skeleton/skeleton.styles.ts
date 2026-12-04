@@ -10,7 +10,9 @@ export type SkeletonAnimation = 'wave' | 'none';
  * on the box clips it to the shape, which is what makes it read as "sweeping
  * across a rectangle/circle" instead of a rectangle sweeping behind one.
  * `animation: 'none'` only omits the `after:` gradient/animation classes;
- * the base placeholder color is unconditional either way.
+ * the base placeholder color is unconditional either way. Under
+ * `prefers-reduced-motion`, `motion-reduce:after:hidden` removes the shimmer
+ * and leaves the static placeholder, which signals loading by its shape alone.
  */
 export const skeletonVariants = cva(['relative block overflow-hidden bg-surface-200 dark:bg-surface-700'], {
   variants: {
@@ -23,6 +25,7 @@ export const skeletonVariants = cva(['relative block overflow-hidden bg-surface-
         'after:absolute after:inset-0 after:-translate-x-full after:animate-skeleton-wave',
         'after:bg-gradient-to-r after:from-transparent after:via-surface-0/40 after:to-transparent',
         'dark:after:via-surface-50/10',
+        'motion-reduce:after:hidden',
       ],
       none: '',
     },

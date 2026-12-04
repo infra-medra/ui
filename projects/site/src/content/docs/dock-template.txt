@@ -1,0 +1,3 @@
+An `#item` template replaces each item's default icon. It receives the item (`let-menuItem`) and its
+index among the rendered items (`let-i="index"`); the button or link around it stays the dock's, so
+the name, magnification, tooltip and keyboard access keep working.

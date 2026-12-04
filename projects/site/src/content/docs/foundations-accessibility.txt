@@ -9,6 +9,7 @@ MedraUi components are built with accessibility attributes and keyboard behavior
 - **Focus** is trapped inside modal surfaces such as dialogs while they are open.
 - **Status messages** such as the inline message use `role="status"` with a polite live region, so assistive technology announces them without moving focus.
 - **Navigation landmarks** such as the paginator expose an accessible name through an `ariaLabel` input.
+- **Text contrast** of the built-in severity colors meets the WCAG 2.1 AA ratio of 4.5:1 in the light and dark schemes, including hover and pressed states. Filled buttons, tags, badges and avatar initials put white text on the `700` step or darker; colored labels on a light surface use the `700` step.
 
 ## What you provide
 

@@ -1,0 +1,9 @@
+<div class="flex flex-col gap-2">
+  <med-image
+    [src]="missing"
+    alt="Team photo"
+    class="size-40 rounded-lg"
+    (imageError)="status.set('The image failed to load, so imageError fired.')"
+  />
+  <p class="text-sm text-surface-600 dark:text-surface-300">{{ status() }}</p>
+</div>

@@ -128,7 +128,7 @@ describe('DataTable advanced column filters (DAT-038.S9, between/in UI, stateKey
       );
 
       expect(rowNames(fixture)).toEqual(['Alpha Beta']);
-      expect(funnelIcon(fixture, 'Name').variant()).toBe('solid');
+      expect(funnelButton(fixture, 'Name').className).toContain('text-brand-600');
 
       fixture.componentInstance.columnFilters.set({
         name: {

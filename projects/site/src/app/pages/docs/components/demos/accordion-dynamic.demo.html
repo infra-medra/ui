@@ -1,0 +1,7 @@
+<med-accordion [activeIndex]="0">
+  @for (tab of tabs(); track tab.title) {
+    <med-accordion-tab [header]="tab.title">
+      <p>{{ tab.content }}</p>
+    </med-accordion-tab>
+  }
+</med-accordion>

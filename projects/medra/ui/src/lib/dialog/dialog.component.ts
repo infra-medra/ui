@@ -73,7 +73,7 @@ let nextDeclarativeDialogId = 0;
                     [attr.aria-label]="maximized() ? restoreLabel() : maximizeLabel()"
                     (click)="toggleMaximize()"
                   >
-                    <med-icon [name]="maximized() ? 'arrows-pointing-in' : 'arrows-pointing-out'" />
+                    <med-icon [name]="maximized() ? 'fa-solid fa-compress' : 'fa-solid fa-expand'" />
                   </button>
                 }
                 @if (closable()) {
@@ -86,7 +86,7 @@ let nextDeclarativeDialogId = 0;
                     [attr.aria-label]="closeLabel()"
                     (click)="close()"
                   >
-                    <med-icon name="x-mark" />
+                    <med-icon name="fa-solid fa-xmark" />
                   </button>
                 }
               </div>

@@ -1,0 +1,9 @@
+<button medButton type="button" variant="outlined" (click)="visible.set(true)">
+  Open non-modal drawer
+</button>
+
+<med-drawer [(visible)]="visible" position="bottom" [modal]="false" header="Quick filters">
+  <p class="text-sm text-surface-600 dark:text-surface-300">
+    The page behind stays usable. Click anywhere outside this panel, or press Escape, to close it.
+  </p>
+</med-drawer>

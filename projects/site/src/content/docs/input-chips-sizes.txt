@@ -1,0 +1,1 @@
+Use `size` (`'sm'`, `'default'`, or `'lg'`) to match the field density of neighboring form controls.

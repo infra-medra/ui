@@ -17,14 +17,14 @@ export class SelectButtonTemplateDemo {
   ];
 
   private readonly icons: Record<ViewMode, string> = {
-    list: 'list-bullet',
-    media: 'photo',
-    video: 'video-camera',
+    list: 'fa-solid fa-list',
+    media: 'fa-solid fa-image',
+    video: 'fa-solid fa-video',
   };
 
   protected selectedView: ViewMode | null = 'list';
 
   protected iconFor(value: unknown): string {
-    return this.icons[value as ViewMode] ?? 'list-bullet';
+    return this.icons[value as ViewMode] ?? 'fa-solid fa-list';
   }
 }

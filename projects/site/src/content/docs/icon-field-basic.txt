@@ -1,0 +1,1 @@
+Wrap an `med-icon` with `medIconFieldIcon` (`position="left"` or `"right"`) and an `medInputText` input inside `<med-icon-field>`. Add `pl-9` or `pr-9` on the input so text never overlaps the icon.

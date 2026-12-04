@@ -1,0 +1,1 @@
+Place a `med-confirm-dialog` with a `key` in your template to set defaults and templates for every `confirm()` call that passes the same `key`. Its inputs mirror the call's options, and the call's own values win. Declare `#message`, `#headless` or `#content` on an `ng-template` inside the host; keys are matched exactly.

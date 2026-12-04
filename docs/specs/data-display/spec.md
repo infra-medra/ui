@@ -236,7 +236,7 @@ The data table SHALL, with `rowGroupMode="subheader"`, insert a subheader row pe
 
 ### REQ DAT-011: Data view
 
-`med-data-view` SHALL render one projected item per entry in `value` in order, using grid classes when `layout` is `grid` and list otherwise, and the empty label (customizable, or a `#empty` template) when empty. A `sortComparator` SHALL reorder items without mutating the source and SHALL apply before pagination; a null comparator SHALL keep the given order. `#header` and `#footer` templates SHALL be rendered around the list bound to `value`. A search box SHALL appear only when `filterPredicate` is set and SHALL narrow the items as the user types.
+`med-data-view` SHALL render the items of `value` in order, using grid classes (plus `gridClass`) when `layout` is `grid` and list classes otherwise, and the empty label (customizable, or a `#empty` template) when empty. Each item SHALL render through `#item`; when a `#list` (list layout) or `#grid` (grid layout) template is projected, it SHALL render the whole current page instead, receiving the page items as `$implicit`, inside a wrapper that carries `class` and, in grid layout, `gridClass`, without the built-in list or grid classes. A `sortComparator` SHALL reorder items without mutating the source and SHALL apply before pagination; a null comparator SHALL keep the given order. `#header` and `#footer` templates SHALL be rendered around the list, bound to `value` and receiving the current `layout` and a `changeLayout(layout)` callback. `layout` SHALL be two-way: `changeLayout` SHALL update it and emit `layoutChange`. A search box SHALL appear only when `filterPredicate` or `filterBy` is set and SHALL narrow the items as the user types.
 
 #### Scenario DAT-011.S1: Sort before page
 
@@ -244,15 +244,50 @@ The data table SHALL, with `rowGroupMode="subheader"`, insert a subheader row pe
 - **When** it renders
 - **Then** page 2 reflects the sorted order
 
+#### Scenario DAT-011.S2: Layout-specific page template
+
+- **Given** a data view in grid layout with a `#grid` template and an `#item` template, and a paginator of 2 rows
+- **When** it renders
+- **Then** the `#grid` template renders once with the 2 items of the first page
+- **And** the `#item` template does not render
+
+#### Scenario DAT-011.S3: Header switches the layout
+
+- **Given** a data view in list layout whose `#header` calls `changeLayout('grid')` on a button click
+- **When** the user clicks that button
+- **Then** the items render with grid classes and the `gridClass` classes
+- **And** `layoutChange` emits `'grid'`
+
+#### Scenario DAT-011.S4: Page template wrapper classes
+
+- **Given** a data view in grid layout with a `#grid` template, `class` `'gap-2'` and `gridClass` `'p-4'`
+- **When** it renders
+- **Then** the `#grid` template renders inside an element carrying `gap-2` and `p-4`
+- **And** that element carries none of the built-in grid classes
+
 ### REQ DAT-012: Data view paging, loading and lazy mode
 
-With `paginator`, the data view SHALL show only `rows` items per page with an embedded paginator (`rowsPerPageOptions` forwarded, `first` two-way, `pageChange` emitted) and SHALL hide the paginator for an empty dataset. With `loading` it SHALL replace the list with a loading row. With `lazy` it SHALL NOT slice `value`, SHALL use `totalRecords` for the paginator, SHALL emit `lazyLoad` on init (unless `lazyLoadOnInit` is false) and when `first` changes, and SHALL NOT emit when not lazy.
+With `paginator`, the data view SHALL show only `rows` items per page with an embedded paginator (`rowsPerPageOptions` forwarded, including a `{ showAll }` entry, `first` two-way, `pageChange` emitted) and SHALL hide the paginator for an empty dataset. With `loading` it SHALL replace the list with a loading row, whose icon a `#loadingIcon` template SHALL replace when projected. With `lazy` it SHALL NOT sort, filter or slice `value` on the client, SHALL use `totalRecords` for the paginator, SHALL emit `lazyLoad` with `{ first, rows, sortField, sortOrder, filter }` on init (unless `lazyLoadOnInit` is false) and whenever the page, page size, sort or search text changes, and SHALL NOT emit when not lazy.
 
 #### Scenario DAT-012.S1: Lazy init skipped
 
 - **Given** a lazy data view with `lazyLoadOnInit` false
 - **When** it initializes
 - **Then** no `lazyLoad` event is emitted
+
+#### Scenario DAT-012.S2: Lazy search reaches the server
+
+- **Given** a lazy data view with `filterBy` set, `sortField` `'title'` and `sortOrder` `-1`, on its second page
+- **When** the user types "soup" in the search box
+- **Then** `lazyLoad` emits `{ first: 0, rows, sortField: 'title', sortOrder: -1, filter: 'soup' }`
+- **And** `value` is rendered as given, without client-side filtering
+
+#### Scenario DAT-012.S3: Custom loading icon
+
+- **Given** a loading data view with a `#loadingIcon` template
+- **When** it renders
+- **Then** the template content replaces the default spinning icon
+- **And** the loading label is still shown
 
 ### REQ DAT-013: Tree structure and expansion
 
@@ -306,7 +341,7 @@ With `columnResizable`, each header cell SHALL have a drag handle that resizes o
 
 ### REQ DAT-018: Virtual scroller
 
-`med-virtual-scroller` SHALL render only a viewport of rows sized by the consumer class (not by content) with `itemSize` (default 40) fixed row height, and SHALL handle thousands of items without rendering one DOM row per item. It SHALL emit `lazyLoad` with the rendered range once when the item count is within `lazyLoadThreshold` of the rendered range, not for the same count again, and again after items grow past the threshold. `scrollIndexChange` SHALL emit `{first, last}` on the rendered range independently of the threshold. `scrollToIndex()` SHALL scroll to an item, optionally with a behavior. `loading` SHALL render a trailing spinner row; `orientation` `horizontal` SHALL scroll horizontally.
+`med-virtual-scroller` SHALL render only a viewport of rows sized by the consumer class (not by content) with `itemSize` (default 40) fixed row height, and SHALL handle thousands of items without rendering one DOM row per item. While `lazy` is `false` (default), it SHALL emit `lazyLoad` with the rendered range once when the item count is within `lazyLoadThreshold` of the rendered range, not for the same count again, and again after items grow past the threshold; placeholder lazy loading is defined in DAT-089. `scrollIndexChange` SHALL emit `{first, last}` on the rendered range independently of the threshold. `scrollToIndex()` SHALL scroll to an item, optionally with a behavior. `loading` SHALL render a trailing spinner row; `orientation` `horizontal` SHALL scroll horizontally.
 
 #### Scenario DAT-018.S1: Lazy only once per length
 
@@ -314,9 +349,16 @@ With `columnResizable`, each header cell SHALL have a drag handle that resizes o
 - **When** change detection runs repeatedly without the count changing
 - **Then** `lazyLoad` is emitted only once
 
+#### Scenario DAT-018.S2: Append-style lazy load by default
+
+- **Given** a virtual scroller of 3 items with `lazy` and `lazyLoadThreshold` unset
+- **When** it renders and its first range settles, then the consumer appends a fourth item
+- **Then** `lazyLoad` emitted once with `first` `3` after the first range
+- **And** emitted again with `first` `4` after the append
+
 ### REQ DAT-019: Timeline
 
-`med-timeline` SHALL render one list item per event in `value` with projected content, a marker for each (default dot, or a `#marker` template), and a connector between events but not after the last. It SHALL render nothing for an empty value. An `#opposite` template SHALL render in its own column before the marker bound to the event and be absent otherwise. `layout` SHALL support vertical (default) and horizontal, and `align` SHALL support left, right and alternate.
+`med-timeline` SHALL render one list item per event in `value` with projected content, a marker for each (default dot, or a `#marker` template), and a connector between events but not after the last. It SHALL render nothing for an empty value. An `#opposite` template SHALL render in its own column, before the marker in the DOM, bound to the event; without one, the opposite column SHALL render empty with `align` `alternate` and be absent otherwise. `layout` SHALL support vertical (default) and horizontal, and `align` SHALL support left (default), right and alternate in the vertical layout and top, bottom and alternate in the horizontal layout.
 
 #### Scenario DAT-019.S1: Connectors
 
@@ -326,7 +368,7 @@ With `columnResizable`, each header cell SHALL have a drag handle that resizes o
 
 ### REQ DAT-020: Organization chart
 
-`med-organization-chart` SHALL render the root and expanded descendants of `value` and nothing when `value` is null. Parents SHALL have a toggle (labels "Expand"/"Collapse" customizable) that hides or shows descendants while keeping the node, and SHALL emit `nodeExpand`/`nodeCollapse`; leaves SHALL have none. With no `selectionMode` no interactive buttons SHALL render. In single mode clicking or pressing Enter SHALL select a selectable node, re-selecting SHALL be a no-op and `selectable: false` nodes SHALL NOT select. In multiple mode nodes toggle in the selection array. Checkbox mode SHALL cascade downward to selectable descendants and upward to parents (leaving partially checked parents indeterminate), skipping `selectable: false` branches.
+`med-organization-chart` SHALL render the roots and expanded descendants of `value` and nothing when `value` is null. Parents SHALL have a toggle (labels "Expand"/"Collapse" customizable), unless `collapsible` is `false`, that hides or shows descendants while keeping the node, and SHALL emit `nodeExpand`/`nodeCollapse`; leaves SHALL have none. With no `selectionMode` no node SHALL be focusable or selectable. In single mode clicking or pressing Enter SHALL select a selectable node, re-selecting SHALL be a no-op and `selectable: false` nodes SHALL NOT select. In multiple mode nodes toggle in the selection array. Checkbox mode SHALL cascade downward to selectable descendants and upward to parents (leaving partially checked parents indeterminate), skipping `selectable: false` branches.
 
 #### Scenario DAT-020.S1: Cascade up
 
@@ -356,13 +398,38 @@ In the organization chart ArrowDown SHALL move focus from a node to its first ch
 
 ### REQ DAT-023: Scroll panel
 
-`med-scroll-panel` SHALL be a keyboard-focusable scrollable viewport (the host itself) projecting its content, with `aria-label` only when provided and a consumer `class` merged onto the host. `scrollTop(value)` SHALL scroll to the offset, clamping to the range between 0 and the maximum scrollable offset, and `refresh()` SHALL re-clamp the offset when content shrinks.
+`med-scroll-panel` SHALL be a keyboard-focusable scrollable viewport (the host itself, a `region`) projecting its content, named by `ariaLabel`, or by the element `ariaLabelledBy` references, in which case it SHALL have no `aria-label`; with neither it SHALL have no `aria-label` and no `aria-labelledby`. A consumer `class` SHALL be merged onto the host. `scrollTop(value)` SHALL scroll to the offset, clamping to the range between 0 and the maximum scrollable offset, and `refresh()` SHALL re-clamp the offset when content shrinks. When `step` is set, ArrowDown, ArrowUp, ArrowRight and ArrowLeft on the panel SHALL scroll it by `step` pixels on their axis and prevent the browser's own scrolling; when `step` is unset the keys SHALL keep their native behavior. The scrollbar's thumb color and thickness SHALL come from the `--med-scrollbar-thumb` and `--med-scrollbar-size` custom properties, which the host sets to its default values.
 
 #### Scenario DAT-023.S1: Overshoot clamp
 
 - **Given** a scroll panel with content taller than the viewport
 - **When** `scrollTop` is called with a value beyond the maximum
 - **Then** the offset is set to the maximum scrollable offset
+
+#### Scenario DAT-023.S2: Accessible name
+
+- **Given** a scroll panel with `ariaLabel` set to "Changelog" and `ariaLabelledBy` unset
+- **When** it renders, then `ariaLabelledBy` is set to `notes-title`
+- **Then** the region has `aria-label="Changelog"` and no `aria-labelledby`
+- **And** then it has `aria-labelledby="notes-title"` and no `aria-label`
+
+#### Scenario DAT-023.S3: Keyboard step
+
+- **Given** a scroll panel with content larger than the viewport on both axes and `step` set to 40
+- **When** the user presses ArrowDown twice, ArrowUp once and ArrowRight once
+- **Then** each key event is default-prevented, the vertical offset is 40 and the horizontal offset is 40
+
+#### Scenario DAT-023.S4: Native keys without step
+
+- **Given** a scroll panel with `step` unset
+- **When** the user presses ArrowDown
+- **Then** the key event is not default-prevented and the panel does not change its offset itself
+
+#### Scenario DAT-023.S5: Scrollbar custom properties
+
+- **Given** a scroll panel
+- **When** it renders
+- **Then** its classes set `--med-scrollbar-thumb` and `--med-scrollbar-size` to defaults, with a dark-mode default for the thumb, and its scrollbar color and WebKit thumb and size read those properties
 
 ### REQ DAT-024: Data table documentation page
 
@@ -1853,3 +1920,600 @@ When `virtualScroll` is `true` (and `lazy` is `false`), `<med-data-table>` SHALL
 - **Given** a `virtualScroll` + `virtualScrollColumns` table with `scrollHeight="200px"`, a left-frozen column, and 40 scrollable columns in a real browser
 - **When** the user scrolls horizontally to the middle of the table
 - **Then** the left-frozen column remains pinned on the left edge while middle columns appear in view and off-screen columns are omitted from the DOM
+
+### REQ DAT-064: Tree toggle indicator and empty templates
+
+`TreeComponent` SHALL support `#togglericon` (`TemplateRef<{ $implicit: boolean }>`) to customize the expand/collapse toggle icon in both recursive and `virtualScroll` modes, and SHALL render `#empty` (`TemplateRef<void>`) or `emptyMessage` (default `'No records found'`) when no visible nodes exist.
+
+#### Scenario DAT-064.S1: Custom togglericon and empty template
+
+- **Given** a `med-tree` with a `#togglericon` template and an `#empty` template
+- **When** the tree has nodes and when its visible nodes are empty
+- **Then** the custom `#togglericon` renders in place of the default chevron and `#empty` renders when empty
+
+### REQ DAT-065: Tree loading mask and per-node loading icon
+
+`TreeComponent` SHALL support `loading` (`boolean`, default `false`) and `loadingMode` (`'mask' | 'icon'`, default `'mask'`), and `TreeNode` SHALL support optional `loading?: boolean`. When `loading` is true in `'mask'` mode, `med-tree` SHALL render a loading mask overlay (`data-slot="loading-mask"`); when `node.loading` is true (or `loading` is true in `'icon'` mode), the node toggle SHALL render a spinning loading icon.
+
+#### Scenario DAT-065.S1: Loading mask and node loading icon
+
+- **Given** a `med-tree` with `loading="true"` (`loadingMode="mask"`) and a node with `loading: true`
+- **When** it renders
+- **Then** the `data-slot="loading-mask"` overlay renders in mask mode and a spinning icon renders on the loading node
+
+### REQ DAT-066: Tree nodeCollapse, nodeSelect, nodeUnselect, and nodeContextMenu events
+
+`TreeComponent` SHALL emit `nodeCollapse` when an expanded node collapses, `nodeSelect` and `nodeUnselect` when a node is selected or unselected, and `nodeContextMenu` with `{ originalEvent, node }` on row `contextmenu`.
+
+#### Scenario DAT-066.S1: Collapse, select, unselect, and contextmenu events
+
+- **Given** a `med-tree` in `multiple` selection mode
+- **When** the user selects a node, unselects it, collapses a parent node, and right-clicks a row
+- **Then** `nodeSelect`, `nodeUnselect`, `nodeCollapse`, and `nodeContextMenu` emit with the corresponding node
+
+### REQ DAT-067: TreeTable size, gridlines, and checkbox selection
+
+`TreeTableComponent` SHALL support `size` (`'sm' | 'default' | 'lg'`), `showGridlines` (`boolean`), and `selectionMode="checkbox"` (with `propagateSelectionUp` and `propagateSelectionDown` defaulting to `true`, exposing `aria-checked` on rows).
+
+#### Scenario DAT-067.S1: Size, gridlines, and checkbox selection
+
+- **Given** a `med-tree-table` with `size="sm"`, `showGridlines="true"`, and `selectionMode="checkbox"`
+- **When** it renders and the user clicks a parent row
+- **Then** compact padding and vertical cell borders apply, and clicking the parent selects both the parent and its descendants with `aria-checked="true"`
+
+### REQ DAT-068: TreeTable filtering and loading mask
+
+`TreeTableComponent` SHALL support `filterable` / `filterPlaceholder` (filtering nodes across column fields while keeping matching ancestor paths visible) and `loading` / `loadingLabel` (rendering `data-slot="loading-mask"` with `role="status"` and `inert="true"` / `aria-busy="true"` on the table).
+
+#### Scenario DAT-068.S1: Filterable rows and loading mask
+
+- **Given** a `med-tree-table` with `filterable="true"` and `loading`
+- **When** the user types a matching descendant query and when `loading` is toggled to `true`
+- **Then** only matching rows and their ancestors remain visible, and toggling `loading` renders `data-slot="loading-mask"` with `role="status"`
+
+### REQ DAT-069: TreeTable lazy expansion and context menu events
+
+`TreeTableNode<T>` SHALL accept `leaf?: boolean` so nodes with `leaf: false` render an expand toggle before `children` are populated, and `TreeTableComponent` SHALL emit `nodeExpand`, `nodeCollapse`, and `nodeContextMenu` (`{ originalEvent, node }`).
+
+#### Scenario DAT-069.S1: Lazy expand, collapse, and context menu
+
+- **Given** a `med-tree-table` with a `leaf: false` collapsed node
+- **When** the user expands it, collapses it, and right-clicks a row
+- **Then** `nodeExpand`, `nodeCollapse`, and `nodeContextMenu` emit with the corresponding node
+
+### REQ DAT-070: Data view sort field and order
+
+`med-data-view` SHALL sort the items by the `sortField` property when it is set and `sortComparator` is null: ascending for `sortOrder` `1` (default) and descending for `-1`, comparing strings with `localeCompare`, numbers and dates numerically, and placing `null`/`undefined` values last, without mutating `value`, before pagination. `sortField` and `sortOrder` SHALL be two-way, and `sortChange` SHALL emit `{ sortField, sortOrder }` when either input changes after the first render. When `sortComparator` is set it SHALL take priority over `sortField`.
+
+#### Scenario DAT-070.S1: Descending by field
+
+- **Given** items with titles "Bean stew", "Apple pie" and "Corn soup", `sortField` `'title'` and `sortOrder` `-1`
+- **When** it renders
+- **Then** the items render as "Corn soup", "Bean stew", "Apple pie"
+- **And** `value` keeps its original order
+
+#### Scenario DAT-070.S2: Sort change event
+
+- **Given** a data view sorted by `'title'` ascending
+- **When** the consumer sets `sortOrder` to `-1`
+- **Then** `sortChange` emits `{ sortField: 'title', sortOrder: -1 }`
+
+#### Scenario DAT-070.S3: Comparator priority
+
+- **Given** a data view with both a `sortComparator` and a `sortField`
+- **When** it renders
+- **Then** the items follow the comparator
+
+### REQ DAT-071: Data view field filter
+
+When `filterBy` lists one or more property names and `filterPredicate` is null, `med-data-view` SHALL show the search box and keep only the items where at least one listed property, converted to text, contains the trimmed query, comparing in lower case with `filterLocale` (`toLocaleLowerCase`; the runtime default locale when unset). An empty query SHALL keep every item. Filtering SHALL apply before sorting and pagination, and SHALL reset `first` to 0 when the query changes. When `filterPredicate` is set it SHALL take priority over `filterBy`.
+
+#### Scenario DAT-071.S1: Match on any listed field
+
+- **Given** items `{ title: 'Corn soup', cuisine: 'Mexican' }` and `{ title: 'Apple pie', cuisine: 'American' }` with `filterBy` `['title', 'cuisine']`
+- **When** the user types "MEX" in the search box
+- **Then** only "Corn soup" renders
+
+#### Scenario DAT-071.S2: Locale-aware case folding
+
+- **Given** an item with the title "İzmir köfte", `filterBy` `['title']` and `filterLocale` `'tr'`
+- **When** the user types "İZMİR"
+- **Then** the item renders
+
+### REQ DAT-072: Data view paginator options
+
+With `paginator`, `med-data-view` SHALL render its paginator below the items for `paginatorPosition` `'bottom'` (default), above them for `'top'`, and in both places for `'both'`, sharing one `first`/`rows` state. It SHALL forward `paginatorClass` as the paginator's `class`, `alwaysShowPaginator` (default `true`; `false` hides the paginator only when every item fits on one page both at `rows` and at the page size in effect, so choosing a larger page size such as a `{ showAll }` entry keeps the paginator), `pageLinks` (default 5), `showPageLinks`, `showFirstLastIcon`, `showJumpToPageDropdown`, `showCurrentPageReport` (default `true`) as the page report's visibility, `currentPageReportTemplate`, `paginatorDropdownAppendTo` and `paginatorDropdownScrollHeight` to the paginator, and SHALL label the paginator with `paginatorAriaLabel` (default "Pagination"), or, with `'both'`, the top one with `topPaginatorAriaLabel` (default "Pagination, top") and the bottom one with `bottomPaginatorAriaLabel` (default "Pagination, bottom"). It SHALL render projected `#paginatorStart`, `#paginatorEnd` and `#paginatorDropdownItem` templates as the paginator's start, end and page-size option templates, with the paginator's context. It SHALL forward `paginatorPreviousLabel`, `paginatorNextLabel`, `paginatorFirstPageLabel`, `paginatorLastPageLabel`, `paginatorPageLabel`, `paginatorRowsPerPageLabel`, `paginatorJumpToPageLabel` and `paginatorSummaryLabelTemplate` as the paginator's `previousLabel`, `nextLabel`, `firstPageLabel`, `lastPageLabel`, `pageLabel`, `rowsPerPageLabel`, `jumpToPageLabel` and `summaryLabelTemplate`, keeping the paginator's English defaults when unset.
+
+#### Scenario DAT-072.S1: Paginator on both sides
+
+- **Given** a data view with 12 items, `rows` 5 and `paginatorPosition` `'both'`
+- **When** the user clicks Next page on the top paginator
+- **Then** the items of page 2 render
+- **And** both paginators mark page 2 as current
+- **And** the top paginator is labelled "Pagination, top" and the bottom one "Pagination, bottom"
+
+#### Scenario DAT-072.S2: Forwarded paginator controls
+
+- **Given** a data view with `showJumpToPageDropdown`, `showFirstLastIcon`, `showCurrentPageReport` false, `pageLinks` 3 and a `#paginatorStart` template
+- **When** it renders
+- **Then** the paginator shows a Go to page dropdown, First and Last page buttons, 3 page links and the start template content
+- **And** it shows no page report
+
+#### Scenario DAT-072.S3: Single page hidden
+
+- **Given** a data view with 3 items, `rows` 5 and `alwaysShowPaginator` false
+- **When** it renders
+- **Then** no paginator renders
+
+#### Scenario DAT-072.S4: Show all keeps the paginator
+
+- **Given** a data view with 12 items, `rows` 5, `alwaysShowPaginator` false and `rowsPerPageOptions` `[5, { showAll: 'All' }]`
+- **When** the user chooses "All" in the page-size dropdown
+- **Then** all 12 items render
+- **And** the paginator still renders, so the user can choose 5 again
+
+#### Scenario DAT-072.S5: Overridable paginator strings
+
+- **Given** a data view with `showFirstLastIcon`, `showJumpToPageDropdown`, `rowsPerPageOptions` and every `paginator*Label` input and `paginatorSummaryLabelTemplate` set
+- **When** it renders
+- **Then** the paginator's previous, next, first, last, page, rows-per-page and go-to-page controls carry those labels
+- **And** the page summary uses `paginatorSummaryLabelTemplate`
+
+#### Scenario DAT-072.S6: Single top paginator with class and templates
+
+- **Given** a data view with `paginatorPosition` `'top'`, `paginatorClass`, `currentPageReportTemplate`, `rowsPerPageOptions`, a `#paginatorEnd` template and a `#paginatorDropdownItem` template
+- **When** it renders
+- **Then** one paginator renders above the items, labelled "Pagination" and carrying the `paginatorClass` classes
+- **And** it shows the report from `currentPageReportTemplate`, the end template content, and the page-size dropdown through the `#paginatorDropdownItem` template
+
+### REQ DAT-073: Data view documentation page
+
+The DataView documentation page SHALL declare an ordered `EXAMPLES` list feeding its "On this page" index, with entries Basic, Pagination, Sorting, Layout, Loading, Templates, Filter, Lazy and Accessibility, each with an `example-` id resolving to a section that holds English prose, a live demo and a code block of that demo's template. The Layout example SHALL switch layouts with a labelled `med-select-button` placed in the `#header` template. A demo SHALL NOT use an input, output or template the component does not implement.
+
+#### Scenario DAT-073.S1: Every example section is reachable
+
+- **Given** the DataView documentation page
+- **When** the user follows each "On this page" link
+- **Then** the matching section shows prose, a working demo and a code block
+- **And** the page logs no console or hydration errors
+
+### REQ DAT-074: Data view lazy load event
+
+The `lazyLoad` payload SHALL be a `DataViewLazyLoadEvent` with `first`, `rows`, `sortField` (`null` when unset), `sortOrder` and `filter` (the trimmed search text, `''` when empty). Changing the sort or the search text in lazy mode SHALL reset `first` to 0 and emit a single event for that change.
+
+#### Scenario DAT-074.S1: One event per sort change
+
+- **Given** a lazy data view on its third page
+- **When** the consumer sets `sortField` to `'minutes'`
+- **Then** `lazyLoad` emits exactly once, with `first` 0 and `sortField` `'minutes'`
+
+#### Scenario DAT-074.S2: Default payload on init
+
+- **Given** a lazy data view with only `lazy` and `totalRecords` set
+- **When** it initializes
+- **Then** `lazyLoad` emits exactly `{ first: 0, rows: 10, sortField: null, sortOrder: 1, filter: '' }`
+
+### REQ DAT-075: Organization chart roots and spacing
+
+`med-organization-chart` SHALL render every node of `value` as a root, side by side in array order, when `value` is an array, and SHALL render a single node `value` as the only root, as before. Roots SHALL be siblings for ArrowLeft, ArrowRight, Home and End, and ArrowUp on a root SHALL keep focus. `gap` SHALL set, in pixels, the horizontal space between sibling subtrees and the vertical space between a node and its row of children: a number sets both, `[horizontal, vertical]` sets each, and the default is `32` for both.
+
+#### Scenario DAT-075.S1: Several roots
+
+- **Given** `value` `[{ label: 'Sales' }, { label: 'Support' }]` and `selectionMode` `'single'`
+- **When** the user focuses "Sales" and presses ArrowRight, then ArrowUp
+- **Then** both roots render, "Sales" before "Support"
+- **And** focus is on "Support" after ArrowRight and stays there after ArrowUp
+
+#### Scenario DAT-075.S2: Gap pair
+
+- **Given** a root with two children and `gap` `[40, 24]`
+- **When** it renders
+- **Then** each child column has 20px of horizontal padding on each side
+- **And** the connector above the children row and the one above each child are each 12px tall
+
+#### Scenario DAT-075.S3: Gap number and default
+
+- **Given** one chart with `gap` `10` and another with `gap` unset, each a root with two children
+- **When** they render
+- **Then** the first chart's child columns have 5px of horizontal padding on each side and its connectors are 5px tall
+- **And** the second chart's child columns have 16px of horizontal padding on each side and its connectors are 16px tall
+
+### REQ DAT-076: Organization chart collapsible and collapsed keys
+
+When `collapsible` is `false`, `med-organization-chart` SHALL render no collapse toggle and SHALL show the children of every node, whatever its `expanded`. When `collapsible` is `true` (default) and `collapsedKeys` is not `null`, a node with a `key` SHALL be collapsed exactly when `collapsedKeys[key]` is `true`, SHALL follow later changes of `collapsedKeys`, and toggling it (button or ArrowDown) SHALL write a new `collapsedKeys` object with that key set to `true` when collapsing and removed when expanding, besides emitting `nodeCollapse`/`nodeExpand`. Nodes without a `key`, and every node while `collapsedKeys` is `null` (default), SHALL keep their own state seeded from `expanded`.
+
+#### Scenario DAT-076.S1: Not collapsible
+
+- **Given** `collapsible` `false` and a root whose child "Ops" has `expanded` `false` and a child "Infra"
+- **When** it renders
+- **Then** no collapse toggle renders
+- **And** "Infra" renders
+
+#### Scenario DAT-076.S2: Controlled collapse
+
+- **Given** a root `{ key: 'ceo', label: 'CEO' }` with children `{ key: 'cto', label: 'CTO' }` (with a child labelled "Engineer") and `{ key: 'cfo', label: 'CFO' }`, and `[(collapsedKeys)]` bound to `{ cto: true }`
+- **When** it renders and the user activates the root's collapse toggle
+- **Then** before the toggle "Engineer" is hidden while "CTO" and "CFO" render
+- **And** after it the bound `collapsedKeys` is `{ cto: true, ceo: true }` and `nodeCollapse` emitted the root
+
+#### Scenario DAT-076.S3: Expanding writes the key out
+
+- **Given** the chart of DAT-076.S2 with `collapsedKeys` `{ cto: true }`
+- **When** the user activates the "CTO" expand toggle
+- **Then** "Engineer" renders
+- **And** the bound `collapsedKeys` is `{}` and `nodeExpand` emitted "CTO"
+
+#### Scenario DAT-076.S4: Consumer changes the keys
+
+- **Given** the chart of DAT-076.S2 with `collapsedKeys` `{ cto: true }`
+- **When** the consumer sets `collapsedKeys` to `{}`, then to `{ ceo: true }`
+- **Then** after `{}` "Engineer" renders
+- **And** after `{ ceo: true }` only the root renders
+
+### REQ DAT-077: Organization chart selectable switch and select events
+
+When `selectable` is `false`, no node SHALL be focusable or selectable, whatever `selectionMode`. When a user click, Enter or Space changes whether the activated node is in the selection, `med-organization-chart` SHALL emit `nodeSelect` with that node when it becomes selected and `nodeUnselect` when it stops being selected; activating the already-selected node in single mode SHALL emit nothing.
+
+#### Scenario DAT-077.S1: Selection switched off
+
+- **Given** `selectionMode` `'single'` and `selectable` `false`
+- **When** the user clicks the root
+- **Then** no node has a `tabindex` and the selection stays `null`
+- **And** `nodeSelect` does not emit
+
+#### Scenario DAT-077.S2: Single mode events
+
+- **Given** `selectionMode` `'single'`
+- **When** the user clicks "CTO", presses Enter on the root, then clicks the root again
+- **Then** `nodeSelect` emitted "CTO", then the root, and nothing more
+- **And** `nodeUnselect` never emitted
+
+#### Scenario DAT-077.S3: Multiple mode events
+
+- **Given** `selectionMode` `'multiple'`
+- **When** the user clicks "CTO", then presses Space on "CTO"
+- **Then** `nodeSelect` emitted "CTO" once
+- **And** `nodeUnselect` emitted "CTO" once
+
+#### Scenario DAT-077.S4: Checkbox mode events
+
+- **Given** `selectionMode` `'checkbox'` and "CTO" with children "Engineer A" and "Engineer B"
+- **When** the user clicks "CTO" twice
+- **Then** `nodeSelect` emitted "CTO" once and `nodeUnselect` emitted "CTO" once
+- **And** neither emitted any other node
+
+### REQ DAT-078: Organization chart tree semantics
+
+`med-organization-chart` SHALL render its roots inside an element with `role="tree"`, which SHALL have `aria-multiselectable="true"` in `'multiple'` and `'checkbox'` modes and no `aria-multiselectable` otherwise. Each node box SHALL have `role="treeitem"` and `aria-level` (1 for roots, plus one per level); a node with children SHALL have `aria-expanded` matching its state and `aria-owns` naming the `role="group"` element that holds its children; a leaf SHALL have neither. With selection on, a selectable node SHALL have `aria-selected` (`'single'`/`'multiple'`) or `aria-checked` (`'checkbox'`, `mixed` when partly checked); without selection no node SHALL have either. The list items that hold nodes SHALL have `role="none"`.
+
+#### Scenario DAT-078.S1: Roles and levels
+
+- **Given** a root "CEO" with a child "CTO" that has a child "Engineer", and no `selectionMode`
+- **When** it renders
+- **Then** the tree has no `aria-multiselectable`, the three node boxes are treeitems with `aria-level` 1, 2 and 3, and every node-holding list item has `role="none"`
+- **And** "CEO" and "CTO" own a `group` that holds their children, "Engineer" has no `aria-owns` or `aria-expanded`, and no node has `aria-selected` or `aria-checked`
+
+#### Scenario DAT-078.S2: Expanded state
+
+- **Given** the chart of DAT-078.S1
+- **When** the user collapses "CTO"
+- **Then** "CTO" has `aria-expanded="false"` and "CEO" `aria-expanded="true"`
+
+#### Scenario DAT-078.S3: Selection attributes
+
+- **Given** the chart of DAT-078.S1 with `selectionMode` `'multiple'`, and the same chart with `selectionMode` `'checkbox'`
+- **When** the user selects "Engineer" in each
+- **Then** in the first, the tree has `aria-multiselectable="true"`, "Engineer" has `aria-selected="true"` and "CEO" `aria-selected="false"`
+- **And** in the second, the tree has `aria-multiselectable="true"`, "Engineer", "CTO" and "CEO" have `aria-checked="true"`, and none has `aria-selected`
+
+#### Scenario DAT-078.S4: Single mode tree
+
+- **Given** the chart of DAT-078.S1 with `selectionMode` `'single'`
+- **When** it renders
+- **Then** the tree has no `aria-multiselectable`
+- **And** every node has `aria-selected="false"` and `tabindex="0"`
+
+### REQ DAT-079: Organization chart documentation page
+
+The `/docs/components/organization-chart` page SHALL list its examples in an `EXAMPLES` index and render, for each of Basic, Collapsible, Controlled, Content, Single selection, Multiple selection, Checkbox selection and Accessibility, a section with an `example-*` heading reachable from "On this page", English prose, a live demo and its code block, without console or hydration errors.
+
+#### Scenario DAT-079.S1: Every example section works
+
+- **Given** the built docs site
+- **When** a visitor opens `/docs/components/organization-chart` and follows each "On this page" link
+- **Then** each of the eight sections scrolls into view with its prose, demo and code block
+- **And** collapsing a node, the expand-all and collapse-all buttons, the custom node content with its custom toggle icon, single, multiple and checkbox selection with their event logs, and the keyboard path of the accessibility demo behave as each section describes, with no console or hydration error
+
+### REQ DAT-080: Organization chart node template
+
+A projected `#node` template SHALL render inside every node box in place of the label text, receiving the node as `$implicit` and its `level`, `expanded` and `selected`. The built-in toggle and checkbox SHALL still render next to it, and the treeitem SHALL be labelled by the element that holds the rendered template.
+
+#### Scenario DAT-080.S1: Template content and context
+
+- **Given** `selectionMode` `'single'`, a root `{ label: 'CEO', data: { title: 'Chief Executive' } }` with a child `{ label: 'CTO', data: { title: 'Chief Technology' } }`, and a `#node` template showing `data.title`, `level`, `expanded` and `selected`
+- **When** the user clicks "CTO"
+- **Then** the root box shows "Chief Executive 1 open no" and the child box "Chief Technology 2 open yes"
+- **And** neither box shows its plain `label`
+
+#### Scenario DAT-080.S2: Built-in controls and name kept
+
+- **Given** the chart of DAT-080.S1 with `selectionMode` `'checkbox'`
+- **When** it renders
+- **Then** the root box still has its collapse toggle and both boxes their checkbox
+- **And** each treeitem's `aria-labelledby` names an element inside its box holding the template content "Chief Executive" or "Chief Technology"
+
+### REQ DAT-081: Organization chart toggle templates and keys
+
+A projected `#togglerIcon` template SHALL replace the icon inside every built-in collapse toggle, receiving the node's `expanded` as `$implicit`; the toggle SHALL keep its `aria-label` and `aria-expanded`. A projected `#collapseButton` template SHALL replace the whole toggle of every parent, receiving `$implicit` (the node), `expanded` and `toggle()`, which SHALL collapse or expand the node, update `collapsedKeys` and emit `nodeCollapse`/`nodeExpand` exactly as the built-in toggle does. Neither template SHALL render when `collapsible` is `false` or on a leaf. Clicks and keydown events inside the toggle area, built in or templated, SHALL not reach the node box, so they never select the node; Enter or Space on the built-in toggle SHALL collapse or expand the node.
+
+#### Scenario DAT-081.S1: Toggler icon
+
+- **Given** a root with one child and a `#togglerIcon` template showing "minus" when expanded and "plus" otherwise
+- **When** the user activates the toggle
+- **Then** before, the toggle shows "minus", has no built-in icon and is named "Collapse"
+- **And** after, it shows "plus", is named "Expand" and has `aria-expanded="false"`
+
+#### Scenario DAT-081.S2: Collapse button
+
+- **Given** `selectionMode` `'single'`, a root `{ key: 'root', label: 'Root' }` with one child, `[(collapsedKeys)]` bound to `{}`, and a `#collapseButton` template with a button calling `toggle()` and showing `expanded`
+- **When** the user clicks that button
+- **Then** no built-in toggle renders, the child is hidden, the button shows "false", `collapsedKeys` is `{ root: true }` and `nodeCollapse` emitted the root
+- **And** the selection stays `null`
+
+#### Scenario DAT-081.S3: Not collapsible or leaf
+
+- **Given** `collapsible` `false`, a root with one leaf child, and both a `#togglerIcon` and a `#collapseButton` template
+- **When** it renders
+- **Then** neither template renders in any box
+
+#### Scenario DAT-081.S4: Keys on the built-in toggle
+
+- **Given** `selectionMode` `'single'` and a root with one child
+- **When** the user presses Enter on the root's toggle, then Space on it
+- **Then** after Enter the child is hidden and after Space it renders again
+- **And** the selection stays `null`
+
+### REQ DAT-082: Organization chart checkbox icon template
+
+In `'checkbox'` mode a projected `#checkboxIcon` template SHALL replace the check and partial icons inside every built-in checkbox, receiving `checked` as `$implicit` and `partial`; the box keeps `aria-checked`. Outside checkbox mode it SHALL not render.
+
+#### Scenario DAT-082.S1: Checkbox icon states
+
+- **Given** `selectionMode` `'checkbox'`, a root with children "A" and "B", and a `#checkboxIcon` template showing "on", "part" or "off"
+- **When** the user checks "A"
+- **Then** "A" shows "on", "B" shows "off" and the root shows "part"
+- **And** no checkbox has a built-in icon and the root has `aria-checked="mixed"`
+
+#### Scenario DAT-082.S2: Only in checkbox mode
+
+- **Given** `selectionMode` `'multiple'` and a `#checkboxIcon` template
+- **When** it renders
+- **Then** the template renders in no box
+
+### REQ DAT-083: Timeline ordered list and accessible name
+
+`med-timeline` SHALL render its events as the items of one ordered list (`<ol>`), in `value` order. `ariaLabel` SHALL set the list's `aria-label` and `ariaLabelledBy` its `aria-labelledby`; while either is unset (default) the list SHALL have no such attribute. The list SHALL add no ARIA role of its own.
+
+#### Scenario DAT-083.S1: Ordered list
+
+- **Given** a timeline of the events "Ordered", "Shipped" and "Delivered", with `ariaLabel` and `ariaLabelledBy` unset
+- **When** it renders
+- **Then** one `<ol>` holds three `<li>` items in that order and no `<ul>` renders
+- **And** the `<ol>` has no `role`, `aria-label` or `aria-labelledby` attribute
+
+#### Scenario DAT-083.S2: Named list
+
+- **Given** one timeline with `ariaLabel` `'Order history'` and another with `ariaLabelledBy` `'history-heading'`
+- **When** they render
+- **Then** the first `<ol>` has `aria-label="Order history"` and no `aria-labelledby`
+- **And** the second `<ol>` has `aria-labelledby="history-heading"` and no `aria-label`
+
+### REQ DAT-084: Timeline alignment
+
+With `align` `alternate`, `med-timeline` SHALL render an opposite column on every event, before the marker in the DOM, holding the `#opposite` template when one is projected and empty otherwise, in both layouts; even-indexed events (0, 2, …) SHALL keep the DOM order and odd-indexed events SHALL be reversed. With any other `align`, the opposite column SHALL render only when an `#opposite` template is projected. In the vertical layout, `right` SHALL reverse every event, `left` SHALL reverse none, and `top` and `bottom` SHALL behave as `left`; on an event whose marker is on the left the content column SHALL be text-aligned left and the opposite column right, and on a reversed event the content column SHALL be text-aligned right and the opposite column left. In the horizontal layout, `bottom` SHALL reverse every event, `top` SHALL reverse none, and `left` and `right` SHALL behave as `top`.
+
+#### Scenario DAT-084.S1: Alternate centers the marker without an opposite template
+
+- **Given** a vertical timeline of three events with `align` `alternate` and no `#opposite` template
+- **When** it renders
+- **Then** each event has an empty opposite column, then the marker column, then the content column, in DOM order
+- **And** the first and third events are not reversed and the second is
+
+#### Scenario DAT-084.S2: Alternate in the horizontal layout
+
+- **Given** a horizontal timeline of two events with `align` `alternate` and no `#opposite` template
+- **When** it renders
+- **Then** each event has an empty opposite column before its marker column
+- **And** the first event is not reversed and the second is
+
+#### Scenario DAT-084.S3: Right alignment text
+
+- **Given** a vertical timeline of two events with `align` `right` and an `#opposite` template
+- **When** it renders
+- **Then** every event is reversed
+- **And** every content column is text-aligned right and every opposite column left
+
+#### Scenario DAT-084.S4: Left alignment keeps the compact layout
+
+- **Given** a vertical timeline of two events with `align` unset and no `#opposite` template
+- **When** it renders
+- **Then** no event has an opposite column and no event is reversed
+- **And** every content column is text-aligned left
+
+### REQ DAT-085: Timeline template context
+
+The `#content`, `#marker` and `#opposite` templates of `med-timeline` SHALL each receive, for every event, a context whose `$implicit` is the event, `index` its position in `value`, `first` whether it is the first event and `last` whether it is the last.
+
+#### Scenario DAT-085.S1: Context fields in every template
+
+- **Given** a timeline of the events "A", "B" and "C" with `#content`, `#marker` and `#opposite` templates that each print `$implicit`, `index`, `first` and `last`
+- **When** it renders
+- **Then** each template prints "A 0 true false", "B 1 false false" and "C 2 false true" for the three events, in order
+- **And** the event "B" in each template is the same object as `value[1]`
+
+### REQ DAT-086: Timeline documentation page
+
+The `/docs/components/timeline` page SHALL list its examples in an `EXAMPLES` index and render, for each of Basic, Alignment, Opposite, Horizontal, Custom and Accessibility, a section with an `example-*` heading reachable from "On this page", English prose, a live demo and its code block, without console or hydration errors.
+
+#### Scenario DAT-086.S1: Every example section works
+
+- **Given** the built docs site
+- **When** a visitor opens `/docs/components/timeline` and follows each "On this page" link
+- **Then** each of the six sections scrolls into view with its prose, demo and code block
+- **And** the Alignment demo shows left, right and alternate timelines, the Horizontal demo shows horizontal timelines, the Custom demo shows its icon markers and numbered steps, and the Accessibility demo's ordered list is named by its heading, with no console or hydration error
+
+### REQ DAT-087: Virtual scroller list semantics
+
+The viewport of `med-virtual-scroller` SHALL have `role="list"` and `tabindex` equal to the `tabindex` input (default `0`). `ariaLabel` SHALL set its `aria-label` and `ariaLabelledBy` its `aria-labelledby`; while either is unset (default) the viewport SHALL have no such attribute. Each rendered row SHALL have `role="listitem"`, `aria-setsize` equal to the number of items and `aria-posinset` equal to its index plus one. The trailing row that `loading` renders SHALL have `role="listitem"` and its spinner SHALL be labelled by `loadingLabel` (default `'Loading'`).
+
+#### Scenario DAT-087.S1: List roles and positions
+
+- **Given** a virtual scroller of 1,000 items with `ariaLabel`, `ariaLabelledBy` and `tabindex` unset
+- **When** the rendered range is items 500 to 502
+- **Then** the viewport has `role="list"`, `tabindex="0"` and no `aria-label` or `aria-labelledby`
+- **And** the three rendered rows have `role="listitem"`, `aria-setsize="1000"` and `aria-posinset` 501, 502 and 503, in order
+
+#### Scenario DAT-087.S2: Named list and custom tab index
+
+- **Given** one virtual scroller with `ariaLabel` `'Build log'` and `tabindex` `-1`, and another with `ariaLabelledBy` `'log-heading'`
+- **When** they render
+- **Then** the first viewport has `aria-label="Build log"`, `tabindex="-1"` and no `aria-labelledby`
+- **And** the second viewport has `aria-labelledby="log-heading"` and no `aria-label`
+
+#### Scenario DAT-087.S3: Loading row
+
+- **Given** one virtual scroller with `loading` `true` and `loadingLabel` `'Fetching rows'`, and another with `loading` `true` and `loadingLabel` unset
+- **When** they render
+- **Then** each has a trailing row with `role="listitem"` holding a spinner
+- **And** the first spinner is labelled "Fetching rows" and the second "Loading"
+
+### REQ DAT-088: Virtual scroller item templates
+
+`med-virtual-scroller` SHALL render each item with the template declared as `#item`, or else with its unnamed projected template, passing a context whose `$implicit` is the item, `index` its position in `items`, `count` the number of items, `first` and `last` whether it is the first or last item, and `even` and `odd` the parity of `index`. When a `#loadingItem` template is projected, it SHALL render instead, with the same context, for every item that is `null` or `undefined`; without one, such items SHALL render with the item template.
+
+#### Scenario DAT-088.S1: Item context
+
+- **Given** a virtual scroller of the items "A", "B" and "C" with an unnamed template that prints `$implicit`, `index`, `count`, `first`, `last`, `even` and `odd`
+- **When** it renders all three items
+- **Then** the rows print "A 0 3 true false true false", "B 1 3 false false false true" and "C 2 3 false true true false"
+
+#### Scenario DAT-088.S2: Named item and loading item templates
+
+- **Given** a virtual scroller of the items "A", `null`, "C" and `undefined` with an `#item` template that prints the item and a `#loadingItem` template that prints "Loading row" and `index`
+- **When** it renders all four items
+- **Then** the rows print "A", "Loading row 1", "C" and "Loading row 3", in order
+- **And** the same items with only the `#item` template render four rows with the item template
+
+### REQ DAT-089: Virtual scroller placeholder lazy loading
+
+When `lazy` is `true`, `med-virtual-scroller` SHALL NOT emit the append-style `lazyLoad` of DAT-018 and SHALL instead, on each rendered range change, consider the indices in the range (capped at the item count) that no earlier `lazyLoad` covered since the item count last changed. With `step` greater than `0` it SHALL emit `lazyLoad` once for each `step`-sized block (`first` a multiple of `step`, `last` the next multiple capped at the item count) that holds such an index, in ascending order; with `step` `0` (default) it SHALL emit `lazyLoad` once with `first` the lowest such index and `last` one past the highest. `last` SHALL be exclusive. A change of the item count SHALL forget every earlier request; replacing `items` with an array of the same length SHALL NOT.
+
+#### Scenario DAT-089.S1: Step blocks
+
+- **Given** `lazy` `true`, `step` `20` and 100 items, all `null`
+- **When** the rendered range becomes 0 to 5, then 15 to 25, then 0 to 5 again
+- **Then** `lazyLoad` emitted `{ first: 0, last: 20 }`, then `{ first: 20, last: 40 }`
+- **And** nothing more
+
+#### Scenario DAT-089.S2: Unrequested span without step
+
+- **Given** `lazy` `true`, `step` unset and 100 items, all `null`
+- **When** the rendered range becomes 0 to 10, then 5 to 15, then 98 to 104
+- **Then** `lazyLoad` emitted `{ first: 0, last: 10 }`, then `{ first: 10, last: 15 }`, then `{ first: 98, last: 100 }`
+- **And** the append-style `lazyLoad` of DAT-018 never emitted
+
+#### Scenario DAT-089.S3: Loaded data keeps the requests, a new count forgets them
+
+- **Given** `lazy` `true`, `step` `20`, 100 `null` items and a rendered range of 0 to 5 that requested `{ first: 0, last: 20 }`
+- **When** the consumer replaces `items` with 100 items whose first 20 are loaded, the range becomes 0 to 5 again, then the consumer sets 50 `null` items and the range becomes 0 to 5
+- **Then** no `lazyLoad` emitted after the same-length replacement
+- **And** `lazyLoad` emitted `{ first: 0, last: 20 }` after the 50-item change
+
+### REQ DAT-090: Virtual scroller documentation page
+
+The `/docs/components/virtual-scroller` page SHALL list its examples in an `EXAMPLES` index and render, for each of Basic, Horizontal, Grid, Delay, Loading, Lazy, Infinite scroll, Programmatic, Template and Accessibility, a section with an `example-*` heading reachable from "On this page", English prose, a live demo and its code block, without console or hydration errors.
+
+#### Scenario DAT-090.S1: Every example section works
+
+- **Given** the built docs site
+- **When** a visitor opens `/docs/components/virtual-scroller` and follows each "On this page" link
+- **Then** each of the ten sections scrolls into view with its prose, demo and code block
+- **And** the Basic list scrolls to later rows, the Horizontal list scrolls sideways, the Grid scrolls down and sideways, the Delay demo shows loader rows while it waits, the Loading demo shows its overlay and skeleton rows while loading, the Lazy demo shows placeholders that fill in after scrolling, the Infinite scroll demo appends rows, the Programmatic buttons jump to a row, the Template demo shows its context, and the Accessibility list is named with positions on its rows, with no console or hydration error
+
+### REQ DAT-091: Virtual scroller loader
+
+While `loading` is `true`, the viewport of `med-virtual-scroller` SHALL have `aria-busy="true"`, and otherwise no `aria-busy`. When `showLoader` is `true` and the loader is active (`loading` is `true`, or a delayed check of DAT-092 is pending): with a `#loader` template projected, every rendered row SHALL render that template, with the row's item context, instead of the item or `#loadingItem` template; without one, an overlay covering the viewport SHALL render the `#loaderIcon` template when projected, else a spinner labelled `loadingLabel`; in both cases the trailing loading row of DAT-087 SHALL NOT render. When `showLoader` is `false` (default), `loading` SHALL keep rendering the trailing loading row and no overlay.
+
+#### Scenario DAT-091.S1: Overlay loader
+
+- **Given** a virtual scroller of 100 items with `showLoader` `true`, `loading` `true` and no `#loader` or `#loaderIcon` template
+- **When** it renders
+- **Then** an overlay covers the viewport with a spinner labelled "Loading", the viewport has `aria-busy="true"` and no trailing loading row renders
+- **And** after `loading` becomes `false` the overlay is gone, the viewport has no `aria-busy` and the rows show the item template
+
+#### Scenario DAT-091.S2: Row loader template
+
+- **Given** a virtual scroller of the items "A", "B" and "C" with `showLoader` `true`, `loading` `true` and a `#loader` template that prints "Skeleton" and `index`
+- **When** it renders
+- **Then** the three rows print "Skeleton 0", "Skeleton 1" and "Skeleton 2"
+- **And** no overlay and no trailing loading row render
+
+#### Scenario DAT-091.S3: Loader icon template
+
+- **Given** a virtual scroller with `showLoader` `true`, `loading` `true` and a `#loaderIcon` template that prints "Busy"
+- **When** it renders
+- **Then** the overlay shows "Busy"
+- **And** no spinner renders
+
+#### Scenario DAT-091.S4: Default trailing row
+
+- **Given** a virtual scroller with `loading` `true` and `showLoader` unset
+- **When** it renders
+- **Then** the trailing loading row renders and no overlay renders
+- **And** the viewport has `aria-busy="true"`
+
+### REQ DAT-092: Virtual scroller delay
+
+When `delay` is greater than `0`, `med-virtual-scroller` SHALL run the `lazyLoad` check of DAT-018 or DAT-089 only after the rendered range has stayed unchanged for `delay` milliseconds, once, on the latest range; a range change while waiting SHALL restart the wait. `scrollIndexChange` SHALL emit on every range change without waiting. While a check is pending and `showLoader` is `true`, the loader of DAT-091 SHALL be active. With `delay` `0` (default) the check SHALL run on every range change, as before. A pending check SHALL be cancelled when the component is destroyed.
+
+#### Scenario DAT-092.S1: Lazy check waits for scrolling to settle
+
+- **Given** `lazy` `true`, `step` `20`, `delay` `150`, `showLoader` `true`, a `#loader` template and 200 `null` items, after the first range has been requested
+- **When** the rendered range becomes 40 to 45, then 100 ms later 80 to 85, then 150 ms pass
+- **Then** `scrollIndexChange` emitted both ranges immediately and the rows rendered the `#loader` template until the 150 ms passed
+- **And** `lazyLoad` emitted only `{ first: 80, last: 100 }` after the wait, and the rows then render their usual template
+
+#### Scenario DAT-092.S2: No delay by default
+
+- **Given** `lazy` `true`, `step` `20`, `delay` unset and 200 `null` items
+- **When** the rendered range becomes 40 to 45
+- **Then** `lazyLoad` emits `{ first: 40, last: 60 }` at once
+
+### REQ DAT-093: Virtual scroller grid
+
+With `orientation` `both`, `med-virtual-scroller` SHALL virtualize rows vertically with the row height taken from `itemSize` (its first value when it is `[rowHeight, cellWidth]`), SHALL let each rendered row be wider than the viewport so the viewport scrolls horizontally, and SHALL pass `cellWidth` (the second value of `itemSize`, or `itemSize` itself when it is a number) to the item, `#loadingItem` and `#loader` templates. In the `vertical` and `horizontal` orientations `cellWidth` SHALL be `null`, and an `[rowHeight, cellWidth]` `itemSize` SHALL use its first value.
+
+#### Scenario DAT-093.S1: Grid rows and cell width
+
+- **Given** `orientation` `both`, `itemSize` `[50, 120]` and 1,000 rows of 30 cells, with a template that prints `cellWidth` and renders each cell `cellWidth` pixels wide
+- **When** the rendered range is rows 0 to 2
+- **Then** each rendered row is 50 px tall, prints "120" and is marked as able to grow wider than the viewport
+- **And** the viewport scrolls vertically
+
+#### Scenario DAT-093.S2: Number item size and other orientations
+
+- **Given** one scroller with `orientation` `both` and `itemSize` `60`, and one with `orientation` unset and `itemSize` `[50, 120]`
+- **When** they render
+- **Then** the first passes `cellWidth` `60` and its rows are 60 px tall
+- **And** the second passes `cellWidth` `null` and its rows are 50 px tall
+
+### REQ DAT-094: Scroll panel docs page
+
+The ScrollPanel docs page SHALL list, in its "On this page" index, the sections Basic, Horizontal, Custom, Scroll to, Keyboard step and Accessibility, each with an `h2` anchor `example-<id>`, prose, a working demo and a code block, followed by the API table.
+
+#### Scenario DAT-094.S1: Every section works
+
+- **Given** the ScrollPanel docs page
+- **When** a visitor uses each section's demo
+- **Then** each section is listed in "On this page" and shows its prose, demo and code block
+- **And** Basic shows a named region whose content overflows vertically; Horizontal scrolls sideways with the arrow keys; Custom shows a scrollbar whose color differs from the Basic one; Scroll to moves the panel to its bottom and back to its top from outside buttons; Keyboard step scrolls by its `step` on ArrowDown; Accessibility shows a focusable region named by a visible heading

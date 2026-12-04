@@ -1,0 +1,2 @@
+`disabled` ignores drags, clicks and keys, dims the component and takes the handle out of the tab
+order.

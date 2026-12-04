@@ -1,0 +1,8 @@
+<div class="flex flex-col items-start gap-3">
+  <med-input-otp [length]="4" [(ngModel)]="value" />
+  <div class="flex items-center gap-2">
+    <button medButton variant="outlined" size="sm" type="button" (click)="value.set('1234')">Set 1234</button>
+    <button medButton variant="outlined" size="sm" type="button" (click)="value.set('')">Clear</button>
+    <span class="text-sm text-surface-500 dark:text-surface-400">Value: {{ value() || '—' }}</span>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+Bind InputOtp to a `FormControl` using `formControlName` in reactive forms with length validation.

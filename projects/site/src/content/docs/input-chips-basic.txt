@@ -1,0 +1,1 @@
+Two-way bind a `readonly string[]` array using `[(value)]` or `[(ngModel)]`. Pressing Enter commits the current text as a chip, and Backspace on an empty input removes the last chip.

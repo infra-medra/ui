@@ -51,7 +51,7 @@ import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
           [style.paddingInlineStart.rem]="0.5 + level() * 1.25"
           (click)="toggle()"
         >
-          <med-icon name="chevron-right" variant="mini" [class]="chevronClass()" />
+          <med-icon name="fa-solid fa-chevron-right" [class]="chevronClass()" />
           @if (item().icon) {
             <med-icon [name]="item().icon!" variant="mini" class="size-4 shrink-0" />
           }

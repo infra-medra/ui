@@ -1,0 +1,1 @@
+Set `selectionMode="checkbox"` to render checkboxes next to each node, with `propagateSelectionUp` and `propagateSelectionDown` enabled by default.

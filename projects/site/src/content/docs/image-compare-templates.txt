@@ -1,0 +1,3 @@
+`#before` and `#after` replace the images with your own content, here each image with a label on top.
+PrimeNG's names, `#left` and `#right`, work too. With templates, `beforeSrc` and `afterSrc` are not
+needed.

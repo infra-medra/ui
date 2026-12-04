@@ -1,27 +1,29 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input, numberAttribute, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  input,
+  numberAttribute,
+  signal,
+} from '@angular/core';
 import { mergeClasses } from '../utils/merge-classes';
 
+let nextPanelId = 0;
+
 /**
- * One pane of a `<med-splitter>` group:
- * `<med-splitter><med-splitter-panel>A</med-splitter-panel><med-splitter-gutter/><med-splitter-panel>B</med-splitter-panel></med-splitter>`.
- * `flexBasis` is pushed in by the parent `SplitterComponent` (same
- * one-directional convention `AccordionComponent` uses for `AccordionTabComponent`'s
- * `expanded`/`panelId` — see that component's doc); **not meant to be set
- * directly by consumers**. `minSize`/`maxSize`/`collapsible` stay local (the
- * parent only needs to *read* them to clamp a drag/keyboard resize, or to
- * decide which panel a gutter double-click acts on).
- *
- * **`maxSize`/`collapsible`**: following this component's own existing `minSize` convention,
- * `maxSize` is the same kind of percentage clamp in the other direction, and `collapsible` opts a
- * panel into double-clicking its adjacent gutter to hide it entirely (to `0%`, intentionally *past*
- * `minSize` — the whole point of a dedicated collapse action, same as a sidebar's collapse toggle
- * in a real IDE) and restore it back to its pre-collapse size on a second double-click.
+ * One panel of a `<med-splitter>`. Its size is set by the splitter through
+ * `flexBasis`, which consumers do not set directly. `minSize` and `maxSize`
+ * (percentages) clamp every drag and key on its neighboring gutters, and
+ * `collapsible` lets a double-click on an adjacent gutter collapse it to 0%,
+ * past `minSize`, and restore its earlier size. Its `id` is referenced by the
+ * `aria-controls` of the gutter after it.
  */
 @Component({
   selector: 'med-splitter-panel',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'panelClass()', '[style.flex]': 'flexStyle()' },
+  host: { '[class]': 'panelClass()', '[style.flex]': 'flexStyle()', '[id]': 'id()' },
   template: `<ng-content />`,
 })
 export class SplitterPanelComponent {
@@ -32,6 +34,9 @@ export class SplitterPanelComponent {
   /** Opts this panel into collapsing to 0% (and restoring) via double-click on its adjacent gutter. */
   readonly collapsible = input(false, { transform: booleanAttribute });
   readonly class = input('', { alias: 'class' });
+
+  /** Host `id`, referenced by the `aria-controls` of the gutter after this panel; generated when unset. */
+  readonly id = input(`med-splitter-panel-${nextPanelId++}`);
 
   /** Percentage flex-basis, e.g. `'40%'` — pushed in by `SplitterComponent`. */
   readonly flexBasis = signal('0%');

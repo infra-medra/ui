@@ -1,0 +1,3 @@
+`medFieldsetLegend` replaces the `legend` text with your own markup, here an avatar and a name. The
+rich legend still names the group; the avatar is hidden from assistive technology, since the name
+next to it already says who this is.

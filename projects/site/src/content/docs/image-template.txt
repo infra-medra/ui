@@ -1,0 +1,3 @@
+`#indicator` replaces the magnifier shown over the image on hover and keyboard focus, and
+`#zoominicon`, `#zoomouticon`, `#rotatelefticon`, `#rotaterighticon` and `#closeicon` replace the
+toolbar icons. `#image` replaces the `<img>` itself and `#preview` the image in the dialog.

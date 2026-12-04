@@ -1,0 +1,118 @@
+change: enhance-card-parity
+created: 2026-12-02
+track: full
+phase: archived
+diff_base: 4272b63
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T13:41:38Z
+    hash: 255861efe44bd1ab7be698ec5434b921065ee927d3ae78471fe2fe4ff7663121
+    note: User approved the Card parity proposal in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T15:21:36Z
+    hash: 9e0cd5205fb90ee46a63d446d5bb85cb7c84eb06b779e22217be69cd648502df
+    note: User re-approved the plan after adding the verify r3 task T008
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T15:21:36Z
+    hash: 280939ab5e553713c5f00f3903354733fd8cb19dbb0b686b4cb3e4394e8553c7
+    note: User re-approved the tasks after adding the verify r3 task T008
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T15:36:03Z
+    hash: c7b1f7adba8bd14667bbf92dbe7c53a178547cc3b9008bf236fa0a280fbce405
+    note: User approved verify after reviewer r4 pass; full site E2E green
+gate_notes: []
+reviews: []
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/card/card-layout.spec.ts: 7d341ace5d5f056f2c8093a3d81fb96117573a391d63361eaf66b075e22c493c
+  T002:
+    e2e/site/card-docs.spec.ts: fe66ae5e90573c3ad5063796e6a0faed88a8d2de5523efd1bb8f27726b4ed9d6
+  T005:
+    projects/medra/ui/src/lib/card/card-layout.spec.ts: 7d341ace5d5f056f2c8093a3d81fb96117573a391d63361eaf66b075e22c493c
+    projects/medra/ui/src/lib/card/card-review.spec.ts: 38134e49d00cdfdaa875379a180de3b084a6195784ec2c58e9f548a8b2738495
+test_snapshots:
+  7d341ace5d5f056f2c8093a3d81fb96117573a391d63361eaf66b075e22c493c: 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: H4sIAAAAAAAAA5VXbU8bORD+nl8xxyF5VyQb6ItUBaXqwXE9pIpWQPsFoWOynmwsvPae7SRENP/9ZHs32UBCuQ+ExJ55ZvzMmy3KShsHj0APFeWuC46sgyWMjS6BfaokLuZGFBPX9xvsuNPJtbIOrs5Or8+/Xvxz/ucVDOGmA8DoActKUm+EVuSs214aa+3IPF0z5eYK8hmqnPiT1Twna8VISOEWrNu5Pe50vC/Z1FLyCDNBc3+EATzCXHA3GcDRmw+HXZiQd3sAHw4PYQnLtFHjZHMjRpSwUzQcuM4tVFgQ60KSwvAjPHYA+n34ZHNSaISG04vr3tHh2+zqqAOBn4StlwZAMzILqN0FS7kTWoGwYAjzCY4kwVy4CVRGW+oCwlybe6EK4FRqQMUBIdecYCR1fs+6gHahcki8HxBc83wsV74BxBCQMdrYAVhnhCpubn0cbo9XSplWCfNfgpw/HRkTQKJiVk3txK9lJVmLBaXpE2VvRstATGmLln0AMQ5rmVtU5FkbDoFFO/DzJ/QvPh++P7w57L2//TlZcIOekb7IAndBjR5ckqbpCg82nGqJHNcCy/A/RNF/wTkKFz0ttNMJ6/s49nNdVlqRcrafo+Gs65MChfuunJADYIpcIJ9LYgFsjRXzP4mQ5E4Wl1pSwiaEXKgiICksaQAhbVgXJM1IDuAIlmmaOX1CP4QVI0lJ42OMktP5Bc5gGJ2VOkenTcIUzm7QCOxJHJEc7n1V4CYiZuLeLatdG2sDScQRHPS4XXZr8p4foDFzN3nz+/6j4Mu75z5G3QguhbqHYe3rWhtvJobG+8O9CLJ3e7fS27Dp1XfgRzkvkOVS5PdPd1pee4S/cUbfL78kiuZwScXZQ5XcReP7d+lu1d0HPlc/6gbRWF7G6PT7cK6c0XAAWlEszliBUJFpyvgYzmODjFLrMm0LZTvSaBVsrKpeMMDS5pCneqpc0gpnJkkVbgIHcLQzLzcAvS+92DL+D+rrUioKWDktYAiCZ4YqiTklq67MusDYawISXEXDe/uPHm7Z813v7onHR89ic+KHyAAQnHCSOHiI2EYR4jQBpR1lrUoLc+dZoa3sh+1gnW0jOGz/ovKvHBpvuZKo1h3g7bYO8BL+tW9t7NTPOgmoFk6UdWY8byL9PvwVjjsAN6Hm6KOpc1rBtCoMcrJhyzvVpqMW3clH3N9CSNxoUxHNtZn4Hi37JrpZ1xtnbiNdk3XnPGHBtnXopnadt5GRGpSD0/DNBK/WHJhyAFYUyg9OocCQL8t4clKODHGgEoXcpMCULxFgyq3HN2V0+YtvzQk787AszcZCyoShwk91EWS5Ln+h+w2tnWvDV+q5NoZy15to49vBduVdrF+JQoFQv2S9wXkF5x6SuGcULWw5WxOAP+q72QBQAc7QoQE9IxMC4EuFDLMw0s7pEogX1AU31+CwsN36jjPSfAG5JPSxGi3C71OJ1rZD1twBd4etkdgSumYrs7nRUp4rp333Px9fEHHiDVtNu1Aq1MdK6zlnUYZt6NWHf1EvyrAt9k70Awwhif7GpWykp8q3mhP9kKTpb8+NbSjFpZeUGkshFsO14WwBB61f8YIcFevUWZnLFrEdfSFrryeokjZmuksHDtYO1/AR5rMhdGR2IW2k71NafZZ+rUiB0vNQDPSAuRuAM1N6VefdCmgKVP6V8jq8mlefwK24r3KzJB5yEz4CF7P4ydJMuclqsjW+xLhrvshohnKKjpKEZLhbF+ROdVlNHfErt5Dk17MKuY/yta5qzxL27kP1sFGa7QeSH5mGCv8C8U0jFJrwfdKP0aYSw+DqvYtDNexslGAb74U6bIvtnqsbYu32Fr3cHK/aYEEw9a8R9qrYNvePXUa2DPFLykk5mFZSI7frMf4Olmk34G2fxLXF+E7xImf/TlEmN7fBL/+Y8H//AW0Q5BRQDwAA
+  38134e49d00cdfdaa875379a180de3b084a6195784ec2c58e9f548a8b2738495: H4sIAAAAAAAAA81WTW/bOBC961fM9iIKcOW2e3NsN7G7RQqkXWDbWxCgNDmy2VKklxw7CQL/9wUpS5YUO+s9LNCDYZCc9+ZxvihVrq0jeIK5LdfWoKEBeLU0XMMOCmdLSC+5WW40d0NhHaYXiXoG+ageaONwAN/Q0wzlceiQ0JMyyw4Fd7KhaWD5UHAnc1Ef9BEfrSV0H5RDQWqLg7h5jVy2Nvtksj7w6UWSXDZO2VMC4IkbybU1OAJyGxwkAJVHP4LbjsijzgbHZN0FFsJyrTnhCL4nAADjEuXrIAiE5t5PXtkNoXs1jYcA4/X0z7ABCysfx8N1s9+HKWNaMICxVFsoUR7ETT8FE1jw8DceSrVtWa/r066bLk91n70lF6Ss8R2i8bCWVe10198HyS5Lol74gp5QXltPh2w/7X6FPNR3uVQFML+y91+1Jc+yDJ5eCG6dhlVcvS65+xnSMXse7N0hs7NusM/1WF2n9ljEVePx6khadv+SjLk1UgUY172MJAAOubRGP0KjDCb7icBCSrKLZJckxcZEx+A3ruACWfAzgutvn2/+0Fiioayz2lPTxhmI7Vgo52l/OF8pLYH7NiB6keiFUwtkaYgDONwqvAfBPfp0ACyDyTQSK2Ipj7ywsloqswQOJpZctXuvaAVVroAbCVUQwaGR6DwYWx9adzhbhvvZAhR5sPem4xFAWOMJimrywaQefblwyAkPZX2k8rOLyLDH5hIJBc1X3CzRs/1hRe+sJZg0loaHeq5D2g/YARZnCkwiPP97g+7xK2oUZN24hZiytK6QPCLS7Lc2Sxwx/4klIiJLX8xfMZqhlK6c4495GM2srp1okeUilIFDs48APqxREGvDs5zsNd/iDZolrdjbrmWPrqP4SmuWjrywa4Qp5AvrQttSmvUo32Qd7fFCL2qPFi3tvazc3nUktvl6nn/PTlrevrnLCR9obg2hofc5OVWyKH2GLG3P+fQFlnd3eez/G+UpF9YQV8aztBuLGdZdDrCrghG6q6pRf6SHRCUK1s7+QBE6ThmvJMbxttBW/PQvdc7o2VfE+NR4msJkP+BO9dop5PkNF6fFBNg5HZed1RRNU2mk/VA5UUrB+uxKcucUkTvUT0cqS/POwxVSbyzF9H/ZaM2O07x7TtN5jY7RdALffNB9MuGlF5g3j0zukVjBtcdzkvV/x/FtU//h9w9Pu1SrJAsAAA==
+last_task_done_at: 2026-12-02T15:25:48.159Z
+suite:
+  at: 2026-12-02T15:36:00Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: c96ea13aeebe7f2b30dd4e11a50942c5d92807a67419b4cf23134e6849f461fe
+handoff_snapshots:
+  check:
+    "3":
+      .changeset/card-parity.md: e0bc2236b46e74756cb13506d3a8cf993b4d966524ef3adb5e88e1bb9699ca46
+      e2e/site/card-docs.spec.ts: fe66ae5e90573c3ad5063796e6a0faed88a8d2de5523efd1bb8f27726b4ed9d6
+      projects/medra/ui/src/lib/card/card-layout.spec.ts: 7d341ace5d5f056f2c8093a3d81fb96117573a391d63361eaf66b075e22c493c
+      projects/medra/ui/src/lib/card/card-review.spec.ts: 38134e49d00cdfdaa875379a180de3b084a6195784ec2c58e9f548a8b2738495
+      projects/medra/ui/src/lib/card/card.component.ts: 98adbc2a2a0b9ed327082ca13f5a99a156131df1919c11d95154085e95fb06a5
+      projects/medra/ui/src/lib/card/card.directives.ts: 2586d62f70801e2a7e676adaf4313877b380117f92ee1c10f31312f178a29f8f
+      projects/site/src/app/app.config.ts: b1ffd1e95a68af6eef44b92ef32bf476b42a49dc22a46de9abb1a75e518cbf82
+      projects/site/src/app/pages/docs/components/card.page.ts: 7fb82ae5dc7472e1dff8dcfd6979f5be6cfa729029e3d18a7842c8639965a519
+      projects/site/src/app/pages/docs/components/demos/card-accessibility.demo.html: 539bd8a19ae529f794fd111afc382b41b4622a0059f4f5ef5a59fc7149fab876
+      projects/site/src/app/pages/docs/components/demos/card-accessibility.demo.ts: 5db3359d82e6a88459e72f28bebb99e0ab0e03064d3f599dd07cfd802406d1db
+      projects/site/src/app/pages/docs/components/demos/card-advanced.demo.html: 4a83e0a0fda6b144846862d6594a046ea4393610e30475a350bc145015ceb92d
+      projects/site/src/app/pages/docs/components/demos/card-advanced.demo.ts: 6a7595665c9ac521c7195c4656ece5ddb1b49a2438711ff702c8740f9740ce85
+      projects/site/src/app/pages/docs/components/demos/card-basic.demo.html: b1c255c8aa011de075301320e10765f154862348a5670d024a6f9b46ff241248
+      projects/site/src/app/pages/docs/components/demos/card-basic.demo.ts: 91006436d361344ed5cfc4b59ae7a0eec9f1d27247e805cadfa24cb7753ec0ed
+      projects/site/src/app/pages/docs/components/demos/card-footer.demo.html: 25b739df6d602e3974014b8bdfce07629d00e5d3b941f968115cb602592beb7a
+      projects/site/src/app/pages/docs/components/demos/card-footer.demo.ts: d0ba8f471bd05f74999bbd8490e163ccb1c996b928e9966ebc2823b1bf82c069
+      projects/site/src/app/pages/docs/components/demos/card-form.demo.html: 5c1f0e3588ebd26e368addabf00ae1ad56d9598039daabdb8b26665602e28abd
+      projects/site/src/app/pages/docs/components/demos/card-form.demo.ts: 34eb8914604d9073a498121eafb7e8a47c00869ba411429eb736a8176bd27c08
+      projects/site/src/app/pages/docs/components/demos/card-rich-title.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/card-rich-title.demo.ts: deleted
+      projects/site/src/content/docs/card-accessibility.txt: cfd314f43d0d28aaf5dc79a2a5356865cd828343e75dcba875d7c23a200a478d
+      projects/site/src/content/docs/card-advanced.txt: 5b40ac2819b80e1653c05425d815e0daeabbc4533d5b9bbc366fa1a9a2bba3d8
+      projects/site/src/content/docs/card-basic.txt: 7c1736a38f515036dfe24ada2542948e99102e0b7487b30173c2cfaa041d1674
+      projects/site/src/content/docs/card-footer.txt: 70f1e0d2157f24e7b3318df80b6d1e41a8fa0ac680dd82083148554d3f29d028
+      projects/site/src/content/docs/card-form.txt: e5e9f17ae79914929c7988feb0bd7d321a8fa980acc74df409d268ad9dfcb194
+      projects/site/src/content/docs/card-intro.txt: a7aa54734381144e030f8e342b61a6f4b69a7fa95b632c9f3aa7dba82d8854b8
+      projects/site/src/content/docs/card-rich-title.txt: deleted
+      roadmap/roadmap-execucao.md: d5379c6754e8abd7b238b86d907dc2313a6f374c87c709359b5ec2dfbbae004a
+    "4":
+      .changeset/card-parity.md: e0bc2236b46e74756cb13506d3a8cf993b4d966524ef3adb5e88e1bb9699ca46
+      e2e/site/card-docs.spec.ts: fe66ae5e90573c3ad5063796e6a0faed88a8d2de5523efd1bb8f27726b4ed9d6
+      projects/medra/ui/src/lib/card/card-layout.spec.ts: 7d341ace5d5f056f2c8093a3d81fb96117573a391d63361eaf66b075e22c493c
+      projects/medra/ui/src/lib/card/card-review.spec.ts: 38134e49d00cdfdaa875379a180de3b084a6195784ec2c58e9f548a8b2738495
+      projects/medra/ui/src/lib/card/card.component.ts: 98adbc2a2a0b9ed327082ca13f5a99a156131df1919c11d95154085e95fb06a5
+      projects/medra/ui/src/lib/card/card.directives.ts: 2586d62f70801e2a7e676adaf4313877b380117f92ee1c10f31312f178a29f8f
+      projects/site/src/app/app.config.ts: b1ffd1e95a68af6eef44b92ef32bf476b42a49dc22a46de9abb1a75e518cbf82
+      projects/site/src/app/pages/docs/components/card.page.ts: 7fb82ae5dc7472e1dff8dcfd6979f5be6cfa729029e3d18a7842c8639965a519
+      projects/site/src/app/pages/docs/components/demos/card-accessibility.demo.html: 539bd8a19ae529f794fd111afc382b41b4622a0059f4f5ef5a59fc7149fab876
+      projects/site/src/app/pages/docs/components/demos/card-accessibility.demo.ts: 5db3359d82e6a88459e72f28bebb99e0ab0e03064d3f599dd07cfd802406d1db
+      projects/site/src/app/pages/docs/components/demos/card-advanced.demo.html: 29dc78ee2b56ec5488de09911fc91a20fbea08b66bfed2c5c881615ffe3d447e
+      projects/site/src/app/pages/docs/components/demos/card-advanced.demo.ts: 6a7595665c9ac521c7195c4656ece5ddb1b49a2438711ff702c8740f9740ce85
+      projects/site/src/app/pages/docs/components/demos/card-basic.demo.html: b1c255c8aa011de075301320e10765f154862348a5670d024a6f9b46ff241248
+      projects/site/src/app/pages/docs/components/demos/card-basic.demo.ts: 91006436d361344ed5cfc4b59ae7a0eec9f1d27247e805cadfa24cb7753ec0ed
+      projects/site/src/app/pages/docs/components/demos/card-footer.demo.html: 25b739df6d602e3974014b8bdfce07629d00e5d3b941f968115cb602592beb7a
+      projects/site/src/app/pages/docs/components/demos/card-footer.demo.ts: d0ba8f471bd05f74999bbd8490e163ccb1c996b928e9966ebc2823b1bf82c069
+      projects/site/src/app/pages/docs/components/demos/card-form.demo.html: 5c1f0e3588ebd26e368addabf00ae1ad56d9598039daabdb8b26665602e28abd
+      projects/site/src/app/pages/docs/components/demos/card-form.demo.ts: 34eb8914604d9073a498121eafb7e8a47c00869ba411429eb736a8176bd27c08
+      projects/site/src/app/pages/docs/components/demos/card-rich-title.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/card-rich-title.demo.ts: deleted
+      projects/site/src/content/docs/card-accessibility.txt: cfd314f43d0d28aaf5dc79a2a5356865cd828343e75dcba875d7c23a200a478d
+      projects/site/src/content/docs/card-advanced.txt: 5b40ac2819b80e1653c05425d815e0daeabbc4533d5b9bbc366fa1a9a2bba3d8
+      projects/site/src/content/docs/card-basic.txt: 7c1736a38f515036dfe24ada2542948e99102e0b7487b30173c2cfaa041d1674
+      projects/site/src/content/docs/card-footer.txt: 70f1e0d2157f24e7b3318df80b6d1e41a8fa0ac680dd82083148554d3f29d028
+      projects/site/src/content/docs/card-form.txt: e5e9f17ae79914929c7988feb0bd7d321a8fa980acc74df409d268ad9dfcb194
+      projects/site/src/content/docs/card-intro.txt: a7aa54734381144e030f8e342b61a6f4b69a7fa95b632c9f3aa7dba82d8854b8
+      projects/site/src/content/docs/card-rich-title.txt: deleted
+      roadmap/roadmap-execucao.md: 5b9e89dff1b6e21c47b7e110019087b2dd0e752c53b039ea08268894c3d456b4
+archived:
+  at: 2026-12-02
+  sequence: 103

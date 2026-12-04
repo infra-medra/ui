@@ -1,0 +1,1 @@
+Bind `KnobComponent` to an Angular Signal Forms field via `[formField]`; Signal Forms syncs the value and `invalid` state automatically.

@@ -1,0 +1,3 @@
+Wrap content in `med-block-ui` and bind `blocked`. While it is true, the content is `inert` and
+`aria-busy="true"`, and a mask with a spinner covers it; the mask moves with the content as the page
+scrolls.

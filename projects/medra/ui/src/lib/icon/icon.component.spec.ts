@@ -108,7 +108,7 @@ describe('IconComponent', () => {
 
     expect(svg.getAttribute('class')).toContain('size-4');
     expect(svg.getAttribute('class')).toContain('text-brand-500');
-    expect(svg.getAttribute('class')).not.toContain('size-[var(--icon-size,1.5rem)]');
+    expect(svg.getAttribute('class')).not.toContain('size-[var(--icon-size,1rem)]');
   });
 
   it('warns on the console and renders a visible dashed placeholder when the icon was not registered [UI-002.S2]', () => {
@@ -262,6 +262,114 @@ describe('IconComponent', () => {
         expect(icon.hasAttribute('aria-hidden')).toBe(false);
         expect(icon.className).toContain('text-brand-500');
         expect(icon.className).toContain('text-lg');
+      });
+
+      it('renders an <i> element with fa-solid and fa-xmark and no <svg>, and recognizes single fa- prefix with --icon-size [ICO-001.S1]', () => {
+        const fixture = TestBed.createComponent(IconComponent);
+        fixture.componentRef.setInput('name', 'fa-solid fa-xmark');
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('svg')).toBeNull();
+        const icon = fixture.nativeElement.querySelector('i') as HTMLElement;
+        expect(icon).not.toBeNull();
+        expect(icon.classList.contains('fa-solid')).toBe(true);
+        expect(icon.classList.contains('fa-xmark')).toBe(true);
+        expect(icon.classList.contains('inline-flex')).toBe(true);
+        expect(icon.classList.contains('items-center')).toBe(true);
+        expect(icon.classList.contains('justify-center')).toBe(true);
+        expect(icon.classList.contains('leading-none')).toBe(true);
+        expect(icon.classList.contains('[--fa-display:inline-flex]')).toBe(true);
+        expect(icon.classList.contains('[--fa-width:1em]')).toBe(true);
+        expect(icon.className).toContain('text-[length:var(--icon-size,1rem)]');
+        expect(icon.className).toContain('size-[var(--icon-size,1rem)]');
+
+        fixture.componentRef.setInput('class', 'size-4');
+        fixture.detectChanges();
+        expect(icon.className).toContain('size-4');
+        expect(icon.className).toContain('text-[16px]');
+        expect(icon.className).toContain('leading-none');
+        expect(icon.className).not.toContain('size-[var(--icon-size,1rem)]');
+        expect(icon.className).not.toContain('text-[length:var(--icon-size,1rem)]');
+
+        const singlePrefixFixture = TestBed.createComponent(IconComponent);
+        singlePrefixFixture.componentRef.setInput('name', 'fa-xmark');
+        singlePrefixFixture.detectChanges();
+        expect(singlePrefixFixture.nativeElement.querySelector('svg')).toBeNull();
+        const singleIcon = singlePrefixFixture.nativeElement.querySelector('i') as HTMLElement;
+        expect(singleIcon).not.toBeNull();
+        expect(singleIcon.classList.contains('fa-xmark')).toBe(true);
+      });
+
+      it('renders an <i> element with fa-regular, fa-star, and consumer class via fontIcon [ICO-001.S2]', () => {
+        const fixture = TestBed.createComponent(IconComponent);
+        fixture.componentRef.setInput('fontIcon', 'fa-regular fa-star');
+        fixture.componentRef.setInput('class', 'text-amber-500');
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('svg')).toBeNull();
+        const icon = fixture.nativeElement.querySelector('i') as HTMLElement;
+        expect(icon).not.toBeNull();
+        expect(icon.classList.contains('fa-regular')).toBe(true);
+        expect(icon.classList.contains('fa-star')).toBe(true);
+        expect(icon.classList.contains('text-amber-500')).toBe(true);
+      });
+
+      it('sets aria-hidden="true" when unlabeled and role="img" with aria-label when labeled on font icons [ICO-001.S3]', () => {
+        const unlabeledFixture = TestBed.createComponent(IconComponent);
+        unlabeledFixture.componentRef.setInput('name', 'fa-solid fa-check');
+        unlabeledFixture.detectChanges();
+
+        const unlabeledIcon = unlabeledFixture.nativeElement.querySelector('i') as HTMLElement;
+        expect(unlabeledIcon.getAttribute('aria-hidden')).toBe('true');
+        expect(unlabeledIcon.hasAttribute('role')).toBe(false);
+
+        const labeledFixture = TestBed.createComponent(IconComponent);
+        labeledFixture.componentRef.setInput('name', 'fa-solid fa-check');
+        labeledFixture.componentRef.setInput('ariaLabel', 'Done');
+        labeledFixture.detectChanges();
+
+        const labeledIcon = labeledFixture.nativeElement.querySelector('i') as HTMLElement;
+        expect(labeledIcon.getAttribute('role')).toBe('img');
+        expect(labeledIcon.getAttribute('aria-label')).toBe('Done');
+        expect(labeledIcon.hasAttribute('aria-hidden')).toBe(false);
+      });
+
+      it('renders registered SVG markup instead of <i> when provideIcons matches a font class name [ICO-002.S1]', () => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({
+          imports: [IconComponent],
+          providers: [
+            provideIcons({
+              outline: { 'fa-solid fa-check': '<path d="M5 13l4 4L19 7"/>' },
+            }),
+          ],
+        });
+
+        const fixture = TestBed.createComponent(IconComponent);
+        fixture.componentRef.setInput('name', 'fa-solid fa-check');
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('i')).toBeNull();
+        const svg = fixture.nativeElement.querySelector('svg') as SVGElement;
+        expect(svg).not.toBeNull();
+        const path = svg.querySelector('path');
+        expect(path).not.toBeNull();
+        expect(path?.getAttribute('d')).toBe('M5 13l4 4L19 7');
+      });
+
+      it('renders dashed placeholder SVG and emits console warning for unregistered SVG name [ICO-002.S2]', () => {
+        const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+        const fixture = TestBed.createComponent(IconComponent);
+        fixture.componentRef.setInput('name', 'nonexistent-icon');
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('i')).toBeNull();
+        const svg = fixture.nativeElement.querySelector('svg') as SVGElement;
+        expect(svg).not.toBeNull();
+        const rect = svg.querySelector('rect[stroke-dasharray="3 2"]');
+        expect(rect).not.toBeNull();
+        expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('nonexistent-icon'));
+        warnSpy.mockRestore();
       });
     });
   });

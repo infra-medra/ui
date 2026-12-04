@@ -1,0 +1,136 @@
+change: enhance-block-ui-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 2ad0eca
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T18:35:46Z
+    hash: acbf6f2c6e37e9e9d07f5fa05af3198ab6e2f5833b5db51ee6722179025a4666
+    note: User approved block-ui proposal, plan and tasks
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T18:35:46Z
+    hash: 65a3f0d4108a8ffc1110cfeb4017a0a248bc8f70960eb8e241cbf6b144fb6e05
+    note: User approved block-ui proposal, plan and tasks
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T19:23:26Z
+    hash: 7943379be4b607378da7aba86180094b7ad314ab351ad2bb30c57095c870cdd5
+    note: User approved the verify r2 fix (focus order across overlapping full-screen blocks) as red T007 and green T008
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T20:57:13Z
+    hash: b87e299af1402e375f898901acb0cc371376721fba89bda1f1aa8ca878fcb3da
+    note: User approved verify after review r3 pass; full site E2E green (one flaky test passed on rerun)
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T19:01:35Z
+    recorded_at: 2026-12-01T19:01:35.744Z
+    hash: 754c4c20d76e683b16dfafe92c5b6414462a57edda4e04884a580d9c0e947be1
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T19:14:33Z
+    recorded_at: 2026-12-01T19:14:33.462Z
+    hash: 731db30558173aed385ebf841f20f1f3cdae69296b33ea272bad061db99a55a2
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T19:29:50Z
+    recorded_at: 2026-12-01T19:29:50.238Z
+    hash: b3ba0450e00de176b73f6a17ef16fba1f9a08d461a098b52aa383a5dc8bf75d3
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r3.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/block-ui/block-ui-parity.spec.ts: 6f6a312dbfedb32fd39fcd04080231068d97f29804fa69735c79eaf6548bf144
+  T002:
+    e2e/site/block-ui-docs.spec.ts: 397e2ec2361e775fab656a00883f461c9c55f4e540ea4391abd882f96d89d75b
+  T005:
+    e2e/site/block-ui-focus.spec.ts: 88b839750992dada89557754fc8aca3338bc26d737a383ee73e0cae614257392
+    projects/medra/ui/src/lib/block-ui/block-ui-parity.spec.ts: 6f6a312dbfedb32fd39fcd04080231068d97f29804fa69735c79eaf6548bf144
+    projects/medra/ui/src/lib/block-ui/block-ui-review.spec.ts: b8c387fb6f67d6e7d94984d7aeb551d463827b7495d4a4a9c5b24841962a4dea
+  T007:
+    projects/medra/ui/src/lib/block-ui/block-ui-focus-order.spec.ts: c55e21fe662024cded74f30e6ec5ca2833c30972c2f7e2edc5ae797083f25301
+    projects/medra/ui/src/lib/block-ui/block-ui-parity.spec.ts: 6f6a312dbfedb32fd39fcd04080231068d97f29804fa69735c79eaf6548bf144
+test_snapshots:
+  6f6a312dbfedb32fd39fcd04080231068d97f29804fa69735c79eaf6548bf144: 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
+  397e2ec2361e775fab656a00883f461c9c55f4e540ea4391abd882f96d89d75b: H4sIAAAAAAAAA51X227bOBB9z1fMZgNIQm3ZTtHLOnDRps22BtoEaJK+GMaGpsYWEZrUkpQvcP3vC5KSLcV26u5DEFmay5mZMzMkm2ZSGVgBLjKkpgEGtYE1jJWcQvA+42Q5V2ySmpb9EFycnFAptIHbq493/Zvrf/qfbqEHgwAXZJpxbI6IZjRowOaFIWqCpvpmnHPe1FQhipogTjNODFbfEUpRazZinJllMLw4ObEo4lxjuIIZw7kF34UVzFli0i50zt+2G5CiBdyFt+02rGEdlWoJaqrYCMPgkkv6eN+HRFINGZlYp2EEvXewOgFoteC9piiIYhJufnxttl++jm87J+CSEwbbV13AGaolFHhBIzVMCmAaFBKakhFHmDOTQqakxgYQmEv1yMQEEpxKICIBAlQmCCMLKWgA0UtBIVw5WLDegALwiUelpNJd0EYxMRkMbfaHF07AasRShIF9cHI2LFTKGfGKcZbr1L6Lp6g1mWAUPVG2biR3GZnqScU/ABu7d7FZZmjT1etB4P3Az5/Quv7cftUetJuvhj/TZaKITUWLxS5pTg0XJoyiaGMPaqAqIheFwNr9dxW0D2ROmPFIJ9LIMGjZAraonGZSoDC65bLYzFnQsKQgzNwLw3gXAoHGZT7hGDiDW3ue+aE3i+Zy+V1yDIMUScLExFkSZIpdKGkTNIDjDHkXOrCOotjIS/zBNBtxDEuovlhG0msyg57HzCUlRqowEGQ2IIqRJicj5L3TGwEmZZ6Jp8OgQDeWCkJvhyUgx9We2+ZwN4bSzUN6/ufZiiXrh12MXtcb50w8Qq/AutUmg1Th+Kx36o2cDh82ejWfVv2AfS9nBWLKGX18+qWC2lr4QmZ4//1rKHAO33FytcjCB+/87CE6rHo44L74UcyI0vPaV6fVgr4wSsILkAJ9c/oOhAxV2cYX0PfT0Utt27QqFB9g0qbYJMuazkEQlUF+lLkwYaWcMUcxMSm8gM5BatYMWixNPzJ+x+pxlPICmucT6AFLYoUZJxTDzVi2Izo4piAWatmSzbOVNblu2sn38AR1Z6c+l3aRdH2+tRuUuSh+MGNbRSCPK63mFs9Op9UAOBHnvgRfUf1GtO0C97zVn2Ky0Yd3MFCSY+9UG2Jyve3UWgY21uoRtmuy3k1l2oxyY6TYGTZ2VtV757CvnQbcFT0YWMJmQRSPmdJ2/BbAPxij2Cg3GAZMoDLVsh8dxr2v2u8EUk9aSYg7d5DoAhGAC4NKEA6UqARMSgxQIkBI4FJMUMEIYSxprjGpUsQfRZ7niJfZQxLnqlfY8CHfoTb9JAy8cqFp5eqaTGiWIPScieeTZccVJGgI4/rpmqp6fpYzzs8v8m1Fji/z80puk41yvbSKRuV4UHmb851GqnLvAJF9HmOcEZ4Tg2FoN/CXu29frzhOURh/yuGxq/zmEFG4P2jCaSWS5tZETKhhMywMugMO8gJTOCZcY4WQf+ecw607x3aByhkqDSZFx66GfRK1kYV8XN0Vz3CwckAuiHhM1UvXbsif2/UkRaJ3eVDOPPqYKJntdENMk8emDYaTZbOUOjDo/Me9JSu8yAX0ICyHhZePRzIX9mh1KRdhFP1Rq9NILmJ3mPdWPyskBtVdSsSNuvo3JzzsnL9pRzs6/sx/UOnNX+1fL9aRTJbBvul3HMOfyaPdVrvL4wjO70l1ZTpaDhg2RZmbLrxu2+vOPtbvi9Iyam+EBZrrnPOwOn2L21kXaK6NnMLU7ksqhbFtc8yRZTtiC1OO2/CrDWvhfJTCECbu7OUguM+4dCdzeAljxlEHFZgfqhfGLhCwMYHCib2VuYsYAXfo5pi4EKr7gXQ6y+e3Q+0+WlsSteCtoWrL+miqLXtLZjaCTEkbQrDvGrHf6v9d4HspXKWKv4lZTd8xg6HDYAll//4DH+NDVCgQAAA=
+  88b839750992dada89557754fc8aca3338bc26d737a383ee73e0cae614257392: H4sIAAAAAAAAA32TTYvbMBCG7/kVQy5SaOykC4XFJaUECt1DL91uLyEHWZo4wrLGSOOkJuS/F9mbbUxLD7aY8Xw882psm5YCwwXwV4ual8AYGa5wCNSA+Nw61Z+DrY68Sh/Ex9ksnXkXUV7gZPGc0gu4wNkaPhbw/uFxvYQjppQCHtdruMJ1cUszGHWwJUqxdaTrlyc4dM5lUQdEDwfSXRRLkAvYfILLDAYYKX6oEpQ38Hy0B36XrBqxHcPB+mgNAh9xUqtRsRZLULH3GuQFWlUhXN8KA6izsjy484qYpFgZ0nGlqWnJo+e4KhNi1lmxTOMpyy+erStAeOQzhdoah2IYLtXT5CODwYZgM5Z1pBVTkEK1bXYrlt1BZilavOaPPMmTV8jb/js5lKLsmMkPBF41WMAo3DDuMNKBAjxARE3exESTa2d1LZPkf7CSGn9h5drUGZ0wONVnrfIIu0AON/PIirs43+9UsCpzqkS3mT/byltfQU8dWD/fT7nH7ZGpzyJn2uJPG23pUE7UGW7syX8bacZrTik5npTrFKOU6AYvulyTZ2V9lIZ016DnXGm2J/ziMFmLf/TPW3JO3nUZWSSHDm+CJMHkiFNjD3SAXVowsYTb8bZmU2O/eN2cye7U2JekgsnbgDHKGvtXLrhpMgbfQcnFFCvFXmf/E/OrNQa9vADbBqnjAj6s0581JKd3en4DxKoGUsoDAAA=
+  b8c387fb6f67d6e7d94984d7aeb551d463827b7495d4a4a9c5b24841962a4dea: H4sIAAAAAAAAA8VXW28aRxR+51ec0Eq7RLAkUvNQbKzETq1YTdqopnmxLHl29gAThhk6cxYbOfz3ai4LiwHHtK5qyTaeObf5zncuFtOZNgT3cKanM61QURusGCkmYQlDo6eQvGVqVEpmulwbTI4aYkvlXNxRabANA7R0isVu1S6hJaFGdRMXitAwTmIuaHE2Rj5Bs0O7mHTZ69eLuubvczSSLT7popS4W0UHkbrWqdR88qdYRb5SzLq5u+qUIuPVZXLUaHRfvoSvttBTGDMLSoNkC106kDTQGOHs/a+JhbmwIhdS0AK4e4QFg1+RE+AczQJQ4hQVHQEZZARDzUvLconVhQVmwZZ8nMHLboNrZSnYQXNJZd6Dz8yQYPJ4F1wn0If7BoCw74W3WvQgRdmDD4NPH38JDlrQPwGU2ZjZd0RG5CVhmhRRPmm1vf4X9wqJPUi9PJkSw8V5FfBeyyCUJaY46qG/PS2JtIoy8O3btnNiuVAF3lXOByzP/7mLdmN51Gi8XeU1dYg48YJJrbC3foxngu3B1UMqXLtrwulMMsIe3DQAAI5z7wVoMcN+M/zRBC6Ztf0mGTEaoWme/FGq4264PAlqUyw6FaFgWEp5yQ2igit/iMV1vzkUxlLaakI8+shylP3muTtuwtWU2cmZ83Pdb64+O/Hu011Y5FoV2z4u/Xk0ddNuLFsN/yQY3OrzlaUP2tK6UBygBlmhlVyAjx36sVOkQyYtto7qEsH1oyKrV62lkqR11Fj+J4ksxBx+4MwUVfbc5yZYWkjsN2faChJa9ZwvErwZQN5DgJMLZUWBD3LeLcR8V25qCYmfXEauiJkR0nUVyFYuLn0gAy/1SCqiyW2kl41GgZYbkWOaBIwuwOBc4C0MxR3apB0L3dnLcagN/sL4OF0fQtXQM67VUIxKg4PQw0PbTe8jSutkbLTl9iOEau9/oE+g+5oZPRcFGmf4vvqrt3NotKG0+IXJEnv11gnLaGzpued+NgDYkNBsvbXQvHS9JMt1scgMTvUcaw2LGcE6eWkXiTdVk/+rRLO4RImctHknZZpkvJh04vjpcK2ICYUmaWVDHf2i9J5TlJlQCo3raNCHJGltBGoXisOwVNyREwyqAs3x4CQdhonb25rBx4OTVg8+Gz0VFo/nWhTV86JKViAhp7MxUyO0aXxLlWcSfFKdsVsmaKV2O0Z1Sa5Dh/uli28V2YwplKl07cWVkBFq1Npo4vANVClljMUglUbtQTC92YDPmYYro12ZuuIsbfP6yidDhm72473/sGxe36wjE5QmUzZB66e0a48dG/qjDxUojptqjvuZDGTYDDhTMNayCGdJO2ahTpUwoiM00F+XiZvvuG5e++kfMa7QXe0cF3HIZb7FZhYpdR1vIyWBBhUH4hXezZBTGhKR+CmStF5kI6SdQ7eVkT7FNHmV1PnmUJsgziy4GgDHdmAqIgFCeagMTplQQo18B4dSkZD+QjIHSg1q35ugVP73biQ3i85uRLuuuDYkvq1Vpfds+D8CaPARZzz0V6lSjMQcI60fMDfJonzScivd1poSLEeZzKOaBuSfkwr7LYWpfDirNrM02pOlFamc7eSQd623g8M5Hpz+VkqZPkvQ247CuuSqKbZyu7btx1DFhspWxPbpyTjs/Qc+rFY5tTKvNh4LTIFQUiiMuw+EzcQX/kjM0YKg6ipnfPKvOuLeof/UgvQr3FOr0QmvS3GjCPfnJW5Uh1eJ85b5hTKr0K1yYFD6QJPvlmjd+2G0eMR9yN4WB8pZwWjHiHRZLoyegRv6tT2dh6UBbsdCYrV5/l8DchWWhyrJRx1bmiHj2Pn5zavum1ffh/r5+up2LDMjpswsfCw/rWL5LrtXyPf3LUebu2Uln7RebHChOs/8/xIfhSVHhbPQvh4J8BF1pemBiV14O3a5778BUOqfKVgSAAA=
+  c55e21fe662024cded74f30e6ec5ca2833c30972c2f7e2edc5ae797083f25301: H4sIAAAAAAAAA+1WTW/bOBC961fM+iIpsGX0qthGm7RBg22xRePtJQhQihrZbGjSS46cCKn/+4KkZCu1s02zlz2sARsS53vmzaPFaq0NwQOc69VaK1Q0BCsWiknYQmX0CuLXTC1qycyYa4PxaSQOTC7EPdUGhzBHS2dYHjcdE1oSatF3cakIDeMkNoKa8yXyWzRHrMvbMXv1qulb/rFBI1nzUZe1xOMmOqj0rc6k5rd/il3mO8NsXDjRqBYZ74TxaRSNT07gmy31CpbMgtIgWaNr1yQNtEQ4f/t7bGEjrCiEFNQAd0VYMPgNOQFu0DSAEleo6BTIICOoNK8tKyR2AgvMgq35MoOTccS1shT8oLmiusjhEzMkmJwca9cMpvAQAQj7VnivZQ4Jyhzezz9+eBcCpDCdAcpsyewbIiOKmjCJy1Y/Tofe/ourQmIOidcnU2MQXHQJP+kZhLLEFEddeelZTaRVqwPfvx8GJ1YIVeJ9F3zOiuLlIYbR9jSKXu/mmriOOPWSSa0w3xfjkWBzuP4RCjdOTLhaS0aYw9cIAGBS+ChAzRqng/AyAC6ZtdMBGbFYoBnMPtdqMg7CWTBbYTnqAAVVLeUVN4gKrv0hljfTQSWMpSQdQHv0gRUop4MLdzyA8fMdWeRalYeervx56+rrMNqmkU8c5nf6Yufpvba0XwfXNoOs1Eo24DOEacsHScWkxfS0rxFCH6pso6hEy40oMIlDoy999iMb0vcrANqUaOJhizcXu8BKG3zH+DLZH0LHKxnXqhKL2uA8UEnY/iQo9Yf7iB2G/1Cxn7r7rI3eiBKNs37o3vKjBDWE2uIXJmvM+2sK29bZ1jfJ/UYArCI0BwWVmtcOt1mhyyYzuNIb7C0HM4KNito2sXfV0/+rRtNcoURO2ryRMokzXt6OWqobca2ICYUmTrNKt3FR+sgJykwohcZtD0whjtNHidpGcahqxUloBQZViWYynyVVYPf8gO8n81mawyejV8LiZKNF2ZXXmmQlEnI6XzK1QJu0tXTDJMFvuzN2xwTtzO6WqK7IsUGQb11+gpLYINVG2RY+FCi4XUNwVmEFLHCpLYJQXsHDzD01oNeosIyHbbX9kQTabVOA6R5zjrNxzyxPY+lRLaF/XfNaUYjRJTzdFawYiQ22XPZ4xkmctfpx6q6JA+oLnludzHcmCRPdz2F3pV22HJr53c4sUuKY8eeZP+0pcMAzXT07qz3Z/Pu0nuHLy/B+jZyS3a75te+mkmakzzBp+9xfnJcB07i/BhZ3HPg/IP+LgPw1FB0D0Q+9u/bULvt3/U2c/pa1xG2fQt8OfvXPG/BLW/Ri5Lvv3+Y/doM+DAAA
+last_task_done_at: 2026-12-01T19:27:03.803Z
+suite:
+  at: 2026-12-01T19:29:03Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: aa523766be359eb18897295f77d154b265c422f0a2be3a422837ad5adda47891
+handoff_snapshots:
+  check:
+    "2":
+      .changeset/block-ui-parity.md: db4f7d2c4632095fe8d6e83160ffe6354bb07448382eef4f17b5eadbbf210bb1
+      e2e/site/block-ui-docs.spec.ts: 397e2ec2361e775fab656a00883f461c9c55f4e540ea4391abd882f96d89d75b
+      e2e/site/block-ui-focus.spec.ts: 88b839750992dada89557754fc8aca3338bc26d737a383ee73e0cae614257392
+      projects/medra/ui/src/lib/block-ui/block-ui-parity.spec.ts: 6f6a312dbfedb32fd39fcd04080231068d97f29804fa69735c79eaf6548bf144
+      projects/medra/ui/src/lib/block-ui/block-ui-review.spec.ts: b8c387fb6f67d6e7d94984d7aeb551d463827b7495d4a4a9c5b24841962a4dea
+      projects/medra/ui/src/lib/block-ui/block-ui.component.ts: f66c54f8419eddc9a67337eed2ae5ef950f00695b55374c1028155dc5a16193c
+      projects/site/src/app/pages/docs/components/block-ui.page.ts: f324bbb60be37e6f75352c7bbe75d693c6e6ad8fbc5527411f2719ca964a8be0
+      projects/site/src/app/pages/docs/components/demos/block-ui-accessibility.demo.html: 83573afbf8fe882c2ee8e45ce25948913e7e0bea243716e8c9a1da85742b4252
+      projects/site/src/app/pages/docs/components/demos/block-ui-accessibility.demo.ts: 9638e56087723cbebe36df390ea456dd13d086bd15fc3e35868ce1e857e0b0f9
+      projects/site/src/app/pages/docs/components/demos/block-ui-basic.demo.html: ccfece18d3bddabeffb447592cee6783b545fc53fb52010b7a77d423ff973191
+      projects/site/src/app/pages/docs/components/demos/block-ui-basic.demo.ts: 2371956a8166cde25a7e0b6eed7366fe47d0ea9d135bc528765e3c2d16c7119c
+      projects/site/src/app/pages/docs/components/demos/block-ui-full-screen.demo.html: 849a112c2ef79d4cbd04fb25c7f36b98a1b29b36d0f61493849bc111074fb92d
+      projects/site/src/app/pages/docs/components/demos/block-ui-full-screen.demo.ts: 4c10c48325d063f339c7ecc41ee531be02c3a289d824c8c4c9cfc3c5fc957506
+      projects/site/src/app/pages/docs/components/demos/block-ui-target.demo.html: f83e2ab6dcffb0a3bd73c9a2059bc1d0fab1438e3a29716ff0889bbf7c859906
+      projects/site/src/app/pages/docs/components/demos/block-ui-target.demo.ts: ac40e3bf344528a7fb74e06ef2b60c160555e262fb31b9b89886649aaa1e0828
+      projects/site/src/app/pages/docs/components/demos/block-ui-template.demo.html: bc57b0be45653e10cbb6aa6d3c5c5964b0a1a84885c837942aeba50a82eac3ff
+      projects/site/src/app/pages/docs/components/demos/block-ui-template.demo.ts: 6422f7e285bfb8f6ade6fc268f395e27b6cd8d50732ae2d85937964b51168833
+      projects/site/src/content/docs/block-ui-accessibility.txt: 7c5101475f51680fa9f31624a742b08a6f1a3ed7bf3662ee6e3dd4a7b578b89d
+      projects/site/src/content/docs/block-ui-basic.txt: 6643458b98105f19bb1bd399c2af6a4c7934a1efc30288ec88349cd76f6ba9ff
+      projects/site/src/content/docs/block-ui-full-screen.txt: 2d51668e0a58c57fb7e0b32d2759c594a00d61edb5c2dcd3d22ac5ea2b025d4b
+      projects/site/src/content/docs/block-ui-intro.txt: 9af8fa18e8d684b8c48a106c2475ce3dfd6a1acc8584d54c922306418dfd9a6c
+      projects/site/src/content/docs/block-ui-target.txt: 5ad8f8ba8c5727ccd71e2ad2d03e609b6bbf03758a4330fab66963d26e62347b
+      projects/site/src/content/docs/block-ui-template.txt: 30d6fbfe2e3ba31af93b2896262aff8ffafac95a41fbc9c39d833f8150a2198c
+    "3":
+      .changeset/block-ui-parity.md: db4f7d2c4632095fe8d6e83160ffe6354bb07448382eef4f17b5eadbbf210bb1
+      e2e/site/block-ui-docs.spec.ts: 397e2ec2361e775fab656a00883f461c9c55f4e540ea4391abd882f96d89d75b
+      e2e/site/block-ui-focus.spec.ts: 88b839750992dada89557754fc8aca3338bc26d737a383ee73e0cae614257392
+      projects/medra/ui/src/lib/block-ui/block-ui-focus-order.spec.ts: c55e21fe662024cded74f30e6ec5ca2833c30972c2f7e2edc5ae797083f25301
+      projects/medra/ui/src/lib/block-ui/block-ui-parity.spec.ts: 6f6a312dbfedb32fd39fcd04080231068d97f29804fa69735c79eaf6548bf144
+      projects/medra/ui/src/lib/block-ui/block-ui-review.spec.ts: b8c387fb6f67d6e7d94984d7aeb551d463827b7495d4a4a9c5b24841962a4dea
+      projects/medra/ui/src/lib/block-ui/block-ui.component.ts: e389d584d6ee57f8745ec149ad5edb99ceab9d11646c5962d6ee95fea4ae83c6
+      projects/site/src/app/pages/docs/components/block-ui.page.ts: f324bbb60be37e6f75352c7bbe75d693c6e6ad8fbc5527411f2719ca964a8be0
+      projects/site/src/app/pages/docs/components/demos/block-ui-accessibility.demo.html: 83573afbf8fe882c2ee8e45ce25948913e7e0bea243716e8c9a1da85742b4252
+      projects/site/src/app/pages/docs/components/demos/block-ui-accessibility.demo.ts: 9638e56087723cbebe36df390ea456dd13d086bd15fc3e35868ce1e857e0b0f9
+      projects/site/src/app/pages/docs/components/demos/block-ui-basic.demo.html: ccfece18d3bddabeffb447592cee6783b545fc53fb52010b7a77d423ff973191
+      projects/site/src/app/pages/docs/components/demos/block-ui-basic.demo.ts: 2371956a8166cde25a7e0b6eed7366fe47d0ea9d135bc528765e3c2d16c7119c
+      projects/site/src/app/pages/docs/components/demos/block-ui-full-screen.demo.html: 849a112c2ef79d4cbd04fb25c7f36b98a1b29b36d0f61493849bc111074fb92d
+      projects/site/src/app/pages/docs/components/demos/block-ui-full-screen.demo.ts: 4c10c48325d063f339c7ecc41ee531be02c3a289d824c8c4c9cfc3c5fc957506
+      projects/site/src/app/pages/docs/components/demos/block-ui-target.demo.html: f83e2ab6dcffb0a3bd73c9a2059bc1d0fab1438e3a29716ff0889bbf7c859906
+      projects/site/src/app/pages/docs/components/demos/block-ui-target.demo.ts: ac40e3bf344528a7fb74e06ef2b60c160555e262fb31b9b89886649aaa1e0828
+      projects/site/src/app/pages/docs/components/demos/block-ui-template.demo.html: bc57b0be45653e10cbb6aa6d3c5c5964b0a1a84885c837942aeba50a82eac3ff
+      projects/site/src/app/pages/docs/components/demos/block-ui-template.demo.ts: 6422f7e285bfb8f6ade6fc268f395e27b6cd8d50732ae2d85937964b51168833
+      projects/site/src/content/docs/block-ui-accessibility.txt: 7c5101475f51680fa9f31624a742b08a6f1a3ed7bf3662ee6e3dd4a7b578b89d
+      projects/site/src/content/docs/block-ui-basic.txt: 6643458b98105f19bb1bd399c2af6a4c7934a1efc30288ec88349cd76f6ba9ff
+      projects/site/src/content/docs/block-ui-full-screen.txt: 2d51668e0a58c57fb7e0b32d2759c594a00d61edb5c2dcd3d22ac5ea2b025d4b
+      projects/site/src/content/docs/block-ui-intro.txt: 9af8fa18e8d684b8c48a106c2475ce3dfd6a1acc8584d54c922306418dfd9a6c
+      projects/site/src/content/docs/block-ui-target.txt: 5ad8f8ba8c5727ccd71e2ad2d03e609b6bbf03758a4330fab66963d26e62347b
+      projects/site/src/content/docs/block-ui-template.txt: 30d6fbfe2e3ba31af93b2896262aff8ffafac95a41fbc9c39d833f8150a2198c
+archived:
+  at: 2026-12-01
+  sequence: 95

@@ -1,0 +1,13 @@
+<button medButton #trigger variant="outlined" (click)="confirmPublish(trigger)">
+  Publish draft
+</button>
+
+<ng-template #contentTpl let-data>
+  <div class="flex items-start gap-3" data-testid="confirm-popup-template-content">
+    <med-icon name="fa-solid fa-rocket" class="size-5 shrink-0 text-brand-500" />
+    <div class="text-sm text-surface-700 dark:text-surface-200">
+      <p class="font-medium text-surface-900 dark:text-surface-50">{{ data.message }}</p>
+      <p class="mt-1">Subscribers get an email as soon as it goes live.</p>
+    </div>
+  </div>
+</ng-template>

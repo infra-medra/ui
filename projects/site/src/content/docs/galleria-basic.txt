@@ -1,0 +1,1 @@
+`Galleria` displays a main image with `preview` zoom support, centered circular glassmorphic navigators, and a synchronized thumbnail strip.

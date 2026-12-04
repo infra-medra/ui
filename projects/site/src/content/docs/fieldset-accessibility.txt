@@ -1,0 +1,4 @@
+The `<fieldset>` is named by its legend alone, so the toggle button's Expand or Collapse label never
+becomes part of the group's name. When the fieldset is toggleable, its content is also a `region`
+named by the legend. The toggle button has `aria-expanded` and `aria-controls`; Tab reaches it, and
+Enter or Space toggles it. `legendClass` and `contentClass` style the legend and the content.

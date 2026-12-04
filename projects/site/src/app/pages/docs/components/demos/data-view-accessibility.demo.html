@@ -1,0 +1,21 @@
+<med-data-view
+  [value]="recipes"
+  paginator
+  [rows]="4"
+  paginatorPosition="both"
+  topPaginatorAriaLabel="Recipes, top"
+  bottomPaginatorAriaLabel="Recipes, bottom"
+  [filterBy]="['title']"
+  filterPlaceholder="Search recipes by title"
+>
+  <ng-template #list let-items>
+    <ul aria-label="Recipes" class="flex flex-col divide-y divide-surface-200 dark:divide-surface-700">
+      @for (recipe of items; track recipe.title) {
+        <li class="flex items-center justify-between gap-3 p-3">
+          <span class="font-display text-surface-900 dark:text-surface-50">{{ recipe.title }}</span>
+          <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe.minutes }} min</span>
+        </li>
+      }
+    </ul>
+  </ng-template>
+</med-data-view>

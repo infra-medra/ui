@@ -1,0 +1,5 @@
+---
+"@medra.dev/ui": minor
+---
+
+DataView gains PrimeNG-parity features: `sortField`/`sortOrder` (two-way) with `sortChange`, `filterBy`/`filterLocale` field search, a two-way `layout` with `changeLayout` in the `#header`/`#footer` context, `gridClass`, `#list`/`#grid` page templates (`#item` is now optional), `#loadingIcon`, and paginator forwarding (`paginatorPosition`, `paginatorClass`, `alwaysShowPaginator`, `pageLinks`, `showPageLinks`, `showFirstLastIcon`, `showJumpToPageDropdown`, `showCurrentPageReport`, `currentPageReportTemplate`, `paginatorDropdownAppendTo`, `paginatorDropdownScrollHeight`, accessible names, the paginator's button, dropdown and report texts (`paginatorPreviousLabel`, `paginatorNextLabel`, `paginatorFirstPageLabel`, `paginatorLastPageLabel`, `paginatorPageLabel`, `paginatorRowsPerPageLabel`, `paginatorJumpToPageLabel`, `paginatorSummaryLabelTemplate`), the `{ showAll }` page size and the `#paginatorStart`/`#paginatorEnd`/`#paginatorDropdownItem` templates). In lazy mode, `lazyLoad` now carries `sortField`, `sortOrder` and `filter`, and also emits when the sort or the search text changes.

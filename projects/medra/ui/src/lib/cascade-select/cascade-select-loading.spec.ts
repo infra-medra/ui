@@ -31,7 +31,7 @@ describe('CascadeSelectComponent loading', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelector('med-progress-spinner')).not.toBeNull();
-    expect(el.querySelector('med-icon[name="chevron-down"]')).toBeNull();
+    expect(el.querySelector('med-icon[name="fa-solid fa-chevron-down"]')).toBeNull();
     expect(trigger(fixture).getAttribute('aria-busy')).toBe('true');
   });
 
@@ -39,7 +39,7 @@ describe('CascadeSelectComponent loading', () => {
     const fixture = create();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('med-icon[name="chevron-down"]')).not.toBeNull();
+    expect(el.querySelector('med-icon[name="fa-solid fa-chevron-down"]')).not.toBeNull();
     expect(el.querySelector('med-progress-spinner')).toBeNull();
     expect(trigger(fixture).getAttribute('aria-busy')).toBeNull();
   });

@@ -3,5 +3,4 @@ the common case and a handful of related ones should stay one click away without
 primary button itself. Clicking the main part emits `buttonClick` immediately; clicking the
 chevron opens a menu built from the same `items` shape Menu/Menubar/ContextMenu already use
 (`label`/`icon`/`disabled`/`command`), and picking an item emits `itemSelect` and closes the menu.
-`label`/`icon` are plain inputs, not projected content — there's no slot for arbitrary markup on
-the primary button.
+`label` and `icon` cover plain text and icon buttons, while `<ng-template #content>` lets you project custom markup into the primary action button.

@@ -1,0 +1,1 @@
+The panel is a non-modal `dialog`: name it with `ariaLabel`, or point `ariaLabelledBy` at a heading inside it, as here. Give the trigger `aria-haspopup="dialog"` and `aria-expanded`, updated from the `shown` and `hidden` events. Tab moves through the content without a focus trap, Escape closes the popover and focus returns to the trigger.

@@ -1,0 +1,1 @@
+`type="semi-circle"` places the actions on a half circle that opens towards `direction`.

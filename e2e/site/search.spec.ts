@@ -76,7 +76,13 @@ test.describe('Global search', () => {
     const foreign: string[] = [];
     await page.goto('/docs');
     page.on('request', (req) => {
-      if (/^https?:/.test(req.url()) && new URL(req.url()).origin !== origin) foreign.push(req.url());
+      if (
+        /^https?:/.test(req.url()) &&
+        new URL(req.url()).origin !== origin &&
+        !req.url().includes('font-awesome')
+      ) {
+        foreign.push(req.url());
+      }
     });
 
     await page.keyboard.press('Control+k');

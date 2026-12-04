@@ -1,0 +1,25 @@
+<div
+  data-testid="context-target"
+  [medContextMenu]="items"
+  [contextMenuItemTemplate]="itemTemplate"
+  class="flex h-24 max-w-lg items-center justify-center rounded-lg border border-dashed border-surface-300 text-sm text-surface-500 select-none dark:border-surface-600 dark:text-surface-400"
+>
+  Right-click for a menu with shortcuts
+</div>
+
+<ng-template #itemTemplate let-item>
+  @if (item.icon) {
+    <med-icon [name]="item.icon" class="size-4 shrink-0" />
+  }
+  <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+  @if (item.badge) {
+    <med-badge data-testid="item-badge" [value]="item.badge" size="sm" />
+  }
+  @if (item.shortcut) {
+    <kbd
+      data-testid="item-shortcut"
+      class="font-sans text-xs text-surface-500 dark:text-surface-400"
+      >{{ item.shortcut }}</kbd
+    >
+  }
+</ng-template>

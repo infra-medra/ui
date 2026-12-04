@@ -215,7 +215,7 @@ describe('ChipComponent', () => {
   });
 
   describe('#removeicon', () => {
-    it('renders the default x-mark icon when no template is projected', () => {
+    it('renders the default fa-solid fa-xmark icon when no template is projected', () => {
       const fixture = createChip();
       fixture.componentRef.setInput('removable', true);
       fixture.detectChanges();

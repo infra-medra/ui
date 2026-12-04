@@ -1,0 +1,1 @@
+InputOtp renders a group of single-character inputs bound to a single joined string value.

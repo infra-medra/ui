@@ -1,4 +1,4 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -46,6 +46,7 @@ import {
   `,
 })
 export class ScrollTopComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
   private readonly platformId = inject(PLATFORM_ID);
@@ -79,12 +80,8 @@ export class ScrollTopComponent implements OnInit {
       return;
     }
 
-    const scrollTarget: Window | HTMLElement | null =
-      this.target() === 'parent'
-        ? this.elementRef.nativeElement.parentElement
-        : typeof window !== 'undefined'
-          ? window
-          : null;
+    const view = this.document.defaultView;
+    const scrollTarget: Window | HTMLElement | null = this.target() === 'parent' ? this.elementRef.nativeElement.parentElement : view;
 
     if (!scrollTarget) {
       return;
@@ -94,7 +91,7 @@ export class ScrollTopComponent implements OnInit {
       const offset =
         this.target() === 'parent'
           ? (scrollTarget as HTMLElement).scrollTop
-          : window.scrollY || document.documentElement?.scrollTop || 0;
+          : view?.scrollY || this.document.documentElement?.scrollTop || 0;
       this.visible.set(offset > this.threshold());
     };
 
@@ -119,8 +116,9 @@ export class ScrollTopComponent implements OnInit {
       return;
     }
 
-    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
-      window.scrollTo(options);
+    const view = this.document.defaultView;
+    if (typeof view?.scrollTo === 'function') {
+      view.scrollTo(options);
     }
   }
 }

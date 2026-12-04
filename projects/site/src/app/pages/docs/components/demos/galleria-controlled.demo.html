@@ -1,0 +1,7 @@
+<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2">
+    <button medButton type="button" size="sm" variant="outlined" (click)="prev()">Prev</button>
+    <button medButton type="button" size="sm" (click)="next()">Next</button>
+  </div>
+  <med-galleria [items]="photos" [(activeIndex)]="activeIndex" class="h-80" />
+</div>

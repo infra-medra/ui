@@ -1,0 +1,2 @@
+`size` sets the text and icon size: `sm`, `default` and `lg`. Match it to the size of the field or
+text the hint belongs to.

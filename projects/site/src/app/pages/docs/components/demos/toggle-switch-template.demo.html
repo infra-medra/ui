@@ -1,0 +1,10 @@
+<div class="flex items-center gap-3">
+  <med-toggle-switch inputId="template-toggle" [(ngModel)]="checked">
+    <ng-template #handle let-checked="checked">
+      <span class="text-[10px] font-bold leading-none">{{ checked ? 'I' : 'O' }}</span>
+    </ng-template>
+  </med-toggle-switch>
+  <label for="template-toggle" class="text-sm font-medium text-surface-700 dark:text-surface-200">
+    Custom handle ({{ checked() ? 'On' : 'Off' }})
+  </label>
+</div>

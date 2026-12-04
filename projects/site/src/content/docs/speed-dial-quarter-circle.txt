@@ -1,0 +1,3 @@
+`type="quarter-circle"` places the actions on a quarter circle. Use a diagonal `direction`
+(`up-left`, `up-right`, `down-left` or `down-right`) to open it towards a corner, which suits a
+dial pinned to the corner of a panel.

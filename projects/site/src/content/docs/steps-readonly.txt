@@ -1,0 +1,3 @@
+`readonly` turns every step into a plain indicator with no buttons, for progress the user only
+reads, such as an order tracker. The list keeps its list semantics, and the current step still has
+`aria-current="step"`.

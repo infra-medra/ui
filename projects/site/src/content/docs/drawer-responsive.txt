@@ -1,0 +1,1 @@
+Size the panel with `class`, which is merged over the default width: here the sign-in drawer fills a phone screen and gets wider at each breakpoint. Use height utilities the same way for top and bottom drawers.

@@ -1,0 +1,1 @@
+Bind ToggleSwitch to a `FormControl` using `formControl` or `formControlName` in Angular reactive forms, with full support for validators and `disabled` state.

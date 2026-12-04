@@ -1,0 +1,1 @@
+Bind `[(visible)]` and give the drawer a `header`. The drawer opens from the left by default, dims the page behind it, keeps focus inside, and closes from its close button, a click on the backdrop or Escape, returning focus to the button that opened it.

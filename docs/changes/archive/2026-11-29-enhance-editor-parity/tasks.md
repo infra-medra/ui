@@ -1,0 +1,10 @@
+# Tasks: enhance-editor-parity
+
+- [x] T001 [TEST] [UTL-016, UTL-017] Add failing Jest unit tests in `projects/medra/ui/src/lib/editor/editor.component.spec.ts` covering `value = model('')`, Signal Forms `[formField]`, and `readonly` mode — verify: `npx jest projects/medra/ui/src/lib/editor/editor.component.spec.ts`
+  - evidence red 2026-11-29: `npx jest projects/medra/ui/src/lib/editor/editor.component.spec.ts` exit 1 — "✓ strips a <script> tag out of typed/pasted HTML before it reaches onChange (99 ms) | ✓ clicking Bold runs the bold command on the editable region (73 ms) | ✓ reflects the active formatting state via aria-pressed after a command runs (65 ms)"
+- [x] T002 [TEST] [after T001] Add failing Playwright E2E spec `e2e/site/editor-docs.spec.ts` covering all 7 `EXAMPLES` sections (`Basic`, `ReadOnly`, `Disabled`, `Signal Forms`, `Template Driven`, `Reactive Forms`, `Accessibility`), TOC links, and interactive demos — verify: `npx playwright test --reporter=list --project=site e2e/site/editor-docs.spec.ts`
+  - evidence red 2026-11-29: `npx playwright test --reporter=list --project=site e2e/site/editor-docs.spec.ts` exit 1 — "Call log: | - Expect 'toBeVisible' locator('h2#example-basic') with timeout 5000ms | - waiting for locator('h2#example-basic')"
+- [x] T003 [after T001] Expose `value = model('')` and `readonly` in `EditorComponent`, plus `.changeset/editor-parity.md` — verify: `npx jest projects/medra/ui/src/lib/editor/editor.component.spec.ts`
+  - evidence green 2026-11-29: `npx jest projects/medra/ui/src/lib/editor/editor.component.spec.ts` exit 0
+- [x] T004 [after T002, T003] Update `projects/site/src/app/pages/docs/components/editor.page.ts` with all 7 `EXAMPLES` sections, `.txt` prose files, and interactive demos, and build the site — verify: `npm run build:site && npx playwright test --reporter=list --project=site e2e/site/editor-docs.spec.ts`
+  - evidence green 2026-11-29: `npx playwright test --reporter=list --project=site e2e/site/editor-docs.spec.ts` exit 0

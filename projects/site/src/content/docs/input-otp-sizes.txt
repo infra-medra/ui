@@ -1,0 +1,1 @@
+InputOtp supports `sm`, `default`, and `lg` sizes via the `size` input.

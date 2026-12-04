@@ -3,7 +3,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 
-import { SECTIONS, filterGroups, itemUrl, sectionForUrl } from '../nav/site-nav';
+import { NavItem, SECTIONS, filterGroups, itemUrl, sectionForUrl } from '../nav/site-nav';
 
 @Component({
   selector: 'app-site-sidebar',
@@ -20,7 +20,7 @@ import { SECTIONS, filterGroups, itemUrl, sectionForUrl } from '../nav/site-nav'
         class="w-full rounded-md border border-surface-300 bg-transparent px-2 py-1.5 text-sm dark:border-surface-700"
       />
 
-      <div class="flex flex-col gap-3 overflow-y-auto">
+      <div class="flex flex-col gap-3 overflow-y-auto pr-1.5">
         @for (group of groups(); track group.label; let i = $index) {
           <div>
             <button
@@ -33,15 +33,22 @@ import { SECTIONS, filterGroups, itemUrl, sectionForUrl } from '../nav/site-nav'
               <span>{{ group.label }}</span>
               <span aria-hidden="true">{{ isExpanded(group.label) ? '−' : '+' }}</span>
             </button>
-            <div [id]="'sidebar-group-' + i" class="flex flex-col gap-1" [hidden]="!isExpanded(group.label)">
+            <div [id]="'sidebar-group-' + i" class="flex flex-col gap-0.5" [hidden]="!isExpanded(group.label)">
               @for (item of group.items; track item.slug) {
                 <a
                   [routerLink]="urlOf(item)"
-                  routerLinkActive="text-brand-600 dark:text-brand-400 font-medium"
+                  routerLinkActive="bg-brand-50 text-brand-700 font-medium dark:bg-brand-950/50 dark:text-brand-300"
                   [routerLinkActiveOptions]="{ exact: true }"
-                  class="rounded-md px-2 py-1 text-surface-600 hover:bg-surface-100 dark:text-surface-400 dark:hover:bg-surface-800"
+                  class="flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-surface-600 transition-colors hover:bg-surface-100 hover:text-surface-900 dark:text-surface-400 dark:hover:bg-surface-800/70 dark:hover:text-surface-100"
                 >
-                  {{ item.label }}
+                  <span>{{ item.label }}</span>
+                  @if (item.badge) {
+                    <span
+                      class="rounded-full bg-brand-100 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-brand-700 dark:bg-brand-950 dark:text-brand-300"
+                    >
+                      {{ item.badge }}
+                    </span>
+                  }
                 </a>
               }
             </div>
@@ -85,7 +92,7 @@ export class SiteSidebar {
     this.collapsed.set(next);
   }
 
-  protected urlOf(item: { slug: string; label: string; url?: string }): string {
+  protected urlOf(item: NavItem): string {
     const section = this.section();
     return section ? itemUrl(section, item) : '/docs';
   }

@@ -1,0 +1,83 @@
+change: fix-context-menu-ssr
+created: 2026-11-29
+track: full
+phase: archived
+diff_base: 2a1472c
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:12:42Z
+    hash: ba98b947f4b6505d6ed7c2b7a0282feaf947a9a16dfefdc430a1d8586d1f67ff
+    note: Approved in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:18:52Z
+    hash: 392b7513830867551df5903c19c5a14d798b9d1cfd9a9be946bd2501aa89b2eb
+    note: Approved in conversation
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T22:18:52Z
+    hash: 42ce0ee0caa20f630d5d52f9bd5fa3f8c6e303b3e4b8b23efd37a7ec0ce2dd20
+    note: Approved in conversation
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-29T23:03:12Z
+    hash: a8271b7e4181ced23dae2fece6f83420add2933709b044a98edf711b0987bf5a
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T22:41:38Z
+    recorded_at: 2026-11-29T22:41:38.790Z
+    hash: 25bb85197263f2fd7af04b82d59a1e8d2bac182dbb564217d3a0d79f548bdf94
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-29T22:50:36Z
+    recorded_at: 2026-11-29T22:50:36.523Z
+    hash: e3348aa51908ea8933a996b931f9d74f6a086d62a860a6c9a6c8c43f56a24e26
+    verdict: pass-with-findings
+    report: reviews/2026-11-29-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-11-29T22:44:31.711Z
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/context-menu/context-menu.directive.spec.ts: 7effc3b8b3a68c2b9771428519cd327c4d002ddfe6336a6983977920ce2def20
+test_snapshots:
+  7effc3b8b3a68c2b9771428519cd327c4d002ddfe6336a6983977920ce2def20: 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
+last_task_done_at: 2026-11-29T22:28:01.733Z
+suite:
+  at: 2026-11-29T22:47:05Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 3ba7d8628ceece06cee0fccae7628e6773050bcdcceac17f0fdf97850815627a
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/context-menu-ssr.md: 755b9591b2d17b30b06063cfd9dc05499f9f05e85e14bc3ebeb40ff05c1cfd9b
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.spec.ts: 7effc3b8b3a68c2b9771428519cd327c4d002ddfe6336a6983977920ce2def20
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.ts: 6469952011b2eb4cbcdcc9a1202dfd6cf538ec18fe0397549b9981d19b78ea26
+      projects/medra/ui/src/lib/tree-table/tree-table.component.spec.ts: 3a9d50ce9939b58b52fa66ef2feb2fd0f1cff38efb7ea11e4644e72821cb0408
+      projects/site/vite-ssr-server-mode.ts: aa42bec1901652ff00f32530bac3ccc78a6895668e3e57d74273d937f453f6d8
+      projects/site/vite.config.ts: c88d616b95b347452396fbf7048f5fe4d83a9a06384f7514c4cf4a1242b3a2a7
+      tests/docs-site/ssr-server-mode.test.ts: 28f99addaacc6078f0ee4cc8de3f217293b35402c14568d041c77e0c29c73f26
+    "2":
+      .changeset/context-menu-ssr.md: 755b9591b2d17b30b06063cfd9dc05499f9f05e85e14bc3ebeb40ff05c1cfd9b
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.spec.ts: a3975f32376a7cffbf700c73f483881d864d229e7f7424bd3ab84b7ac213f3f3
+      projects/medra/ui/src/lib/context-menu/context-menu.directive.ts: 6469952011b2eb4cbcdcc9a1202dfd6cf538ec18fe0397549b9981d19b78ea26
+      projects/medra/ui/src/lib/tree-table/tree-table.component.spec.ts: 3a9d50ce9939b58b52fa66ef2feb2fd0f1cff38efb7ea11e4644e72821cb0408
+      projects/site/vite-ssr-server-mode.ts: aa42bec1901652ff00f32530bac3ccc78a6895668e3e57d74273d937f453f6d8
+      projects/site/vite.config.ts: c88d616b95b347452396fbf7048f5fe4d83a9a06384f7514c4cf4a1242b3a2a7
+      tests/docs-site/ssr-server-mode.test.ts: 96c82e58587127d6748042823c184c343b312547efca100128626d81fc233652
+archived:
+  at: 2026-11-29
+  sequence: 70

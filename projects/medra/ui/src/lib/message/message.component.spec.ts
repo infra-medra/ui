@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { IconComponent } from '../icon/icon.component';
@@ -61,7 +61,7 @@ describe('MessageComponent', () => {
     expect(card.className).toContain(expectedClass);
   });
 
-  it('has no close button by default', () => {
+  it('FBK-002.S1: has no close button by default', () => {
     const { fixture } = createHost();
     expect(fixture.nativeElement.querySelector('button')).toBeNull();
   });
@@ -76,7 +76,7 @@ describe('MessageComponent', () => {
     expect(fixture.nativeElement.querySelector('[aria-label="Fechar"]')).not.toBeNull();
   });
 
-  it('emits (closed) when the close button is clicked, without removing itself', () => {
+  it('FBK-002.S2: emits (closed) when the close button is clicked, without removing itself', () => {
     const { fixture } = createHost({ closable: true });
     (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
 
@@ -115,7 +115,7 @@ describe('MessageComponent', () => {
 
     it('defaults to the severity-derived icon', () => {
       const { fixture } = createHost({ severity: 'success' });
-      expect(iconNames(fixture)[0]).toBe('check-circle');
+      expect(iconNames(fixture)[0]).toBe('fa-solid fa-circle-check');
     });
 
     it('overrides the default icon when set', () => {
@@ -149,7 +149,7 @@ describe('MessageComponent', () => {
       expect(fixture.componentInstance.closedCount).toBe(0);
     });
 
-    it('emits (closed) automatically once life elapses', () => {
+    it('FBK-002.S3: emits (closed) automatically once life elapses', () => {
       const { fixture } = createHost({ life: 3000 });
       jest.advanceTimersByTime(2999);
       expect(fixture.componentInstance.closedCount).toBe(0);
@@ -158,9 +158,18 @@ describe('MessageComponent', () => {
       expect(fixture.componentInstance.closedCount).toBe(1);
     });
 
-    it('cancels the timer when the component is destroyed first', () => {
+    it('FBK-002.S4: cancels the timer when the component is destroyed first', () => {
       const { fixture } = createHost({ life: 3000 });
       fixture.destroy();
+      jest.advanceTimersByTime(3000);
+      expect(fixture.componentInstance.closedCount).toBe(0);
+    });
+
+    it('FBK-002.S5: on the server, a message with life 3000 renders and never emits (closed)', () => {
+      TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+      const { fixture, card } = createHost({ life: 3000, text: 'Saved on the server' });
+      expect(card.textContent).toContain('Saved on the server');
+
       jest.advanceTimersByTime(3000);
       expect(fixture.componentInstance.closedCount).toBe(0);
     });

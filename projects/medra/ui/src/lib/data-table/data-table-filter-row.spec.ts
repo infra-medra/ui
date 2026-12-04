@@ -297,15 +297,14 @@ describe('DataTable filter row and custom #filter template (DAT-057)', () => {
       fixture.detectChanges();
 
       expect(rowNames(fixture)).toEqual(['Widget']);
-      const icon = fixture.debugElement.query(By.css('thead th button[aria-label="Filter Name"]')).query(By.directive(IconComponent)).componentInstance as IconComponent;
-      expect(icon.variant()).toBe('solid');
+      expect(funnelBtn.className).toContain('text-brand-600');
 
       (dialog.querySelector('[data-custom-clear]') as HTMLButtonElement).click();
       fixture.detectChanges();
 
       expect(rowNames(fixture)).toEqual(['Widget', 'Gadget', 'Widget Pro']);
       expect(fixture.componentInstance.columnFilters()).toEqual({});
-      expect(icon.variant()).not.toBe('solid');
+      expect(funnelBtn.className).not.toContain('text-brand-600');
     });
   });
 

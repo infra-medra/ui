@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, numberAttribute, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MED_FLUID_CONTEXT } from '../fluid/fluid.directive';
@@ -167,7 +168,7 @@ let nextDatePickerId = 0;
             [attr.aria-label]="clearLabel()"
             (click)="clear($event)"
           >
-            <med-icon name="x-mark" variant="mini" class="size-3.5" />
+            <med-icon name="fa-solid fa-xmark" class="size-3.5" />
           </button>
         }
         <button
@@ -177,13 +178,14 @@ let nextDatePickerId = 0;
           [attr.aria-label]="toggleLabel()"
           (click)="toggle($event)"
         >
-          <med-icon name="calendar" variant="mini" class="size-4" />
+          <med-icon name="fa-regular fa-calendar" class="size-4" />
         </button>
       </span>
     }
   `,
 })
 export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly overlayService = inject(OverlayService);
   private readonly fluidContext = inject(MED_FLUID_CONTEXT, { optional: true });
   private readonly instanceId = nextDatePickerId++;
@@ -549,10 +551,11 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
     });
     this.handle = handle;
     if (!this.timeOnly()) {
-      const belowSmBreakpoint = window.innerWidth < 640;
+      const viewportWidth = this.document.defaultView?.innerWidth ?? Number.POSITIVE_INFINITY;
+      const belowSmBreakpoint = viewportWidth < 640;
       const visibleMonths = this.navigation() === 'drilldown' || belowSmBreakpoint ? 1 : this.numberOfMonths();
       const desiredMinWidthPx = (19 * visibleMonths + 1.5 * (visibleMonths - 1)) * 16;
-      const maxAvailableWidthPx = window.innerWidth - 32;
+      const maxAvailableWidthPx = viewportWidth - 32;
       handle.overlayRef.overlayElement.style.minWidth = `${Math.min(desiredMinWidthPx, maxAvailableWidthPx)}px`;
     }
     handle.overlayRef.overlayElement.style.width = `${triggerEl.offsetWidth}px`;

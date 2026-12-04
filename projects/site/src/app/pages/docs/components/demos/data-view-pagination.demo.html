@@ -1,0 +1,8 @@
+<med-data-view [value]="recipes" paginator [rows]="4" [rowsPerPageOptions]="pageSizes" showFirstLastIcon>
+  <ng-template #item let-recipe>
+    <div data-testid="data-view-pagination-item" class="flex items-center justify-between gap-3 p-3">
+      <span class="font-display text-surface-900 dark:text-surface-50">{{ recipe.title }}</span>
+      <span class="text-sm text-surface-500 dark:text-surface-400">{{ recipe.minutes }} min</span>
+    </div>
+  </ng-template>
+</med-data-view>

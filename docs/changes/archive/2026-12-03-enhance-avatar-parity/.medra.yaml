@@ -1,0 +1,106 @@
+change: enhance-avatar-parity
+created: 2026-12-03
+track: full
+phase: archived
+diff_base: abb0287
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T11:37:07Z
+    hash: b2cd9f02b66efbfb8ecf34a6d6735e4a6af98ae07a9a3fb886b06b0e2dce0bf0
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T13:17:40Z
+    hash: 4474fa578cfdf44f967968bf345bd7ae9385154bdec6dc46ac95d1a97f9ded15
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T11:45:06Z
+    hash: 2b9442ee9886fb42f3fa62f50da9c41776ea8c901a3f34f3f6bc6af01ff5ccb5
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-03T13:18:56Z
+    hash: 3f6e4eea70e511959f513d111b4a9db3c60c7df4f4343a1e93b638e9688de3b5
+    note: null
+gate_notes:
+  - gate: verify
+    by: Tiago Cavalli
+    at: 2026-12-03T13:02:06Z
+    note: Fix the 3 minor findings from verify-reviewer-r1
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-03T12:11:49Z
+    recorded_at: 2026-12-03T12:11:49.873Z
+    hash: 6cac6eee8774f47f1bba98163233e2cc3d74178ba901397a6f8813d241249862
+    verdict: pass-with-findings
+    report: reviews/2026-12-03-verify-reviewer-r1.md
+track_history:
+  - from: fast
+    to: full
+    at: 2026-12-03T11:35:47Z
+    reason: Public API additions (icon input and custom content template on AvatarComponent)
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/avatar/avatar.component.spec.ts: 904720903dadc39ab85de304a40dbccc02e015909ebe8caf132efed89c3ce52a
+  T004:
+    e2e/site/avatar-docs.spec.ts: ed937babe8e328b2abdd342f6d70565b332370b3fbebae1eb1aac7c87190baac
+test_snapshots:
+  904720903dadc39ab85de304a40dbccc02e015909ebe8caf132efed89c3ce52a: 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
+  ed937babe8e328b2abdd342f6d70565b332370b3fbebae1eb1aac7c87190baac: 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
+last_task_done_at: 2026-12-03T12:02:39.558Z
+suite:
+  at: 2026-12-03T13:13:16Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: fb4946d4bcd2a74127e6f6970e2675dd4a1e22bc75415141bc31c9dcc5c85942
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/avatar-parity.md: ef2da8938c0a9cae8bff047fe8d279ed8572e72f125a040b235cbdb483c846e6
+      e2e/site/avatar-docs.spec.ts: ed937babe8e328b2abdd342f6d70565b332370b3fbebae1eb1aac7c87190baac
+      projects/medra/ui/src/lib/avatar/avatar.component.spec.ts: 904720903dadc39ab85de304a40dbccc02e015909ebe8caf132efed89c3ce52a
+      projects/medra/ui/src/lib/avatar/avatar.component.ts: c21566e2e0c0afa582dfef9b1bac184fb32b48446aaea6f61f8ffbdc55295f57
+      projects/site/src/app/pages/docs/components/avatar.page.ts: d702296a1b0f34a9bf9614adba54a578d2d519ce84e26f0e63195dc7f4654d5f
+      projects/site/src/app/pages/docs/components/demos/avatar-accessibility.demo.html: 53fa3b05281ea32ba105abe8edd3465fe43675f94930fd8aff9a0810ab40bda8
+      projects/site/src/app/pages/docs/components/demos/avatar-accessibility.demo.ts: 35cdf7a9aac71b7c8dd341a63bf7d4ccc859ff74babab9acb7d3ee76915ae924
+      projects/site/src/app/pages/docs/components/demos/avatar-avatar-group.demo.html: 484b0ceaa4383aaede42581a6202b5b06b993a4133f9bb440730de39164f5148
+      projects/site/src/app/pages/docs/components/demos/avatar-avatar-group.demo.ts: 7076e7fc79233db0d51ecd12dd99c1f882d4adbff3ef2427041ee102f1a850de
+      projects/site/src/app/pages/docs/components/demos/avatar-badge.demo.html: 390939d3776ab46168748f754dbbaad60e80aa28535f461cbb212629f6d7673f
+      projects/site/src/app/pages/docs/components/demos/avatar-badge.demo.ts: 890b7418a9ddd5ce9295fff7949d3d56a8212190f161d0cb00fc3752afc8d2a3
+      projects/site/src/app/pages/docs/components/demos/avatar-basic.demo.html: c42f3ff93d9a2614740fe6f03c431e2fc4b8ab5f40c5d1549eedb501c06d3ec6
+      projects/site/src/app/pages/docs/components/demos/avatar-basic.demo.ts: 4d0d1829c54f824307115700239bebdb53d97d12bcdfe9816356914c6c83487c
+      projects/site/src/app/pages/docs/components/demos/avatar-demo-images.ts: 584e91d9d1e9c09418bed7677d1c92d91c5e10df34a30283f957b908ab2be721
+      projects/site/src/app/pages/docs/components/demos/avatar-icon.demo.html: be644c5dd03f3c1b1bd551f46a61255bd17436b4cfc2978cab13190eab2084a5
+      projects/site/src/app/pages/docs/components/demos/avatar-icon.demo.ts: 01ae62360c1eedc03d7d98e840eceea6a56f4c7a82efc223f654b4729ba09982
+      projects/site/src/app/pages/docs/components/demos/avatar-image.demo.html: 80b5e6b408e56760cb72d5b9c45067b10cf0482807663ede712cf4c8c326f0a7
+      projects/site/src/app/pages/docs/components/demos/avatar-image.demo.ts: bb7384d20e96fddbc45b32ee60348a9d6749d22faec5d62591e20c98ba08e87c
+      projects/site/src/app/pages/docs/components/demos/avatar-shape.demo.html: 3fcdf36ef8c583eff8561eb0272ec2db64ac01c9025e9378ab10b61110642d54
+      projects/site/src/app/pages/docs/components/demos/avatar-shape.demo.ts: 3f04b370148f30da4619f57429ee5bc2607ad065b1db5897508e187bc9647652
+      projects/site/src/app/pages/docs/components/demos/avatar-sizes.demo.html: 4ff03323b90516c56343f3ad0bb56ab5b9b9965f845b89b9e9b09294eeda3be3
+      projects/site/src/app/pages/docs/components/demos/avatar-sizes.demo.ts: 30712939492c3bcd137d3e41eed124e462c84d5443e67eb38fc49435be8a307b
+      projects/site/src/app/pages/docs/components/demos/avatar-template.demo.html: f7df42292433af2fd67d521a8aa1e34633d754d2084aa7ab8c8536ac4d3834b3
+      projects/site/src/app/pages/docs/components/demos/avatar-template.demo.ts: 7f2a3bc1f51643d7fb0d3f9d9feb14a5334d6c0dc002fb2ad172a51d2fc0fd5e
+      projects/site/src/content/docs/avatar-accessibility.txt: 9545fe44f76bb25b0f97833112abb2226b335f06bb4f868f8b62400e34f6ba5f
+      projects/site/src/content/docs/avatar-avatar-group.txt: bbed7076afbef2fd787b4cc17906a67e4f5bef04dee3a211c0f3b1ef858aa4f8
+      projects/site/src/content/docs/avatar-badge.txt: 459700dd86a69b6be0a5fa54d50962c4f68fd6cb0134c793eb809f9d482638fb
+      projects/site/src/content/docs/avatar-basic.txt: e4c6228ba21d33e2b5330dc99e571f29c30409e5d1e464dfa50234f640a2e2d0
+      projects/site/src/content/docs/avatar-icon.txt: 34688fb435c8090a18bb181db42eb2b6cd769a195ffbe7e2983a9f5908b37b0b
+      projects/site/src/content/docs/avatar-image.txt: 230ab6b7b4cce4429fe414c8eb79837a00f74d93bab8d4ee0fc4349fdf3ded02
+      projects/site/src/content/docs/avatar-intro.txt: d2c832fa3074fb523e5be7ca7ad398eb4b38087202c47064f4815eb59de659db
+      projects/site/src/content/docs/avatar-shape.txt: fb045bc21a4e19ecca6bfe2f1bfc9e72e4a902d371bdcd03366780f38cd05a63
+      projects/site/src/content/docs/avatar-sizes.txt: 4ebffb044028e58b70ec68b7c82c5fb21db5a91a01bc75847973e4d5c8d8eec7
+      projects/site/src/content/docs/avatar-template.txt: 1ebd8090aa5413346822b8e2ddab1d8ffc4e7215262bd34156a207e90693c416
+archived:
+  at: 2026-12-03
+  sequence: 113

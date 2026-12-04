@@ -1,0 +1,2 @@
+`disabled` sets the native `disabled` on the `<fieldset>`, which the browser passes on to every form
+control inside: the fields cannot be focused or edited, with no extra code for each one.

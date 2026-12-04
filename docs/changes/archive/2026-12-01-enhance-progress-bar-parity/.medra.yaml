@@ -1,0 +1,155 @@
+change: enhance-progress-bar-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 72f91b2
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T15:40:24Z
+    hash: 8508cdc5f8326a425fe7b17df3c1a1cf83357a0be74fa2192139c18a2ea643bb
+    note: User approved progress-bar proposal, plan and tasks
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T16:09:35Z
+    hash: ec432dea8fa0a8462aa22cdcba92b46eba781e06d26fd2dd00feaceafce4a747
+    note: "User approved r1 fixes: inside label padding and AA label colors"
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T16:09:35Z
+    hash: 972bc70c5c4351db115a162fcea71b41869164aa51e17d0294b2181e166b56e6
+    note: User approved r1 fix tasks T005-T006
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-01T16:26:55Z
+    hash: 302b6af57286a5f741f37275001e22b1d9cb48e1e8bc2b44b7326abc7b4c270d
+    note: User approved verify after r2 pass-with-findings; r2 F-01 (qualify AA claims with default palette) fixed in changeset, TSDoc and Basic prose.
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T15:53:42Z
+    recorded_at: 2026-12-01T15:53:42.202Z
+    hash: 227fe89f3974297c28490b58374cb1e24d5e8a0120100fdc5b148f8e79d2c5af
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-01T16:17:49Z
+    recorded_at: 2026-12-01T16:17:49.555Z
+    hash: 2bb36eb369cc0470b23e2629f7641c13216c61fb9784591a7a5d63fb41916324
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/progress-bar/progress-bar-parity.spec.ts: d9406a2fdcae6dd488eb8140962e2f4286d4d0cac8dee3adea8bada6ec1ca8e0
+  T002:
+    e2e/site/progress-bar-docs.spec.ts: fd22e83a0e0c75d04dbc4bf70d6431e376f3344fe08ae97094e23867fd9f8356
+  T005:
+    projects/medra/ui/src/lib/progress-bar/progress-bar-inside.spec.ts: cceaf93faadce3375bda3001d0705f526afa465300c9bffae8b8af9072d3ee1f
+    projects/medra/ui/src/lib/progress-bar/progress-bar-parity.spec.ts: d9406a2fdcae6dd488eb8140962e2f4286d4d0cac8dee3adea8bada6ec1ca8e0
+test_snapshots:
+  d9406a2fdcae6dd488eb8140962e2f4286d4d0cac8dee3adea8bada6ec1ca8e0: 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
+  fd22e83a0e0c75d04dbc4bf70d6431e376f3344fe08ae97094e23867fd9f8356: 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
+  cceaf93faadce3375bda3001d0705f526afa465300c9bffae8b8af9072d3ee1f: H4sIAAAAAAAAA81UXW/iRhR996+4Rao8roxZVe1DSSAbErqJyrYRoKoSotlhfA2jHc+4M+MElPLfq/EHNpBNW6kPfUA2njnnfpxzL08zpS28wI1KMyVR2hC4zHILe0i0SsF/T+U6F1T3mNLoX3j8DPEj39pcYwhzNHaE8evQnkVjuVy3KUa5tUrO8Ak1t7sDLop6q+KkekTG7gSaNvJBq7VGY0ZUH/Jo8L2sOu6uqI5YfaEh+AaogZL1dcwhovf+wE9ePABjqYypUBL7YHWOoQdQkpo+LF5La+muWEwzQS324dNlinG3HQwWT1TkuBx0vnvXAbNRz7+6/1B8fVCGW67koMOl4TF2YGGqfi0HnfqVBB3oDT+F3j7wmKDGwJ0ytumMy1wjjZUUO6hBMCilvjyWYUj8TPOU6p0fXHh7z2NKGgu319OfHifXo/Gkf6LbYgkDWBxAIfhcJso9Tc4YGuNen6mW7rlBkblnTOUatb+8qOgn9x/u5m/yG2RKxlUEpqTV1FhH4MVomOYrJH6r/1D2CwRdofBDIAEMhkUjVpgojWPKNqT8WPk2YkomfJ1rnJdW/ajiXCB5aQl81NYl7IPgwvMAklwypxJolDFqUrf4tJSgfzY2l0eUZYYAZVOS8goMmhQ1UouNJY/AwUWBrVCN76eYRAbtvROb+HVufnhwwgkwRovM3mycRIZUhxptrmV9x33bH1WecCFIdfq3VQZ9uJt/nIwFprU9TyNEklr+hNWV6I8c9W6GAplVmvgLrQQOOvUYrajuLGEIMX/yAzfbLfbzVAtL/Ee5NkUHpzmajMovZ8Mt8T8jZgYyGsdcrkElCdgNFqQhGAXcunWzM5Bp5QzIlaQiBCpjyHJr3LmSBeTc5OcWqqzZHm53DbcZMksWURQdV1PskQk3dhkZlSIhrCDv/Z4ttkIvr7q9yK10woIgiKwaIUmoMHhMe9TqFqdD3ChpKZfEz7bdb8t09uU4ud7gtpi5orz2KANTQmnIUEPLyeeFpzSDAZBqyVMDU2RKx5fGai7XIeTys1TPchgs/IfpLx+m49nscXQ9fbz/eXZ/O36cj3+bP95Mrmczf9lCH49zCCXbEP6EXMaYcInxUf0pzcrm3JaH9TQlSgMpEz2sY5W0lmxQFdNm+qpZ/VXHfYtb2zW5TijD7g/fv6tV3b8VpbVr/02Y5w23CDHVn/tvhT1oGKFbsc5YTVkhRFHUir8MiJ8bLGX+2gBKq3e1q0vHYtzY+7Cw/mdqf2HWTvdrIwcTxinh2n0VNf2GqyvwU24Ml+tuSjM/iEwm3DiAH5xp9U+Giwlzoo37/QX8m4em9wkAAA==
+last_task_done_at: 2026-12-01T16:14:43.328Z
+suite:
+  at: 2026-12-01T16:22:23Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 38475fb342ca1e4015f12b4ae96ca26cc4bc190b64a19be8083c0e35d83c4b87
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/progress-bar-parity.md: 092ef99c1dca1cf338a18f9f4aecee96f40febbf7d14a6a8dd33d0247cc688f1
+      e2e/site/progress-bar-docs.spec.ts: fd22e83a0e0c75d04dbc4bf70d6431e376f3344fe08ae97094e23867fd9f8356
+      projects/medra/ui/src/lib/progress-bar/progress-bar-parity.spec.ts: d9406a2fdcae6dd488eb8140962e2f4286d4d0cac8dee3adea8bada6ec1ca8e0
+      projects/medra/ui/src/lib/progress-bar/progress-bar.component.ts: 4a4de6dcb3d15338de3efc775d98ac5aa0fcd90b1cf670810e150d8e396e4c4e
+      projects/medra/ui/src/lib/progress-bar/progress-bar.styles.ts: 0486aec9d8f74aa60c24fbd6af7a97f833ae112c0856466dd649bef079ad5c9e
+      projects/site/src/app/pages/docs/components/demos/progress-bar-accessibility.demo.html: 11f5be1d3ccbe9544244dae5d25938a941f6d9d4d0c16a2015d16158a9751503
+      projects/site/src/app/pages/docs/components/demos/progress-bar-accessibility.demo.ts: cd4db61f1287a4dc7b40b064a9030a10bb56bc4a561247dc055f0096a139aee2
+      projects/site/src/app/pages/docs/components/demos/progress-bar-basic.demo.html: 1568315fa73e3cfae4207d9d09a95218f8e9746024fd0220e09903cf7a0bcfe8
+      projects/site/src/app/pages/docs/components/demos/progress-bar-basic.demo.ts: 8a472f1d5bd24c723e1599604bd161bb9d6649466418ebbf4a47c5e57fc7b7c0
+      projects/site/src/app/pages/docs/components/demos/progress-bar-color.demo.html: 6e6f8e636835c06b7e01da95f6212e65315421e2e8101ebe7edd798118086b42
+      projects/site/src/app/pages/docs/components/demos/progress-bar-color.demo.ts: f27d33a4ce86a6084ea72fb02f6222b8e68f0c3b13cc7db6f5ee7fd2ecdcd3a1
+      projects/site/src/app/pages/docs/components/demos/progress-bar-content.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/progress-bar-content.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/progress-bar-dynamic.demo.html: 8587ddb6fc841b864de45acf8d16a3a3d65d83b544748c1ba11f7c7e4e16ce8b
+      projects/site/src/app/pages/docs/components/demos/progress-bar-dynamic.demo.ts: 6295f5d10dd09c9ee864427ed86c2a3400e8772ff985dc6127c370d835c60834
+      projects/site/src/app/pages/docs/components/demos/progress-bar-indeterminate.demo.html: 6699d17dd062cadee438b88f89596a204efe680cebd3e9b90d724d12165a9743
+      projects/site/src/app/pages/docs/components/demos/progress-bar-indeterminate.demo.ts: e1b3bb9f04b709dcddf6db91a73cabd8274c6b0280c525ff555a5d859f381cfa
+      projects/site/src/app/pages/docs/components/demos/progress-bar-severity.demo.html: 0cfb36d75e4690127578cbf1da29084633c50692ce5066a5f27bd762cdc8536c
+      projects/site/src/app/pages/docs/components/demos/progress-bar-severity.demo.ts: d50dc2943dde29ad7f2480ebc93687c5af40cc42cc2056329a8beaa4f9d0da72
+      projects/site/src/app/pages/docs/components/demos/progress-bar-sizes.demo.html: 13e5d725eeeb5714172fa9d648d4fa5bad43976f513fe8998a986031cc45e226
+      projects/site/src/app/pages/docs/components/demos/progress-bar-steps.demo.html: 268defbf355ed0ec22ffd259552290ee21e1abeb0904ab88afd6ea339e0dc941
+      projects/site/src/app/pages/docs/components/demos/progress-bar-steps.demo.ts: 3bf34fe68d064b0876a0405f9764f7c6fb738cc0ce11f4ae921b1deaca237a3d
+      projects/site/src/app/pages/docs/components/demos/progress-bar-template.demo.html: eb4c8687415042042d1817c4d3dad50043f41fdf896a10d11f4e4861b11e582b
+      projects/site/src/app/pages/docs/components/demos/progress-bar-template.demo.ts: 3f56a7af66e2e234db8b84059f75479f000e0204582b526d570509fb9c643a81
+      projects/site/src/app/pages/docs/components/demos/progress-bar-unit.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/progress-bar-unit.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/progress-bar.page.ts: cd672bdc5df917bae6cc0e3f6311eadd8d5b040e353498298d8f485c08f36feb
+      projects/site/src/content/docs/progress-bar-accessibility.txt: 61c574fef85dd09436861511c0bf3cfbc76d4ddceb6e62cf74239079145c0cf3
+      projects/site/src/content/docs/progress-bar-basic.txt: 11200b1ae524ac559f5e01e9822336f42c3b909151b02722bd9437e9af07b107
+      projects/site/src/content/docs/progress-bar-color.txt: 475e5c7507fb8244a12c65743110520b040e23438c991b0057a800f5deef53fd
+      projects/site/src/content/docs/progress-bar-content.txt: deleted
+      projects/site/src/content/docs/progress-bar-dynamic.txt: 79092a4445b133f4304247d0f93c54b232a0c22193427627174231cfcd7f181e
+      projects/site/src/content/docs/progress-bar-indeterminate.txt: f29350d89632c93048e4e9fd032f310a85af56b407d5c4bb67bbc4f1478ad69e
+      projects/site/src/content/docs/progress-bar-intro.txt: 803e300ce33ee4a441f04d7d703b1d8808355fe6076c81a19f9620b559527707
+      projects/site/src/content/docs/progress-bar-severity.txt: bd6f3fea1f68f40f23530a459abfb568a49dfc2fe4d4d790b113be26a38ba46b
+      projects/site/src/content/docs/progress-bar-sizes.txt: 3e29901feda58846780daf54e1c0d5fda2aeeee7c724b71015787772028caeff
+      projects/site/src/content/docs/progress-bar-steps.txt: 6eb75abde681f4031acb6c2a5f8e58a9bf9b0b5216cbe1d49fd4debb8c465b3e
+      projects/site/src/content/docs/progress-bar-template.txt: fdf2e202cb0f498ae40f08aa5d7ec42d666000467302713ef94e4711f63a19fb
+      projects/site/src/content/docs/progress-bar-unit.txt: deleted
+    "2":
+      .changeset/progress-bar-parity.md: 549a52247b092cfa33802a855ea39ad55a972bc3ebf50b30d5f48f9e48817a50
+      e2e/site/progress-bar-docs.spec.ts: fd22e83a0e0c75d04dbc4bf70d6431e376f3344fe08ae97094e23867fd9f8356
+      projects/medra/ui/src/lib/progress-bar/progress-bar-inside.spec.ts: cceaf93faadce3375bda3001d0705f526afa465300c9bffae8b8af9072d3ee1f
+      projects/medra/ui/src/lib/progress-bar/progress-bar-parity.spec.ts: d9406a2fdcae6dd488eb8140962e2f4286d4d0cac8dee3adea8bada6ec1ca8e0
+      projects/medra/ui/src/lib/progress-bar/progress-bar.component.ts: f584adddd63e2c0bea383708136947b251800df7ba340b70677c6e773f667f47
+      projects/medra/ui/src/lib/progress-bar/progress-bar.styles.ts: edf5794ef1793da1b9d0a0f79a1b9aadc8044c47c0fad71ecb66678e2068c680
+      projects/site/src/app/pages/docs/components/demos/progress-bar-accessibility.demo.html: 11f5be1d3ccbe9544244dae5d25938a941f6d9d4d0c16a2015d16158a9751503
+      projects/site/src/app/pages/docs/components/demos/progress-bar-accessibility.demo.ts: cd4db61f1287a4dc7b40b064a9030a10bb56bc4a561247dc055f0096a139aee2
+      projects/site/src/app/pages/docs/components/demos/progress-bar-basic.demo.html: 1568315fa73e3cfae4207d9d09a95218f8e9746024fd0220e09903cf7a0bcfe8
+      projects/site/src/app/pages/docs/components/demos/progress-bar-basic.demo.ts: 8a472f1d5bd24c723e1599604bd161bb9d6649466418ebbf4a47c5e57fc7b7c0
+      projects/site/src/app/pages/docs/components/demos/progress-bar-color.demo.html: 0d9c8169b09bb29b06dfd93deb9ba9f0bcf70d7588759c2cee5c442dcfb91654
+      projects/site/src/app/pages/docs/components/demos/progress-bar-color.demo.ts: f27d33a4ce86a6084ea72fb02f6222b8e68f0c3b13cc7db6f5ee7fd2ecdcd3a1
+      projects/site/src/app/pages/docs/components/demos/progress-bar-content.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/progress-bar-content.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/progress-bar-dynamic.demo.html: 8587ddb6fc841b864de45acf8d16a3a3d65d83b544748c1ba11f7c7e4e16ce8b
+      projects/site/src/app/pages/docs/components/demos/progress-bar-dynamic.demo.ts: 6295f5d10dd09c9ee864427ed86c2a3400e8772ff985dc6127c370d835c60834
+      projects/site/src/app/pages/docs/components/demos/progress-bar-indeterminate.demo.html: 6699d17dd062cadee438b88f89596a204efe680cebd3e9b90d724d12165a9743
+      projects/site/src/app/pages/docs/components/demos/progress-bar-indeterminate.demo.ts: e1b3bb9f04b709dcddf6db91a73cabd8274c6b0280c525ff555a5d859f381cfa
+      projects/site/src/app/pages/docs/components/demos/progress-bar-severity.demo.html: 0cfb36d75e4690127578cbf1da29084633c50692ce5066a5f27bd762cdc8536c
+      projects/site/src/app/pages/docs/components/demos/progress-bar-severity.demo.ts: d50dc2943dde29ad7f2480ebc93687c5af40cc42cc2056329a8beaa4f9d0da72
+      projects/site/src/app/pages/docs/components/demos/progress-bar-sizes.demo.html: 13e5d725eeeb5714172fa9d648d4fa5bad43976f513fe8998a986031cc45e226
+      projects/site/src/app/pages/docs/components/demos/progress-bar-steps.demo.html: 268defbf355ed0ec22ffd259552290ee21e1abeb0904ab88afd6ea339e0dc941
+      projects/site/src/app/pages/docs/components/demos/progress-bar-steps.demo.ts: 3bf34fe68d064b0876a0405f9764f7c6fb738cc0ce11f4ae921b1deaca237a3d
+      projects/site/src/app/pages/docs/components/demos/progress-bar-template.demo.html: eb4c8687415042042d1817c4d3dad50043f41fdf896a10d11f4e4861b11e582b
+      projects/site/src/app/pages/docs/components/demos/progress-bar-template.demo.ts: 3f56a7af66e2e234db8b84059f75479f000e0204582b526d570509fb9c643a81
+      projects/site/src/app/pages/docs/components/demos/progress-bar-unit.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/progress-bar-unit.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/progress-bar.page.ts: cd672bdc5df917bae6cc0e3f6311eadd8d5b040e353498298d8f485c08f36feb
+      projects/site/src/content/docs/progress-bar-accessibility.txt: c688d37de393d2d102919fa55c1bc61cb91987ee7db230f20b574f5711131c83
+      projects/site/src/content/docs/progress-bar-basic.txt: 6462cf81a89bc692fe73a9f9c4fc802c1e1101efa4d59d49a10d8cb77c7d9bba
+      projects/site/src/content/docs/progress-bar-color.txt: 22364138203013c72a3ae9c4edaedcb01e7aabed1a273dd7cdd90bb556f57540
+      projects/site/src/content/docs/progress-bar-content.txt: deleted
+      projects/site/src/content/docs/progress-bar-dynamic.txt: 79092a4445b133f4304247d0f93c54b232a0c22193427627174231cfcd7f181e
+      projects/site/src/content/docs/progress-bar-indeterminate.txt: f29350d89632c93048e4e9fd032f310a85af56b407d5c4bb67bbc4f1478ad69e
+      projects/site/src/content/docs/progress-bar-intro.txt: 803e300ce33ee4a441f04d7d703b1d8808355fe6076c81a19f9620b559527707
+      projects/site/src/content/docs/progress-bar-severity.txt: bd6f3fea1f68f40f23530a459abfb568a49dfc2fe4d4d790b113be26a38ba46b
+      projects/site/src/content/docs/progress-bar-sizes.txt: 3e29901feda58846780daf54e1c0d5fda2aeeee7c724b71015787772028caeff
+      projects/site/src/content/docs/progress-bar-steps.txt: 6eb75abde681f4031acb6c2a5f8e58a9bf9b0b5216cbe1d49fd4debb8c465b3e
+      projects/site/src/content/docs/progress-bar-template.txt: fdf2e202cb0f498ae40f08aa5d7ec42d666000467302713ef94e4711f63a19fb
+      projects/site/src/content/docs/progress-bar-unit.txt: deleted
+archived:
+  at: 2026-12-01
+  sequence: 92

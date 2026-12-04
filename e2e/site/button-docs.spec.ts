@@ -145,6 +145,30 @@ test.describe('Button documentation page (BTD-001.S1, BTD-002.S1, BTD-003.S1)', 
     const hoveredZIndex = await groupButtons.nth(2).evaluate((el) => getComputedStyle(el).zIndex);
     expect(hoveredZIndex).toBe('10');
 
+    // Icon alignment & proportional sizing (ICO-001)
+    const iconsDemo = page.locator('app-button-icons-demo');
+    await iconsDemo.scrollIntoViewIfNeeded();
+    const submitBtn = iconsDemo.locator('button[medButton]').nth(1);
+    const submitMetrics = await submitBtn.evaluate((btn) => {
+      const icon = btn.querySelector('med-icon i') as HTMLElement;
+      const span = btn.querySelector('span') as HTMLElement;
+      const iconRect = icon.getBoundingClientRect();
+      const spanRect = span.getBoundingClientRect();
+      const iconStyle = getComputedStyle(icon);
+      return {
+        display: iconStyle.display,
+        fontSize: iconStyle.fontSize,
+        width: iconRect.width,
+        height: iconRect.height,
+        centerDeltaY: Math.abs(iconRect.top + iconRect.height / 2 - (spanRect.top + spanRect.height / 2)),
+      };
+    });
+    expect(['flex', 'inline-flex']).toContain(submitMetrics.display);
+    expect(submitMetrics.fontSize).toBe('16px');
+    expect(Math.round(submitMetrics.width)).toBe(16);
+    expect(Math.round(submitMetrics.height)).toBe(16);
+    expect(submitMetrics.centerDeltaY).toBeLessThanOrEqual(2);
+
     expect(errors).toEqual([]);
   });
 });

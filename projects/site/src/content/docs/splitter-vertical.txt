@@ -1,0 +1,2 @@
+`orientation="vertical"` stacks the panels; the gutter becomes a horizontal bar that moves up and
+down.

@@ -1,0 +1,4 @@
+<div class="flex flex-col gap-2">
+  <med-tree [value]="nodes" selectionMode="single" (nodeContextMenu)="onContextMenu($event)" class="max-w-md" />
+  <p class="text-xs text-surface-500 dark:text-surface-400">{{ selectedLabel }}</p>
+</div>

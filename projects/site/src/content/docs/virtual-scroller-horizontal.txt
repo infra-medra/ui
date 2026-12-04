@@ -1,0 +1,1 @@
+Set `orientation` to `horizontal` to virtualize a row instead of a column. `itemSize` then sets each item's width, and the viewport needs a fixed height so items can fill it.

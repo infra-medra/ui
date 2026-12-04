@@ -1,0 +1,1 @@
+Bind `FileUploadComponent` to Angular Signal Forms via `[formField]` through its public `value` model.

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, forwardRef, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
 import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
@@ -66,7 +66,7 @@ let nextPasswordId = 0;
             [attr.aria-label]="clearLabel()"
             (click)="clear()"
           >
-            <med-icon name="x-mark" variant="mini" class="size-3.5" />
+            <med-icon name="fa-solid fa-xmark" class="size-3.5" />
           </button>
         }
         @if (toggleMask()) {
@@ -77,7 +77,7 @@ let nextPasswordId = 0;
             [attr.aria-label]="masked() ? showLabel() : hideLabel()"
             (click)="toggleMaskVisibility()"
           >
-            <med-icon [name]="masked() ? 'eye' : 'eye-slash'" variant="mini" class="size-4" />
+            <med-icon [name]="masked() ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'" variant="mini" class="size-4" />
           </button>
         }
       </span>
@@ -109,7 +109,9 @@ export class PasswordComponent implements ControlValueAccessor {
   readonly strongLabel = input('Strong');
   readonly class = input('', { alias: 'class' });
 
-  private readonly value = signal('');
+  readonly value = model('');
+  readonly headerTemplate = contentChild<TemplateRef<unknown>>('header');
+  readonly footerTemplate = contentChild<TemplateRef<unknown>>('footer');
   protected readonly masked = signal(true);
   protected readonly isFeedbackOpen = signal(false);
   private readonly formsDisabled = signal(false);
@@ -164,6 +166,8 @@ export class PasswordComponent implements ControlValueAccessor {
     handle.componentRef.setInput('weakLabel', this.weakLabel());
     handle.componentRef.setInput('mediumLabel', this.mediumLabel());
     handle.componentRef.setInput('strongLabel', this.strongLabel());
+    handle.componentRef.setInput('headerTemplate', this.headerTemplate() ?? null);
+    handle.componentRef.setInput('footerTemplate', this.footerTemplate() ?? null);
 
     handle.closed$.subscribe(() => {
       this.isFeedbackOpen.set(false);

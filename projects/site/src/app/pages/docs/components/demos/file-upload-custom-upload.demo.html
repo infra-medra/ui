@@ -1,0 +1,2 @@
+<med-file-upload [(value)]="files" [multiple]="true" [customUpload]="true" (uploadHandler)="onUpload($event)" />
+<p class="mt-2 text-sm text-surface-500 dark:text-surface-400">Custom upload batches handled: {{ handledCount() }}</p>

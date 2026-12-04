@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, SecurityContext, afterRenderEffect, booleanAttribute, computed, forwardRef, inject, input, signal, viewChild, viewChildren } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, SecurityContext, afterRenderEffect, booleanAttribute, computed, forwardRef, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ButtonDirective } from '../button/button.directive';
@@ -122,34 +123,34 @@ type HeadingBlock = 'p' | 'h1' | 'h2' | 'h3';
       <span class="mx-1 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
 
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [class]="toolbarButtonClass(activeBold())" [disabled]="isDisabled()" [tabIndex]="tabIndexFor(0)" [attr.aria-pressed]="activeBold()" [attr.aria-label]="boldLabel()" (click)="exec('bold')" (focus)="rovingIndex.set(0)" (keydown)="onToolbarKeydown($event, 0)">
-        <med-icon name="bold" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-bold" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [class]="toolbarButtonClass(activeItalic())" [disabled]="isDisabled()" [tabIndex]="tabIndexFor(1)" [attr.aria-pressed]="activeItalic()" [attr.aria-label]="italicLabel()" (click)="exec('italic')" (focus)="rovingIndex.set(1)" (keydown)="onToolbarKeydown($event, 1)">
-        <med-icon name="italic" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-italic" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [class]="toolbarButtonClass(activeUnderline())" [disabled]="isDisabled()" [tabIndex]="tabIndexFor(2)" [attr.aria-pressed]="activeUnderline()" [attr.aria-label]="underlineLabel()" (click)="exec('underline')" (focus)="rovingIndex.set(2)" (keydown)="onToolbarKeydown($event, 2)">
-        <med-icon name="underline" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-underline" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(3)" [attr.aria-label]="linkButtonLabel()" (click)="openLinkPanel()" (focus)="rovingIndex.set(3)" (keydown)="onToolbarKeydown($event, 3)">
-        <med-icon name="link" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-link" class="size-4" />
       </button>
 
       <span class="mx-1 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
 
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(4)" [attr.aria-label]="bulletListLabel()" (click)="exec('insertUnorderedList')" (focus)="rovingIndex.set(4)" (keydown)="onToolbarKeydown($event, 4)">
-        <med-icon name="list-bullet" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-list-ul" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(5)" [attr.aria-label]="numberedListLabel()" (click)="exec('insertOrderedList')" (focus)="rovingIndex.set(5)" (keydown)="onToolbarKeydown($event, 5)">
-        <med-icon name="numbered-list" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-list-ol" class="size-4" />
       </button>
 
       <span class="mx-1 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
 
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(6)" [attr.aria-label]="undoLabel()" (click)="exec('undo')" (focus)="rovingIndex.set(6)" (keydown)="onToolbarKeydown($event, 6)">
-        <med-icon name="arrow-uturn-left" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-rotate-left" class="size-4" />
       </button>
       <button #toolbarBtn medButton type="button" variant="text" severity="secondary" size="sm" iconOnly [disabled]="isDisabled()" [tabIndex]="tabIndexFor(7)" [attr.aria-label]="redoLabel()" (click)="exec('redo')" (focus)="rovingIndex.set(7)" (keydown)="onToolbarKeydown($event, 7)">
-        <med-icon name="arrow-uturn-right" variant="mini" class="size-4" />
+        <med-icon name="fa-solid fa-rotate-right" class="size-4" />
       </button>
     </div>
 
@@ -159,7 +160,8 @@ type HeadingBlock = 'p' | 'h1' | 'h2' | 'h3';
       aria-multiline="true"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-disabled]="isDisabled() ? 'true' : null"
-      [attr.contenteditable]="isDisabled() ? 'false' : 'true'"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.contenteditable]="isNonEditable() ? 'false' : 'true'"
       [attr.data-placeholder]="placeholder()"
       class="min-h-32 p-3 text-sm text-surface-900 empty:before:pointer-events-none empty:before:text-surface-400 empty:before:content-[attr(data-placeholder)] focus-visible:outline-none dark:text-surface-50 dark:empty:before:text-surface-500"
       (input)="onInput()"
@@ -170,9 +172,12 @@ type HeadingBlock = 'p' | 'h1' | 'h2' | 'h3';
   `,
 })
 export class EditorComponent implements ControlValueAccessor {
+  private readonly document = inject(DOCUMENT);
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly disabled = input(false, { transform: booleanAttribute });
+  readonly readonly = input(false, { transform: booleanAttribute });
+  readonly value = model('');
   readonly placeholder = input('');
   /** Defaults are English — see roadmap/decisoes-produto.md, Phase 2, "i18n support". */
   readonly ariaLabel = input('Rich text editor');
@@ -191,7 +196,7 @@ export class EditorComponent implements ControlValueAccessor {
   readonly linkCancelLabel = input('Cancel');
   readonly class = input('', { alias: 'class' });
 
-  private readonly rawValue = signal('');
+  private readonly rawValue = this.value;
   private readonly formsDisabled = signal(false);
 
   protected readonly activeBold = signal(false);
@@ -215,6 +220,7 @@ export class EditorComponent implements ControlValueAccessor {
   private onChange: (value: string) => void = () => {};
   protected onTouched: () => void = () => {};
   protected readonly isDisabled = computed(() => this.disabled() || this.formsDisabled());
+  protected readonly isNonEditable = computed(() => this.isDisabled() || this.readonly());
   protected readonly hostClass = computed(() => mergeClasses('block overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700', this.class()));
 
   constructor() {
@@ -223,7 +229,7 @@ export class EditorComponent implements ControlValueAccessor {
     // live DOM content already match, so this is a no-op and never fights
     // an in-progress edit or resets the cursor mid-typing.
     afterRenderEffect(() => {
-      const html = this.rawValue();
+      const html = this.sanitizer.sanitize(SecurityContext.HTML, this.rawValue()) ?? '';
       const el = this.editorRef()?.nativeElement;
       if (el && el.innerHTML !== html) {
         el.innerHTML = html;
@@ -269,11 +275,11 @@ export class EditorComponent implements ControlValueAccessor {
   }
 
   protected exec(command: ToolbarCommand): void {
-    if (this.isDisabled()) {
+    if (this.isNonEditable()) {
       return;
     }
     this.editorRef()!.nativeElement.focus();
-    document.execCommand(command);
+    this.document.execCommand(command);
     this.onTouched();
     this.syncFromDom();
     this.refreshActiveStates();
@@ -289,20 +295,20 @@ export class EditorComponent implements ControlValueAccessor {
     const select = event.target as HTMLSelectElement;
     const value = select.value as HeadingBlock | '';
     select.value = '';
-    if (!value || this.isDisabled()) {
+    if (!value || this.isNonEditable()) {
       return;
     }
     this.editorRef()!.nativeElement.focus();
-    document.execCommand('formatBlock', false, `<${value}>`);
+    this.document.execCommand('formatBlock', false, `<${value}>`);
     this.onTouched();
     this.syncFromDom();
   }
 
   protected openLinkPanel(): void {
-    if (this.isDisabled() || this.linkHandle) {
+    if (this.isNonEditable() || this.linkHandle) {
       return;
     }
-    const selection = document.getSelection();
+    const selection = this.document.getSelection();
     this.savedRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0).cloneRange() : null;
 
     const anchor = this.toolbarButtons()[EditorComponent.LINK_BUTTON_INDEX]?.nativeElement;
@@ -332,20 +338,20 @@ export class EditorComponent implements ControlValueAccessor {
   private insertLink(url: string): void {
     const el = this.editorRef()!.nativeElement;
     el.focus();
-    const selection = document.getSelection();
+    const selection = this.document.getSelection();
     if (selection && this.savedRange) {
       selection.removeAllRanges();
       selection.addRange(this.savedRange);
     }
-    document.execCommand('createLink', false, url);
+    this.document.execCommand('createLink', false, url);
     this.onTouched();
     this.syncFromDom();
   }
 
   protected refreshActiveStates(): void {
-    this.activeBold.set(document.queryCommandState('bold'));
-    this.activeItalic.set(document.queryCommandState('italic'));
-    this.activeUnderline.set(document.queryCommandState('underline'));
+    this.activeBold.set(this.document.queryCommandState('bold'));
+    this.activeItalic.set(this.document.queryCommandState('italic'));
+    this.activeUnderline.set(this.document.queryCommandState('underline'));
   }
 
   private syncFromDom(): void {

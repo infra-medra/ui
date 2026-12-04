@@ -1,0 +1,7 @@
+<div class="flex flex-col items-start gap-3">
+  <div class="flex items-center gap-2">
+    <button medButton type="button" size="sm" (click)="expandAll()">Expand all</button>
+    <button medButton type="button" size="sm" variant="outlined" (click)="collapseAll()">Collapse all</button>
+  </div>
+  <med-tree [value]="nodes()" selectionMode="single" class="w-full max-w-md" />
+</div>

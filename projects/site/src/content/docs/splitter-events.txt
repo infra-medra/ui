@@ -1,0 +1,3 @@
+`resizeStart` and `resizeEnd` bracket a drag, and `resizeMove` emits the sizes after every move or
+key that changes them, so you can follow the layout live, for example to switch a panel to a compact
+view when it gets narrow.

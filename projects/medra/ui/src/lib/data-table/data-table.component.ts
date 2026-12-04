@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, Injector, PLATFORM_ID, TemplateRef, afterEveryRender, afterNextRender, booleanAttribute, computed, contentChild, contentChildren, effect, ElementRef, inject, input, linkedSignal, model, numberAttribute, output, signal, untracked, viewChild, WritableSignal } from '@angular/core';
-import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, takeUntil } from 'rxjs';
@@ -296,7 +296,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
  * list leaves every group expanded), and `rowGroupExpand`/`rowGroupCollapse` emit the group value
  * on each user toggle.
  *
- * **`reorderable`** adds a small drag-handle column (`bars-3`/hamburger icon) and native HTML5
+ * **`reorderable`** adds a small drag-handle column (`fa-solid fa-bars`/hamburger icon) and native HTML5
  * drag-and-drop on each row; dropping emits `rowReorder` with `dragIndex`/`dropIndex` — indices
  * into `value()` itself (translated from the displayed row's position via `indexOf`, the same
  * displayed-vs-real-index translation `PickListComponent.realIndexFromFiltered` established this
@@ -457,14 +457,14 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
     <ng-template #frozenRow let-row let-i="index">
       <tr [class]="rowClassFor(row, i, false)" [class.block]="stacked()" [class.px-2]="rowPadX('px-2')" [class.px-3]="rowPadX('px-3')" [class.px-4]="rowPadX('px-4')" [attr.role]="stacked() ? 'row' : null" [attr.aria-rowindex]="frozenRowPosition(i)">
         @if (rowReorderActive()) {
-          <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('reorder')" [class]="utilityCellClass('', true) + ' ' + frozenUtilityClass(row, i)" [style]="utilityStyle('reorder')" [style.position]="utilityPosition()" [style.left]="utilityLeft('reorder')" [style.z-index]="utilityZIndex()"></td>
+          <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('reorder')" [class]="utilityCellClass('', true) + ' ' + frozenUtilityClass(row, i, true)" [style]="utilityStyle('reorder')" [style.position]="utilityPosition()" [style.left]="utilityLeft('reorder')" [style.z-index]="utilityZIndex()"></td>
         }
         @if (hasSelectionColumn()) {
-          <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('selection')" [class]="utilityCellClass('') + ' ' + frozenUtilityClass(row, i)" [style]="utilityStyle('selection')" [style.position]="utilityPosition()" [style.left]="utilityLeft('selection')" [style.z-index]="utilityZIndex()"></td>
+          <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('selection')" [class]="utilityCellClass('') + ' ' + frozenUtilityClass(row, i, true)" [style]="utilityStyle('selection')" [style.position]="utilityPosition()" [style.left]="utilityLeft('selection')" [style.z-index]="utilityZIndex()"></td>
         }
         <ng-container [ngTemplateOutlet]="dataCells" [ngTemplateOutletContext]="{ $implicit: row, index: i, frozen: true }" />
         @if (editMode() === 'row') {
-          <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('rowActions')" [class]="utilityCellClass('')"></td>
+          <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('rowActions')" [class]="utilityCellClass('') + ' ' + frozenUtilityClass(row, i, true)"></td>
         }
       </tr>
     </ng-template>
@@ -480,7 +480,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
               (click)="toggleRowGroup(row)"
               (keydown.enter)="$event.preventDefault(); toggleRowGroup(row)"
             >
-              <med-icon [name]="isGroupCollapsed(row) ? 'chevron-right' : 'chevron-down'" variant="mini" class="size-4" />
+              <med-icon [name]="isGroupCollapsed(row) ? 'fa-solid fa-chevron-right' : 'fa-solid fa-chevron-down'" variant="mini" class="size-4" />
             </button>
           }
           @if (groupHeaderTemplate(); as t) {
@@ -527,7 +527,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
             >
               @if (rowReorderActive()) {
                 <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('reorder')" [class]="utilityCellClass('cursor-move text-surface-400 dark:text-surface-500', true) + ' ' + frozenUtilityClass(row, i)" [style]="utilityStyle('reorder')" [style.position]="utilityPosition()" [style.left]="utilityLeft('reorder')" [style.z-index]="utilityZIndex()" (click)="$event.stopPropagation()">
-                  <med-icon name="bars-3" variant="mini" class="size-4" />
+                  <med-icon name="fa-solid fa-bars" class="size-4" />
                 </td>
               }
               @if (!isCellSelectionActive() && selectionMode() === 'multiple') {
@@ -543,7 +543,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
                     />
                     <span [class]="checkboxBoxClass" aria-hidden="true">
                       @if (isSelected(row)) {
-                        <med-icon name="check" variant="solid" class="size-3" />
+                        <med-icon name="fa-solid fa-check" class="size-3" />
                       }
                     </span>
                   </span>
@@ -574,14 +574,14 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
                 <td [attr.role]="stacked() ? 'cell' : null" [attr.aria-colindex]="utilityColIndex('rowActions')" [class]="utilityCellClass('whitespace-nowrap')" (click)="$event.stopPropagation()">
                   @if (editingRow() === row) {
                     <button type="button" [class]="rowActionButtonClass" [attr.aria-label]="saveRowLabel()" (click)="saveRowEdit()">
-                      <med-icon name="check" variant="mini" class="size-4" />
+                      <med-icon name="fa-solid fa-check" class="size-4" />
                     </button>
                     <button type="button" [class]="rowActionButtonClass" [attr.aria-label]="cancelRowLabel()" (click)="cancelRowEdit()">
-                      <med-icon name="x-mark" variant="mini" class="size-4" />
+                      <med-icon name="fa-solid fa-xmark" class="size-4" />
                     </button>
                   } @else {
                     <button type="button" [class]="rowActionButtonClass" [attr.aria-label]="editRowLabel()" (click)="startRowEdit(row)">
-                      <med-icon name="pencil-square" variant="mini" class="size-4" />
+                      <med-icon name="fa-solid fa-pen-to-square" class="size-4" />
                     </button>
                   }
                 </td>
@@ -693,9 +693,9 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
                     />
                     <span [class]="checkboxBoxClass" aria-hidden="true">
                       @if (someSelected()) {
-                        <med-icon name="minus" variant="solid" class="size-3" />
+                        <med-icon name="fa-solid fa-minus" class="size-3" />
                       } @else if (allSelected()) {
-                        <med-icon name="check" variant="solid" class="size-3" />
+                        <med-icon name="fa-solid fa-check" class="size-3" />
                       }
                     </span>
                   </span>
@@ -746,7 +746,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
                     {{ col.header() }}
                   }
                   @if (col.sortable()) {
-                    <med-icon name="chevron-down" variant="mini" [class]="sortIconClass(col)" />
+                    <med-icon name="fa-solid fa-chevron-down" [class]="sortIconClass(col)" />
                     @if (multiSortPriority(col); as priority) {
                       <sup class="text-[0.6rem] font-semibold text-surface-500 dark:text-surface-400">{{ priority }}</sup>
                     }
@@ -762,7 +762,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
                       (click)="$event.stopPropagation(); filterPopover.toggle(funnelButton)"
                       (keydown)="$event.stopPropagation()"
                     >
-                      <med-icon name="funnel" [variant]="isColumnFilterActive(col) ? 'solid' : 'mini'" class="size-3.5" />
+                      <med-icon name="fa-solid fa-filter" class="size-3.5" />
                     </button>
                     <med-popover #filterPopover [ariaLabel]="columnFilterLabel()(col.header())" (shown)="onFilterMenuShown(col)" (hidden)="onFilterMenuHidden(funnelButton)">
                       @if (col.filterTemplate(); as filterTpl) {
@@ -785,7 +785,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
                                       }
                                       @if (draft.rules.length > 1) {
                                         <button medButton type="button" variant="text" severity="secondary" size="sm" [attr.aria-label]="removeRuleLabel()" (click)="removeFilterRule(rule.id)">
-                                          <med-icon name="trash" variant="mini" class="size-3.5" />
+                                          <med-icon name="fa-solid fa-trash" class="size-3.5" />
                                         </button>
                                       }
                                     </div>
@@ -1107,6 +1107,7 @@ function isRowArray<T>(value: T | readonly T[]): value is readonly T[] {
   `,
 })
 export class DataTableComponent<T> {
+  private readonly document = inject(DOCUMENT);
   readonly value = input<readonly T[]>([]);
   readonly selectionMode = input<TableSelectionMode>(null);
   /** Enables selecting individual data cells instead of whole rows when `selectionMode` is `'single'` or `'multiple'`. */
@@ -1444,10 +1445,14 @@ export class DataTableComponent<T> {
     if (unit === 'px') {
       return num;
     }
-    const baseEl = unit === 'em' ? this.host.nativeElement : document.documentElement;
+    const view = this.document.defaultView;
+    if (!view) {
+      return null;
+    }
+    const baseEl = unit === 'em' ? this.host.nativeElement : this.document.documentElement;
     const baseSize =
-      Number.parseFloat(getComputedStyle(baseEl).fontSize || '') ||
-      Number.parseFloat(getComputedStyle(document.documentElement).fontSize || '16') ||
+      Number.parseFloat(view.getComputedStyle(baseEl).fontSize || '') ||
+      Number.parseFloat(view.getComputedStyle(this.document.documentElement).fontSize || '16') ||
       16;
     return num * baseSize;
   });
@@ -1457,10 +1462,11 @@ export class DataTableComponent<T> {
       return null;
     }
     const length = this.breakpoint().trim();
-    if (!isPlatformBrowser(this.platformId) || typeof window.matchMedia !== 'function' || !CSS_LENGTH_PATTERN.test(length)) {
+    const view = this.document.defaultView;
+    if (!isPlatformBrowser(this.platformId) || typeof view?.matchMedia !== 'function' || !CSS_LENGTH_PATTERN.test(length)) {
       return null;
     }
-    return window.matchMedia(`(width < ${length})`);
+    return view.matchMedia(`(width < ${length})`);
   });
   /**
    * True while the table is stacked: `responsiveLayout` is `stack`, the measured width is narrower than `breakpoint` and `virtualScroll` is off.
@@ -2982,8 +2988,8 @@ export class DataTableComponent<T> {
   }
 
   /** Opaque background of a sticky utility cell (`row` is `null` in the header). */
-  protected frozenUtilityClass(row: T | null, index = 0): string {
-    return this.utilityFrozen() ? this.frozenBackground(row, index) : '';
+  protected frozenUtilityClass(row: T | null, index = 0, frozenRow = false): string {
+    return frozenRow || this.utilityFrozen() ? this.frozenBackground(row, index) : '';
   }
 
   /** Opaque background so scrolled content does not show through a sticky cell. It follows the row state, because a sticky cell does not inherit the row's own background; `group-hover` mirrors the row hover. */
@@ -3005,9 +3011,12 @@ export class DataTableComponent<T> {
   }
 
   /** Background and scroll-facing border of a frozen data cell (`row` is `null` in the header). */
-  private frozenCellClass(col: TableColumnComponent, row: T | null, index: number): string {
+  private frozenCellClass(col: TableColumnComponent, row: T | null, index: number, frozenRow = false): string {
     const placed = this.frozenLayout().get(col);
-    return placed ? mergeClasses(this.frozenBackground(row, index), this.frozenBorderClass(placed.side)) : '';
+    if (placed) {
+      return mergeClasses(this.frozenBackground(row, index), this.frozenBorderClass(placed.side));
+    }
+    return frozenRow ? this.frozenBackground(row, index) : '';
   }
 
   /** Vertical padding of the current size. Horizontal padding is bound per class, because it moves to the row while stacked. */
@@ -3101,7 +3110,7 @@ export class DataTableComponent<T> {
       ALIGN_CLASS[col.align()],
       this.gridClass(),
       this.virtualScroll() && this.virtualScrollRowHeight() !== 'auto' ? 'truncate' : '',
-      this.frozenCellClass(col, row, index),
+      this.frozenCellClass(col, row, index, frozen),
       cellSelectable ? `cursor-pointer ${INSET_FOCUS_RING_CLASS}` : '',
       cellSelected ? (this.frozenLayout().has(col) ? 'bg-brand-50 dark:bg-brand-950' : 'bg-brand-50 dark:bg-brand-500/10') : '',
       this.cellClass()?.(row, col.field()) ?? '',
@@ -4334,8 +4343,8 @@ export class DataTableComponent<T> {
     this.cellDragEndedOnAnchor = false;
     if (isPlatformBrowser(this.platformId)) {
       const onUp = () => this.onCellMouseUp();
-      document.addEventListener('mouseup', onUp);
-      this.removeCellDragMouseUp = () => document.removeEventListener('mouseup', onUp);
+      this.document.addEventListener('mouseup', onUp);
+      this.removeCellDragMouseUp = () => this.document.removeEventListener('mouseup', onUp);
     }
   }
 
@@ -4642,7 +4651,7 @@ export class DataTableComponent<T> {
 
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
+    const link = this.document.createElement('a');
     link.href = url;
     link.download = `${this.exportFilename()}.csv`;
     link.click();
@@ -4842,7 +4851,11 @@ export class DataTableComponent<T> {
       return null;
     }
     try {
-      return this.stateStorage() === 'local' ? window.localStorage : window.sessionStorage;
+      const view = this.document.defaultView;
+      if (!view) {
+        return null;
+      }
+      return this.stateStorage() === 'local' ? view.localStorage : view.sessionStorage;
     } catch {
       return null;
     }

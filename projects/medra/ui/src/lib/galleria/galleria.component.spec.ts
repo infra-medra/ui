@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { GalleriaComponent } from './galleria.component';
 import { GalleriaItem } from './galleria.types';
@@ -75,7 +75,7 @@ describe('GalleriaComponent', () => {
     expect(mainImage(fixture).src).toContain('/c-full.jpg');
   });
 
-  it('circular=false (default): Next/Previous hide at the ends instead of wrapping', () => {
+  it('CNT-016.S1: circular=false (default): Next/Previous hide at the ends instead of wrapping', () => {
     const fixture = create((h) => (h.activeIndex = 2));
     expect(navButton(fixture, 'Next image')).toBeNull();
     expect(navButton(fixture, 'Previous image')).not.toBeNull();
@@ -85,7 +85,7 @@ describe('GalleriaComponent', () => {
     expect(navButton(fixtureAtStart, 'Next image')).not.toBeNull();
   });
 
-  it('circular=true: Next/Previous wrap around at the ends', () => {
+  it('CNT-016.S2: circular=true: Next/Previous wrap around at the ends', () => {
     const fixture = create((h) => {
       h.activeIndex = 2;
       h.circular = true;
@@ -207,6 +207,22 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
   }
 
   describe('autoPlay', () => {
+    it('CNT-016.S4: on the server, an autoplaying galleria shows the item at activeIndex and starts no interval timer', () => {
+      TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+      const setIntervalSpy = jest.spyOn(globalThis, 'setInterval');
+      try {
+        const fixture = createExt((h) => {
+          h.autoPlay = true;
+          h.activeIndex = 1;
+        });
+
+        expect(setIntervalSpy).not.toHaveBeenCalled();
+        expect(fixture.nativeElement.querySelector('med-image img').src).toContain('/b-full.jpg');
+      } finally {
+        setIntervalSpy.mockRestore();
+      }
+    });
+
     it('no pause/play button renders when autoPlay is false', () => {
       const fixture = createExt();
       expect(fixture.nativeElement.querySelector('[aria-label="Pause"], [aria-label="Play"]')).toBeNull();
@@ -234,7 +250,7 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
       }
     });
 
-    it('the pause/play toggle stops and resumes autoplay', () => {
+    it('CNT-016.S3: the pause/play toggle stops and resumes autoplay', () => {
       jest.useFakeTimers();
       try {
         const fixture = createExt((h) => (h.autoPlay = true));
@@ -342,6 +358,100 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
       const overlay = fixture.nativeElement.querySelector('[data-galleria-fullscreen="true"]') as HTMLElement;
       expect(overlay).not.toBeNull();
       expect(overlay.className).toContain('fixed');
+    });
+  });
+
+  describe('relayout & parity enhancements (CNT-100, CNT-101, CNT-102)', () => {
+    it('[CNT-100.S1] renders centered circular glassmorphic navigators with outline icons and showItemNavigatorsOnHover classes', () => {
+      const fixture = TestBed.createComponent(GalleriaComponent);
+      fixture.componentRef.setInput('items', ITEMS);
+      fixture.componentRef.setInput('activeIndex', 1);
+      fixture.componentRef.setInput('showItemNavigatorsOnHover', true);
+      fixture.detectChanges();
+
+      const prevBtn = fixture.nativeElement.querySelector('button[aria-label="Previous image"]') as HTMLButtonElement;
+      const nextBtn = fixture.nativeElement.querySelector('button[aria-label="Next image"]') as HTMLButtonElement;
+      expect(prevBtn).not.toBeNull();
+      expect(nextBtn).not.toBeNull();
+      expect(prevBtn.className).toContain('rounded-full');
+      expect(prevBtn.className).toContain('backdrop-blur-md');
+      expect(prevBtn.className).toContain('-translate-y-1/2');
+      expect(prevBtn.className).toContain('group-hover:opacity-100');
+      expect(prevBtn.className).toContain('group-focus-within:opacity-100');
+      expect(prevBtn.querySelector('med-icon')?.getAttribute('name')).toBe('fa-solid fa-chevron-left');
+      expect(nextBtn.querySelector('med-icon')?.getAttribute('name')).toBe('fa-solid fa-chevron-right');
+    });
+
+    it('[CNT-101.S1] supports changeItemOnIndicatorHover, title caption overlay, and itemClick', () => {
+      const titledItems: GalleriaItem[] = [
+        { src: '/a.jpg', alt: 'First', title: 'Mountain Sunrise' },
+        { src: '/b.jpg', alt: 'Second', title: 'Alpine Valley' },
+      ];
+      const fixture = TestBed.createComponent(GalleriaComponent);
+      fixture.componentRef.setInput('items', titledItems);
+      fixture.componentRef.setInput('showIndicators', true);
+      fixture.componentRef.setInput('changeItemOnIndicatorHover', true);
+      fixture.detectChanges();
+
+      const clicked: GalleriaItem[] = [];
+      fixture.componentInstance.itemClick.subscribe((item) => clicked.push(item));
+
+      expect(fixture.nativeElement.querySelector('[data-slot="galleria-caption"]')?.textContent).toContain('Mountain Sunrise');
+
+      const dots = Array.from(fixture.nativeElement.querySelectorAll('[aria-label^="Go to image"]')) as HTMLButtonElement[];
+      dots[1].dispatchEvent(new MouseEvent('mouseenter'));
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.activeIndex()).toBe(1);
+      expect(fixture.nativeElement.querySelector('[data-slot="galleria-caption"]')?.textContent).toContain('Alpine Valley');
+
+      const itemSlot = fixture.nativeElement.querySelector('[data-slot="galleria-item"]') as HTMLElement;
+      itemSlot.click();
+      fixture.detectChanges();
+      expect(clicked).toEqual([titledItems[1]]);
+    });
+
+    it('[CNT-102.S1] renders custom #item, #thumbnail, #caption, #header, and #footer templates', () => {
+      @Component({
+        standalone: true,
+        imports: [GalleriaComponent],
+        template: `
+          <med-galleria [items]="items">
+            <ng-template #header><div data-testid="custom-header">Header</div></ng-template>
+            <ng-template #item let-item><div data-testid="custom-item">{{ item.alt }}</div></ng-template>
+            <ng-template #thumbnail let-item><span data-testid="custom-thumb">{{ item.alt }}</span></ng-template>
+            <ng-template #caption let-item><div data-testid="custom-caption">{{ item.title }}</div></ng-template>
+            <ng-template #footer><div data-testid="custom-footer">Footer</div></ng-template>
+          </med-galleria>
+        `,
+      })
+      class TemplateHost {
+        readonly items: GalleriaItem[] = [
+          { src: '/a.jpg', alt: 'Slide 1', title: 'Caption 1' },
+          { src: '/b.jpg', alt: 'Slide 2', title: 'Caption 2' },
+        ];
+      }
+
+      const fixture = TestBed.createComponent(TemplateHost);
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-header"]')?.textContent).toContain('Header');
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-item"]')?.textContent).toContain('Slide 1');
+      expect(fixture.nativeElement.querySelectorAll('[data-testid="custom-thumb"]')).toHaveLength(2);
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-caption"]')?.textContent).toContain('Caption 1');
+      expect(fixture.nativeElement.querySelector('[data-testid="custom-footer"]')?.textContent).toContain('Footer');
+    });
+
+    it('uses box-content on the horizontal thumbnail strip so p-1 does not cause horizontal overflow', () => {
+      const fixture = TestBed.createComponent(GalleriaComponent);
+      fixture.componentRef.setInput('items', [{ src: '/a.jpg' }, { src: '/b.jpg' }]);
+      fixture.detectChanges();
+      const tablist = fixture.nativeElement.querySelector('[role="tablist"]') as HTMLElement;
+      expect(tablist.classList.contains('box-content')).toBe(true);
+      const stageImg = fixture.nativeElement.querySelector('[data-slot="galleria-item"] img') as HTMLImageElement;
+      expect(stageImg.classList.contains('h-full')).toBe(true);
+      expect(stageImg.classList.contains('w-full')).toBe(true);
+      expect(stageImg.classList.contains('object-cover')).toBe(true);
     });
   });
 });

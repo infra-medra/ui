@@ -1,0 +1,4 @@
+An `<ng-template #message>` inside the host replaces the summary and detail of its toasts while
+keeping the message chrome: icon, severity colors and close button. Its context is the
+`ToastMessage` as `$implicit`, including any `data` the call passed, and `onClose`, which closes
+that toast like its close button. A call can also pass its own `messageTemplate`.

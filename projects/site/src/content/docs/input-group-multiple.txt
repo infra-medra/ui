@@ -1,0 +1,1 @@
+Combine multiple `[medInputGroupAddon]` elements on either side of an input to display compound prefixes and suffixes.

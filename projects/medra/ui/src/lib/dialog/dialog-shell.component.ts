@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewContainerRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ButtonDirective } from '../button/button.directive';
@@ -87,7 +88,8 @@ const MIN_HEIGHT_PX = 160;
   host: {
     class:
       'relative flex w-[calc(100vw-2rem)] max-h-[85vh] flex-col rounded-lg bg-surface-0 shadow-overlay-lg dark:bg-surface-800 sm:w-auto sm:min-w-[24rem] sm:max-w-lg',
-    role: 'dialog',
+    '[attr.role]': 'options.role ?? "dialog"',
+    '[attr.aria-describedby]': 'options.ariaDescribedBy ?? null',
     '[attr.aria-modal]': 'modal ? "true" : null',
     '[attr.aria-labelledby]': 'options.header ? headerId : null',
     '[attr.data-dialog-id]': 'dialogId',
@@ -130,7 +132,7 @@ const MIN_HEIGHT_PX = 160;
               [attr.aria-label]="maximized() ? restoreLabel : maximizeLabel"
               (click)="toggleMaximize()"
             >
-              <med-icon [name]="maximized() ? 'arrows-pointing-in' : 'arrows-pointing-out'" />
+              <med-icon [name]="maximized() ? 'fa-solid fa-compress' : 'fa-solid fa-expand'" />
             </button>
           }
           @if (closable) {
@@ -144,7 +146,7 @@ const MIN_HEIGHT_PX = 160;
               [attr.aria-label]="closeLabel"
               (click)="dialogRef.close()"
             >
-              <med-icon name="x-mark" />
+              <med-icon name="fa-solid fa-xmark" />
             </button>
           }
         </div>
@@ -169,7 +171,7 @@ const MIN_HEIGHT_PX = 160;
         [attr.aria-label]="closeLabel"
         (click)="dialogRef.close()"
       >
-        <med-icon name="x-mark" />
+        <med-icon name="fa-solid fa-xmark" />
       </button>
     }
     <div class="flex-1 overflow-auto p-4" [class.pr-10]="!showHeaderBar && closable">
@@ -189,12 +191,13 @@ const MIN_HEIGHT_PX = 160;
         (pointerup)="onResizeEnd()"
         (pointercancel)="onResizeEnd()"
       >
-        <med-icon name="arrows-up-down" variant="mini" class="pointer-events-none size-3 rotate-45 text-surface-400 dark:text-surface-500" />
+        <med-icon name="fa-solid fa-arrows-up-down" class="pointer-events-none size-3 rotate-45 text-surface-400 dark:text-surface-500" />
       </div>
     }
   `,
 })
 export class DialogShellComponent implements AfterViewInit {
+  private readonly document = inject(DOCUMENT);
   protected readonly dialogRef = inject(DIALOG_REF);
   protected readonly options = inject(DIALOG_SHELL_OPTIONS);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -223,14 +226,14 @@ export class DialogShellComponent implements AfterViewInit {
     }
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const style = document.createElement('style');
+      const style = this.document.createElement('style');
       // `:not([data-maximized="true"])` keeps this rule from applying while maximized — without it,
       // a breakpoint's `width` would fight the maximized (full-viewport) width `sizeStyle()` sets
       // inline whenever both apply at once.
       style.textContent = Object.entries(breakpoints)
         .map(([breakpoint, width]) => `@media (max-width: ${breakpoint}) { [data-dialog-id="${this.dialogId}"]:not([data-maximized="true"]) { width: ${width} !important; } }`)
         .join('\n');
-      document.head.appendChild(style);
+      this.document.head.appendChild(style);
       destroyRef.onDestroy(() => style.remove());
     });
   }
@@ -248,8 +251,9 @@ export class DialogShellComponent implements AfterViewInit {
   });
 
   protected readonly sizeStyle = computed(() => {
-    if (this.maximized()) {
-      return { width: window.innerWidth - 32, height: window.innerHeight - 32 };
+    const view = this.document.defaultView;
+    if (this.maximized() && typeof view?.innerWidth === 'number' && typeof view.innerHeight === 'number') {
+      return { width: view.innerWidth - 32, height: view.innerHeight - 32 };
     }
     return this.customSize();
   });

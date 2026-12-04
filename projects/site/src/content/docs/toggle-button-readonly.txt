@@ -1,0 +1,1 @@
+Set `readonly` to keep the button focusable while blocking user clicks and setting `aria-readonly="true"`.

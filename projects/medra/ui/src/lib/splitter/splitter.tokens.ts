@@ -36,6 +36,11 @@ export abstract class SplitterHost {
   abstract continueResize(gutter: SplitterGutterLike, event: PointerEvent): void;
   abstract endResize(gutter: SplitterGutterLike): void;
   abstract stepResize(gutter: SplitterGutterLike, deltaPercent: number): void;
+  /**
+   * Home/End on a gutter: moves it so the panel before it reaches its smallest (`'min'`) or
+   * largest (`'max'`) allowed size.
+   */
+  abstract jumpResize(gutter: SplitterGutterLike, edge: 'min' | 'max'): void;
   /** Double-click on a gutter: collapses/restores whichever adjacent panel declared `collapsible` (see `SplitterComponent`'s own doc. */
   abstract toggleCollapse(gutter: SplitterGutterLike): void;
 }

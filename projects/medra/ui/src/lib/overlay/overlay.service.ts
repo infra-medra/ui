@@ -1,3 +1,5 @@
+import { DOCUMENT } from '@angular/common';
+import { DEFAULT_BACKDROP_CLASS } from './overlay-defaults';
 import { ComponentRef, Injectable, Injector, TemplateRef, ViewContainerRef, inject } from '@angular/core';
 import {
   ConnectedPosition,
@@ -96,6 +98,13 @@ export interface ConnectedOverlayOpenOptions extends OverlayOpenOptions {
    * panel it just opened, closing it again within the same gesture.
    */
   exclusionElement?: HTMLElement;
+  /**
+   * Returns `true` for an outside click, auxclick or contextmenu event that should not close the
+   * panel. Checked after `exclusionElement`. A page-wide context menu uses it to ignore the opening
+   * right-click's own trailing `auxclick` without excluding the clicked element for as long as the
+   * panel stays open.
+   */
+  ignoreOutsideEvent?: (event: MouseEvent) => boolean;
 }
 
 export interface OverlayHandle<T, TResult = unknown> {
@@ -114,7 +123,6 @@ export interface OverlayTemplateHandle<TResult = unknown> {
 }
 
 const DEFAULT_PANEL_CLASS = ['rounded-lg', 'bg-surface-0', 'dark:bg-surface-800', 'shadow-overlay-lg'];
-const DEFAULT_BACKDROP_CLASS = ['bg-surface-950/50', 'backdrop-blur-sm'];
 
 /** Default positions for connected overlays: below the trigger, with a fallback above it. */
 const DEFAULT_CONNECTED_POSITIONS: ConnectedPosition[] = [
@@ -133,6 +141,7 @@ const DEFAULT_CONNECTED_POSITIONS: ConnectedPosition[] = [
  */
 @Injectable({ providedIn: 'root' })
 export class OverlayService {
+  private readonly document = inject(DOCUMENT);
   private readonly overlay = inject(Overlay);
   private readonly focusTrapFactory = inject(FocusTrapFactory);
 
@@ -326,14 +335,14 @@ export class OverlayService {
       positionStrategy,
       scrollStrategy,
       hasBackdrop,
-      backdropClass: hasBackdrop ? (options.backdropClass ?? DEFAULT_BACKDROP_CLASS) : undefined,
+      backdropClass: hasBackdrop ? (options.backdropClass ?? [...DEFAULT_BACKDROP_CLASS]) : undefined,
       panelClass: options.panelClass ?? DEFAULT_PANEL_CLASS,
     });
 
     const overlayRef = this.overlay.create(config);
     const attachResult = overlayRef.attach(portal);
 
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previouslyFocused = this.document.activeElement as HTMLElement | null;
     const trapFocus = options.trapFocus ?? hasBackdrop;
     const focusTrap = trapFocus ? this.focusTrapFactory.create(overlayRef.overlayElement) : null;
     focusTrap?.focusInitialElementWhenReady();
@@ -384,7 +393,10 @@ export class OverlayService {
       // are actually on the origin itself.
       overlayRef
         .outsidePointerEvents()
-        .pipe(filter((event) => !origin || !origin.contains(event.target as Node | null)))
+        .pipe(
+          filter((event) => !origin || !origin.contains(event.target as Node | null)),
+          filter((event) => !(options as ConnectedOverlayOpenOptions).ignoreOutsideEvent?.(event)),
+        )
         .subscribe(() => close());
     }
 

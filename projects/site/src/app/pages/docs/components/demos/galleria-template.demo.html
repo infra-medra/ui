@@ -1,0 +1,12 @@
+<med-galleria [items]="photos" class="h-80">
+  <ng-template #header>
+    <div class="text-xs font-medium text-surface-500 dark:text-surface-400">Gallery Header</div>
+  </ng-template>
+  <ng-template #caption let-item>
+    <div class="text-sm font-semibold">{{ item.title }}</div>
+    <div class="text-xs text-white/80">{{ item.alt }}</div>
+  </ng-template>
+  <ng-template #footer>
+    <div class="text-xs text-surface-500 dark:text-surface-400">{{ photos.length }} photos</div>
+  </ng-template>
+</med-galleria>

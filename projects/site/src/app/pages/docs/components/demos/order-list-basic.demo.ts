@@ -21,5 +21,4 @@ export class OrderListBasicDemo {
   ]);
 
   protected readonly selection = signal<readonly DeploymentStep[]>([]);
-  protected readonly disabled = signal(false);
 }

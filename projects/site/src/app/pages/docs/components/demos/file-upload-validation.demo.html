@@ -1,0 +1,4 @@
+<med-file-upload [(value)]="files" accept="image/*,.pdf" [maxFileSize]="1048576" (rejected)="onRejected($event)" />
+@if (lastRejected()) {
+  <p class="mt-2 text-sm text-danger-600 dark:text-danger-400">Rejected: {{ lastRejected() }}</p>
+}

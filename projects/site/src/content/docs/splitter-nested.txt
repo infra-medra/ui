@@ -1,0 +1,2 @@
+A splitter can sit inside a panel of another one, usually with the other orientation, to build
+layouts like an editor with a file list and a terminal. Each level resizes its own panels.

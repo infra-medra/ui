@@ -1,0 +1,6 @@
+An `#item` template replaces the icon and label inside each item, home included, while the
+component keeps the link or current-page wrapper. The context gives the item as the implicit
+variable, plus `current` for the last visible item and `home` for the home item. This demo adds a
+count badge and makes the current item bold. To style a single item without a template, give it a
+`class`, which is merged onto its link or text: a plain class such as a text color replaces the
+default one, while the `hover:` and `dark:` colors stay unless the class sets them too.

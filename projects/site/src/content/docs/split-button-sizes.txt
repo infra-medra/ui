@@ -1,0 +1,1 @@
+Use `size` with `sm`, `default`, or `lg` to adjust the SplitButton dimensions.

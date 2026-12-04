@@ -1,0 +1,4 @@
+The landmark is named by `ariaLabel` ("Breadcrumb" by default); give it a more specific name when a
+page has more than one. Links are in the normal Tab order and show a focus ring when reached from
+the keyboard, the current page carries `aria-current="page"`, disabled items carry
+`aria-disabled="true"`, and separators are hidden from assistive technology.

@@ -1,0 +1,1 @@
+Set `[pill]="true"` to apply fully rounded edges (`rounded-full`) to the tag container.

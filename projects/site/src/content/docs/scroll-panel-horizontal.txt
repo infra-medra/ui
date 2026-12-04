@@ -1,0 +1,2 @@
+Content wider than the panel scrolls sideways. Focus the panel and use the left and right arrow keys,
+or scroll with the trackpad or a horizontal wheel.

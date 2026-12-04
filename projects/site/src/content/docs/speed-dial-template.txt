@@ -1,0 +1,4 @@
+An `ng-template` named `#button` replaces the main button's icon, with whether the dial is open as
+its context; one named `#item` replaces each action's icon, with the item and its `index`. The
+button and the actions themselves stay the component's, with their roles and keyboard handling.
+`buttonClass` widens the main button here to fit its label.

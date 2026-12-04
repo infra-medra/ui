@@ -1,0 +1,7 @@
+<med-input-group class="w-72">
+  <input medInputText type="text" placeholder="Search" class="rounded-r-none" [value]="query()" (input)="onInput($event)" />
+  <button medButton type="button" class="rounded-l-none" (click)="search()">Search</button>
+</med-input-group>
+@if (submitted()) {
+  <p class="mt-2 text-sm text-surface-500 dark:text-surface-400">Query: {{ submitted() }}</p>
+}

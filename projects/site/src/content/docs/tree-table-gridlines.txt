@@ -1,0 +1,1 @@
+Enable `showGridlines` to render vertical borders between columns in addition to horizontal row dividers.

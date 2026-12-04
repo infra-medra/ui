@@ -1,0 +1,1 @@
+Wrap `med-tree-select` inside `med-ifta-label` with a `medIftaLabelText` label for an in-field top-aligned label layout.

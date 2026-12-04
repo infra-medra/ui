@@ -1,0 +1,133 @@
+change: enhance-steps-parity
+created: 2026-12-01
+track: full
+phase: archived
+diff_base: 0cc3ba9
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T02:15:49Z
+    hash: 06fa174e6f55984fc87b0d41742f5383925826f39d274acf6ab34fa38fb6aea5
+    note: User approved Steps parity proposal in conversation
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T02:34:46Z
+    hash: a7d7e1321786ae1a4be5b15701ad8822ff5e26a135a642c88188c1438b663577
+    note: User re-approved Steps plan with verify r1 fixes (T005-T006)
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T02:34:46Z
+    hash: 18afb8634ef654d4d9d3293e63202c61e7f1807df0beb96146194fbde5d1dbd6
+    note: User re-approved Steps tasks with verify r1 fixes (T005-T006)
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-02T09:41:19Z
+    hash: 51639102c220d75748f780ef7bdd3d2ca1a9408ef5da09160cca24ace9dec713
+    note: User approved verify after reviewer r2 pass and full site E2E (426 passed)
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer agent
+    at: 2026-12-02T02:30:09Z
+    recorded_at: 2026-12-02T02:30:09.608Z
+    hash: c8579490e333304ebeb367443d6d4b818c1bb27c49a82ca9ffb2d69c4b7d02ef
+    verdict: pass-with-findings
+    report: reviews/2026-12-01-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer agent
+    at: 2026-12-02T02:41:50Z
+    recorded_at: 2026-12-02T02:41:50.413Z
+    hash: f3900eef4f8e16c413ec9b5f81413faf3e59fc5dc8a9341dd720da6b55978024
+    verdict: pass
+    report: reviews/2026-12-01-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/steps/steps-links.spec.ts: c52a9212370a99137253b66838e694607e9728fb7b1d2b4929700c2b8a6d285e
+    projects/medra/ui/src/lib/steps/steps-parity.spec.ts: fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2
+  T002:
+    e2e/site/steps-docs.spec.ts: 7052d83d1c087bab46a46e6cd705ee6ddd718d0c4f70d69923e530177f4cf5e6
+  T005:
+    projects/medra/ui/src/lib/steps/steps-links.spec.ts: c52a9212370a99137253b66838e694607e9728fb7b1d2b4929700c2b8a6d285e
+    projects/medra/ui/src/lib/steps/steps-parity.spec.ts: fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2
+    projects/medra/ui/src/lib/steps/steps-review.spec.ts: 464405ae0f01f741f26237d7382ca7c26e374bc645c1571e5d107aa1b82ff21f
+test_snapshots:
+  fad8eec5eedb0e63dc856f7727575a258664ce10cf0fb90ebc2f069b1d304cb2: H4sIAAAAAAAAA81WS2/bOBC+61fMag+iAFtOWuxFjpKmQRYN+sBiE+zFMFBaGttEKVIlR0mMrP/7gpRkS3ba7bY97CEIPRzO45uZTyPKShuCJ7jSZaUVKoItLI0uIXrF1aqW3ExybTCaBuJI9XfxSLXBEdyhpddYPP90QmhJqFXfxC1hZY9dJhPrLpK8uzl8c0NYHmnTpkIbTYMg18oS3Nxdv79Nd+qzOWQwewLJFyhTiK64oWgEuVZktLQpRBVXKMc8gu0I9nq3a1FVLuyh+A++KV1gIyiE5QuJRQpkahxqXWm1FKaMYDufBsGrXabsKQCwxFXBpVbYPB0FAE2WNoXZEJq5uyQsK8kJU/gYAACclViMfe4wE4SlnWeh/x/CjPGcxD3eqAIf43kW9n6GMDPIC63kZp6F3TGEmTN11/qYZ2FtsfsFF+AvKwkpqFrKECbnTQxqNe7igl87JYk0dpE0B+c0C0Xj20ksccIs9P8aSQdiFnansLEPcGYrriCX3NoszGtLuvRJh+dPT+CNwnabujNhmXjkW4G33547s7Ddnk2cxTb8SS9+J/o4CrZx4L3BG21p35yuZB7dg57yfTYNAHoQQwYnTtSBCxksubToZH1Yd+JtECxrlZPQyiNt2bIZqvRozM5q9UnpB3Uep/Dm7v27a4muE2dzH6FBqo2CS2P4JnHzwTpLieIuvlYduO2/jpPPNZrNLUrMSZtLKVkkRRTHw9Aa+O/wkb4xQGbJCLWCv6FWBS6FwiIeRjrINk5KXjEmRQzZOUgxjIpFSa/+UXyRED7SlVaEii4SMqJkbcQF2tyIBbLIzxFU3AjaRCNg3rLzv0/KICdkuZvVVW3wIgW21pbSYQP4h/daFPEzKQ80G/sADQ+1qUHW0WPSONyTwdDNtHvbRpPsCrijwxvluCPHVre7L5Awp6s1Vyu0rL1sYW51nGwbBACTCbyyOSpuhIYPl3+NT05/S25PfY+zaC9IXSvphz/Fak1Q6nu0sNR5bYE00BpB4SP5GsKDoLWuqRkD7pgeBA0QP0akhX6fsyVY1ERaWch+ShM31nwjOxet8dnJPPFpsGN5IWzFKV9f37vaKHyAt7hZaG6KRhJ9wk2hH1TkiP4TblKI9hBFI1jUi4VE23I65K5Q0nFP94GIv6Vs+FhhTqzQee1SSxpy2SVK+jWyLujT+fDRF/sl6X8UGhsn/uk2nn65KV4cNsWLFDj0PxZgsJI8Rwt4j2az7wffIo40Rw1Tj1pO5qrYM/JS8tW39Ykfy54agBMkQ+I9nfbvhmzrCtBcb4eQPUNssUPo+nPNJZu1FqOT1K0NqQNWImGRevqORt39adqtC2kT1KHCi7RdHNK6ynXpFF1Me4WXabsz7BX6JrpKL7UB1qAkBejlAY3GO4Da/I6p1O0OIvej4TvhQy1l13xfeZYY7Zi8GC9rKZ97u+3D+j1jy6IZN4KP89oYVOTWBKzC+QHdO8fuyIViPdijf2/nl4ft/DIFrnyX7rZBEAUsMNclWmiC6S6007QgFKFpStx0u/vK/9/Iri1Cj9tWSJdERixqQhYNMutqyXZ78LNWEitFjuw0Tvyos1bu0/6lOSdrbr/ipXXj2r5fLFcS7hemsd+Ymr1WCktgUBVorCeT3a5JWv8QafRWsz0r/DfS+PE6JaTf8Ht8h2pF65aLv5OTnuebHiE9yyc/jZIcNO7vH4PJysBJDgAA
+  7052d83d1c087bab46a46e6cd705ee6ddd718d0c4f70d69923e530177f4cf5e6: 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
+  c52a9212370a99137253b66838e694607e9728fb7b1d2b4929700c2b8a6d285e: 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
+  464405ae0f01f741f26237d7382ca7c26e374bc645c1571e5d107aa1b82ff21f: H4sIAAAAAAAAA81WbW/jNgz+7l/BFcNsF67SfXUu3bW5bg2uOQzXbsNQBK1iM4kuiuST6LRB4P8+SLbz2mLYG7APbWFJfEg+fEhWLAptCNbQ14tCK1QEFUyMXkD4nqtpKbnpZNpg2A3E0dMfxQuVBhO4R0tXmL9u2iG0JNR0F2J4/eFxeP3pl8fbwaePj3f3ny/vr3/6PYEhqvJWqPkdGU44XW0QGessUJX+15kUar6LdkdY2OMEWMe6C5a1N4c2A8LF0WtaFWjDbhC83yBG6wDAElc5l1phCmRKTAKAGs2m8LAfwshdEi4KyQlTeHq3wPzMw8ODIFzYUe/E/z2Bh4hnJJY4UDm+xKPeyc7nCXQunpKgioNMcmvhsy4JzY22tE3Wheah0k1KDyPowUMAALAGyccoUwj73FAIVXJw/DNfLRwzCRgP7shPIewUzfmxxQ3K4uj5rD4kbqZIKYSPY8nVvLEedQOAnbSgB+fdoAqCSakyElqBpXLcljyK02MZfAdrUHwppp7PL2iJDXU2h8rnb5BKo2ANM4OTFCKnjxh6F/DU4UXx7fqOjFDT+rh6Sg6RJiqKExD20oeYQuRtJ1xahGo/UAcRTWrZp0eN8K5Uc6Wf1UXSsmW95ziFm/vh7aXKZtpcS1y0hWsCvzSGr5iTYdSCM8VdMO1jbj1C8xmzryWa1R1KzEibSymjkIdxzCZC5VHEXfy+apwRvlBfK0JFPzChMlnmaCMfXexqE3/jE+ycnkJfimwOz4JmuiSgGcLY6GeLJrSQ44SXknwVtUrAavhic70AhUs0QEagBdIw0VLqZ2/sqGJw2tmSlzkHEdY5pLsJJSCUoBSGurR4vURFAyUIerCu4hSWWuSerkwrS4DuHnqg8HnHIAo9fJjAGsbleCzRNn0KGVcZSj6WbefCuCTSKoXzBBhjzjdUsVNpExzjee5Rb4UlVGi26BF6dSArjA/kQ82MU9AatMoaHwd4ubAFp2xWh+oNY098jjYzYoxR6CdI01bgZkXdMtxR5/x6t44FieR05Rvjr7RKNwgAtsUwyAldsx2p+JUxU3uGjV/oHfRs1183e4BlWk3EtDR4X4/+oc5LiVGNAVAYvRQ5Gjc41+1X+uZSKC3+ymWJ6dZ9NarHUtU4rpXR9A70toH4LLeD/JXUGoS273IkzKg/42qKts2r6dPmjTurAj93o5BDn4w88/IArYDvlVAiX6LdG36lyjx4vlfU4xTaAjUJ+t7ZHT/Jdnh77WVk5Edc7cnvT9LClwIzilpWWSubmClNjPQNX+IVoupzKTE/sGqRN9t1oNyKzJDtLjRG+gqjc2/qYtqw9gZhbvw0awTqJfIfc+jXWfx/Z6uQXKi3OLMkpATrt4EFQf+isP4ZL4ec/CZoFm3/t/j7DH2/Ycj9/AHj5htpxAoAAA==
+last_task_done_at: 2026-12-02T02:39:05.049Z
+suite:
+  at: 2026-12-02T09:41:12Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: 26e47190fbd9f1607ce65362d378022b3c5f832aa35f1bfefed3311bec23f6ad
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/steps-parity.md: 88399bd3acb0b185057a32f66a9fe112faf03ef1d5caaa2cb30a4fad6ff63d63
+      e2e/site/steps-docs.spec.ts: 7052d83d1c087bab46a46e6cd705ee6ddd718d0c4f70d69923e530177f4cf5e6
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb.component.ts: 3d6b9534e084910366d2279385408c7fff5d447ee0f0d3fed0a2a366f79d28c5
+      projects/medra/ui/src/lib/menu/inactive-link-scope.directive.ts: aff981a8acca8adbc68bf844e8889a96ff8a02a410663fb6d3020378fb4d790b
+      projects/medra/ui/src/lib/steps/steps-links.spec.ts: c52a9212370a99137253b66838e694607e9728fb7b1d2b4929700c2b8a6d285e
+      projects/medra/ui/src/lib/steps/steps.component.ts: 7529a240249d7c49edb06441088a39b27fff975aceedd1b62564bf2812bb5fc1
+      projects/medra/ui/src/lib/steps/steps.types.ts: 22fa87dd6501eb7abd962a1cbd2b7d8bf9eb450f802bec059c19b775764ca6e6
+      projects/site/src/app/pages/docs/components/demos/steps-accessibility.demo.html: 55a96f5470d83f1b45cde4feaf6c993716f40fcbfe648b8804823636864656f8
+      projects/site/src/app/pages/docs/components/demos/steps-accessibility.demo.ts: b6dfa38d8620666044ac2fa6c8a7fd8ba0ebdd96b0c97066085262ff2c0616c0
+      projects/site/src/app/pages/docs/components/demos/steps-item-class.demo.html: d3c260918395b1b179ec2b7077c424863834fe24689bc79e456e1033851370c4
+      projects/site/src/app/pages/docs/components/demos/steps-item-class.demo.ts: 3fae7baa4874bfccc7dbc9e32ffcf5d76dbda245f7031eb7473ceb8fc8ced41e
+      projects/site/src/app/pages/docs/components/demos/steps-readonly.demo.html: 72a59f75e993852a69a18df15fc5cfffc8a384bfe944ac216e74aa44c6a73abd
+      projects/site/src/app/pages/docs/components/demos/steps-readonly.demo.ts: 4d524270fef3a82eab262c9b6edf78139906a5414d965b1cb7fcfac8ae3c02d8
+      projects/site/src/app/pages/docs/components/demos/steps-router.demo.html: 20b11e95a924e012cf88647b344c2234fdb3fca053f441b3d7e9e4265bec55b6
+      projects/site/src/app/pages/docs/components/demos/steps-router.demo.ts: cde1ff7749577c2c07a8b0a589235d7b145b9e0397cf9272af6f193edec41225
+      projects/site/src/app/pages/docs/components/demos/steps-template.demo.html: c8e88e67244410701c30cf52b0e8d5c6b58299b5986928a3f8571032a5d61408
+      projects/site/src/app/pages/docs/components/demos/steps-template.demo.ts: fef6a2ee3d8c5a40201394e73db294d277aae29013a5efe64032392ff2c43071
+      projects/site/src/app/pages/docs/components/steps.page.ts: 0517728c31611a01a696eec587716d52a5fe24dc71d4b14e3a7f9a260f7b1ebf
+      projects/site/src/content/docs/steps-accessibility.txt: 63d916440afe394b730d212cd8fad5c3e585f20981c926a7a18023136cc564dc
+      projects/site/src/content/docs/steps-basic.txt: e7be8ebf6edde4ee41d8afde8b9a7b40e74985c803cb303a8a6afb3140b614a3
+      projects/site/src/content/docs/steps-intro.txt: ff7a9ca5a1235ac469b9f653e54ba118d69b5b9b9c932528f8e2d0aa5746706c
+      projects/site/src/content/docs/steps-item-class.txt: fa1571e1d44c682ec4b33ff6a97851e76f9e1af10779831aaa8fc3126f2d2d9f
+      projects/site/src/content/docs/steps-readonly.txt: 825bb035f86c7222ebcb5217fd9dcbcf2e7107bc89ecce65a28691ba189db470
+      projects/site/src/content/docs/steps-router.txt: 103e5e8531f52129e3fe784f29ce66a937a0f22844efe4a1f828ede413892e66
+      projects/site/src/content/docs/steps-template.txt: 44d18bd9837f991529e6609476230a0e8acd6ce3d9693bfd137d1378cf509609
+      roadmap/roadmap-execucao.md: 3e297ea70f1c1a68562e756ce72ba890cf771e470586cfa1e0255650ee408883
+    "2":
+      .changeset/steps-parity.md: 88399bd3acb0b185057a32f66a9fe112faf03ef1d5caaa2cb30a4fad6ff63d63
+      e2e/site/steps-docs.spec.ts: 7052d83d1c087bab46a46e6cd705ee6ddd718d0c4f70d69923e530177f4cf5e6
+      e2e/site/steps-review.spec.ts: db6038db95d98857ff663bf84ec1ad4ca38c74a14c714ce73f8784f0ee17c427
+      projects/medra/ui/src/lib/breadcrumb/breadcrumb.component.ts: 3d6b9534e084910366d2279385408c7fff5d447ee0f0d3fed0a2a366f79d28c5
+      projects/medra/ui/src/lib/menu/inactive-link-scope.directive.ts: aff981a8acca8adbc68bf844e8889a96ff8a02a410663fb6d3020378fb4d790b
+      projects/medra/ui/src/lib/steps/steps-links.spec.ts: c52a9212370a99137253b66838e694607e9728fb7b1d2b4929700c2b8a6d285e
+      projects/medra/ui/src/lib/steps/steps-review.spec.ts: 464405ae0f01f741f26237d7382ca7c26e374bc645c1571e5d107aa1b82ff21f
+      projects/medra/ui/src/lib/steps/steps.component.ts: 4c0739ec30087073db0d6f005e8439200d3b49fffbf9d8d69a4d48b54e028a9c
+      projects/medra/ui/src/lib/steps/steps.types.ts: 92e601d3df9c6f9c7bdc2baec1ceef2260a0b46dd83f3dcd49d6573f878068e4
+      projects/site/src/app/pages/docs/components/demos/steps-accessibility.demo.html: 55a96f5470d83f1b45cde4feaf6c993716f40fcbfe648b8804823636864656f8
+      projects/site/src/app/pages/docs/components/demos/steps-accessibility.demo.ts: b6dfa38d8620666044ac2fa6c8a7fd8ba0ebdd96b0c97066085262ff2c0616c0
+      projects/site/src/app/pages/docs/components/demos/steps-item-class.demo.html: d3c260918395b1b179ec2b7077c424863834fe24689bc79e456e1033851370c4
+      projects/site/src/app/pages/docs/components/demos/steps-item-class.demo.ts: 3fae7baa4874bfccc7dbc9e32ffcf5d76dbda245f7031eb7473ceb8fc8ced41e
+      projects/site/src/app/pages/docs/components/demos/steps-readonly.demo.html: 72a59f75e993852a69a18df15fc5cfffc8a384bfe944ac216e74aa44c6a73abd
+      projects/site/src/app/pages/docs/components/demos/steps-readonly.demo.ts: 4d524270fef3a82eab262c9b6edf78139906a5414d965b1cb7fcfac8ae3c02d8
+      projects/site/src/app/pages/docs/components/demos/steps-router.demo.html: 20b11e95a924e012cf88647b344c2234fdb3fca053f441b3d7e9e4265bec55b6
+      projects/site/src/app/pages/docs/components/demos/steps-router.demo.ts: cde1ff7749577c2c07a8b0a589235d7b145b9e0397cf9272af6f193edec41225
+      projects/site/src/app/pages/docs/components/demos/steps-template.demo.html: c8e88e67244410701c30cf52b0e8d5c6b58299b5986928a3f8571032a5d61408
+      projects/site/src/app/pages/docs/components/demos/steps-template.demo.ts: fef6a2ee3d8c5a40201394e73db294d277aae29013a5efe64032392ff2c43071
+      projects/site/src/app/pages/docs/components/steps.page.ts: 0517728c31611a01a696eec587716d52a5fe24dc71d4b14e3a7f9a260f7b1ebf
+      projects/site/src/content/docs/steps-accessibility.txt: 63d916440afe394b730d212cd8fad5c3e585f20981c926a7a18023136cc564dc
+      projects/site/src/content/docs/steps-basic.txt: e7be8ebf6edde4ee41d8afde8b9a7b40e74985c803cb303a8a6afb3140b614a3
+      projects/site/src/content/docs/steps-intro.txt: ff7a9ca5a1235ac469b9f653e54ba118d69b5b9b9c932528f8e2d0aa5746706c
+      projects/site/src/content/docs/steps-item-class.txt: fa1571e1d44c682ec4b33ff6a97851e76f9e1af10779831aaa8fc3126f2d2d9f
+      projects/site/src/content/docs/steps-readonly.txt: 825bb035f86c7222ebcb5217fd9dcbcf2e7107bc89ecce65a28691ba189db470
+      projects/site/src/content/docs/steps-router.txt: afe29212a80acba02d7d2d9fa49cb1f4432f873780473f78f9cce571d52e456c
+      projects/site/src/content/docs/steps-template.txt: 44d18bd9837f991529e6609476230a0e8acd6ce3d9693bfd137d1378cf509609
+      roadmap/roadmap-execucao.md: 3e297ea70f1c1a68562e756ce72ba890cf771e470586cfa1e0255650ee408883
+archived:
+  at: 2026-12-02
+  sequence: 99

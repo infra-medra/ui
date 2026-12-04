@@ -1,0 +1,57 @@
+change: redesign-home-landing
+created: 2026-12-04
+track: fast
+phase: archived
+diff_base: abb0287
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T05:40:54Z
+    hash: b17f63b9941edbfe854cc5100a367c7f1423842e0d3015c09f75bfdb9a377a8e
+    note: null
+  plan:
+    status: pending
+  tasks:
+    status: pending
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-12-04T05:49:35Z
+    hash: b303e755aa49b4e5cc3010bf21d9ea314d405afc0339d6b5ce2a5271fa9f6f58
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T05:29:17Z
+    recorded_at: 2026-12-04T05:29:17.859Z
+    hash: b8a26f210d45c7cbaf2159572688510ce10e28c52b02b5f0533731be7356b0cf
+    verdict: fail
+    report: reviews/2026-12-04-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-12-04T05:48:57Z
+    recorded_at: 2026-12-04T05:48:57.672Z
+    hash: b230515e023a0091e51350c15ba2e3d1a011714417969fb7f7b7f6f639c91bc3
+    verdict: pass
+    report: reviews/2026-12-04-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 1
+last_fix_round_at: 2026-12-04T05:29:53.480Z
+test_hashes:
+  T001:
+    e2e/site/home.spec.ts: 266f0c835df3f48584c69027881048b61176b1d4499e22b8af7c23d3aa2b1804
+test_snapshots:
+  266f0c835df3f48584c69027881048b61176b1d4499e22b8af7c23d3aa2b1804: H4sIAAAAAAAAA8VWW0/cVhB+51fMm72S9wJNpGQRVQBFidS0SIUmUgkPZ+1Ze8rxGffMmI25/Pfq2GZjNkAThJSHlb3Hc/u+MzcqK/YKV4BfKkw1AUVRuIGl5xKiN5U1zcpTXug0fIh2t7bCc5KhpJ4WGEfvuUSwxmXkcqhMjhC/P/p9PJttj6IE4hHs/QpXWwDTKbyRFJ3xxNBLTI63t6D1GEdfj+bg0WXoBQr0nIClC4QV+3OpTIqQGp8lkNFyiR6dklH2koBJUxShBVnSBhbGZQmkRjFn30DuKUvAuAyW5IyFw5N9WJEWcImeAb1nL8Ae+AL90vIqSsBI41KIQ+jQ4kq2AG7WcABSdqK97hxEPbn89Az24PRsd600YRdH4aWVC4Sg962RTnFS1VKEs0mJIibH0WhDObhhi0G1lHzgH4CW7dlEmwoD0Xt7EHV+4Poapn+8m72cnc7GL8+uiybzRond9efTErMxpew+n01p0nLf2sAvGo9Go7VxuBPhQGS3F7hpnzej3a32xawMaRe2oH4kXIXEOqZLjK9gRZkWc9jeeTVLoMCQT3N4PZu16hvaOSvH0TRK4ArC6V9Oyc4hcqghCSizGG267ZI37vRRD5o/2WIcFWhCWramLF6gncM23IxGE+VDdmrInQRM0UmBsO/y2hoPGQrlDqQRxRK0MApSUCVdvjRcR3dCfsCzJXfeunWmxDlM36GCqPGK2ZTgZjRZkpfA5kT5vbnAfVVPi1pD0B6XUQLRNONUpjmqksvHvfKTnB94XglCymXFDp3Kj4XwVS+6ZX06hQ+hKj+tq1K6OKUtz8dC7Bj/VjFqAznAjyS0sBg/CNRyGko+jkIiC1pMdbyoVdk90YSlDP3TdCvPuUeR8cI80UIoS5ffo3vL82/YgGAaild+LOP72397gb7RIrRns5HdUnBtM8jDVTZct2nxnSAe97nfN2OLsGh6p89n/bAW5ZIusatJLRBSa0RQAgow1qPJGlh5Unw+r8d11Y7K4CI1DgQxAccK/9SiUHkuSVCez9+RQ7C08MY3sGTfwlwVbBFMVT0jrNBYYFGTbSc4OViGdCjJ1foQnNvc/DtMz4I9XYZuatfjE9iFSz9Xrgajsj85uhXaG3Z9vDC2NopxtzFknNYlOp3cvry12P6X1LO1n8I8gfHDYqkldNqK9bz0jGwE0UH7gCInhXFH/u2/tbHx7Dsxlrwgi989/n55PZh+r168WE+/jp/O2s+l524M/8NOr9PtCUG2+3561trsR/T9e9/Ot3vfzhzIiRprIeWqga6nt0ubfWjWsFPPVsCjVOwyUAZyit60/XKwxXWb6XB9+0n7SnfVAeCBOtiDzQrtJ9mw2wUyvjJTlsbd3SHuqfve/jeLTrB1d4XoJUNGpOc/aou6hWQATFJj8agK7N+Ce2xeD5F7kxEPgEfHwVa0QfnAwSMxD6TuWW+MJzNOC0zPMQtrjvoao3XOht9/IDs0sxYNAAA=
+last_task_done_at: 2026-12-04T05:16:40.756Z
+suite:
+  at: 2026-12-04T05:39:50Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: c0b50f7107a989bc2b545c94efba4fef7bc011e5c1af421a0d9d8de83c6399c7
+archived:
+  at: 2026-12-04
+  sequence: 125

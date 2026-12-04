@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, TemplateRef, booleanAttribute, computed, effect, inject, input, numberAttribute, output, signal, viewChild, viewChildren } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { selectOptionVariants } from '../select/select.styles';
@@ -91,7 +91,7 @@ const YEAR_LIST_WINDOW = 100;
           @case ('year') {
             @if (navigation() === 'drilldown') {
               <div class="mb-2 flex items-center gap-2 border-b border-surface-200 px-1 pb-2 dark:border-surface-700">
-                <med-icon name="magnifying-glass" variant="mini" class="size-4 shrink-0 text-surface-400" />
+                <med-icon name="fa-solid fa-magnifying-glass" class="size-4 shrink-0 text-surface-400" />
                 <input
                   #yearFilterInput
                   type="text"
@@ -129,7 +129,7 @@ const YEAR_LIST_WINDOW = 100;
                     >
                       <span class="flex-1">{{ year }}</span>
                       @if (isYearRelevant(year)) {
-                        <med-icon name="check" variant="mini" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
+                        <med-icon name="fa-solid fa-check" class="size-4 shrink-0 text-brand-500 dark:text-brand-400" />
                       }
                     </div>
                   }
@@ -144,7 +144,7 @@ const YEAR_LIST_WINDOW = 100;
                   [attr.aria-label]="previousDecadeLabel()"
                   (click)="previousDecade()"
                 >
-                  <med-icon name="chevron-left" variant="mini" class="size-4" />
+                  <med-icon name="fa-solid fa-chevron-left" class="size-4" />
                 </button>
                 <span class="text-sm font-semibold">{{ decadeStart() }} - {{ decadeStart() + 11 }}</span>
                 <button
@@ -154,7 +154,7 @@ const YEAR_LIST_WINDOW = 100;
                   [attr.aria-label]="nextDecadeLabel()"
                   (click)="nextDecade()"
                 >
-                  <med-icon name="chevron-right" variant="mini" class="size-4" />
+                  <med-icon name="fa-solid fa-chevron-right" class="size-4" />
                 </button>
               </div>
               <div
@@ -193,7 +193,7 @@ const YEAR_LIST_WINDOW = 100;
                   [attr.aria-label]="previousYearLabel()"
                   (click)="previousYear()"
                 >
-                  <med-icon name="chevron-left" variant="mini" class="size-4" />
+                  <med-icon name="fa-solid fa-chevron-left" class="size-4" />
                 </button>
               } @else {
                 <span class="w-6"></span>
@@ -213,7 +213,7 @@ const YEAR_LIST_WINDOW = 100;
                   [attr.aria-label]="nextYearLabel()"
                   (click)="nextYear()"
                 >
-                  <med-icon name="chevron-right" variant="mini" class="size-4" />
+                  <med-icon name="fa-solid fa-chevron-right" class="size-4" />
                 </button>
               } @else {
                 <span class="w-6"></span>
@@ -257,7 +257,7 @@ const YEAR_LIST_WINDOW = 100;
                         [attr.aria-label]="previousMonthLabel()"
                         (click)="previousMonth()"
                       >
-                        <med-icon name="chevron-left" variant="mini" class="size-4" />
+                        <med-icon name="fa-solid fa-chevron-left" class="size-4" />
                       </button>
                     } @else {
                       <span class="w-6"></span>
@@ -279,7 +279,7 @@ const YEAR_LIST_WINDOW = 100;
                         [attr.aria-label]="nextMonthLabel()"
                         (click)="nextMonth()"
                       >
-                        <med-icon name="chevron-right" variant="mini" class="size-4" />
+                        <med-icon name="fa-solid fa-chevron-right" class="size-4" />
                       </button>
                     } @else if (navigation() === 'calendar' && offset === 0) {
                       <button
@@ -289,7 +289,7 @@ const YEAR_LIST_WINDOW = 100;
                         [attr.aria-label]="nextMonthLabel()"
                         (click)="nextMonth()"
                       >
-                        <med-icon name="chevron-right" variant="mini" class="size-4" />
+                        <med-icon name="fa-solid fa-chevron-right" class="size-4" />
                       </button>
                     } @else {
                       <span class="w-6"></span>
@@ -389,7 +389,7 @@ const YEAR_LIST_WINDOW = 100;
           @if (!inline()) {
             <button
               type="button"
-              class="rounded-sm px-2 py-1 text-xs font-medium text-brand-600 hover:bg-brand-50 disabled:pointer-events-none disabled:opacity-(--opacity-disabled) dark:text-brand-400 dark:hover:bg-brand-950"
+              class="rounded-sm px-2 py-1 text-xs font-medium text-brand-700 hover:bg-brand-50 disabled:pointer-events-none disabled:opacity-(--opacity-disabled) dark:text-brand-400 dark:hover:bg-brand-950"
               [disabled]="disabled()"
               (click)="closeRequested.emit()"
             >
@@ -423,6 +423,7 @@ const YEAR_LIST_WINDOW = 100;
   `,
 })
 export class DatePickerPanelComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
   readonly panelId = input.required<string>();
   readonly selectionMode = input<DatePickerSelectionMode>('single');
   /** Named differently from the internal `view` signal (`'year'|'month'|'day'`, the *current* rendered level) — this is the *terminal* level the picker settles at. Single mode only, see `DatePickerComponent`'s class doc. */
@@ -695,7 +696,7 @@ export class DatePickerPanelComponent implements OnInit {
       // (`focusedYear()` is read here specifically so this effect re-runs
       // on `ArrowUp`/`ArrowDown`/`PageUp`/`PageDown`/`Home`/`End` too, not
       // just once).
-      document.getElementById(this.yearRowId(this.focusedYear()))?.scrollIntoView({ block: 'center' });
+      this.document.getElementById(this.yearRowId(this.focusedYear()))?.scrollIntoView({ block: 'center' });
     }
   });
 

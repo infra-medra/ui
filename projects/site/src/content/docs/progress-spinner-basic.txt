@@ -1,0 +1,3 @@
+With no inputs, the spinner turns continuously and is a `role="status"` element named "Loading".
+Screen readers may not announce it on their own, so where the loading state must be noticed, show
+visible text next to it, as the Accessibility section does.

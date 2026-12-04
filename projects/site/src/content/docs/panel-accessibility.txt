@@ -1,0 +1,5 @@
+The toggle button has `aria-expanded`, `aria-controls` and an accessible name from `expandLabel` or
+`collapseLabel`; Enter and Space toggle it. While a panel is toggleable and shows its header, its
+content is a `region` named by the header, so screen reader users can find it in the landmarks list.
+A static panel's content adds no landmark. Set `headerLevel` from 2 to 6 so the header fits the
+page's outline, like the level 4 heading of the panel nested here.

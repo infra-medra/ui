@@ -1,0 +1,7 @@
+<med-tree-select
+  [options]="nodes()"
+  [(ngModel)]="selectedNode"
+  (nodeExpand)="onNodeExpand($event)"
+  placeholder="Expand to load"
+  class="w-64"
+/>

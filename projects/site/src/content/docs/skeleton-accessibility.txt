@@ -1,0 +1,4 @@
+Every skeleton has `aria-hidden="true"`, so screen readers skip it. Mark the container that is
+loading with `aria-busy="true"` and give it visually hidden text such as "Loading profile", then
+remove both when the content arrives. When the user asks the system for reduced motion, the shimmer
+is hidden and the static placeholder stays.

@@ -1,0 +1,1 @@
+Configure `min` (default `0`) and `max` (default `100`) to scale segment proportions against any custom numeric range: `((value - min) / (max - min)) * 100`.

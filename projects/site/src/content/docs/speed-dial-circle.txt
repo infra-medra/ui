@@ -1,0 +1,2 @@
+`type="circle"` spreads the actions evenly around the main button, `radius` pixels away from its
+centre. A full circle ignores `direction`.

@@ -1,0 +1,1 @@
+Enable `mask` to display a dot (`•`) instead of the entered character in each box while keeping the underlying string value intact.

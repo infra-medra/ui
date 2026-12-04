@@ -9,6 +9,8 @@ export interface NavItem {
   label: string;
   /** Absolute URL. Defaults to `<section base path>/<slug>`. */
   url?: string;
+  /** Optional short badge label (e.g. `'NEW'`). */
+  badge?: string;
 }
 
 export interface NavGroup {
@@ -82,7 +84,8 @@ export const COMPONENT_GROUPS: NavGroup[] = [
   {
     label: 'Messages / feedback',
     items: [
-      { slug: 'message-toast', label: 'Message / Toast' },
+      { slug: 'message', label: 'Message' },
+      { slug: 'toast', label: 'Toast' },
       { slug: 'inline-message', label: 'InlineMessage' },
       { slug: 'progress-bar', label: 'ProgressBar' },
       { slug: 'progress-spinner', label: 'ProgressSpinner' },
@@ -165,14 +168,37 @@ export const GETTING_STARTED_GROUPS: NavGroup[] = [
 export const FOUNDATIONS_GROUPS: NavGroup[] = [
   {
     label: 'Foundations',
+    items: [{ slug: 'overview', label: 'Overview', badge: 'NEW' }],
+  },
+  {
+    label: 'Brand',
+    items: [{ slug: 'brand-identity', label: 'Brand identity' }],
+  },
+  {
+    label: 'Design language',
     items: [
-      { slug: 'brand-identity', label: 'Brand identity' },
+      { slug: 'color', label: 'Color' },
+      { slug: 'typography', label: 'Typography' },
+      { slug: 'spacing', label: 'Spacing' },
+      { slug: 'shape-elevation', label: 'Shape & elevation', badge: 'NEW' },
+      { slug: 'motion', label: 'Motion', badge: 'NEW' },
+      { slug: 'iconography', label: 'Iconography' },
+    ],
+  },
+  {
+    label: 'Theming',
+    items: [
       { slug: 'design-tokens', label: 'Design tokens' },
-      { slug: 'theming', label: 'Theming' },
+      { slug: 'theming', label: 'Theming & dark mode' },
+    ],
+  },
+  {
+    label: 'Principles',
+    items: [
       { slug: 'accessibility', label: 'Accessibility' },
-      { slug: 'i18n', label: 'Internationalization' },
-      { slug: 'overlays', label: 'Overlays' },
       { slug: 'forms', label: 'Forms' },
+      { slug: 'overlays', label: 'Overlays' },
+      { slug: 'i18n', label: 'Internationalization' },
     ],
   },
 ];

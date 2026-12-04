@@ -8,18 +8,25 @@ import { ButtonDirective, ConfirmDialogService } from '@medra.dev/ui';
 })
 export class ConfirmDialogBasicDemo {
   private readonly confirmDialog = inject(ConfirmDialogService);
-  protected readonly result = signal('No decision yet.');
+  protected readonly result = signal('Result: none');
 
   protected confirmDelete(): void {
     this.confirmDialog
       .confirm({
-        header: 'Delete account',
-        message: 'This can\'t be undone. Are you sure you want to delete your account?',
+        header: 'Delete file',
+        message: 'Delete "quarterly-report.pdf"? You can restore it from the trash for 30 days.',
         severity: 'danger',
         acceptLabel: 'Delete',
+        rejectLabel: 'Cancel',
       })
       .closed$.subscribe((accepted) => {
-        this.result.set(accepted === undefined ? 'Dismissed.' : accepted ? 'Confirmed — account deleted.' : 'Cancelled.');
+        this.result.set(
+          accepted === undefined
+            ? 'Result: dismissed'
+            : accepted
+              ? 'Result: accepted'
+              : 'Result: rejected',
+        );
       });
   }
 }

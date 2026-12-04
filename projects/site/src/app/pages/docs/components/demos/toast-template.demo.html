@@ -1,0 +1,8 @@
+<med-toast key="template">
+  <ng-template #message let-message let-onClose="onClose">
+    <p class="font-semibold">{{ message.data.count }} items in your cart</p>
+    <p>Free shipping ends tonight.</p>
+    <button medButton type="button" size="sm" class="mt-2" (click)="onClose()">Check out</button>
+  </ng-template>
+</med-toast>
+<button medButton type="button" variant="outlined" (click)="show()">Show offer</button>

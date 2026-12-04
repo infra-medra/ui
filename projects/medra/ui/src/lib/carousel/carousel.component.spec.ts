@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { CarouselComponent } from './carousel.component';
@@ -129,7 +129,7 @@ describe('CarouselComponent', () => {
     expect(nextButton(fixture)).toBeNull();
   });
 
-  it('no autoplay toggle button renders when autoplayInterval is null', () => {
+  it('CNT-015.S2: no autoplay toggle button renders when autoplayInterval is null', () => {
     const fixture = create();
     expect(fixture.nativeElement.querySelector('[aria-label="Pause"], [aria-label="Play"]')).toBeNull();
   });
@@ -156,7 +156,7 @@ describe('CarouselComponent', () => {
     }
   });
 
-  it('clicking the pause/play toggle stops and resumes autoplay', () => {
+  it('CNT-015.S1: clicking the pause/play toggle stops and resumes autoplay', () => {
     jest.useFakeTimers();
     try {
       const fixture = create((host) => (host.autoplayInterval = 1000));
@@ -258,6 +258,8 @@ describe('CarouselComponent (orientation, showNavigators, header/footer)', () =>
     const fixture = create();
     const viewport = fixture.nativeElement.querySelector('.overflow-hidden') as HTMLElement;
     expect(viewport.style.height).toBe('222px');
+    expect(viewport.classList.contains('flex-1')).toBe(false);
+    expect(viewport.classList.contains('w-full')).toBe(true);
 
     nextButton(fixture)!.click();
     fixture.detectChanges();
@@ -355,6 +357,14 @@ describe('CarouselComponent (responsiveOptions)', () => {
   const originalInnerWidth = window.innerWidth;
   afterEach(() => setViewportWidth(originalInnerWidth));
 
+  it('CNT-015.S3: a 768px tier of numVisible 1 shows one item on a 700px viewport', () => {
+    setViewportWidth(700);
+    const fixture = TestBed.createComponent(ResponsiveHostComponent);
+    fixture.componentInstance.responsiveOptions = [{ breakpoint: '768px', numVisible: 1, numScroll: 1 }];
+    fixture.detectChanges();
+    expect(itemFlexBasisPercent(fixture)).toBeCloseTo(100); // numVisible: 1 -> one item fills the viewport
+  });
+
   it('applies the narrowest tier whose breakpoint fits the current viewport', () => {
     setViewportWidth(700); // fits 768px and 1024px tiers, not 480px — narrowest fitting is 768px
     const fixture = TestBed.createComponent(ResponsiveHostComponent);
@@ -422,5 +432,23 @@ describe('CarouselComponent (responsiveOptions)', () => {
       fixture.detectChanges();
       expect(fixture.componentInstance.pages).toEqual([2, 0]);
     });
+  });
+});
+
+describe('CarouselComponent (server rendering)', () => {
+  it('CNT-015.S4: an autoplaying carousel on the server shows the first page and starts no interval timer', () => {
+    TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+    const setIntervalSpy = jest.spyOn(globalThis, 'setInterval');
+    try {
+      const fixture = TestBed.createComponent(HostComponent);
+      fixture.componentInstance.autoplayInterval = 1000;
+      fixture.detectChanges();
+
+      expect(setIntervalSpy).not.toHaveBeenCalled();
+      expect(transformOf(fixture)).toBe('translateX(-0%)');
+      expect(dots(fixture)[0].getAttribute('aria-current')).toBe('true');
+    } finally {
+      setIntervalSpy.mockRestore();
+    }
   });
 });

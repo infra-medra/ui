@@ -1,0 +1,1 @@
+Pass `valueTemplate` as a formatting string or `(value: number) => string` function to customize the center readout.

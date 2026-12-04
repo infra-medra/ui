@@ -1,0 +1,1 @@
+Match `size` (`sm`, `lg`) and `shape` (`circle`, `square`) across every `med-avatar` inside a group to keep proportions and overlap alignment consistent.

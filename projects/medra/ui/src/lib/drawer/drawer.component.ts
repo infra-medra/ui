@@ -14,9 +14,10 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
+import { DEFAULT_BACKDROP_CLASS } from '../overlay/overlay-defaults';
 import { OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
 import { mergeClasses } from '../utils/merge-classes';
 import {
@@ -30,6 +31,15 @@ import {
 } from './drawer.styles';
 
 let nextDrawerId = 0;
+
+/**
+ * Context of the `#headless` template: `$implicit` and `close` are the same function, which closes
+ * the drawer the way its close button does (exit transition, `visible` back to `false`, `hidden`).
+ */
+export interface DrawerHeadlessContext {
+  readonly $implicit: () => void;
+  readonly close: () => void;
+}
 
 /**
  * Time the exit transition is given to play before the overlay actually
@@ -84,9 +94,6 @@ const EXIT_TRANSITION_MS = 200;
  * leaves the DOM — every other overlay in this library closes instantly;
  * Drawer is the first to need an exit animation.
  *
- * **`fullScreen`, `blockScroll`, `closeOnEscape`**, API
- *.
- *
  * **`fullScreen`** covers the whole viewport regardless of `position` —
  * see `drawerFullScreenPanelClass`'s own doc in `drawer.styles.ts` for why
  * it fades instead of sliding once the panel already fills the viewport
@@ -118,7 +125,14 @@ const EXIT_TRANSITION_MS = 200;
  * title next to/after it) rather than one replacing the other, so a consumer can add an icon or
  * action button next to the title without losing the title itself. `#footer` renders in a new row
  * below the body, only when projected. `#headless` replaces the header row, body, *and* footer
- * entirely.
+ * entirely, and receives a `DrawerHeadlessContext` whose `close` closes the drawer. A `#closeIcon`
+ * template replaces the default icon inside the close button, which keeps `closeLabel` as its name.
+ *
+ * **`dismissible`** (default `true`) is passed to `OverlayService` as both `closeOnBackdropClick`
+ * and `closeOnOutsideClick`, so one switch covers the modal and non-modal modes; Escape stays
+ * governed by `closeOnEscape` alone, so a non-dismissible drawer never traps keyboard users.
+ * **`maskClass`** is merged with the default backdrop classes. **`ariaLabel`** names a drawer
+ * that has no `header`.
  */
 @Component({
   selector: 'med-drawer',
@@ -128,9 +142,9 @@ const EXIT_TRANSITION_MS = 200;
   host: { class: 'hidden' },
   template: `
     <ng-template #panelTemplate>
-      <div [class]="panelClass()" role="dialog" [attr.aria-modal]="modal() ? 'true' : null" [attr.aria-labelledby]="header() ? headerId : null">
+      <div [class]="panelClass()" role="dialog" [attr.aria-modal]="modal() ? 'true' : null" [attr.aria-labelledby]="header() ? headerId : null" [attr.aria-label]="ariaLabel()">
         @if (headlessTemplate(); as tpl) {
-          <ng-container [ngTemplateOutlet]="tpl" />
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="headlessContext" />
         } @else {
           @if (headerTemplate() || header() || closable()) {
             <div class="flex items-center justify-between gap-4 border-b border-surface-200 px-4 py-3 dark:border-surface-700">
@@ -144,7 +158,11 @@ const EXIT_TRANSITION_MS = 200;
               </div>
               @if (closable()) {
                 <button medButton type="button" variant="text" severity="secondary" iconOnly [attr.aria-label]="closeLabel()" (click)="visible.set(false)">
-                  <med-icon name="x-mark" />
+                  @if (closeIconTemplate(); as icon) {
+                    <ng-container [ngTemplateOutlet]="icon" />
+                  } @else {
+                    <med-icon name="fa-solid fa-xmark" />
+                  }
                 </button>
               }
             </div>
@@ -163,12 +181,14 @@ const EXIT_TRANSITION_MS = 200;
   `,
 })
 export class DrawerComponent implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly overlayService = inject(OverlayService);
   private readonly viewContainerRef = inject(ViewContainerRef);
   private readonly panelTemplate = viewChild.required('panelTemplate', { read: TemplateRef });
   protected readonly headerTemplate = contentChild('header', { read: TemplateRef });
   protected readonly footerTemplate = contentChild('footer', { read: TemplateRef });
-  protected readonly headlessTemplate = contentChild('headless', { read: TemplateRef });
+  protected readonly headlessTemplate = contentChild<string, TemplateRef<DrawerHeadlessContext>>('headless', { read: TemplateRef });
+  protected readonly closeIconTemplate = contentChild('closeIcon', { read: TemplateRef });
 
   readonly position = input<DrawerPosition>('left');
   readonly modal = input(true, { transform: booleanAttribute });
@@ -182,11 +202,23 @@ export class DrawerComponent implements OnDestroy {
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
   /** See class doc's "blockScroll" section — handled locally, not via `OverlayService`. */
   readonly blockScroll = input(false, { transform: booleanAttribute });
+  /**
+   * Whether a click on the backdrop (modal) or outside the panel (non-modal) closes the drawer.
+   * Escape (see `closeOnEscape`), the close button and `visible` still close it when `false`.
+   */
+  readonly dismissible = input(true, { transform: booleanAttribute });
+  /** Extra classes for the modal backdrop, merged with the default backdrop classes (a color here replaces the default dimming color). */
+  readonly maskClass = input('');
+  /** Accessible name of the panel, for a drawer without a `header` (a `header` still names it via `aria-labelledby`). */
+  readonly ariaLabel = input<string | null>(null);
 
   readonly shown = output<void>();
   readonly hidden = output<void>();
 
   protected readonly headerId = `med-drawer-header-${nextDrawerId++}`;
+
+  private readonly closeFromTemplate = (): void => this.visible.set(false);
+  protected readonly headlessContext: DrawerHeadlessContext = { $implicit: this.closeFromTemplate, close: this.closeFromTemplate };
 
   protected readonly panelClass = computed(() =>
     mergeClasses(this.fullScreen() ? drawerFullScreenPanelClass : drawerPanelVariants({ position: this.position() }), this.class()),
@@ -227,6 +259,9 @@ export class DrawerComponent implements OnDestroy {
       hasBackdrop: this.modal(),
       panelClass: [],
       closeOnEscape: this.closeOnEscape(),
+      closeOnBackdropClick: this.dismissible(),
+      closeOnOutsideClick: this.dismissible(),
+      ...(this.maskClass() ? { backdropClass: mergeClasses(DEFAULT_BACKDROP_CLASS.join(' '), this.maskClass()).split(' ') } : {}),
       beforeClose: () => this.playExitTransition(),
     });
     this.handle = handle;
@@ -234,18 +269,24 @@ export class DrawerComponent implements OnDestroy {
     this.shown.emit();
 
     if (this.blockScroll()) {
-      this.previousBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      this.previousBodyOverflow = this.document.body.style.overflow;
+      this.document.body.style.overflow = 'hidden';
     }
 
-    requestAnimationFrame(() => requestAnimationFrame(() => this.setTransformEntered(true)));
+    // A server DOM has a `defaultView` without animation frames, so check the function itself.
+    const view = this.document.defaultView;
+    if (typeof view?.requestAnimationFrame === 'function') {
+      view.requestAnimationFrame(() => view.requestAnimationFrame(() => this.setTransformEntered(true)));
+    } else {
+      this.setTransformEntered(true);
+    }
 
     handle.closed$.subscribe(() => {
       this.handle = null;
       this.panelEl = null;
       this.visible.set(false);
       if (this.previousBodyOverflow !== null) {
-        document.body.style.overflow = this.previousBodyOverflow;
+        this.document.body.style.overflow = this.previousBodyOverflow;
         this.previousBodyOverflow = null;
       }
       this.hidden.emit();

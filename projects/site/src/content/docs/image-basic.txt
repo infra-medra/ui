@@ -1,0 +1,4 @@
+Set `src` and `alt`. `width` and `height` let the browser reserve the image's space before it loads,
+so the page does not jump. `class` sizes and places the component, and its rounding, here `rounded-lg`,
+carries over to the image and the preview's focus ring. `imageClass` and `imageStyle` style the image
+itself.

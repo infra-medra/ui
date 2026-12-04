@@ -1,0 +1,10 @@
+<div class="flex items-center gap-4">
+  <med-progress-spinner
+    size="lg"
+    severity="success"
+    [value]="value()"
+    showValue
+    ariaLabel="Export progress"
+  />
+  <button medButton type="button" size="sm" variant="outlined" (click)="restart()">Restart</button>
+</div>

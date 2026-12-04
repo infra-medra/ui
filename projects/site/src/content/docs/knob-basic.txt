@@ -1,0 +1,1 @@
+`Knob` binds a numeric value with `[(ngModel)]` and lets users drag along the 270° arc or adjust it with arrow keys.

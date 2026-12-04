@@ -1,0 +1,6 @@
+The handle is a slider from 0 to 100. Name it with `handleAriaLabel`, or point `ariaLabelledby` at a
+visible caption as here. The images themselves are hidden from screen readers; instead the handle is
+described by their alts, "Before: Garden in winter. After: Garden in summer.", with words from
+`beforeLabel` and `afterLabel`. `valueText` adds a spoken value such as "40% winter". ArrowLeft and
+ArrowDown, ArrowRight and ArrowUp move it by `step`, PageDown and PageUp by 10 steps, and Home and
+End to the ends.

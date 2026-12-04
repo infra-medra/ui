@@ -1,0 +1,1 @@
+Every template receives the event as `$implicit` plus `index`, `first` and `last`. This example draws a colored icon marker for each step, wraps the content in a card and numbers the steps from `index`. The step state is written in the content too, so it does not depend on the marker color alone.

@@ -1,0 +1,4 @@
+The divider has `role="separator"` and an `aria-orientation` that matches its orientation, so
+assistive technology can announce the boundary. The content of a separator is presentational and
+may not be read aloud, so keep a label like "or" decorative and put anything a user needs to know
+outside the divider. The divider is not focusable and has no keyboard interaction.

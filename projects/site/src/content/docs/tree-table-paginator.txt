@@ -1,0 +1,1 @@
+Enable `paginator` with `[rows]`, `[rowsPerPageOptions]`, and `[(first)]` to paginate visible rows across pages.

@@ -1,0 +1,1 @@
+With `dragdrop` (on by default), dragging a row within its own list reorders it, and dropping it on the other list moves it there at the drop position. Dragging is a mouse and touch enhancement only: the transfer and reorder buttons stay available, so every action also works from the keyboard. Set `[dragdrop]="false"` to turn dragging off.

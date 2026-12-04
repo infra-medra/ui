@@ -1,0 +1,7 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col items-start gap-3">
+  <med-rating formControlName="rating" ariaLabel="Service rating" />
+  @if (form.controls.rating.invalid && form.controls.rating.touched) {
+    <span class="text-xs text-danger-500">Rating is required.</span>
+  }
+  <button medButton type="submit" size="sm">Submit</button>
+</form>

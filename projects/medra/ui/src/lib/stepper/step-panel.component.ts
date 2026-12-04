@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input, signal } from '@angular/core';
 
+let nextStepPanelId = 0;
+
 /**
  * One panel of a `<med-stepper>` group: `<med-stepper><med-step-panel
  * label="...">content</med-step-panel></med-stepper>`. Same
@@ -22,6 +24,7 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, input, signal } f
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'group',
+    '[id]': 'panelId',
     '[hidden]': '!active()',
     '[attr.aria-label]': 'label()',
   },
@@ -32,4 +35,6 @@ export class StepPanelComponent {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   readonly active = signal(false);
+  /** Generated id of the panel, which its header step references with `aria-controls`. */
+  readonly panelId = `med-step-panel-${nextStepPanelId++}`;
 }

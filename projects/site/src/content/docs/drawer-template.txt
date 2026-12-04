@@ -1,0 +1,1 @@
+A `#header` template renders before the `header` text (or alone, as here), a `#footer` template adds a row below the content, and a `#closeIcon` template replaces the icon of the close button, which keeps `closeLabel` (default "Close") as its accessible name.

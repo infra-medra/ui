@@ -1,0 +1,126 @@
+change: enhance-timeline-parity
+created: 2026-11-30
+track: full
+phase: archived
+diff_base: 15e659c
+gates:
+  proposal:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T17:18:15Z
+    hash: 1ea05c47c79bad78b429b707cb7f1fa4082acca337a1bcf54b6887b9cf3fef61
+    note: null
+  plan:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T17:18:16Z
+    hash: 867e88af12679502a37a9c5d67a8664d4ae2a161b03e8869f98f073c6732781c
+    note: null
+  tasks:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T18:00:26Z
+    hash: a88ac4e29a17471310dd458104999f20830d1e7143c663787b6bc83dd1f168ef
+    note: null
+  verify:
+    status: approved
+    by: Tiago Cavalli
+    at: 2026-11-30T18:22:27Z
+    hash: 8f4d60686832ee068d7ae935596fd671e08e02289e215e844dbaa41bb91ea275
+    note: null
+gate_notes: []
+reviews:
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T17:31:40Z
+    recorded_at: 2026-11-30T17:31:40.779Z
+    hash: eb4f00d634f09678d4b23b67ac891107d6d22b521cf35504099e27d42bf4173d
+    verdict: pass-with-findings
+    report: reviews/2026-11-30-verify-reviewer-r1.md
+  - stage: verify
+    by: reviewer
+    at: 2026-11-30T18:06:24Z
+    recorded_at: 2026-11-30T18:06:24.419Z
+    hash: 5914d8b3a32d4d0559f6299d8e42f2da0ce277bde6fdc20410a821cc6c6224d9
+    verdict: pass
+    report: reviews/2026-11-30-verify-reviewer-r2.md
+track_history: []
+blockers: []
+verify_fix_rounds: 0
+last_fix_round_at: null
+test_hashes:
+  T001:
+    projects/medra/ui/src/lib/timeline/timeline.component.spec.ts: c80c190a3cb85502cbd0bcef319069f683ebe04fbdcda2d425bf6c3bcc0f0255
+  T002:
+    e2e/site/timeline-docs.spec.ts: 6865347ced9256b7fa4f20d1dbef589bcff0571e73f3283641e4232a58c5964e
+test_snapshots:
+  c80c190a3cb85502cbd0bcef319069f683ebe04fbdcda2d425bf6c3bcc0f0255: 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
+  6865347ced9256b7fa4f20d1dbef589bcff0571e73f3283641e4232a58c5964e: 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
+last_task_done_at: 2026-11-30T18:03:51.926Z
+suite:
+  at: 2026-11-30T18:05:44Z
+  exit: 0
+  commands:
+    - npm test
+  fingerprint: b32ac00bd19f08656b6ac87e4c03a8a9b18bf0eb09704bbc5a7870e5aa963aa0
+handoff_snapshots:
+  check:
+    "1":
+      .changeset/timeline-parity.md: 8b7248fd4682399fa242a08dba02c35b7ed4dba52a90bb4aa6237965f450e3bd
+      e2e/site/timeline-docs.spec.ts: 4381da23011aa7cf2cd4c91b5320814efee7c8145e620ca903aa01effb476545
+      projects/medra/ui/src/lib/timeline/timeline.component.spec.ts: 92668f3c25c27cb182497becfa8ba537cf08af4b06a0787a5683584cb67f67fe
+      projects/medra/ui/src/lib/timeline/timeline.component.ts: 04e38281046d01f5d6311113b2c4e1f8e759a94b644bc663a252e6b859bc9680
+      projects/site/src/app/pages/docs/components/demos/timeline-accessibility.demo.html: 1cc20fa1d9164aca9d69b84a150d00a0afdce37f72f9f757cfc3da2a6f644309
+      projects/site/src/app/pages/docs/components/demos/timeline-accessibility.demo.ts: a0d5aeae79a4ee53765931048b422b2cc00f82a94aaed999e96c20b9bdcd0ba4
+      projects/site/src/app/pages/docs/components/demos/timeline-alignment.demo.html: fa38605b21ac8b7302cb65701ea69400da683b07095fdbe53154aa07bec6be4e
+      projects/site/src/app/pages/docs/components/demos/timeline-alignment.demo.ts: 88e6c5291621af4639df2b16f322acfde8aac03460b0198f46768787136a73ed
+      projects/site/src/app/pages/docs/components/demos/timeline-basic.demo.ts: e4f2b47eec0dc02994ef7895ff3e05095d0bd27cc51fc4e8ce446210e68f831d
+      projects/site/src/app/pages/docs/components/demos/timeline-custom.demo.html: 48054206a0525e4e361eccde8f7cec9927cd6899c8936a1aa3c955a78e94149b
+      projects/site/src/app/pages/docs/components/demos/timeline-custom.demo.ts: f875822271aca7c8bc8fc4ecb2d51e55d7523f6fb1bad30071fbae1ea595962c
+      projects/site/src/app/pages/docs/components/demos/timeline-demo-data.ts: c597f70a88afcf45794c8b69d53639e01ea671d74fb25eda18e5f3f9fa5aefb9
+      projects/site/src/app/pages/docs/components/demos/timeline-horizontal.demo.html: 18bb303de2a3a6d69ee52126009e550d3179730d9e9e46802b7ca638df20dbee
+      projects/site/src/app/pages/docs/components/demos/timeline-horizontal.demo.ts: cd931f196e76fbade4860235e461945fe07ab6b0812e3548c98cf361b4393e3a
+      projects/site/src/app/pages/docs/components/demos/timeline-marker-opposite.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/timeline-marker-opposite.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/timeline-opposite.demo.html: 4f7384ae9973572f64aed106acef82cf9a32fd95f0671eb0b1a2e5258ea15202
+      projects/site/src/app/pages/docs/components/demos/timeline-opposite.demo.ts: bfb3d2858c7507a7c8595dde2022d8b9224c3b350909cb2a1d56fc7269b972e2
+      projects/site/src/app/pages/docs/components/timeline.page.ts: 688d5962f3baa21dae80e016fb43a69a31d72fda27d50d9eeed8b845c868dff4
+      projects/site/src/content/docs/timeline-accessibility.txt: f9a747bc5b190f35f39127dab74a031d66122ccca5b5d292825eef4e97f7e029
+      projects/site/src/content/docs/timeline-alignment.txt: 9cd2d4ee5452af5eb0fbbca881d15cab933bfa302db1d7f376efe0b439e20282
+      projects/site/src/content/docs/timeline-basic.txt: d97bc4311278b9957e17f0f2d5d997db3878b6e2b2d8af6bd0379ae028692cf8
+      projects/site/src/content/docs/timeline-custom.txt: 026f39ce118c4186608e1d76adb13b1ea580b0fd69c84faffa60a042884d9175
+      projects/site/src/content/docs/timeline-horizontal.txt: 1f2b06e31e71f7964ce7ff1d3a176021f1269dedb0ff2974a4168f185beaab57
+      projects/site/src/content/docs/timeline-intro.txt: 98eb8e63feeb453b91560e4fdd3ad99b91a24b767be675d10a164a77f73feed4
+      projects/site/src/content/docs/timeline-marker-opposite.txt: deleted
+      projects/site/src/content/docs/timeline-opposite.txt: 9b0b51034eb53898ea1eab82b92c2a583eceb653785e548e9e3e2a7e60afca5e
+    "2":
+      .changeset/timeline-parity.md: 8b7248fd4682399fa242a08dba02c35b7ed4dba52a90bb4aa6237965f450e3bd
+      e2e/site/timeline-docs.spec.ts: 6865347ced9256b7fa4f20d1dbef589bcff0571e73f3283641e4232a58c5964e
+      projects/medra/ui/src/lib/timeline/timeline.component.spec.ts: c80c190a3cb85502cbd0bcef319069f683ebe04fbdcda2d425bf6c3bcc0f0255
+      projects/medra/ui/src/lib/timeline/timeline.component.ts: d1b29ee2ba62c903a65c0d8eb127318fda962999672b360431d6209f0b3be7ab
+      projects/site/src/app/pages/docs/components/demos/timeline-accessibility.demo.html: 1cc20fa1d9164aca9d69b84a150d00a0afdce37f72f9f757cfc3da2a6f644309
+      projects/site/src/app/pages/docs/components/demos/timeline-accessibility.demo.ts: a0d5aeae79a4ee53765931048b422b2cc00f82a94aaed999e96c20b9bdcd0ba4
+      projects/site/src/app/pages/docs/components/demos/timeline-alignment.demo.html: fa38605b21ac8b7302cb65701ea69400da683b07095fdbe53154aa07bec6be4e
+      projects/site/src/app/pages/docs/components/demos/timeline-alignment.demo.ts: 88e6c5291621af4639df2b16f322acfde8aac03460b0198f46768787136a73ed
+      projects/site/src/app/pages/docs/components/demos/timeline-basic.demo.ts: e4f2b47eec0dc02994ef7895ff3e05095d0bd27cc51fc4e8ce446210e68f831d
+      projects/site/src/app/pages/docs/components/demos/timeline-custom.demo.html: 48054206a0525e4e361eccde8f7cec9927cd6899c8936a1aa3c955a78e94149b
+      projects/site/src/app/pages/docs/components/demos/timeline-custom.demo.ts: f875822271aca7c8bc8fc4ecb2d51e55d7523f6fb1bad30071fbae1ea595962c
+      projects/site/src/app/pages/docs/components/demos/timeline-demo-data.ts: c597f70a88afcf45794c8b69d53639e01ea671d74fb25eda18e5f3f9fa5aefb9
+      projects/site/src/app/pages/docs/components/demos/timeline-horizontal.demo.html: 18bb303de2a3a6d69ee52126009e550d3179730d9e9e46802b7ca638df20dbee
+      projects/site/src/app/pages/docs/components/demos/timeline-horizontal.demo.ts: cd931f196e76fbade4860235e461945fe07ab6b0812e3548c98cf361b4393e3a
+      projects/site/src/app/pages/docs/components/demos/timeline-marker-opposite.demo.html: deleted
+      projects/site/src/app/pages/docs/components/demos/timeline-marker-opposite.demo.ts: deleted
+      projects/site/src/app/pages/docs/components/demos/timeline-opposite.demo.html: 4f7384ae9973572f64aed106acef82cf9a32fd95f0671eb0b1a2e5258ea15202
+      projects/site/src/app/pages/docs/components/demos/timeline-opposite.demo.ts: bfb3d2858c7507a7c8595dde2022d8b9224c3b350909cb2a1d56fc7269b972e2
+      projects/site/src/app/pages/docs/components/timeline.page.ts: 688d5962f3baa21dae80e016fb43a69a31d72fda27d50d9eeed8b845c868dff4
+      projects/site/src/content/docs/timeline-accessibility.txt: f9a747bc5b190f35f39127dab74a031d66122ccca5b5d292825eef4e97f7e029
+      projects/site/src/content/docs/timeline-alignment.txt: 9cd2d4ee5452af5eb0fbbca881d15cab933bfa302db1d7f376efe0b439e20282
+      projects/site/src/content/docs/timeline-basic.txt: d97bc4311278b9957e17f0f2d5d997db3878b6e2b2d8af6bd0379ae028692cf8
+      projects/site/src/content/docs/timeline-custom.txt: 026f39ce118c4186608e1d76adb13b1ea580b0fd69c84faffa60a042884d9175
+      projects/site/src/content/docs/timeline-horizontal.txt: 1f2b06e31e71f7964ce7ff1d3a176021f1269dedb0ff2974a4168f185beaab57
+      projects/site/src/content/docs/timeline-intro.txt: 98eb8e63feeb453b91560e4fdd3ad99b91a24b767be675d10a164a77f73feed4
+      projects/site/src/content/docs/timeline-marker-opposite.txt: deleted
+      projects/site/src/content/docs/timeline-opposite.txt: 9b0b51034eb53898ea1eab82b92c2a583eceb653785e548e9e3e2a7e60afca5e
+archived:
+  at: 2026-11-30
+  sequence: 80

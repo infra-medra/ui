@@ -1,0 +1,5 @@
+Each stack is a polite live region. `danger` toasts are `role="alert"` with `aria-live="assertive"`,
+so screen readers announce them at once; every other severity is a polite `role="status"`. The close
+button is named by `closeLabel` ("Close" by default). Because hovering or focusing a toast pauses
+its timer, keyboard users can reach its buttons before it closes; make toasts that need a decision
+`sticky`, and keep anything essential available elsewhere on the page too.

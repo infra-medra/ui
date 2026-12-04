@@ -1,9 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const AUTOCOMPLETE_URL = '/docs/components/autocomplete';
-/** A component page that lists no examples, so its index holds only the four fixed parts. */
-const NO_EXAMPLES_URL = '/docs/components/knob';
-const FIXED_PARTS = ['Examples', 'API reference', 'Accessibility', 'Theming'];
 /** The examples the AutoComplete page lists in "On this page", in page order, with their anchor ids. */
 const EXAMPLES: readonly { label: string; id: string }[] = [
   { label: 'Basic', id: 'example-basic' },
@@ -72,11 +69,113 @@ test.describe('Component page — "On this page" index', () => {
     await expect(toc.getByRole('link', { name: 'Basic', exact: true })).not.toHaveAttribute('aria-current', 'true');
   });
 
-  // SITE-021.S4
-  test('SITE-021.S4: a page that lists no examples keeps the four fixed parts', async ({ page }) => {
-    const toc = await openPage(page, NO_EXAMPLES_URL);
+  test('right TOC scrolls internally within viewport on long pages and provides Back to top', async ({ page }) => {
+    const toc = await openPage(page, '/docs/components/data-table');
+    const tocBox = await toc.boundingBox();
+    expect(tocBox).not.toBeNull();
+    expect(tocBox!.y + tocBox!.height <= 900, `TOC bottom (${Math.round(tocBox!.y + tocBox!.height)}px) exceeds 900px viewport`).toBe(true);
 
-    const labels = await toc.getByRole('link').allTextContents();
-    expect(labels.map((label) => label.trim())).toEqual(FIXED_PARTS);
+    const list = toc.locator('ul').first();
+    const metrics = await list.evaluate((el) => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+    expect(metrics.scrollHeight > metrics.clientHeight, 'TOC list has internal scroll on DataTable').toBe(true);
+
+    await list.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    expect(await list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await toc.getByRole('button', { name: /back to top/i }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test('component doc header renders breadcrumb and section quick-jump tabs', async ({ page }) => {
+    await openPage(page, '/docs/components/data-table');
+
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+    await expect(breadcrumb).toBeVisible();
+    await expect(breadcrumb).toContainText('Components');
+    await expect(breadcrumb).toContainText('DataTable');
+
+    const tabs = page.getByRole('navigation', { name: 'Section navigation' });
+    await expect(tabs).toBeVisible();
+    for (const label of ['Examples', 'API reference', 'Accessibility', 'Theming']) {
+      await expect(tabs.getByRole('link', { name: label, exact: true })).toBeVisible();
+    }
+  });
+
+  test('quick-jump tabs scroll each section below the sticky header and mark the clicked tab current', async ({ page }) => {
+    await openPage(page, '/docs/components/button');
+
+    const header = page.locator('header').first();
+    const tabs = page.getByRole('navigation', { name: 'Section navigation' });
+    const headerBottom = async () => {
+      const box = await header.boundingBox();
+      return box!.y + box!.height;
+    };
+
+    await tabs.getByRole('link', { name: 'API reference', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/button#api-reference$/);
+    await expect(tabs.getByRole('link', { name: 'API reference', exact: true })).toHaveAttribute('aria-current', 'true');
+    await expect
+      .poll(
+        async () => {
+          const top = await page.locator('#api-reference').evaluate((el) => el.getBoundingClientRect().top);
+          return top >= (await headerBottom()) && top < 160;
+        },
+        { timeout: 5_000 },
+      )
+      .toBe(true);
+
+    await tabs.getByRole('link', { name: 'Accessibility', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/button#accessibility$/);
+    await expect(tabs.getByRole('link', { name: 'Accessibility', exact: true })).toHaveAttribute('aria-current', 'true');
+    await expect
+      .poll(
+        async () => {
+          const top = await page.locator('#accessibility').evaluate((el) => el.getBoundingClientRect().top);
+          return top >= (await headerBottom()) && top < 900;
+        },
+        { timeout: 5_000 },
+      )
+      .toBe(true);
+    await page.waitForTimeout(250);
+    await expect(tabs.getByRole('link', { name: 'Accessibility', exact: true })).toHaveAttribute('aria-current', 'true');
+
+    await tabs.getByRole('link', { name: 'Theming', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/button#theming$/);
+    await expect(tabs.getByRole('link', { name: 'Theming', exact: true })).toHaveAttribute('aria-current', 'true');
+    await expect
+      .poll(
+        async () => {
+          const top = await page.locator('#theming').evaluate((el) => el.getBoundingClientRect().top);
+          return top >= (await headerBottom()) && top < 900;
+        },
+        { timeout: 5_000 },
+      )
+      .toBe(true);
+    await page.waitForTimeout(250);
+    await expect(tabs.getByRole('link', { name: 'Theming', exact: true })).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('TOC example links clear the sticky header and scrolling to bottom activates Theming', async ({ page }) => {
+    const toc = await openPage(page, '/docs/components/avatar');
+    const header = page.locator('header').first();
+    const headerBox = await header.boundingBox();
+    const minTop = headerBox!.y + headerBox!.height;
+
+    await toc.getByRole('link', { name: 'Badge', exact: true }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/avatar#example-badge$/);
+    await expect(toc.getByRole('link', { name: 'Badge', exact: true })).toHaveAttribute('aria-current', 'true');
+    await expect
+      .poll(async () => page.locator('#example-badge').evaluate((el) => el.getBoundingClientRect().top), {
+        timeout: 5_000,
+      })
+      .toBeGreaterThanOrEqual(minTop);
+    await page.waitForTimeout(250);
+    await expect(toc.getByRole('link', { name: 'Badge', exact: true })).toHaveAttribute('aria-current', 'true');
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const tabs = page.getByRole('navigation', { name: 'Section navigation' });
+    await expect(tabs.getByRole('link', { name: 'Theming', exact: true })).toHaveAttribute('aria-current', 'true');
+    await expect(toc.getByRole('link', { name: 'Theming', exact: true })).toHaveAttribute('aria-current', 'true');
   });
 });

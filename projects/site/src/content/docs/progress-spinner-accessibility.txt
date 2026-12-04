@@ -1,0 +1,7 @@
+A spinner without a value is a `role="status"` element; one with a value is a `role="progressbar"`
+with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. Name it with `ariaLabel` ("Loading" by
+default) or, as here, with `ariaLabelledBy` pointing at visible text, in which case it gets no
+`aria-label`. A status element whose only content is its name is not reliably announced, so keep
+visible text such as "Saving your changes" next to the spinner. When the user asks the system for
+reduced motion, the spinner turns three times slower instead of stopping, so it still shows that
+work is in progress.

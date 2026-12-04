@@ -1,0 +1,4 @@
+`class` styles the bar itself, and `startClass`, `centerClass` and `endClass` merge classes into
+each region, replacing its defaults where they conflict: here every item sits directly in its
+region, and `startClass="gap-6"` spaces the brand and the links further apart than the default
+gap. This bar has no centre content, so it has only a start and an end region.

@@ -1,0 +1,1 @@
+Use `[formControl]` with `ReactiveFormsModule` for reactive form binding.

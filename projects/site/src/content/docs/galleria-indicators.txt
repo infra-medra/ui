@@ -1,0 +1,1 @@
+Enable `showIndicators` to render a pill indicator bar over the image (`indicatorsPosition` controls the edge, and `showIndicatorsOnItem` toggles visibility).

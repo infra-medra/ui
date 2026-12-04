@@ -1,0 +1,1 @@
+Put the text inside `<med-message>`. Without a `severity` it is an informational message with the matching icon.

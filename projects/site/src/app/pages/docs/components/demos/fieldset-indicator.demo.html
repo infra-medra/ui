@@ -1,0 +1,10 @@
+<med-fieldset legend="Gift message" toggleable [collapsed]="true" class="max-w-sm">
+  <ng-template #toggleIcon let-collapsed>
+    @if (collapsed) {
+      <med-icon data-testid="fieldset-indicator-plus" name="fa-solid fa-plus" class="size-4" />
+    } @else {
+      <med-icon data-testid="fieldset-indicator-minus" name="fa-solid fa-minus" class="size-4" />
+    }
+  </ng-template>
+  <p>Add a short note and we will print it on a card inside the box.</p>
+</med-fieldset>

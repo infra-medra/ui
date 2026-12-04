@@ -1,0 +1,1 @@
+Wrap an `medInputText` element with `placeholder=" "` and `class="peer"` alongside a `<label medFloatLabelText for="...">`. The label floats above the field on focus or when a value is entered.

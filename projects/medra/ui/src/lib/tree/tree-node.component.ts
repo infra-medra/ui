@@ -44,31 +44,43 @@ import { TreeNode } from './tree.types';
       [attr.aria-setsize]="isSelectable() ? setsize() : null"
       [attr.aria-posinset]="isSelectable() ? posinset() : null"
       [attr.aria-selected]="mode() === 'single' || mode() === 'multiple' ? isSelected() : null"
-      [attr.aria-checked]="mode() === 'checkbox' ? isSelected() : null"
+      [attr.aria-checked]="mode() === 'checkbox' ? ariaChecked() : null"
+      [attr.aria-busy]="isNodeLoading() ? 'true' : null"
       [attr.draggable]="draggableNodes() ? 'true' : null"
       (click)="onSelect()"
       (keydown)="onKeydown($event)"
+      (contextmenu)="onContextMenu($event)"
       (dragstart)="onDragStart($event)"
       (dragover)="onDragOver($event)"
       (drop)="onDrop($event)"
     >
       @if (hasChildren()) {
-        <button
-          type="button"
-          class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
-          [attr.aria-expanded]="effectiveExpanded()"
-          [attr.aria-label]="effectiveExpanded() ? collapseLabel() : expandLabel()"
-          (click)="toggleExpanded($event)"
-        >
-          <med-icon name="chevron-down" variant="mini" class="size-3.5" [class]="effectiveExpanded() ? '' : '-rotate-90'" />
-        </button>
+        @if (isNodeLoading()) {
+          <med-icon data-slot="node-loading-icon" role="status" [attr.aria-label]="loadingLabel()" name="fa-solid fa-arrows-rotate" class="size-3.5 shrink-0 animate-spin text-surface-400" />
+        } @else {
+          <button
+            type="button"
+            class="shrink-0 rounded-sm p-0.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
+            [attr.aria-expanded]="effectiveExpanded()"
+            [attr.aria-label]="effectiveExpanded() ? collapseLabel() : expandLabel()"
+            (click)="toggleExpanded($event)"
+          >
+            @if (togglerIconTemplate(); as t) {
+              <ng-container [ngTemplateOutlet]="t" [ngTemplateOutletContext]="{ $implicit: effectiveExpanded() }" />
+            } @else {
+              <med-icon name="fa-solid fa-chevron-down" class="size-3.5" [class]="effectiveExpanded() ? '' : '-rotate-90'" />
+            }
+          </button>
+        }
       } @else {
         <span class="size-4 shrink-0"></span>
       }
       @if (mode() === 'checkbox') {
         <span [class]="checkboxBoxClass()" aria-hidden="true">
           @if (isSelected()) {
-            <med-icon name="check" variant="solid" class="size-3" />
+            <med-icon name="fa-solid fa-check" class="size-3" />
+          } @else if (isPartiallySelected()) {
+            <span class="h-0.5 w-2 rounded-full bg-current"></span>
           }
         </span>
       }
@@ -118,6 +130,9 @@ export class TreeNodeComponent {
   protected readonly effectiveExpanded = computed(() => this.host.filterText().trim() !== '' || this.expanded());
   protected readonly visibleChildren = computed(() => (this.node().children ?? []).filter((child) => this.host.nodeVisible(child)));
   protected readonly nodeTemplate = computed(() => this.host.getTemplateForNode(this.node()));
+  protected readonly togglerIconTemplate = computed(() => this.host.togglerIconTemplate());
+  protected readonly loadingLabel = computed(() => this.host.loadingLabel());
+  protected readonly isNodeLoading = computed(() => Boolean(this.node().loading || (this.host.loading() && this.host.loadingMode() === 'icon')));
 
   /**
    * Deliberately not `checkboxBoxVariants` (Checkbox's own decorative-box
@@ -133,15 +148,21 @@ export class TreeNodeComponent {
    */
   protected readonly checkboxBoxClass = computed(() =>
     mergeClasses(
-      'pointer-events-none inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 text-white transition-colors duration-(--transition-duration-base)',
-      this.isSelected() ? 'border-brand-500 bg-brand-500 dark:border-brand-400 dark:bg-brand-400' : 'border-surface-300 bg-transparent dark:border-surface-600',
+      'pointer-events-none inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 transition-colors duration-(--transition-duration-base)',
+      this.isSelected()
+        ? 'border-brand-500 bg-brand-500 text-white dark:border-brand-400 dark:bg-brand-400'
+        : this.isPartiallySelected()
+          ? 'border-brand-500 bg-brand-100 text-brand-700 dark:border-brand-400 dark:bg-brand-500/20 dark:text-brand-300'
+          : 'border-surface-300 bg-transparent text-white dark:border-surface-600',
     ),
   );
 
-  protected readonly hasChildren = computed(() => (this.node().children?.length ?? 0) > 0);
+  protected readonly hasChildren = computed(() => (this.node().children?.length ?? 0) > 0 || this.node().leaf === false);
   protected readonly mode = computed(() => this.host.mode());
   protected readonly isSelectable = computed(() => this.mode() !== null && this.node().selectable !== false);
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
+  protected readonly isPartiallySelected = computed(() => this.host.isPartiallySelected(this.node()));
+  protected readonly ariaChecked = computed(() => (this.isSelected() ? 'true' : this.isPartiallySelected() ? 'mixed' : 'false'));
 
   protected readonly rowClass = computed(() =>
     mergeClasses(
@@ -218,6 +239,7 @@ export class TreeNodeComponent {
         if (this.hasChildren()) {
           if (!this.effectiveExpanded()) {
             this.expanded.set(true);
+            this.host.onNodeExpand(this.node());
           } else {
             this.focusRelative(1);
           }
@@ -227,6 +249,7 @@ export class TreeNodeComponent {
         event.preventDefault();
         if (this.hasChildren() && this.effectiveExpanded()) {
           this.expanded.set(false);
+          this.host.onNodeCollapse(this.node());
         } else {
           this.focusAncestorRow();
         }
@@ -250,9 +273,19 @@ export class TreeNodeComponent {
     }
   }
 
+  protected onContextMenu(event: MouseEvent): void {
+    this.host.onNodeContextMenu(event, this.node());
+  }
+
   protected toggleExpanded(event: Event): void {
     event.stopPropagation();
-    this.expanded.update((value) => !value);
+    const next = !this.expanded();
+    this.expanded.set(next);
+    if (next) {
+      this.host.onNodeExpand(this.node());
+    } else {
+      this.host.onNodeCollapse(this.node());
+    }
   }
 
   private visibleRows(): HTMLElement[] {

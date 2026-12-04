@@ -1,0 +1,1 @@
+Inject `ConfirmDialogService` and call `confirm()` with a `header` and a `message`, then subscribe to `closed$` to act on the answer. `acceptLabel` and `rejectLabel` replace the default "Yes" and "No", and a `danger` severity colors the Accept button to match.

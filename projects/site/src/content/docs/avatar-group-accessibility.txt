@@ -1,0 +1,1 @@
+Add `role="group"` with a descriptive `aria-label` on `med-avatar-group`, meaningful `alt` text on image avatars, and pair `role="img"` with an explicit `aria-label` on custom `#content` `+N` overflow tiles so screen readers announce the full group context.

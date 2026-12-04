@@ -1,0 +1,1 @@
+Bind `medTooltip` to an `ng-template` for richer content, such as an icon and two lines of text. Keep it short and non-interactive; links or buttons belong in a Popover, since a tooltip is never in the tab order.

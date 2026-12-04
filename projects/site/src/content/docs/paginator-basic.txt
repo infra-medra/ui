@@ -1,0 +1,1 @@
+Set `totalRecords` and `rows`, then bind `[(first)]`. The page-number buttons show a window of `pageLinkCount` pages (5 by default) centered on the current page, and the summary reports which records are visible. This demo also listens to `(pageChange)` to show the current page.

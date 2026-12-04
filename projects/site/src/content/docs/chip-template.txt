@@ -1,0 +1,1 @@
+Provide `<ng-template #removeicon>` to customize the trailing remove button icon, or project custom markup inside `<med-chip>` when `label` is omitted.
