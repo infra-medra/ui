@@ -53,17 +53,19 @@ export function checkVersionPolicy(facts) {
     return violations;
   }
 
-  // A `major` changeset is allowed only on a pull request that moves the Angular baseline,
-  // that is, when the base branch has a different Angular major than this one.
+  // A pull request moves the Angular baseline when its base branch has a different Angular
+  // major than this one. Pushes to a branch have no base, so nothing is known about a move.
   const movesBaseline =
     facts.baseAngularMajor != null && facts.baseAngularMajor !== angular;
   const pendingMajor = (facts.changesets ?? []).some((changeset) => changeset.bump === 'major');
 
-  // On the pull request that moves the baseline, the package still carries the previous
-  // major: the pending `major` changeset is what produces the new one when Changesets versions
-  // the package, and hand-writing the new major here would make it jump one major too far.
+  // Between the pull request that moves the baseline and the Version Packages pull request,
+  // the package still carries the previous major: the pending `major` changeset is what
+  // produces the new one when Changesets versions the package, and hand-writing the new major
+  // would make it jump one major too far. That state needs no base branch to recognise, so it
+  // holds for pushes to the branch and for later pull requests too.
   const packageMajor = majorOf(facts.uiPkg.version);
-  const awaitingMajorBump = movesBaseline && pendingMajor && packageMajor === angular - 1;
+  const awaitingMajorBump = pendingMajor && packageMajor === angular - 1;
   if (packageMajor !== angular && !awaitingMajorBump) {
     violations.push({
       rule: 'package-major',
@@ -108,7 +110,7 @@ export function checkVersionPolicy(facts) {
         message: `The Angular baseline moves from ${facts.baseAngularMajor} to ${angular}, but ${previousBranch} does not exist. Cut it from main before merging.`,
       });
     }
-  } else {
+  } else if (!awaitingMajorBump) {
     for (const changeset of facts.changesets ?? []) {
       if (changeset.bump === 'major') {
         violations.push({
