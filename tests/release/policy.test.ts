@@ -189,4 +189,24 @@ describe('version policy: the pull request that moves the Angular baseline', () 
 
     expect(violations.map((violation) => violation.rule)).toEqual(['package-major']);
   });
+
+  it('REL-002.S7 accepts the same state on a push to the branch, where no base is known', () => {
+    const { baseAngularMajor, existingReleaseBranches, ...push } = movesTo22;
+    const changesets = [{ file: '.changeset/angular-22-baseline.md', bump: 'major' }];
+
+    expect(baseAngularMajor).toBe(21);
+    expect(existingReleaseBranches).toEqual(['release/21']);
+    expect(checkVersionPolicy({ ...push, changesets })).toEqual([]);
+  });
+
+  it('REL-003.S2 still rejects a major changeset once the package already carries the Angular major', () => {
+    const violations = checkVersionPolicy({
+      ...movesTo22,
+      uiPkg: { ...movesTo22.uiPkg, version: '22.0.0' },
+      baseAngularMajor: 22,
+      changesets: [{ file: '.changeset/oops.md', bump: 'major' }],
+    });
+
+    expect(violations.map((violation) => violation.rule)).toEqual(['major-changeset']);
+  });
 });
