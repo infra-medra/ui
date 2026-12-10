@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ToggleSwitchComponent } from './toggle-switch.component';
@@ -62,6 +62,7 @@ describe('ToggleSwitchComponent', () => {
 
   it('a FormControl initialized with true renders checked', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ToggleSwitchComponent, ReactiveFormsModule],
       template: `<med-toggle-switch [formControl]="control" />`,
@@ -151,6 +152,7 @@ describe('ToggleSwitchComponent', () => {
 
   it('[CHO-099.S1] renders custom #handle template with checked and $implicit context inside thumb', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ToggleSwitchComponent],
       template: `

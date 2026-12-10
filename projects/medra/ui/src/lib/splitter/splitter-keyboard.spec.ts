@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SplitterGutterComponent } from './splitter-gutter.component';
 import { SplitterPanelComponent } from './splitter-panel.component';
@@ -7,6 +7,7 @@ import { SplitterComponent } from './splitter.component';
 const SPLITTER = [SplitterComponent, SplitterPanelComponent, SplitterGutterComponent];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SPLITTER,
   template: `
@@ -24,6 +25,7 @@ class DefaultStepHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SPLITTER,
   template: `
@@ -39,6 +41,7 @@ class StepHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SPLITTER,
   template: `

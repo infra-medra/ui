@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { OverlayService } from '../overlay/overlay.service';
 import { TooltipDirective } from './tooltip.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TooltipDirective],
   template: `
@@ -24,6 +25,7 @@ class FieldHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TooltipDirective],
   template: `<button type="button" [medTooltip]="text()" [tooltipDisabled]="disabled()" [showDelay]="300">Delayed</button>`,

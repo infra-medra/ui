@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FieldsetComponent } from './fieldset.component';
 import { FieldsetLegendDirective } from './fieldset.directives';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [FieldsetComponent, FieldsetLegendDirective],
   template: `
@@ -16,6 +17,7 @@ import { FieldsetLegendDirective } from './fieldset.directives';
 class RichLegendHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [FieldsetComponent],
   template: `
@@ -30,6 +32,7 @@ class RichLegendHostComponent {}
 class ToggleIconHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [FieldsetComponent],
   template: `
@@ -41,6 +44,7 @@ class ToggleIconHostComponent {}
 class ClassesHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [FieldsetComponent, FieldsetLegendDirective],
   template: `

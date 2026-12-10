@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { GalleriaComponent } from './galleria.component';
 import { GalleriaItem } from './galleria.types';
@@ -10,6 +10,7 @@ const ITEMS: GalleriaItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [GalleriaComponent],
   // A static `class="..."` attribute, not `[class]="expr"` — see
@@ -174,6 +175,7 @@ describe('GalleriaComponent', () => {
 
 describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPosition)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [GalleriaComponent],
     template: `
@@ -413,6 +415,7 @@ describe('GalleriaComponent (autoplay, numVisible, indicators, thumbnailsPositio
 
     it('[CNT-102.S1] renders custom #item, #thumbnail, #caption, #header, and #footer templates', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [GalleriaComponent],
         template: `

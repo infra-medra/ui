@@ -1,8 +1,9 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ScrollTopComponent } from './scroll-top.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ScrollTopComponent],
   template: `
@@ -12,6 +13,7 @@ import { ScrollTopComponent } from './scroll-top.component';
 class WindowScrollHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ScrollTopComponent],
   template: `

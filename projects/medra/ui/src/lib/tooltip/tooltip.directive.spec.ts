@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { TooltipDirective } from './tooltip.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TooltipDirective],
   template: `
@@ -316,6 +317,7 @@ describe('TooltipDirective', () => {
   describe('UI-009.S2 tooltipEvent and TemplateRef content', () => {
     it('[UI-009.S2] respects tooltipEvent="focus" and ignores hover when focus-only', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [TooltipDirective],
         template: `<button type="button" medTooltip="Focus tip" tooltipEvent="focus">Btn</button>`,
@@ -339,6 +341,7 @@ describe('TooltipDirective', () => {
 
     it('[UI-009.S2][M-03] renders TemplateRef content safely without innerHTML', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [TooltipDirective],
         template: `

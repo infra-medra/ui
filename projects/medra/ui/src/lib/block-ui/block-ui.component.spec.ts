@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BlockUiComponent } from './block-ui.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BlockUiComponent],
   template: `
@@ -18,6 +19,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BlockUiComponent],
   template: `
@@ -98,6 +100,7 @@ describe('BlockUiComponent', () => {
 
 describe('BlockUiComponent target', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [BlockUiComponent],
     template: `
@@ -113,6 +116,7 @@ describe('BlockUiComponent target', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [BlockUiComponent],
     template: `

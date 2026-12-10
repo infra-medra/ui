@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { DividerAlign, DividerComponent } from './divider.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider [orientation]="orientation" [align]="align">OR</med-divider>`,
@@ -13,6 +14,7 @@ class AlignedHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider [orientation]="orientation" [type]="type" [class]="extraClass" />`,

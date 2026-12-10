@@ -1,8 +1,9 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AutoFocusDirective } from './auto-focus.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AutoFocusDirective],
   template: `
@@ -12,6 +13,7 @@ import { AutoFocusDirective } from './auto-focus.directive';
 class DirectHostFocusComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AutoFocusDirective],
   template: `
@@ -24,6 +26,7 @@ class DirectHostFocusComponent {}
 class DescendantFocusComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AutoFocusDirective],
   template: `

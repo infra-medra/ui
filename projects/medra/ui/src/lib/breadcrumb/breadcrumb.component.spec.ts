@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { IconComponent } from '../icon/icon.component';
@@ -212,6 +212,7 @@ describe('BreadcrumbComponent', () => {
 
 describe('BreadcrumbComponent (itemTemplate / separatorTemplate)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [BreadcrumbComponent],
     template: `

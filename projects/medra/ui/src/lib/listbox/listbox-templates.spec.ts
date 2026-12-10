@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { ListboxComponent } from './listbox.component';
@@ -38,6 +38,7 @@ async function settle(fixture: ComponentFixture<unknown>): Promise<void> {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ListboxComponent, FormsModule],
   template: `

@@ -3,6 +3,8 @@
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import { nitro } from 'nitro/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { SECTIONS, itemUrl } from './src/app/nav/site-nav';
 import { ssrServerModePlugin } from './vite-ssr-server-mode';
@@ -73,7 +75,7 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     mainFields: ['module'],
     // Resolves the "@medra.dev/ui" import to `../../dist/medra/ui` (see tsconfig.json),
-    // the same alias @angular/build already honors for the showcase app.
+    // the same alias @angular/build honors for the library's own builds.
     tsconfigPaths: true,
   },
   ssr: {
@@ -95,6 +97,8 @@ export default defineConfig(({ mode }) => ({
         routes: prerenderRoutes(),
       },
     }),
+    angular(),
+    nitro(),
     tailwindcss()
   ],
 }));

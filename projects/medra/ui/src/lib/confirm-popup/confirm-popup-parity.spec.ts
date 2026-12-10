@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, ElementRef, TemplateRef, ViewChild } from '@angular/core';
+import { ApplicationRef, Component, ElementRef, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { Observable } from 'rxjs';
@@ -7,6 +7,7 @@ import { ConfirmPopupService } from './confirm-popup.service';
 import { ConfirmPopupOptions } from './confirm-popup.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ConfirmPopupComponent],
   template: `

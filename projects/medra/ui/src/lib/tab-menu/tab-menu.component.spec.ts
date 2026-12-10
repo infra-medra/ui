@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MenuItem } from '../menu/menu.types';
 import { TabMenuComponent } from './tab-menu.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TabMenuComponent],
   template: `<med-tab-menu [items]="items" [(activeIndex)]="activeIndex" />`,

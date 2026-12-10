@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { CardComponent } from './card.component';
 import { CardFooterDirective, CardHeaderDirective, CardSubtitleDirective, CardTitleDirective } from './card.directives';
@@ -24,6 +24,7 @@ describe('CardComponent', () => {
 
   it('projects default content into the body', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [CardComponent],
       template: `<med-card><p class="body-marker">Body text</p></med-card>`,
@@ -38,6 +39,7 @@ describe('CardComponent', () => {
 
   it('projects a medCardHeader element without wrapping it in the padded body', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [CardComponent, CardHeaderDirective],
       template: `<med-card><img medCardHeader src="banner.png" alt="" /></med-card>`,
@@ -54,6 +56,7 @@ describe('CardComponent', () => {
 
   it('draws the footer divider/padding only when a medCardFooter element is projected', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [CardComponent, CardFooterDirective],
       template: `<med-card><div medCardFooter class="footer-marker">Actions</div></med-card>`,
@@ -77,6 +80,7 @@ describe('CardComponent', () => {
 
   it('projects a medCardTitle element instead of the plain title() heading', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [CardComponent, CardTitleDirective],
       template: `<med-card title="Ignored"><span medCardTitle class="title-marker">Rich <b>title</b></span></med-card>`,
@@ -92,6 +96,7 @@ describe('CardComponent', () => {
 
   it('projects a medCardSubtitle element instead of the plain subtitle() paragraph', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [CardComponent, CardSubtitleDirective],
       template: `<med-card subtitle="Ignored"><span medCardSubtitle class="subtitle-marker">Rich subtitle</span></med-card>`,

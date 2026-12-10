@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { DrawerComponent } from './drawer.component';
@@ -12,6 +12,7 @@ const EXIT_TRANSITION_MS = 200;
 const ENTER_FRAME_MS = 32;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DrawerComponent],
   template: `
@@ -347,6 +348,7 @@ describe('DrawerComponent', () => {
 
 describe('DrawerComponent #header/#footer/#headless', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DrawerComponent],
     template: `
@@ -401,6 +403,7 @@ describe('DrawerComponent #header/#footer/#headless', () => {
 
   it('omits the footer row entirely when no #footer template is projected', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DrawerComponent],
       template: `
@@ -435,6 +438,7 @@ describe('DrawerComponent #header/#footer/#headless', () => {
     jest.useFakeTimers();
     try {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DrawerComponent],
         template: `
@@ -467,6 +471,7 @@ describe('DrawerComponent #header/#footer/#headless', () => {
 
 describe('DrawerComponent (dismissible, close icon, headless close, mask and label)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DrawerComponent],
     template: `
@@ -674,6 +679,7 @@ describe('DrawerComponent (dismissible, close icon, headless close, mask and lab
 
 describe('DrawerComponent (element named #headless)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DrawerComponent],
     template: `

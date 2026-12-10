@@ -1,8 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
-import { HttpEventType, provideHttpClient } from '@angular/common/http';
+import { HttpEventType, provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { FileUploadComponent } from './file-upload.component';
 
@@ -234,7 +234,7 @@ describe('FileUploadComponent', () => {
     let httpMock: HttpTestingController;
 
     beforeEach(() => {
-      TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+      TestBed.configureTestingModule({ providers: [provideHttpClient(withXhr()), provideHttpClientTesting()] });
       httpMock = TestBed.inject(HttpTestingController);
     });
 
@@ -360,6 +360,7 @@ describe('FileUploadComponent', () => {
 
   describe('with ReactiveFormsModule', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [FileUploadComponent, ReactiveFormsModule],
       template: `<med-file-upload [formControl]="control" />`,
@@ -421,7 +422,7 @@ describe('FileUploadComponent', () => {
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
         imports: [FileUploadComponent],
-        providers: [provideHttpClient(), provideHttpClientTesting()],
+        providers: [provideHttpClient(withXhr()), provideHttpClientTesting()],
       });
       const httpMock = TestBed.inject(HttpTestingController);
 
@@ -448,6 +449,7 @@ describe('FileUploadComponent', () => {
   describe('parity enhancements (UTL-015)', () => {
     it('[UTL-015.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [FileUploadComponent, FormField],
         template: `

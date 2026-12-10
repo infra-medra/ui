@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
@@ -83,6 +83,7 @@ function dragResize(fixture: ComponentFixture<unknown>, header: HTMLElement, dx:
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -244,6 +245,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
 
   describe('DAT-056.S2: state saved by an older version', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -300,6 +302,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
 
   describe('DAT-056.S3, S4, S5, S9: validation and recovery on init', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -408,6 +411,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
 
   describe('DAT-056.S6 and S7: two-way column visibility and declared hidden override', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -446,6 +450,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -462,6 +467,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -538,6 +544,7 @@ describe('DataTableComponent extended persisted state (DAT-056)', () => {
 
   describe('S-01: bounded skeletonRows when stored rows is huge and rowsPerPageOptions is unset', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `

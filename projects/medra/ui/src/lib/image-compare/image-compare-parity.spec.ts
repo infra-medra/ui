@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ImageCompareComponent } from './image-compare.component';
 
 // Leaves position, tabindex, ariaLabelledby, valueText and the alts unbound, so defaults apply.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageCompareComponent],
   template: `<med-image-compare class="plain" beforeSrc="/before.jpg" afterSrc="/after.jpg" />`,
@@ -11,6 +12,7 @@ import { ImageCompareComponent } from './image-compare.component';
 class PlainHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageCompareComponent],
   template: `
@@ -31,6 +33,7 @@ class BoundHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageCompareComponent],
   template: `
@@ -47,6 +50,7 @@ class BoundHostComponent {
 class TemplateHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageCompareComponent],
   template: `

@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AvatarComponent } from './avatar.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AvatarComponent],
   template: `<med-avatar icon="star" />`,
@@ -10,6 +11,7 @@ import { AvatarComponent } from './avatar.component';
 class CustomIconHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AvatarComponent],
   template: `
@@ -23,6 +25,7 @@ class CustomIconHostComponent {}
 class CustomTemplateHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AvatarComponent],
   template: `
@@ -36,6 +39,7 @@ class CustomTemplateHostComponent {}
 class CustomTemplatePrecedenceHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AvatarComponent],
   template: `
@@ -49,6 +53,7 @@ class CustomTemplatePrecedenceHostComponent {}
 class CustomTemplateSeverityHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AvatarComponent],
   template: `<med-avatar label="Jane Doe" icon="star" />`,

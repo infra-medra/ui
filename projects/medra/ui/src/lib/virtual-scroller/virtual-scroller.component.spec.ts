@@ -1,4 +1,4 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -6,6 +6,7 @@ import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { VirtualScrollerComponent } from './virtual-scroller.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [VirtualScrollerComponent],
   template: `
@@ -159,6 +160,7 @@ describe('VirtualScrollerComponent', () => {
   // @scenario UI-008.S2
   describe('orientation (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -213,6 +215,7 @@ describe('VirtualScrollerComponent (parity)', () => {
   // @scenario DAT-018.S2
   it('DAT-018.S2: without lazy, lazyLoad appends after the first range and again after the count grows', async () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -238,6 +241,7 @@ describe('VirtualScrollerComponent (parity)', () => {
 
   describe('list semantics', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -269,6 +273,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -311,6 +316,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -348,6 +354,7 @@ describe('VirtualScrollerComponent (parity)', () => {
 
   describe('item templates', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -376,6 +383,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -414,6 +422,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -433,6 +442,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent, NgIf],
       template: `
@@ -454,6 +464,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -476,6 +487,7 @@ describe('VirtualScrollerComponent (parity)', () => {
 
   describe('placeholder lazy loading', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -502,6 +514,7 @@ describe('VirtualScrollerComponent (parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -633,6 +646,7 @@ function trailingRow(root: Element): HTMLElement | null {
 describe('VirtualScrollerComponent (loader, delay and grid)', () => {
   describe('loader', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -707,6 +721,7 @@ describe('VirtualScrollerComponent (loader, delay and grid)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -756,6 +771,7 @@ describe('VirtualScrollerComponent (loader, delay and grid)', () => {
 
   describe('delay', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -814,6 +830,7 @@ describe('VirtualScrollerComponent (loader, delay and grid)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -913,6 +930,7 @@ describe('VirtualScrollerComponent (loader, delay and grid)', () => {
 
   describe('grid', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -948,6 +966,7 @@ describe('VirtualScrollerComponent (loader, delay and grid)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `
@@ -982,6 +1001,7 @@ describe('VirtualScrollerComponent (loader, delay and grid)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [VirtualScrollerComponent],
       template: `

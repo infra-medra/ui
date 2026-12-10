@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SplitterGutterComponent } from './splitter-gutter.component';
 import { SplitterPanelComponent } from './splitter-panel.component';
@@ -6,6 +6,7 @@ import { SplitterComponent } from './splitter.component';
 import { SplitterOrientation } from './splitter.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SplitterComponent, SplitterPanelComponent, SplitterGutterComponent],
   template: `
@@ -29,6 +30,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SplitterComponent, SplitterPanelComponent, SplitterGutterComponent],
   template: `
@@ -297,6 +299,7 @@ describe('SplitterComponent', () => {
   // @scenario UI-006.S2
   describe('stateKey, stateStorage, resizeStart and resizeEnd (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [SplitterComponent, SplitterPanelComponent, SplitterGutterComponent],
       template: `

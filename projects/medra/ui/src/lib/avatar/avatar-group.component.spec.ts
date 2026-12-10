@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AvatarGroupComponent } from './avatar-group.component';
 import { AvatarComponent } from './avatar.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AvatarGroupComponent, AvatarComponent],
   template: `

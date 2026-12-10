@@ -1,9 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { PopoverComponent } from './popover.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [PopoverComponent],
   template: `
@@ -242,6 +243,7 @@ describe('PopoverComponent', () => {
   describe('UI-009.S2 lifecycle and explicit target override', () => {
     it('[UI-009.S2] emits shown/hidden and supports show(event, target) override', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [PopoverComponent],
         template: `
@@ -278,6 +280,7 @@ describe('PopoverComponent', () => {
 
 describe('PopoverComponent (focus on show and content template)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [PopoverComponent],
     template: `
@@ -363,6 +366,7 @@ describe('PopoverComponent (focus on show and content template)', () => {
   // @scenario OVL-015.S4
   it('OVL-015.S4: focuses the pane when its content has nothing focusable', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PopoverComponent],
       template: `
@@ -383,6 +387,7 @@ describe('PopoverComponent (focus on show and content template)', () => {
 
   it('still projects an element named #content as plain content', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PopoverComponent],
       template: `

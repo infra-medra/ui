@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -244,6 +244,7 @@ describe('MultiSelectComponent', () => {
 
   it('a FormControl seeded with values renders the joined summary on init (real-world regression scenario)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [MultiSelectComponent, ReactiveFormsModule],
       template: `<med-multi-select [options]="options" [formControl]="control" />`,

@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, signal } from '@angular/core';
+import { ApplicationRef, Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ToastComponent } from './toast.component';
@@ -6,6 +6,7 @@ import { ToastService } from './toast.service';
 import { ToastCloseEvent } from './toast.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ToastComponent],
   template: `
@@ -21,6 +22,7 @@ class TwoHostsComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ToastComponent],
   template: `

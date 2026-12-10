@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -316,6 +316,7 @@ describe('DatePickerComponent', () => {
 
   it('a FormControl seeded with a value displays its formatted text on init', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DatePickerComponent, ReactiveFormsModule],
       template: `<med-date-picker [formControl]="control" />`,
@@ -811,6 +812,7 @@ describe('DatePickerComponent', () => {
   describe('#date custom template (DTP-021)', () => {
     it('DTP-021.S1: projects #date template inside day cells with context fields and preserves click selection', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DatePickerComponent],
         template: `

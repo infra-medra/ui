@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID, ViewChild } from '@angular/core';
+import { Component, PLATFORM_ID, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
@@ -6,6 +6,7 @@ import { MenuItem } from '../menu/menu.types';
 import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ContextMenuDirective],
   template: `
@@ -194,6 +195,7 @@ describe('ContextMenuDirective', () => {
 
   describe('nested submenus', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ContextMenuDirective],
       template: `<div class="target" [medContextMenu]="items" (itemSelect)="onItemSelect($event)">Right-click me</div>`,
@@ -269,6 +271,7 @@ describe('ContextMenuDirective', () => {
 
   describe('global', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ContextMenuDirective],
       template: `
@@ -362,6 +365,7 @@ describe('ContextMenuDirective', () => {
       const fixture = TestBed.createComponent(
         (() => {
           @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
             standalone: true,
             imports: [ContextMenuDirective],
             template: `<div class="target" [medContextMenu]="items" [pressDelay]="100">Press me</div>`,
@@ -383,6 +387,7 @@ describe('ContextMenuDirective', () => {
 
   describe('programmatic show()', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ContextMenuDirective],
       template: `
@@ -481,6 +486,7 @@ describe('ContextMenuDirective', () => {
 
   describe('server rendering', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ContextMenuDirective],
       template: `<div class="target" [medContextMenu]="items" global>Right-click me</div>`,

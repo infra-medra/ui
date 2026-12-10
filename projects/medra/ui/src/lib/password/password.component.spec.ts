@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -231,6 +231,7 @@ describe('PasswordComponent', () => {
 
   describe('with ReactiveFormsModule', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PasswordComponent, ReactiveFormsModule],
       template: `<med-password [formControl]="control" />`,
@@ -256,6 +257,7 @@ describe('PasswordComponent', () => {
   describe('parity enhancements (TXT-020, TXT-021)', () => {
     it('[TXT-020.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [PasswordComponent, FormField],
         template: `
@@ -300,6 +302,7 @@ describe('PasswordComponent', () => {
 
     it('[TXT-021.S1] renders custom #header and #footer templates inside the feedback panel', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [PasswordComponent],
         template: `

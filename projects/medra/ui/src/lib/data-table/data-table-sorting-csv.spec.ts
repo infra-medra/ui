@@ -1,4 +1,4 @@
-import { Component, signal, Type } from '@angular/core';
+import { Component, signal, Type, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DataTableComponent } from './data-table.component';
@@ -34,6 +34,7 @@ function headerCell(fixture: ComponentFixture<unknown>, label: string): HTMLElem
 /* ------------------------------------------------------------------------------------------------ */
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -90,6 +91,7 @@ describe('DataTableComponent non-removable multi-column sort (DAT-003.S2)', () =
 
   it('DAT-003.S1: Shift+clicking column B on a table sorted by column A sorts by A then B and shows priority badges', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -150,6 +152,7 @@ describe('DataTableComponent non-removable multi-column sort (DAT-003.S2)', () =
 /* ------------------------------------------------------------------------------------------------ */
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -229,6 +232,7 @@ describe('DataTableComponent lazyLoad sortBy and multiSortByMeta (DAT-055.S6)', 
 /* ------------------------------------------------------------------------------------------------ */
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `

@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { DialogComponent } from './dialog.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DialogComponent],
   template: `
@@ -33,6 +34,7 @@ class DeclarativeDialogHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DialogComponent],
   template: `
@@ -48,6 +50,7 @@ class UnsafeTextDialogHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DialogComponent],
   template: `
@@ -61,6 +64,7 @@ class NonModalDialogHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DialogComponent],
   template: `
@@ -74,6 +78,7 @@ class NonModalStickyDialogHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DialogComponent],
   template: `

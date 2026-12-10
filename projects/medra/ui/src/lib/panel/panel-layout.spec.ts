@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PanelComponent } from './panel.component';
 import {
@@ -15,6 +15,7 @@ const SLOT_IMPORTS = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -33,6 +34,7 @@ class RichHeaderHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [PanelComponent],
   template: `
@@ -47,6 +49,7 @@ class RichHeaderHostComponent {
 class ToggleIconHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -130,6 +133,7 @@ describe('Panel header layout', () => {
   // @scenario CNT-003.S3
   it('CNT-003.S3: with showHeader false the header row is absent and the content still renders', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PanelComponent],
       template: `<med-panel header="Hidden" [showHeader]="false"

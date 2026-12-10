@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { MegaMenuComponent } from './mega-menu.component';
@@ -6,6 +6,7 @@ import { MegaMenuItem } from './mega-menu.types';
 import { MenuItem } from '../menu/menu.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MegaMenuComponent],
   template: `<med-mega-menu [items]="items" (itemSelect)="onItemSelect($event)" />`,
@@ -234,6 +235,7 @@ describe('MegaMenuComponent', () => {
 
   describe('url/target/badge', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [MegaMenuComponent],
       template: `<med-mega-menu [items]="items" />`,
@@ -307,6 +309,7 @@ describe('MegaMenuComponent', () => {
 
   describe('#item/#start/#end', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [MegaMenuComponent],
       template: `

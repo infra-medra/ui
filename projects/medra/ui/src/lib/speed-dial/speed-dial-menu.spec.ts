@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuItem } from '../menu/menu.types';
 import { SpeedDialComponent } from './speed-dial.component';
@@ -9,6 +9,7 @@ const ITEMS: MenuItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `
@@ -31,6 +32,7 @@ class HostComponent {
 
 /** Leaves `ariaLabelledBy` and `hideOnClickOutside` unbound, so their defaults apply. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `

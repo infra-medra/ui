@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
@@ -275,6 +275,7 @@ describe('InputChipsComponent', () => {
 
   it('a FormControl initialized with a value renders it', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputChipsComponent, ReactiveFormsModule],
       template: `<med-input-chips [formControl]="control" />`,
@@ -417,6 +418,7 @@ describe('InputChipsComponent', () => {
   describe('parity enhancements (TXT-022)', () => {
     it('[TXT-022.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [InputChipsComponent, FormField],
         template: `

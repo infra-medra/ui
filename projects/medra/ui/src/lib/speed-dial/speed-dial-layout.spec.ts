@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { IconComponent } from '../icon/icon.component';
@@ -14,6 +14,7 @@ const ITEMS: MenuItem[] = [
 const THREE_ITEMS: MenuItem[] = [...ITEMS, { label: 'Delete', icon: 'trash' }];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `
@@ -43,6 +44,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `
@@ -62,6 +64,7 @@ class TemplateHostComponent {
 
 /** Leaves `rotateAnimation` and `hideIcon` unbound, so their defaults apply. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `<med-speed-dial [items]="items" mask maskClass="fab-mask" />`,

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RadioButtonComponent } from './radio-button.component';
@@ -35,6 +35,7 @@ describe('RadioButtonComponent', () => {
 
   describe('group behavior via a shared FormControl', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [RadioButtonComponent, ReactiveFormsModule],
       template: `

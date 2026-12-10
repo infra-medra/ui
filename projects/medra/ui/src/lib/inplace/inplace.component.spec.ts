@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { InplaceComponent } from './inplace.component';
 import { InplaceContentDirective, InplaceDisplayDirective } from './inplace.directives';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InplaceComponent, InplaceDisplayDirective, InplaceContentDirective],
   // A static `class="..."` attribute, not `[class]="expr"` — see
@@ -133,6 +134,7 @@ describe('InplaceComponent', () => {
   // @scenario UI-006.S2
   describe('preventClick, activate, deactivate and closeCallback (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InplaceComponent, InplaceDisplayDirective],
       template: `

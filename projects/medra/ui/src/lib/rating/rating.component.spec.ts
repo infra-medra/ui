@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -166,6 +166,7 @@ describe('RatingComponent (interactive, default cancel=true)', () => {
 
   it('a FormControl initialized with a value renders it selected', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [RatingComponent, ReactiveFormsModule],
       template: `<med-rating [formControl]="control" />`,
@@ -380,6 +381,7 @@ describe('RatingComponent (readonly)', () => {
 
   it('[UI-010.S2] renders custom #onicon, #officon, and #cancelicon templates', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [RatingComponent],
       template: `

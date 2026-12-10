@@ -1,4 +1,4 @@
-import { Component, TemplateRef, ViewContainerRef, inject, viewChild } from '@angular/core';
+import { Component, TemplateRef, ViewContainerRef, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   BlockScrollStrategy,
@@ -14,12 +14,14 @@ import { Subject } from 'rxjs';
 import { OverlayService } from './overlay.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `<button type="button">overlay content</button>`,
 })
 class TestOverlayContentComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `<ng-template #tpl><button type="button">template content</button></ng-template>`,
 })

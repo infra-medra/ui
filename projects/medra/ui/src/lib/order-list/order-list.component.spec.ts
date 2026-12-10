@@ -1,9 +1,10 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { OrderListComponent } from './order-list.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [OrderListComponent],
   template: `
@@ -236,6 +237,7 @@ describe('OrderListComponent', () => {
 
     it('dragdrop="false" makes every option non-draggable, without affecting the button controls', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [OrderListComponent],
         template: `
@@ -325,6 +327,7 @@ describe('OrderListComponent', () => {
   // @scenario UI-008.S2
   describe('filterBy and stripedRows (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -415,6 +418,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
   describe('SEL-022: drag, keyboard and disabled', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -471,6 +475,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
   describe('SEL-037: field filter, filter events and reset', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -487,6 +492,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -500,6 +506,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -514,6 +521,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -527,6 +535,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -601,6 +610,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
     it('SEL-037.S6: under a query, dragging moves the dragged item to the drop target position in value', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [OrderListComponent],
         template: `
@@ -711,6 +721,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
   describe('SEL-038: disabled items, data key, sizing and controls position', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -725,6 +736,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -743,6 +755,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -756,6 +769,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -769,6 +783,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -909,6 +924,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
   describe('SEL-039: accessible names and range keyboard selection', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -928,6 +944,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -942,6 +959,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1099,6 +1117,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
   describe('drag with duplicate values', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1134,6 +1153,7 @@ describe('OrderListComponent (PrimeNG parity)', () => {
 
   describe('SEL-040: reorder and focus events', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1265,6 +1285,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
 
   describe('SEL-042: checkbox selection', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1279,6 +1300,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1292,6 +1314,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1309,6 +1332,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1323,6 +1347,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1336,6 +1361,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1349,6 +1375,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1467,6 +1494,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
 
     it('the move buttons act on a selection made with the select-all checkbox', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [OrderListComponent],
         template: `
@@ -1493,6 +1521,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
 
   describe('SEL-043: meta key selection', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1507,6 +1536,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1591,6 +1621,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
 
   describe('SEL-044: item and header templates', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1607,6 +1638,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1621,6 +1653,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `<med-order-list [(value)]="value" />`,
@@ -1630,6 +1663,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1682,6 +1716,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
 
   describe('item template lookup', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1697,6 +1732,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1719,6 +1755,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
 
     it('a template rendered inside a #header template is not taken for the unnamed item template', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [OrderListComponent, NgIf],
         template: `
@@ -1757,6 +1794,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     const cherry = { name: 'Cherry' };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1776,6 +1814,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1790,6 +1829,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `
@@ -1804,6 +1844,7 @@ describe('OrderListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrderListComponent],
       template: `

@@ -1,10 +1,11 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { MenuComponent } from './menu.component';
 import { MenuItem, MenuItemGroup } from './menu.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MenuComponent],
   template: `
@@ -128,6 +129,7 @@ describe('MenuComponent', () => {
 
 describe('MenuComponent popup=false (inline mode)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [MenuComponent],
     template: `<med-menu [items]="items" [popup]="false" (itemSelect)="onItemSelect($event)" />`,
@@ -195,6 +197,7 @@ describe('MenuComponent popup=false (inline mode)', () => {
 
 describe('MenuComponent grouping', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [MenuComponent],
     template: `<med-menu [items]="groups" [popup]="false" (itemSelect)="onItemSelect($event)" />`,
@@ -253,6 +256,7 @@ describe('MenuComponent grouping', () => {
 
   it('a flat MenuItem[] (ungrouped) renders no header rows, unchanged from before', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [MenuComponent],
       template: `<med-menu [items]="items" [popup]="false" />`,
@@ -269,6 +273,7 @@ describe('MenuComponent grouping', () => {
 // @scenario UI-007.S1
 describe('MenuComponent #start, #end and #item templates (Wave 2)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [MenuComponent],
     template: `

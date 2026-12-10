@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FloatLabelComponent } from './float-label.component';
 import { FloatLabelTextDirective } from './float-label-text.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [FloatLabelComponent, FloatLabelTextDirective],
   template: `

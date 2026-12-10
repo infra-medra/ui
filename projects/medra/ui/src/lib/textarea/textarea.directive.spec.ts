@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TextareaDirective } from './textarea.directive';
@@ -10,6 +10,7 @@ function typeInto(textarea: HTMLTextAreaElement, value: string) {
 
 describe('TextareaDirective', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TextareaDirective],
     template: `<textarea medTextarea [size]="size" [invalid]="invalid" [class]="extraClass"></textarea>`,
@@ -69,6 +70,7 @@ describe('TextareaDirective', () => {
 
   it('a FormControl initialized with null renders empty and updates on typing', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TextareaDirective, ReactiveFormsModule],
       template: `<textarea medTextarea [formControl]="control"></textarea>`,
@@ -99,6 +101,7 @@ describe('TextareaDirective', () => {
 
   describe('autoResize', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TextareaDirective],
       template: `<textarea medTextarea autoResize [formControl]="control"></textarea>`,
@@ -173,6 +176,7 @@ describe('TextareaDirective', () => {
 
   it('[UI-010.S1] applies variant="filled" and fluid styling', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TextareaDirective],
       template: `<textarea medTextarea variant="filled" [fluid]="true"></textarea>`,

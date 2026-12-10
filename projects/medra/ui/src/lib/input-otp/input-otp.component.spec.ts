@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { InputOtpComponent } from './input-otp.component';
@@ -182,6 +182,7 @@ describe('InputOtpComponent', () => {
 
   it('a FormControl initialized with a value renders it', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputOtpComponent, ReactiveFormsModule],
       template: `<med-input-otp [formControl]="control" />`,
@@ -206,6 +207,7 @@ describe('InputOtpComponent', () => {
 
   it('[UI-010.S1] applies variant="filled", fluid, and custom #input template', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputOtpComponent],
       template: `

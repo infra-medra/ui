@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProgressBarComponent } from './progress-bar.component';
 import { ProgressBarMode, ProgressBarValuePosition } from './progress-bar.styles';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ProgressBarComponent],
   template: `
@@ -29,6 +30,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ProgressBarComponent],
   template: `<med-progress-bar />`,
@@ -36,6 +38,7 @@ class HostComponent {
 class BareHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ProgressBarComponent],
   template: `

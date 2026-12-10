@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DataViewComponent } from './data-view.component';
@@ -37,6 +37,7 @@ const PRODUCTS: Product[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataViewComponent],
   template: `
@@ -153,6 +154,7 @@ describe('DataViewComponent', () => {
 
 describe('DataViewComponent (header/footer/empty templates, filter, loading, lazy)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DataViewComponent],
     template: `
@@ -377,7 +379,8 @@ describe('DataViewComponent (PrimeNG parity: sort field, field filter, layout, t
 
   /** Renders `template` in a throwaway host whose fields default to the recipes and spies below, overridden by `fields`. */
   function renderHost(template: string, fields: Record<string, unknown> = {}) {
-    @Component({ standalone: true, imports: [DataViewComponent], template })
+    @Component({
+  changeDetection: ChangeDetectionStrategy.Eager, standalone: true, imports: [DataViewComponent], template })
     class DynamicHostComponent {
       recipes: Recipe[] = [...RECIPES];
       onLazyLoad = jest.fn();

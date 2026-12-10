@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StepsComponent } from './steps.component';
 import { StepItem } from './steps.types';
@@ -6,6 +6,7 @@ import { StepItem } from './steps.types';
 const ITEMS: StepItem[] = [{ label: 'Cart', controls: 'panel-a' }, { label: 'Shipping' }, { label: 'Payment', disabled: true }, { label: 'Confirm' }];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [StepsComponent],
   template: `

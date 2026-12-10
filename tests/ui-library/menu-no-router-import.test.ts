@@ -53,7 +53,7 @@ describe('menu router integration boundary', () => {
       peerDependencies: Record<string, string>;
       peerDependenciesMeta: Record<string, { optional?: boolean }>;
     };
-    expect(pkg.peerDependencies['@angular/router']).toBe('^21.2.25');
+    expect(pkg.peerDependencies['@angular/router']).toBe('^22.2.1');
     expect(pkg.peerDependenciesMeta['@angular/router']?.optional).toBe(true);
   });
 });

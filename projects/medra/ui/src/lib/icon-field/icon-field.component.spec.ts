@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { IconComponent } from '../icon/icon.component';
 import { IconFieldComponent } from './icon-field.component';
 import { IconFieldIconDirective } from './icon-field-icon.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [IconComponent, IconFieldComponent, IconFieldIconDirective],
   template: `

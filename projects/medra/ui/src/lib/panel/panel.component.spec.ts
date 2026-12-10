@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PanelComponent } from './panel.component';
 
@@ -82,6 +82,7 @@ describe('PanelComponent', () => {
 
   it('collapsed supports two-way binding via [(collapsed)]', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PanelComponent],
       template: `<med-panel header="Details" toggleable [(collapsed)]="isCollapsed" />`,
@@ -105,6 +106,7 @@ describe('PanelComponent', () => {
 
   it('projects content into the body', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PanelComponent],
       template: `<med-panel header="Details"><p class="body-marker">Hello</p></med-panel>`,
@@ -215,6 +217,7 @@ describe('PanelComponent', () => {
 
     it('still renders the body content when the header is hidden', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [PanelComponent],
         template: `<med-panel [showHeader]="false"><p class="body-marker">Hello</p></med-panel>`,

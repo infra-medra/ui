@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ChipComponent } from './chip.component';
 
@@ -13,6 +13,7 @@ function pill(fixture: { nativeElement: HTMLElement }): HTMLElement {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ChipComponent],
   template: `<med-chip>{{ text }}</med-chip>`,
@@ -225,6 +226,7 @@ describe('ChipComponent', () => {
 
     it('renders the projected #removeicon template instead of the default icon', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [ChipComponent],
         template: `

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -13,6 +13,7 @@ const checkerStub: Partial<InteractivityChecker> = {
 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BlockUiComponent],
   template: `
@@ -27,6 +28,7 @@ class WrapHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BlockUiComponent],
   template: `
@@ -46,6 +48,7 @@ class TargetHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BlockUiComponent],
   template: `

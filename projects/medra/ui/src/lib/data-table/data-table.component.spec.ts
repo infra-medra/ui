@@ -1,4 +1,4 @@
-import { Component, DebugElement, signal } from '@angular/core';
+import { Component, DebugElement, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ContextMenuDirective } from '../context-menu/context-menu.directive';
@@ -42,6 +42,7 @@ const PRODUCTS: Product[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -1293,6 +1294,7 @@ describe('DataTableComponent', () => {
   // @scenario UI-008.S1
   describe('resizableColumns, rowExpansion, stateKey/stateStorage and scrollable (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -1386,6 +1388,7 @@ describe('DataTableComponent', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -1523,6 +1526,7 @@ describe('DataTableComponent', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -1726,6 +1730,7 @@ describe('DataTableComponent frozen rows', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -1747,6 +1752,7 @@ class VisibilityHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -1900,6 +1906,7 @@ describe('DataTableComponent column visibility', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -1917,6 +1924,7 @@ class ResizeHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2031,6 +2039,7 @@ describe('DataTableComponent column resize modes', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2052,6 +2061,7 @@ class GroupHeaderHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2072,6 +2082,7 @@ class GroupFooterHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2147,6 +2158,7 @@ interface ReorderColumnDef {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2468,6 +2480,7 @@ describe('DataTableComponent editing', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2678,6 +2691,7 @@ const TEAM_ROWS: TeamRow[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2832,6 +2846,7 @@ const CATEGORY_ROWS: CategoryRow[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -2993,6 +3008,7 @@ const ITEMS: Item[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -3010,6 +3026,7 @@ class ColumnFilterHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -3066,6 +3083,7 @@ class ColumnFilterMenuHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -3544,6 +3562,7 @@ describe('DataTableComponent column filters', () => {
   describe('caption and summary slots', () => {
     it('DAT-040.S1: renders #caption above the table header and #summary below the table and before the paginator', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3587,6 +3606,7 @@ describe('DataTableComponent column filters', () => {
 
     it('DAT-040.S2: renders no caption or summary wrapper elements when omitted', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3611,6 +3631,7 @@ describe('DataTableComponent column filters', () => {
   describe('custom empty template', () => {
     it('DAT-041.S1: renders #empty template inside spanning empty-state cell instead of emptyLabel', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3639,6 +3660,7 @@ describe('DataTableComponent column filters', () => {
 
     it('DAT-041.S2: falls back to emptyLabel when #empty template is omitted', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3662,6 +3684,7 @@ describe('DataTableComponent column filters', () => {
   describe('skeleton loading', () => {
     it('DAT-042.S1: renders 5 skeleton rows across all visible columns without spinner overlay when loadingMode is skeleton', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3692,6 +3715,7 @@ describe('DataTableComponent column filters', () => {
 
     it('DAT-042.S1: matches rows input count when paginator is enabled', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3715,6 +3739,7 @@ describe('DataTableComponent column filters', () => {
 
     it('DAT-042.S2: removes skeleton placeholders and renders data rows when loading becomes false', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3751,6 +3776,7 @@ describe('DataTableComponent column filters', () => {
 
     it('DAT-042 / DAT-028: gives frozen skeleton data and utility cells opaque backgrounds and scroll-facing side borders', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
@@ -3805,6 +3831,7 @@ describe('DataTableComponent cell selection', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DataTableComponent, TableColumnComponent],
     template: `
@@ -4027,6 +4054,7 @@ describe('DataTableComponent cell selection', () => {
 
     // Also deduplicate via dataKey when selection entries hold distinct object references for the same key.
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -4063,6 +4091,7 @@ describe('DataTableComponent conditional cell styling', () => {
 
   it('DAT-044.S1: applies cellClass only to matching body cells alongside alignment, gridlines, and frozen classes', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -4118,6 +4147,7 @@ describe('DataTableComponent conditional cell styling', () => {
 
   it('DAT-044.S1: preserves frozen cell border classes when cellClass styles a frozen column cell', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -4164,6 +4194,7 @@ describe('DataTableComponent context menu integration', () => {
   });
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DataTableComponent, TableColumnComponent, ContextMenuDirective],
     template: `
@@ -4294,6 +4325,7 @@ describe('DataTableComponent context menu integration', () => {
 
   it('DAT-045: does not highlight contextMenuSelection row or frozen cells when contextMenu is null', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent, ContextMenuDirective],
       template: `
@@ -4353,6 +4385,7 @@ describe('DataTableComponent context menu integration', () => {
 
   it('DAT-045: applies focus-visible outline classes only to focusable body rows', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent, ContextMenuDirective],
       template: `
@@ -4429,6 +4462,7 @@ const VIRTUAL_ROW_COUNT = 1000;
 const makeVirtualRows = (count: number): VirtualRow[] => Array.from({ length: count }, (_, i) => ({ id: i, name: `Row ${i}`, score: i }));
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -4595,6 +4629,7 @@ describe('DataTableComponent virtual scroll', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -4662,6 +4697,7 @@ describe('DataTableComponent virtual scroll row positions', () => {
 
   it('DAT-047.S3: does not add row positions without virtualScroll', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `<med-data-table [value]="rows"><med-table-column field="name" header="Name" /></med-data-table>`,
@@ -4681,6 +4717,7 @@ const LAZY_TOTAL = 100000;
 const LAZY_BLOCK = 50;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -4819,6 +4856,7 @@ describe('DataTableComponent lazy virtual scroll', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -5083,6 +5121,7 @@ interface PagedRow {
 const makePagedRows = (count: number): PagedRow[] => Array.from({ length: count }, (_, i) => ({ id: i, name: `Item ${i + 1}` }));
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -5259,6 +5298,7 @@ describe('DataTableComponent paginator position and options (DAT-049)', () => {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -5391,6 +5431,7 @@ const STACK_COLUMNS = `
 `;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -5454,6 +5495,7 @@ class StackHostComponent {
 
 /** No layout input bound at all, so `responsiveLayout`, `breakpoint` and `stackLabel` keep their defaults. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -5469,6 +5511,7 @@ class UnsetLayoutHostComponent {
 
 /** `responsiveLayout="stack"` with `breakpoint` left unset, so the 960px default applies. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `

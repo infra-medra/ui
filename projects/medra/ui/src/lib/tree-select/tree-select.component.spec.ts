@@ -1,4 +1,4 @@
-import { Component, getDebugNode, signal } from '@angular/core';
+import { Component, getDebugNode, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { TreeComponent } from '../tree/tree.component';
@@ -406,6 +406,7 @@ describe('TreeSelectComponent', () => {
 
     it('[SEL-026.S1] renders custom #value, #header, #footer, and #empty templates', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [TreeSelectComponent],
         template: `

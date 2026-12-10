@@ -1,10 +1,11 @@
-import { ApplicationRef, Component } from '@angular/core';
+import { ApplicationRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ImageComponent } from './image.component';
 
 // Leaves previewLabel unbound, so its default applies.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageComponent],
   template: `
@@ -23,6 +24,7 @@ class PreviewHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageComponent],
   template: `
@@ -39,6 +41,7 @@ class PreviewHostComponent {
 class SourceHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageComponent],
   template: `
@@ -57,6 +60,7 @@ class SourceHostComponent {}
 class LabelsHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ImageComponent],
   template: `

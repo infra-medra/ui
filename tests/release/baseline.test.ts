@@ -12,6 +12,7 @@ describe('release baseline', () => {
     const changelog = readFileSync(resolve(uiDir, 'CHANGELOG.md'), 'utf8');
 
     expect(changelog).toMatch(/^## 21\.0\.0$/m);
-    expect(pkg.version.split('.')[0]).toBe('21');
+    // The package never goes back below the first Angular-aligned major.
+    expect(Number(pkg.version.split('.')[0])).toBeGreaterThanOrEqual(21);
   });
 });

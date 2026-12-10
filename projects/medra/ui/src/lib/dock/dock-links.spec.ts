@@ -1,5 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
@@ -19,6 +19,7 @@ const LINK_ITEMS: MenuItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `<med-dock [items]="items" />`,
@@ -29,6 +30,7 @@ class LinksHostComponent {
 
 /** Binds `position` but not `tooltipPosition`, which the side scenario reads as its default. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `<med-dock [items]="items" [position]="position()" />`,
@@ -39,6 +41,7 @@ class SideDefaultsHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `<med-dock [items]="items" [tooltipPosition]="tooltipPosition()" />`,

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
@@ -71,6 +71,7 @@ describe('ListboxComponent (single mode)', () => {
 
   it('a FormControl initialized with a value drives the panel', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ListboxComponent, ReactiveFormsModule],
       template: `<med-listbox [options]="options" [formControl]="control" />`,

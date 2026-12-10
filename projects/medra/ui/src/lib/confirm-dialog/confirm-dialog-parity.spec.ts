@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, TemplateRef, viewChild } from '@angular/core';
+import { ApplicationRef, Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ConfirmDialogComponent } from './confirm-dialog.component';
@@ -6,6 +6,7 @@ import { ConfirmDialogService } from './confirm-dialog.service';
 import { ConfirmDialogData, ConfirmDialogOptions } from './confirm-dialog.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ConfirmDialogComponent],
   template: `
@@ -22,6 +23,7 @@ import { ConfirmDialogData, ConfirmDialogOptions } from './confirm-dialog.types'
 class HostsComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `
     <ng-template #messageTpl let-data>
