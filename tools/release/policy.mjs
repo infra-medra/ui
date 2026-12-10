@@ -53,8 +53,18 @@ export function checkVersionPolicy(facts) {
     return violations;
   }
 
+  // A `major` changeset is allowed only on a pull request that moves the Angular baseline,
+  // that is, when the base branch has a different Angular major than this one.
+  const movesBaseline =
+    facts.baseAngularMajor != null && facts.baseAngularMajor !== angular;
+  const pendingMajor = (facts.changesets ?? []).some((changeset) => changeset.bump === 'major');
+
+  // On the pull request that moves the baseline, the package still carries the previous
+  // major: the pending `major` changeset is what produces the new one when Changesets versions
+  // the package, and hand-writing the new major here would make it jump one major too far.
   const packageMajor = majorOf(facts.uiPkg.version);
-  if (packageMajor !== angular) {
+  const awaitingMajorBump = movesBaseline && pendingMajor && packageMajor === angular - 1;
+  if (packageMajor !== angular && !awaitingMajorBump) {
     violations.push({
       rule: 'package-major',
       message: `Package major ${packageMajor} must equal the Angular major ${angular}.`,
@@ -89,10 +99,6 @@ export function checkVersionPolicy(facts) {
     }
   }
 
-  // A `major` changeset is allowed only on a pull request that moves the Angular baseline,
-  // that is, when the base branch has a different Angular major than this one.
-  const movesBaseline =
-    facts.baseAngularMajor != null && facts.baseAngularMajor !== angular;
   if (movesBaseline) {
     // The previous major must have its release branch before the baseline change merges.
     const previousBranch = `release/${facts.baseAngularMajor}`;

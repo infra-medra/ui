@@ -156,3 +156,37 @@ describe('version policy: branch cut before an Angular baseline change', () => {
     ).toEqual([]);
   });
 });
+
+describe('version policy: the pull request that moves the Angular baseline', () => {
+  const movesTo22 = {
+    rootPkg: { dependencies: { '@angular/core': '22.3.3' } },
+    uiPkg: {
+      version: '21.1.0',
+      peerDependencies: { '@angular/core': '^22.2.1', '@angular/cdk': '^22.2.1' },
+    },
+    baseAngularMajor: 21,
+    existingReleaseBranches: ['release/21'],
+  };
+
+  it('REL-002.S4 accepts the previous package major while a major changeset will bump it', () => {
+    const changesets = [{ file: '.changeset/angular-22-baseline.md', bump: 'major' }];
+
+    expect(checkVersionPolicy({ ...movesTo22, changesets })).toEqual([]);
+  });
+
+  it('REL-002.S5 still fails the previous package major without a major changeset', () => {
+    const violations = checkVersionPolicy({ ...movesTo22, changesets: [] });
+
+    expect(violations.map((violation) => violation.rule)).toEqual(['package-major']);
+  });
+
+  it('REL-002.S6 still fails when the package is more than one major behind', () => {
+    const violations = checkVersionPolicy({
+      ...movesTo22,
+      uiPkg: { ...movesTo22.uiPkg, version: '20.9.0' },
+      changesets: [{ file: '.changeset/angular-22-baseline.md', bump: 'major' }],
+    });
+
+    expect(violations.map((violation) => violation.rule)).toEqual(['package-major']);
+  });
+});
