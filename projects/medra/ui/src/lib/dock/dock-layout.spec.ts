@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuItem } from '../menu/menu.types';
 import { DockComponent, DockPosition } from './dock.component';
@@ -11,6 +11,7 @@ const ITEMS: MenuItem[] = [
 
 /** Binds none of the inputs the scenarios read as defaults. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `<med-dock [items]="items" ariaLabel="Apps" />`,
@@ -20,6 +21,7 @@ class DefaultsHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `
@@ -43,6 +45,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `

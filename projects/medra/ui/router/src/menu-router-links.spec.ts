@@ -1,5 +1,5 @@
 import { APP_BASE_HREF } from '@angular/common';
-import { Component, Type } from '@angular/core';
+import { Component, Type, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NavigationEnd, Router, provideRouter } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
@@ -21,7 +21,8 @@ import { provideMedraMenuRouterLinks } from './menu-router-links';
  * (M-01 hostile URLs, M-02 disabled items) live here too.
  */
 
-@Component({ standalone: true, template: '' })
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager, standalone: true, template: '' })
 class PageComponent {}
 
 interface Mounted {

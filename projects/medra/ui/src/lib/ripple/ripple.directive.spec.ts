@@ -1,8 +1,9 @@
-import { Component, ElementRef, viewChild } from '@angular/core';
+import { Component, ElementRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { RippleDirective } from './ripple.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [RippleDirective],
   template: `<button #host type="button" medRipple [medRippleDisabled]="disabled" style="width: 100px; height: 40px;">

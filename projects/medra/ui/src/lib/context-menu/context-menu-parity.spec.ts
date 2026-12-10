@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
@@ -13,6 +13,7 @@ const ITEMS: TieredMenuItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ContextMenuDirective],
   template: `
@@ -44,6 +45,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TieredMenuComponent],
   template: `<med-tiered-menu [items]="items" [popup]="false" />`,

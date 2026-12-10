@@ -1,10 +1,11 @@
-import { ApplicationRef, Component, ElementRef, TemplateRef, ViewChild } from '@angular/core';
+import { ApplicationRef, Component, ElementRef, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ConfirmPopupService } from './confirm-popup.service';
 import { ConfirmPopupOptions } from './confirm-popup.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `<button #trigger type="button">Delete</button>`,
 })
@@ -180,6 +181,7 @@ describe('ConfirmPopupService', () => {
 
   describe('contentTemplate / headlessTemplate', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       template: `
         <ng-template #contentTpl let-data>

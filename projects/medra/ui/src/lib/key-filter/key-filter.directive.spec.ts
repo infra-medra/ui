@@ -1,8 +1,9 @@
-import { Component, ViewChild, signal } from '@angular/core';
+import { Component, ViewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { KeyFilterDirective, KeyFilterPattern } from './key-filter.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [KeyFilterDirective],
   template: `

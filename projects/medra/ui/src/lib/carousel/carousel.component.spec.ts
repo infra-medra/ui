@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { CarouselComponent } from './carousel.component';
@@ -6,6 +6,7 @@ import { CarouselComponent } from './carousel.component';
 const ITEMS = ['a', 'b', 'c', 'd', 'e'];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -220,6 +221,7 @@ describe('CarouselComponent', () => {
 
 describe('CarouselComponent (orientation, showNavigators, header/footer)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CarouselComponent],
     template: `
@@ -277,6 +279,7 @@ describe('CarouselComponent (orientation, showNavigators, header/footer)', () =>
 
 describe('CarouselComponent (previousicon/nexticon)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CarouselComponent],
     template: `
@@ -329,6 +332,7 @@ describe('CarouselComponent (responsiveOptions)', () => {
   ];
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CarouselComponent],
     template: `
@@ -402,6 +406,7 @@ describe('CarouselComponent (responsiveOptions)', () => {
   // @scenario UI-008.S2
   describe('circular (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [CarouselComponent],
       template: `

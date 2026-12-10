@@ -1,9 +1,10 @@
-import { Component, PLATFORM_ID, signal } from '@angular/core';
+import { Component, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FocusTrapFactory } from '@angular/cdk/a11y';
 import { FocusTrapDirective } from './focus-trap.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [FocusTrapDirective],
   template: `

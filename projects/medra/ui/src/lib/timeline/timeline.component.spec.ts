@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TimelineComponent } from './timeline.component';
 
@@ -7,6 +7,7 @@ interface Event {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TimelineComponent],
   template: `
@@ -65,6 +66,7 @@ describe('TimelineComponent', () => {
 
 describe('TimelineComponent (marker/opposite templates)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TimelineComponent],
     template: `
@@ -125,6 +127,7 @@ describe('TimelineComponent (marker/opposite templates)', () => {
   // @scenario UI-008.S2
   describe('layout and align (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TimelineComponent],
       template: `
@@ -215,6 +218,7 @@ describe('TimelineComponent (parity)', () => {
 
   describe('accessible name', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TimelineComponent],
       template: `
@@ -261,6 +265,7 @@ describe('TimelineComponent (parity)', () => {
 
   describe('alignment', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TimelineComponent],
       template: `
@@ -434,6 +439,7 @@ describe('TimelineComponent (parity)', () => {
 
   describe('template context', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TimelineComponent],
       template: `

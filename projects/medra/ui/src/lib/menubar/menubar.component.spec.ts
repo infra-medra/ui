@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { MenubarComponent } from './menubar.component';
@@ -313,6 +313,7 @@ describe('MenubarComponent', () => {
   // @scenario UI-007.S1
   describe('#start, #end, #item templates and breakpoint (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [MenubarComponent],
       template: `

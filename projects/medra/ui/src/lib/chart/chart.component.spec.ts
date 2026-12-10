@@ -1,4 +1,4 @@
-import { PLATFORM_ID, Component, ViewChild, signal } from '@angular/core';
+import { PLATFORM_ID, Component, ViewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ChartComponent, ChartDataSelectEvent, ChartType } from './chart.component';
 
@@ -31,6 +31,7 @@ jest.mock(
 );
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ChartComponent],
   template: `

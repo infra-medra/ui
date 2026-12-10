@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -7,6 +7,7 @@ import { MenuItem } from '../menu/menu.types';
 import { SplitButtonComponent } from './split-button.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SplitButtonComponent],
   template: `<med-split-button
@@ -271,6 +272,7 @@ describe('SplitButtonComponent', () => {
 
   it('renders custom #content template inside the primary button when provided', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [SplitButtonComponent],
       template: `

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
@@ -20,6 +20,7 @@ const ITEMS: readonly ItemRow[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -188,6 +189,7 @@ describe('DataTableComponent row keyboard selection & navigation (DAT-026)', () 
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -440,6 +442,7 @@ describe('DataTableComponent cell keyboard & drag selection (DAT-043)', () => {
     }));
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
         <med-data-table

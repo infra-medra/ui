@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TabComponent } from './tab.component';
 import { TabsComponent } from './tabs.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TabsComponent, TabComponent],
   template: `
@@ -164,14 +165,16 @@ describe('TabsComponent', () => {
     const billingCtorSpy = jest.fn();
     const settingsCtorSpy = jest.fn();
 
-    @Component({ standalone: true, selector: 'app-billing-content', template: `<span class="billing-marker">Billing content</span>` })
+    @Component({
+  changeDetection: ChangeDetectionStrategy.Eager, standalone: true, selector: 'app-billing-content', template: `<span class="billing-marker">Billing content</span>` })
     class BillingContent {
       constructor() {
         billingCtorSpy();
       }
     }
 
-    @Component({ standalone: true, selector: 'app-settings-content', template: `<span class="settings-marker">Settings content</span>` })
+    @Component({
+  changeDetection: ChangeDetectionStrategy.Eager, standalone: true, selector: 'app-settings-content', template: `<span class="settings-marker">Settings content</span>` })
     class SettingsContent {
       constructor() {
         settingsCtorSpy();
@@ -179,6 +182,7 @@ describe('TabsComponent', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TabsComponent, TabComponent, BillingContent, SettingsContent],
       template: `
@@ -260,6 +264,7 @@ describe('TabsComponent', () => {
 
   describe('showNavigators', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TabsComponent, TabComponent],
       template: `
@@ -373,6 +378,7 @@ describe('TabsComponent', () => {
     const lazyBodyCtorSpy = jest.fn();
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       selector: 'app-custom-lazy-body',
       template: `<p class="custom-lazy-body">Lazy body content</p>`,
@@ -384,6 +390,7 @@ describe('TabsComponent', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TabsComponent, TabComponent, CustomLazyBody],
       template: `

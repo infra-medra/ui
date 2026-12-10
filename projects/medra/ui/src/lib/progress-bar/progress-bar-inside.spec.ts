@@ -1,10 +1,11 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ButtonSeverity } from '../button/button.styles';
 import { ProgressBarComponent } from './progress-bar.component';
 import * as styles from './progress-bar.styles';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ProgressBarComponent],
   template: `<med-progress-bar [value]="40" showValue valuePosition="inside" [severity]="severity()" />`,

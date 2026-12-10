@@ -1,4 +1,4 @@
-import { Component, DebugElement } from '@angular/core';
+import { Component, DebugElement, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { IconComponent } from '../icon/icon.component';
@@ -6,6 +6,7 @@ import { MessageComponent } from './message.component';
 import { MessageSeverity, MessageVariant } from './message.styles';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MessageComponent],
   template: `<med-message
@@ -27,6 +28,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MessageComponent],
   template: `<med-message>Plain</med-message>`,
@@ -34,6 +36,7 @@ class HostComponent {
 class DefaultsHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MessageComponent],
   template: `<med-message closable>Closable</med-message>`,
@@ -41,6 +44,7 @@ class DefaultsHostComponent {}
 class CloseDefaultHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MessageComponent],
   template: `

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
@@ -7,6 +7,7 @@ import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
 const ITEMS: TieredMenuItem[] = [{ label: 'Rename' }, { label: 'Delete' }];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ContextMenuDirective],
   template: `

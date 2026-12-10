@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormField, form } from '@angular/forms/signals';
@@ -284,6 +284,7 @@ describe('ColorPickerComponent', () => {
   describe('parity enhancements (CHO-100)', () => {
     it('[CHO-100.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [ColorPickerComponent, FormField],
         template: `

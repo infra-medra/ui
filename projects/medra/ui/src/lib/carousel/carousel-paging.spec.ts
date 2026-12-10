@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { CarouselComponent } from './carousel.component';
@@ -8,6 +8,7 @@ const SEVEN = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
 
 // Leaves numScroll, circular, showIndicators and orientation unbound, so their defaults apply.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -25,6 +26,7 @@ class PlainHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -40,6 +42,7 @@ class CircularHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `

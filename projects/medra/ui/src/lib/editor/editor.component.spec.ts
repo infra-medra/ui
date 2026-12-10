@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormField, form } from '@angular/forms/signals';
 import { EditorComponent } from './editor.component';
@@ -279,6 +279,7 @@ describe('EditorComponent', () => {
   describe('parity enhancements (UTL-016, UTL-017)', () => {
     it('[UTL-016.S1] supports two-way [(value)] model and Signal Forms [formField]', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [EditorComponent, FormField],
         template: `

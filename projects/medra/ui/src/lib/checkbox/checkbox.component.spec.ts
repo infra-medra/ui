@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { CheckboxComponent } from './checkbox.component';
@@ -78,6 +78,7 @@ describe('CheckboxComponent', () => {
 
     it('a FormControl initialized with false renders unchecked (real-world regression scenario)', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [CheckboxComponent, ReactiveFormsModule],
         template: `<med-checkbox [formControl]="control" />`,
@@ -366,6 +367,7 @@ describe('CheckboxComponent', () => {
 
 describe('CheckboxComponent scenarios', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CheckboxComponent, ReactiveFormsModule],
     template: `<med-checkbox [formControl]="accepted" />`,
@@ -375,6 +377,7 @@ describe('CheckboxComponent scenarios', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CheckboxComponent, ReactiveFormsModule],
     template: `
@@ -387,6 +390,7 @@ describe('CheckboxComponent scenarios', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [CheckboxComponent, ReactiveFormsModule],
     template: `<med-checkbox readonly [formControl]="accepted" />`,

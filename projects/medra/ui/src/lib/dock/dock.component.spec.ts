@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MenuItem } from '../menu/menu.types';
 import { DockComponent } from './dock.component';
@@ -11,6 +11,7 @@ const ITEMS: MenuItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DockComponent],
   template: `<med-dock [items]="items" />`,
@@ -157,6 +158,7 @@ describe('DockComponent', () => {
 
 describe('DockComponent #item', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [DockComponent],
     template: `

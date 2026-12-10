@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   MED_MENU_LINK_STRATEGY,
@@ -9,6 +9,7 @@ import { StepsComponent } from './steps.component';
 import { StepItem } from './steps.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [StepsComponent],
   template: `
@@ -22,6 +23,7 @@ class StructureHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [StepsComponent],
   template: `<med-steps [items]="items" [(activeIndex)]="activeIndex" />`,
@@ -37,6 +39,7 @@ class RouterHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [StepsComponent],
   template: `<med-steps [items]="items" />`,

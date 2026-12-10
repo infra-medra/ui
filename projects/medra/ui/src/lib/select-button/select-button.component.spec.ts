@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FluidDirective } from '../fluid/fluid.directive';
@@ -178,6 +178,7 @@ describe('SelectButtonComponent (single mode)', () => {
 
   it('a FormControl initialized with a value renders it selected', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [SelectButtonComponent, ReactiveFormsModule],
       template: `<med-select-button [options]="options" [formControl]="control" />`,
@@ -305,6 +306,7 @@ describe('SelectButtonComponent (item template & fluid)', () => {
   // @scenario SLB-002.S1
   it('SLB-002.S1: renders <ng-template #item> with { $implicit, selected, index } and updates aria-checked and value on click and arrow keys', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [SelectButtonComponent, ReactiveFormsModule],
       template: `
@@ -388,6 +390,7 @@ describe('SelectButtonComponent (item template & fluid)', () => {
   // @scenario SLB-003.S1
   it('SLB-003: inherits fluid layout from ancestor MED_FLUID_CONTEXT (<med-fluid>)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [FluidDirective, SelectButtonComponent],
       template: `
@@ -428,6 +431,7 @@ describe('SelectButtonComponent scenarios', () => {
   });
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [SelectButtonComponent, ReactiveFormsModule],
     template: `<med-select-button [options]="options" [formControl]="choice" />`,
@@ -438,6 +442,7 @@ describe('SelectButtonComponent scenarios', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [SelectButtonComponent, ReactiveFormsModule],
     template: `<med-select-button multiple [options]="options" [formControl]="choice" />`,

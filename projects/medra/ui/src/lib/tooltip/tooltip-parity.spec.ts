@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { OverlayService } from '../overlay/overlay.service';
 import { TooltipDirective, TooltipPosition } from './tooltip.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TooltipDirective],
   template: `
@@ -36,6 +37,7 @@ class HintHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TooltipDirective],
   template: `<button type="button" medTooltip="Hover tip" [showDelay]="0" [autoHide]="autoHide">Plain</button>`,
@@ -45,6 +47,7 @@ class AutoHideHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TooltipDirective],
   template: `<button type="button" medTooltip="Hover tip" [showDelay]="0">Plain</button>`,

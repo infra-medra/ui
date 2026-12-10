@@ -185,7 +185,7 @@ fix (a stored token) must be avoided.
 - **`repository.url`** in `projects/medra/ui/package.json` must match the GitHub
   repository exactly: `git+https://github.com/infra-medra/ui.git`. A mismatch breaks
   provenance and the publish.
-- **Versions**: `release.yml` uses Node 22.14 or later and installs npm 11.5.1 or
+- **Versions**: `release.yml` uses Node 22.22.3 or later (the Angular 22 minimum) and installs npm 11.5.1 or
   later, the minimum for Trusted Publishing. Do not lower them.
 - **Renaming `release.yml`**: the trusted publisher binds to the workflow filename.
   If the file is renamed or moved, the next publish fails with an authentication

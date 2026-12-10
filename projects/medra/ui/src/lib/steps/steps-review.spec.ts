@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
 import { StepsComponent } from './steps.component';
 import { StepItem } from './steps.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [StepsComponent],
   template: `<med-steps [items]="items" [(activeIndex)]="activeIndex" />`,

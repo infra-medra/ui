@@ -1,4 +1,4 @@
-﻿import { Component, TemplateRef, viewChild } from '@angular/core';
+﻿import { Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DatePickerPanelComponent } from './date-picker-panel.component';
 import { DatePickerSelectionMode, DateRange } from './date-picker.types';
@@ -683,6 +683,7 @@ describe('DatePickerPanelComponent - parity features (DTP-017..DTP-021)', () => 
 
   it('DTP-021.S1: dateTemplate renders custom cell content with accurate context fields', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DatePickerPanelComponent],
       template: `

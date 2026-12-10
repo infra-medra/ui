@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { InputTextDirective } from './input-text.directive';
@@ -10,6 +10,7 @@ function typeInto(input: HTMLInputElement, value: string) {
 
 describe('InputTextDirective', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [InputTextDirective],
     template: `<input medInputText type="text" [size]="size" [invalid]="invalid" [class]="extraClass" />`,
@@ -125,6 +126,7 @@ describe('InputTextDirective', () => {
 
   it('a FormControl initialized with null renders an empty field and updates on typing (real-world regression)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputTextDirective, ReactiveFormsModule],
       template: `<input medInputText type="text" [formControl]="control" />`,
@@ -145,6 +147,7 @@ describe('InputTextDirective', () => {
 
   describe('scenarios', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputTextDirective, ReactiveFormsModule],
       template: `<input medInputText [formControl]="name" />`,
@@ -154,6 +157,7 @@ describe('InputTextDirective', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputTextDirective],
       template: `<input medInputText fluid />`,
@@ -184,6 +188,7 @@ describe('InputTextDirective', () => {
 
   it('[UI-010.S1] applies variant="filled" and fluid styling', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputTextDirective],
       template: `<input medInputText variant="filled" [fluid]="true" />`,

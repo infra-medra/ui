@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { CascadeSelectComponent } from './cascade-select.component';
@@ -15,6 +15,7 @@ const OPTIONS: CascadeSelectOption<string>[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CascadeSelectComponent],
   template: `
@@ -40,6 +41,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CascadeSelectComponent],
   template: `<med-cascade-select [options]="options" [showClear]="true" />`,

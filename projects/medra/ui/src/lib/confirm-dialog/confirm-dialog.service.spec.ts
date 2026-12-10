@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, TemplateRef, ViewChild } from '@angular/core';
+import { ApplicationRef, Component, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ConfirmDialogService } from './confirm-dialog.service';
@@ -190,6 +190,7 @@ describe('ConfirmDialogService', () => {
 
   describe('messageTemplate / headlessTemplate', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       template: `
         <ng-template #messageTpl let-data>

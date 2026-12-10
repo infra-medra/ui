@@ -21,7 +21,7 @@ import { mergeClasses } from '../utils/merge-classes';
  * onto projected content's internals. Overlap-only reads correctly for both
  * shapes; a caller wanting the separator ring can add it per-avatar with
  * `class="ring-2 ring-surface-0 dark:ring-surface-900"` on each `med-avatar`
- * (shown in the showcase demo).
+ * (shown in the docs demo).
  */
 @Component({
   selector: 'med-avatar-group',

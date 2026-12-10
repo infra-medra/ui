@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { SliderComponent } from './slider.component';
@@ -218,6 +218,7 @@ describe('SliderComponent (single mode)', () => {
 
   it('a FormControl initialized with a value renders it', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [SliderComponent, ReactiveFormsModule],
       template: `<med-slider [formControl]="control" />`,
@@ -446,6 +447,7 @@ describe('SliderComponent (range mode)', () => {
 
 describe('SliderComponent scenarios', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [SliderComponent, ReactiveFormsModule],
     template: `<med-slider [formControl]="volume" />`,
@@ -455,6 +457,7 @@ describe('SliderComponent scenarios', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [SliderComponent, ReactiveFormsModule],
     template: `<med-slider range [formControl]="price" />`,
@@ -464,6 +467,7 @@ describe('SliderComponent scenarios', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [SliderComponent, ReactiveFormsModule],
     template: `<med-slider [formControl]="volume" />`,

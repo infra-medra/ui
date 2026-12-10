@@ -1,8 +1,9 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TerminalComponent } from './terminal.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TerminalComponent],
   template: `<med-terminal [prompt]="prompt" [welcomeMessage]="welcomeMessage" (commandSubmitted)="onCommand($event)" />`,
@@ -19,6 +20,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TerminalComponent],
   template: `<med-terminal class="max-w-xl" />`,

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { IconComponent } from '../icon/icon.component';
@@ -7,6 +7,7 @@ import { AccordionTabComponent } from './accordion-tab.component';
 import { AccordionComponent } from './accordion.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [AccordionComponent, AccordionTabComponent],
   template: `
@@ -255,6 +256,7 @@ describe('AccordionComponent', () => {
   describe('medAccordionTabHeader slot', () => {
     it('renders the projected rich header instead of the plain-string header', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [AccordionComponent, AccordionTabComponent, AccordionTabHeaderDirective],
         template: `
@@ -283,6 +285,7 @@ describe('AccordionComponent', () => {
 
     it('[CNT-099.S1] renders custom #toggleicon template with active and $implicit context', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [AccordionComponent, AccordionTabComponent],
         template: `

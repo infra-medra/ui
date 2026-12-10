@@ -1,5 +1,5 @@
 import { ComponentType } from '@angular/cdk/portal';
-import { ApplicationRef, Component, inject } from '@angular/core';
+import { ApplicationRef, Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { JsonPipe } from '@angular/common';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -7,6 +7,7 @@ import { DialogOptions, DialogService } from './dialog.service';
 import { DIALOG_DATA, DIALOG_REF } from './dialog.tokens';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `
     <p>data: {{ data | json }}</p>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ProgressBarComponent } from './progress-bar.component';
 
@@ -127,6 +127,7 @@ describe('ProgressBarComponent', () => {
   describe('#content', () => {
     it('renders the projected #content template with the numeric value as context, instead of the plain value+unit text', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [ProgressBarComponent],
         template: `
@@ -148,6 +149,7 @@ describe('ProgressBarComponent', () => {
 
     it('stays gated by showValue', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [ProgressBarComponent],
         template: `

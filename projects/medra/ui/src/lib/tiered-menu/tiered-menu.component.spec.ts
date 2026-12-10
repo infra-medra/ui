@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { TieredMenuComponent } from './tiered-menu.component';
@@ -6,6 +6,7 @@ import { TieredMenuItem } from './tiered-menu.types';
 import { MenuItem } from '../menu/menu.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TieredMenuComponent],
   template: `
@@ -273,6 +274,7 @@ describe('TieredMenuComponent', () => {
 
   describe('url/target/badge', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TieredMenuComponent],
       template: `
@@ -313,6 +315,7 @@ describe('TieredMenuComponent', () => {
 
   describe('popup=false (inline mode)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TieredMenuComponent],
       template: `<med-tiered-menu [items]="items" [popup]="false" (itemSelect)="onItemSelect($event)" />`,

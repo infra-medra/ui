@@ -29,7 +29,7 @@ jobs:
       # actions/setup-node v7.1.0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: '22.14'
+          node-version: '22.22.3'
           cache: npm
       - run: npm ci
       - name: Version policy check
@@ -62,7 +62,7 @@ jobs:
       # actions/setup-node v7.1.0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: '22.14'
+          node-version: '22.22.3'
           registry-url: 'https://registry.npmjs.org'
       # Trusted Publishing needs npm 11.5.1 or later.
       - run: npm install --global npm@11.5.1

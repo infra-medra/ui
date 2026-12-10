@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -230,6 +230,7 @@ describe('AutocompleteComponent', () => {
 
   it('a FormControl seeded with a value displays its label on init (real-world regression scenario)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [AutocompleteComponent, ReactiveFormsModule],
       template: `<med-autocomplete [formControl]="control" />`,

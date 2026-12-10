@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { ApplicationRef, Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { FocusTrapFactory, InteractivityChecker } from '@angular/cdk/a11y';
@@ -18,6 +18,7 @@ const checkerStub: Partial<InteractivityChecker> = {
 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `<button #trigger type="button">Delete</button>`,
 })

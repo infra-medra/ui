@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { InputGroupComponent } from './input-group.component';
 import { InputGroupAddonDirective } from './input-group-addon.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InputGroupComponent, InputGroupAddonDirective],
   template: `

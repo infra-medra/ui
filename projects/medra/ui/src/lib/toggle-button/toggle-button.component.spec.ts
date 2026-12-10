@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -110,6 +110,7 @@ describe('ToggleButtonComponent', () => {
 
   it('a FormControl initialized with true renders pressed', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ToggleButtonComponent, ReactiveFormsModule],
       template: `<med-toggle-button [formControl]="control" />`,
@@ -217,6 +218,7 @@ describe('ToggleButtonComponent', () => {
   describe('parity enhancements (CHO-101)', () => {
     it('[CHO-101.S1] supports two-way [(checked)] model and Signal Forms [formField]', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [ToggleButtonComponent, FormField],
         template: `

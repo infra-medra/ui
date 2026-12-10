@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TableColumnComponent } from '../data-table/table-column.component';
 import { TreeTableComponent } from './tree-table.component';
@@ -34,6 +34,7 @@ const NODES: TreeTableNode<Employee>[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TreeTableComponent, TableColumnComponent],
   template: `
@@ -315,6 +316,7 @@ describe('TreeTableComponent', () => {
 
 describe('TreeTableComponent (editMode="cell")', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TreeTableComponent, TableColumnComponent],
     template: `
@@ -405,6 +407,7 @@ describe('TreeTableComponent (editMode="cell")', () => {
 
 describe('TreeTableComponent (frozen columns)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TreeTableComponent, TableColumnComponent],
     template: `
@@ -470,6 +473,7 @@ describe('TreeTableComponent (frozen columns)', () => {
 
   it('does not force table-fixed when no column is frozen', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TreeTableComponent, TableColumnComponent],
       template: `
@@ -490,6 +494,7 @@ describe('TreeTableComponent (frozen columns)', () => {
 // @scenario UI-008.S1
 describe('TreeTableComponent Wave 2 (selectionMode, sortMode, paginator)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TreeTableComponent, TableColumnComponent],
     template: `

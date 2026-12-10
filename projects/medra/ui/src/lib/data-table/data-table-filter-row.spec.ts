@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DatePickerComponent } from '../date-picker/date-picker.component';
@@ -24,6 +24,7 @@ const ITEMS: RowItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -64,6 +65,7 @@ class FilterRowHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -94,6 +96,7 @@ class CustomFilterTemplateHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -337,6 +340,7 @@ describe('DataTable filter row and custom #filter template (DAT-057)', () => {
     // F-01: verify remediation
     it('keeps focus on moved header cell when reordering columns via Alt+ArrowRight with filterDisplay="row"', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
           <med-data-table [value]="rows" [reorderableColumns]="true" filterDisplay="row">
@@ -371,6 +375,7 @@ describe('DataTable filter row and custom #filter template (DAT-057)', () => {
     // S-01: verify security remediation
     it('handles sparse null/undefined rows in lazy + virtualScroll mode for filterMatchMode="in" without filterOptions', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         imports: [DataTableComponent, TableColumnComponent],
         template: `
           <med-data-table

@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { IftaLabelComponent } from './ifta-label.component';
 import { IftaLabelTextDirective } from './ifta-label-text.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [IftaLabelComponent, IftaLabelTextDirective],
   template: `
@@ -45,6 +46,7 @@ describe('IftaLabelComponent / IftaLabelTextDirective', () => {
 
   it('merges a consumer class override on both the wrapper and the label', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [IftaLabelComponent, IftaLabelTextDirective],
       template: `

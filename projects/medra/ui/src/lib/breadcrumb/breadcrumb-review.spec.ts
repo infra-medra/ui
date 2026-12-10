@@ -1,4 +1,4 @@
-import { Component, Directive, inject } from '@angular/core';
+import { Component, Directive, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
@@ -18,6 +18,7 @@ class ProbeStrategyDirective {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BreadcrumbComponent, ProbeStrategyDirective],
   template: `
@@ -31,6 +32,7 @@ class ProbeHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BreadcrumbComponent],
   template: `<med-breadcrumb [items]="items" />`,

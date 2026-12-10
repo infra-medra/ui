@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TreeComponent } from './tree.component';
@@ -15,6 +15,7 @@ const NODES: TreeNode[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TreeComponent],
   template: `
@@ -361,6 +362,7 @@ describe('TreeComponent (per-node/per-type templates)', () => {
   ];
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TreeComponent, TreeNodeTemplateDirective],
     template: `
@@ -406,6 +408,7 @@ describe('TreeComponent (per-node/per-type templates)', () => {
 
   it('falls back to the plain icon/label entirely when no template is projected at all', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [TreeComponent],
       template: `<med-tree [value]="value" />`,
@@ -430,6 +433,7 @@ describe('TreeComponent Wave 2 (draggableNodes/droppableNodes, propagateSelectio
   ];
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [TreeComponent],
     template: `
@@ -591,6 +595,7 @@ describe('TreeComponent Wave 2 (draggableNodes/droppableNodes, propagateSelectio
   describe('parity enhancements (DAT-064, DAT-065, DAT-066)', () => {
     it('[DAT-064.S1] renders custom #togglericon template and #empty / emptyMessage fallback', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [TreeComponent],
         template: `

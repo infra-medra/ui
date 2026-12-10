@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FieldsetComponent } from './fieldset.component';
 import { FieldsetLegendDirective } from './fieldset.directives';
@@ -81,6 +81,7 @@ describe('FieldsetComponent', () => {
 
   it('collapsed supports two-way binding via [(collapsed)]', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [FieldsetComponent],
       template: `<med-fieldset legend="Details" toggleable [(collapsed)]="isCollapsed" />`,
@@ -102,6 +103,7 @@ describe('FieldsetComponent', () => {
 
   it('projects content into the body', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [FieldsetComponent],
       template: `<med-fieldset legend="Details"><p class="body-marker">Hello</p></med-fieldset>`,
@@ -129,6 +131,7 @@ describe('FieldsetComponent', () => {
 
   describe('disabled', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [FieldsetComponent],
       template: `
@@ -170,6 +173,7 @@ describe('FieldsetComponent', () => {
   describe('medFieldsetLegend slot', () => {
     it('renders the projected rich legend instead of the plain-string legend', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [FieldsetComponent, FieldsetLegendDirective],
         template: `

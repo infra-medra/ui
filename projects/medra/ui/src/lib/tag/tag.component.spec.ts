@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TagComponent } from './tag.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [TagComponent],
   template: `<med-tag [severity]="severity" [pill]="pill" [icon]="icon" [value]="value" [class]="extraClass">{{ text }}</med-tag>`,

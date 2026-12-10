@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ToolbarComponent } from './toolbar.component';
 import {
@@ -15,6 +15,7 @@ const SLOT_IMPORTS = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -28,6 +29,7 @@ const SLOT_IMPORTS = [
 class AllSlotsHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -39,6 +41,7 @@ class AllSlotsHostComponent {}
 class StartOnlyHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -51,6 +54,7 @@ class StartOnlyHostComponent {}
 class NoCenterHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `

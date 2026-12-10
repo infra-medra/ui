@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
 import { BreadcrumbComponent } from './breadcrumb.component';
 import { BreadcrumbHomeItem, BreadcrumbItem } from './breadcrumb.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BreadcrumbComponent],
   template: `<med-breadcrumb [items]="items()" [home]="home()" />`,
@@ -15,6 +16,7 @@ class PlainHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BreadcrumbComponent],
   template: `
@@ -32,6 +34,7 @@ class SeparatorHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BreadcrumbComponent],
   template: `

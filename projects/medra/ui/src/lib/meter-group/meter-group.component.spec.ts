@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MeterGroupComponent } from './meter-group.component';
 import { MeterItem } from './meter-group.types';
@@ -10,6 +10,7 @@ const ITEMS: MeterItem[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [MeterGroupComponent],
   // A static `class="..."` attribute, not `[class]="expr"` — see
@@ -119,6 +120,7 @@ describe('MeterGroupComponent', () => {
 
 describe('MeterGroupComponent (min, orientation, labelPosition)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [MeterGroupComponent],
     template: `<med-meter-group [value]="items" [min]="min" [max]="max" [orientation]="orientation" [labelPosition]="labelPosition" verticalHeight="200px" />`,
@@ -190,6 +192,7 @@ describe('MeterGroupComponent (min, orientation, labelPosition)', () => {
 
 describe('MeterGroupComponent (label/meter/start/end/icon templates)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [MeterGroupComponent],
     template: `

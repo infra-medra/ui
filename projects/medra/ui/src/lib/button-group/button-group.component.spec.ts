@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ButtonDirective } from '../button/button.directive';
 import { ButtonGroupComponent } from './button-group.component';
 import { buttonGroupVariants } from './button-group.styles';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ButtonGroupComponent, ButtonDirective],
   template: `
@@ -18,6 +19,7 @@ import { buttonGroupVariants } from './button-group.styles';
 class DefaultHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ButtonGroupComponent, ButtonDirective],
   template: `
@@ -74,6 +76,7 @@ describe('ButtonGroupComponent (BTD-002.S1)', () => {
 
   it('BTD-002.S1: groups <a medButton> anchor children with role="group" and connected classes', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [ButtonGroupComponent, ButtonDirective],
       template: `

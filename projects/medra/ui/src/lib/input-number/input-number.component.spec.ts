@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
@@ -307,6 +307,7 @@ describe('InputNumberComponent', () => {
 
   describe('with ReactiveFormsModule', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputNumberComponent, ReactiveFormsModule],
       template: `<med-input-number [formControl]="control" />`,
@@ -332,6 +333,7 @@ describe('InputNumberComponent', () => {
 
   it('[UI-010.S1] applies variant="filled" and fluid styling', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [InputNumberComponent],
       template: `<med-input-number variant="filled" [fluid]="true" />`,
@@ -363,6 +365,7 @@ describe('InputNumberComponent', () => {
 
   it('INN-002.S1: binds Signal Forms [formField] with undefined min/max and syncs bidirectionally without NaN clamping', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [FormField, InputNumberComponent],
       template: `<med-input-number [formField]="quantityForm.quantity" />`,
@@ -395,6 +398,7 @@ describe('InputNumberComponent', () => {
 
 describe('InputNumberComponent scenarios', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [InputNumberComponent, ReactiveFormsModule],
     template: `<med-input-number showClear [formControl]="control" />`,

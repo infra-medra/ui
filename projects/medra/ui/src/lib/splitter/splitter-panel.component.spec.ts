@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SplitterPanelComponent } from './splitter-panel.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SplitterPanelComponent],
   template: `<med-splitter-panel [minSize]="minSize" [class]="customClass">content</med-splitter-panel>`,

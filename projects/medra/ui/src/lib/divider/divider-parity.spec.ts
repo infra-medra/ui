@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   DividerAlign,
@@ -8,6 +8,7 @@ import {
 } from './divider.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider />`,
@@ -15,6 +16,7 @@ import {
 class PlainHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider orientation="vertical" />`,
@@ -22,6 +24,7 @@ class PlainHostComponent {}
 class VerticalHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider [align]="align()">OR</med-divider>`,
@@ -31,6 +34,7 @@ class AlignedHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider>OR</med-divider>`,
@@ -38,6 +42,7 @@ class AlignedHostComponent {
 class ContentHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider [type]="type()" [orientation]="orientation()">OR</med-divider>`,
@@ -48,6 +53,7 @@ class TypedContentHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider class="[--med-divider-color:var(--color-brand-500)]" />`,
@@ -55,6 +61,7 @@ class TypedContentHostComponent {
 class ColorHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DividerComponent],
   template: `<med-divider contentClass="font-semibold">OR</med-divider>`,

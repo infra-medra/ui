@@ -7,15 +7,9 @@ export default defineConfig({
   retries: process.env['CI'] ? 2 : 0,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:4200',
     trace: 'on-first-retry',
   },
   projects: [
-    {
-      name: 'chromium',
-      testIgnore: /e2e[\\/]site[\\/]/,
-      use: { ...devices['Desktop Chrome'] },
-    },
     {
       name: 'site',
       testMatch: /e2e[\\/]site[\\/].*\.spec\.ts/,
@@ -23,12 +17,6 @@ export default defineConfig({
     },
   ],
   webServer: [
-    {
-      command: 'npm run start',
-      url: 'http://localhost:4200',
-      reuseExistingServer: !process.env['CI'],
-      timeout: 120_000,
-    },
     {
       // Builds the docs site, then serves the static output on port 3000.
       command: 'npm run build:site && npm run preview -w projects/site -- -l 3000',

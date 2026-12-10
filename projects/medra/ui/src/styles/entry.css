@@ -1,7 +1,7 @@
 /*
  * Entry point compiled by the Tailwind CLI (separate from ng-packagr, as
  * decided in roadmap/decisoes-produto.md — Phase 1, "Build pipeline"). Scans only
- * the lib's own source code (templates + CVA strings), not the showcase
+ * the lib's own source code (templates + CVA strings), not any consuming
  * app, so the distributed CSS doesn't load utility classes the end
  * consumer will never use.
  */
@@ -34,7 +34,7 @@
  * consuming app's root element, not a descendant of it (confirmed via
  * `document.querySelector('.cdk-overlay-container').parentElement ===
  * document.body`) — so a consumer app that sets its own base text color
- * on its root element (the common pattern, e.g. this showcase's own
+ * on its root element (the common pattern, e.g. the docs site's own
  * `<main class="text-surface-900 dark:text-surface-50">`) never has that
  * color inherited by anything inside an overlay. Any overlay content that
  * doesn't set its own explicit text-color utility silently falls back to

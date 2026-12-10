@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID, signal } from '@angular/core';
+import { Component, PLATFORM_ID, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CarouselComponent, CarouselResponsiveOption } from './carousel.component';
 
@@ -6,6 +6,7 @@ const SIX = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 // Leaves autoplayInterval, slideLabel and pageStatusLabel unbound, so their defaults apply.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -21,6 +22,7 @@ class PlainHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -41,6 +43,7 @@ class AutoplayHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -59,6 +62,7 @@ class ResponsiveHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `
@@ -74,6 +78,7 @@ class IndexHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CarouselComponent],
   template: `

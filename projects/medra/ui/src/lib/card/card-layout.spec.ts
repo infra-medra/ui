@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CardComponent } from './card.component';
 import {
@@ -17,6 +17,7 @@ const SLOT_IMPORTS = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `<med-card><p class="body-marker">Body text</p></med-card>`,
@@ -24,6 +25,7 @@ const SLOT_IMPORTS = [
 class BodyOnlyHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -37,6 +39,7 @@ class BodyOnlyHostComponent {}
 class AllRegionsHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `
@@ -48,6 +51,7 @@ class AllRegionsHostComponent {}
 class RichTitleHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: SLOT_IMPORTS,
   template: `

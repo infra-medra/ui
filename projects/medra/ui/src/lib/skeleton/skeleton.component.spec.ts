@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SkeletonComponent } from './skeleton.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SkeletonComponent],
   template: `<med-skeleton [shape]="shape" [animation]="animation" [width]="width" [height]="height" [size]="size" [borderRadius]="borderRadius" [class]="customClass" />`,

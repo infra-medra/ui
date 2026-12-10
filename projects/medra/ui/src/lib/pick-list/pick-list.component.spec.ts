@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NgIf } from '@angular/common';
 import { PickListComponent } from './pick-list.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [PickListComponent],
   template: `
@@ -242,6 +243,7 @@ describe('PickListComponent', () => {
 
     it('dragdrop="false" disables native dragging without affecting the buttons', () => {
       @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
         standalone: true,
         imports: [PickListComponent],
         template: `
@@ -273,6 +275,7 @@ describe('PickListComponent (filter, itemDisabled, keepSelection, granular event
   const startsWith = (item: string, query: string) => item.toLowerCase().startsWith(query.toLowerCase());
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [PickListComponent],
     template: `
@@ -421,6 +424,7 @@ describe('PickListComponent (filter, itemDisabled, keepSelection, granular event
   // @scenario UI-008.S2
   describe('stripedRows and showSourceControls/showTargetControls (Wave 2)', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -495,6 +499,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
 
   describe('SEL-024: filtering and disabled items', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -538,6 +543,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
 
   describe('SEL-028: field filter and filter events', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -553,6 +559,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -568,6 +575,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -582,6 +590,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -648,6 +657,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -674,6 +684,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
 
   describe('SEL-029: disabled state, per-list disabling, data key and sizing', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -688,6 +699,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -704,6 +716,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -721,6 +734,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -762,6 +776,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -838,6 +853,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
 
   describe('SEL-030: accessible names and range keys', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -859,6 +875,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -873,6 +890,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -968,6 +986,7 @@ describe('PickListComponent (PrimeNG parity)', () => {
 
   describe('SEL-031: reorder, selection and focus events', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1102,6 +1121,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
 
   describe('SEL-033: checkbox selection', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1117,6 +1137,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1178,6 +1199,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
 
   describe('SEL-034: meta key selection', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1192,6 +1214,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1251,6 +1274,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
 
   describe('SEL-035: item and header templates', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1266,6 +1290,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1281,6 +1306,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `<med-pick-list [(source)]="source" [(target)]="target" />`,
@@ -1291,6 +1317,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1349,6 +1376,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     const cherry: Named = { name: 'Cherry' };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1368,6 +1396,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1384,6 +1413,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1452,6 +1482,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     const fig: Named = { name: 'Fig' };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1516,6 +1547,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1539,6 +1571,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1599,6 +1632,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
     });
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [PickListComponent],
       template: `
@@ -1652,6 +1686,7 @@ describe('PickListComponent (checkbox, meta key and templates)', () => {
 
 describe('PickListComponent (item template lookup)', () => {
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [PickListComponent],
     template: `
@@ -1668,6 +1703,7 @@ describe('PickListComponent (item template lookup)', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [PickListComponent, NgIf],
     template: `
@@ -1686,6 +1722,7 @@ describe('PickListComponent (item template lookup)', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [PickListComponent],
     template: `

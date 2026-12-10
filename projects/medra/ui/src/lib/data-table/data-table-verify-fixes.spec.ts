@@ -1,4 +1,4 @@
-import { Component, Type } from '@angular/core';
+import { Component, Type, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
@@ -71,6 +71,7 @@ const PRODUCTS: Product[] = [
 /* ------------------------------------------------------------------------------------------------ */
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -85,6 +86,7 @@ class StackedSelectionFooterHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `
@@ -148,6 +150,7 @@ interface CategoryRow {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [DataTableComponent, TableColumnComponent],
   template: `

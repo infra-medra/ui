@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
 import { MenuItem } from '../menu/menu.types';
 import { SpeedDialComponent } from './speed-dial.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `<med-speed-dial [items]="items" />`,

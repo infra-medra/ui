@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BadgeComponent } from './badge.component';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [BadgeComponent],
   template: `<med-badge [severity]="severity" [size]="size" [dot]="dot" [ariaLabel]="ariaLabel" [badgeDisabled]="badgeDisabled" [class]="extraClass">{{ text }}</med-badge>`,

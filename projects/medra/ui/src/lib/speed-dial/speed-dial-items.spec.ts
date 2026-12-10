@@ -1,5 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
 import { MenuItem } from '../menu/menu.types';
@@ -9,6 +9,7 @@ import { SpeedDialComponent } from './speed-dial.component';
 const editSpy = jest.fn();
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SpeedDialComponent],
   template: `<med-speed-dial

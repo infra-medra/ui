@@ -1,10 +1,11 @@
-import { ApplicationRef, Component, TemplateRef, viewChild } from '@angular/core';
+import { ApplicationRef, Component, TemplateRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ToastService } from './toast.service';
 import { ToastCloseEvent, ToastMessage } from './toast.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   template: `
     <ng-template #dataTpl let-message>

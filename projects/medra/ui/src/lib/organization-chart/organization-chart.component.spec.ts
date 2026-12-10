@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OrganizationChartComponent } from './organization-chart.component';
 import { OrgChartCollapsedKeys, OrgChartNode, OrgChartSelectionMode } from './organization-chart.types';
@@ -12,6 +12,7 @@ const TREE: OrgChartNode = {
 };
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [OrganizationChartComponent],
   template: `<med-organization-chart [value]="value" [selectionMode]="selectionMode" [(selection)]="selection" (nodeExpand)="onNodeExpand($event)" (nodeCollapse)="onNodeCollapse($event)" />`,
@@ -373,6 +374,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
 
   describe('DAT-075: roots and spacing', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart [value]="value" [selectionMode]="selectionMode" />`,
@@ -385,6 +387,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const PAIR: OrgChartNode = { label: 'Lead', children: [{ label: 'Left' }, { label: 'Right' }] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart class="pair" [value]="pair" [gap]="[40, 24]" />`,
@@ -394,6 +397,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -484,6 +488,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const OPS_TREE: OrgChartNode = { label: 'Head', children: [{ label: 'Ops', expanded: false, children: [{ label: 'Infra' }] }] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart [value]="value" [collapsible]="false" />`,
@@ -498,6 +503,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const ceo: OrgChartNode = { key: 'ceo', label: 'CEO', children: [cto, cfo] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -636,6 +642,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const root: OrgChartNode = { label: 'CEO', children: [ctoNode] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -745,6 +752,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const top: OrgChartNode = { label: 'CEO', children: [middle] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart [value]="value" [selectionMode]="selectionMode" />`,
@@ -840,6 +848,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const head: OrgChartNode = { label: 'Head', children: [lead] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart [value]="value" expandLabel="Open" collapseLabel="Close" />`,
@@ -883,6 +892,7 @@ describe('OrganizationChartComponent (PrimeNG parity)', () => {
     const parent: OrgChartNode = { label: 'Parent', children: [a, b, c] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart [value]="value" selectionMode="checkbox" [(selection)]="selection" />`,
@@ -929,6 +939,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
     const ceo: OrgChartNode<{ title: string }> = { label: 'CEO', data: { title: 'Chief Executive' }, children: [cto] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -995,6 +1006,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
     const keyedRoot: OrgChartNode = { key: 'root', label: 'Root', children: [leaf] };
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -1008,6 +1020,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -1034,6 +1047,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -1048,6 +1062,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `<med-organization-chart [value]="value" [selectionMode]="selectionMode" [(selection)]="selection" />`,
@@ -1059,6 +1074,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
     }
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -1193,6 +1209,7 @@ describe('OrganizationChartComponent (templates and toggle keys)', () => {
 
   describe('DAT-082: checkbox icon template', () => {
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [OrganizationChartComponent],
       template: `
@@ -1240,6 +1257,7 @@ describe('OrganizationChartComponent (toggle follow-ups)', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [OrganizationChartComponent],
     template: `<med-organization-chart [value]="value" selectionMode="single" />`,
@@ -1249,6 +1267,7 @@ describe('OrganizationChartComponent (toggle follow-ups)', () => {
   }
 
   @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
     imports: [OrganizationChartComponent],
     template: `

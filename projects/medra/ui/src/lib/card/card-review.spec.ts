@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CardComponent } from './card.component';
 import { CardFooterDirective, CardHeaderDirective } from './card.directives';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CardComponent, CardHeaderDirective, CardFooterDirective],
   template: `
@@ -20,6 +21,7 @@ import { CardFooterDirective, CardHeaderDirective } from './card.directives';
 class NestedHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [CardComponent, CardHeaderDirective, CardFooterDirective],
   template: `

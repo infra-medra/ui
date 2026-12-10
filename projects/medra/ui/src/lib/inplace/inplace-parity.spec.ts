@@ -1,9 +1,10 @@
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InplaceComponent } from './inplace.component';
 import { InplaceContentDirective, InplaceDisplayDirective } from './inplace.directives';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InplaceComponent, InplaceDisplayDirective, InplaceContentDirective],
   template: `
@@ -37,6 +38,7 @@ class ProjectedHostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InplaceComponent, InplaceDisplayDirective],
   template: `
@@ -56,6 +58,7 @@ class TemplateHostComponent {
 
 // Binds no input, so scenarios relying on the library's defaults leave them unset.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InplaceComponent, InplaceDisplayDirective, InplaceContentDirective],
   template: `
@@ -68,6 +71,7 @@ class TemplateHostComponent {
 class UnboundHostComponent {}
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InplaceComponent, InplaceDisplayDirective, InplaceContentDirective],
   template: `

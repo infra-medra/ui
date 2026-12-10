@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { InplaceComponent } from './inplace.component';
 import { InplaceContentDirective, InplaceDisplayDirective } from './inplace.directives';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [InplaceComponent, InplaceDisplayDirective, InplaceContentDirective],
   template: `

@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProgressSpinnerComponent } from './progress-spinner.component';
 
 const CIRCUMFERENCE = 2 * Math.PI * 20;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ProgressSpinnerComponent],
   template: `
@@ -32,6 +33,7 @@ class HostComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [ProgressSpinnerComponent],
   template: `<med-progress-spinner />`,

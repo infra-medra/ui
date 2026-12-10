@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
@@ -56,6 +56,7 @@ describe('DataTableComponent responsive stack enhancements (DAT-050.S7, DAT-060.
     globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -104,6 +105,7 @@ describe('DataTableComponent responsive stack enhancements (DAT-050.S7, DAT-060.
     mockMatchMedia(true); // narrow viewport -> stacked
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -171,6 +173,7 @@ describe('DataTableComponent responsive stack enhancements (DAT-050.S7, DAT-060.
     mockMatchMedia(true);
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
@@ -210,6 +213,7 @@ describe('DataTableComponent responsive stack enhancements (DAT-050.S7, DAT-060.
     mockMatchMedia(true);
 
     @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
       standalone: true,
       imports: [DataTableComponent, TableColumnComponent],
       template: `
