@@ -1,13 +1,14 @@
 /// <reference types="vitest" />
 
+import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import { nitro } from 'nitro/vite';
 import tailwindcss from '@tailwindcss/vite';
-import { SECTIONS, itemUrl } from './src/app/nav/site-nav';
-import { ssrServerModePlugin } from './vite-ssr-server-mode';
+import { SECTIONS, itemUrl } from './src/app/nav/site-nav.ts';
+import { ssrServerModePlugin } from './vite-ssr-server-mode.ts';
 
 /**
  * Prerender list derived from the navigation model, so a page registered in
@@ -77,6 +78,14 @@ export default defineConfig(({ mode }) => ({
     // Resolves the "@medra.dev/ui" import to `../../dist/medra/ui` (see tsconfig.json),
     // the same alias @angular/build honors for the library's own builds.
     tsconfigPaths: true,
+  },
+  server: {
+    fs: {
+      // `nitro` is hoisted to the repo root's node_modules, outside this project.
+      // Analog only allows its own workspaceRoot (the cwd, i.e. projects/site), so
+      // Nitro's dev runner fails with ERR_LOAD_URL "Does the file exist?" without this.
+      allow: [fileURLToPath(new URL('../../', import.meta.url))],
+    },
   },
   ssr: {
     noExternal: ['@angular/cdk'],
