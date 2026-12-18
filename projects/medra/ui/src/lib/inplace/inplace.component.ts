@@ -16,7 +16,6 @@ import {
 import { ButtonDirective } from '../button/button.directive';
 import { IconComponent } from '../icon/icon.component';
 import { mergeClasses } from '../utils/merge-classes';
-import { InplaceContentDirective, InplaceDisplayDirective } from './inplace.directives';
 
 /** Context of Inplace's `#content` template. */
 export interface InplaceContentTemplateContext {
@@ -60,8 +59,6 @@ export interface InplaceContentTemplateContext {
     NgTemplateOutlet,
     ButtonDirective,
     IconComponent,
-    InplaceDisplayDirective,
-    InplaceContentDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },

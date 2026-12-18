@@ -126,7 +126,7 @@ With `selectionMode` `multiple`, the picker SHALL keep the panel open as days ar
 
 ### REQ DTP-007: Calendar navigation
 
-With `navigation` `calendar` (default) the panel SHALL open on a day grid of six weeks with weekday headers ordered from `firstDayOfWeek`, previous and next chevrons SHALL move by one month and SHALL be disabled when the adjacent month lies wholly outside the allowed range, and the header SHALL let the user step to month and year levels.
+With `navigation` `calendar` (default) the panel SHALL open on a day grid of six weeks with weekday headers ordered from `firstDayOfWeek`, previous and next chevrons SHALL move by one month and SHALL be disabled when the adjacent month lies wholly outside the allowed range, and the header label SHALL be a button that opens the year grid, from which picking a year leads to the month grid and picking a month returns to the day grid of that month and year.
 
 #### Scenario DTP-007.S1: First day
 
@@ -139,6 +139,12 @@ With `navigation` `calendar` (default) the panel SHALL open on a day grid of six
 - **Given** `minDate` is in the current month
 - **When** the user views that month
 - **Then** the previous-month chevron is disabled
+
+#### Scenario DTP-007.S3: Header year-first navigation
+
+- **Given** calendar mode on July 2026
+- **When** the user clicks the header, picks 1983, then April
+- **Then** the day grid for April 1983 is shown
 
 ### REQ DTP-008: Drilldown navigation
 
@@ -333,3 +339,16 @@ The `/docs/components/date-picker` page SHALL include interactive documentation 
 - **Given** the `/docs/components/date-picker` documentation page
 - **When** loaded in a real browser with zero console errors or hydration warnings
 - **Then** all new parity example sections (`Inline`, `Button Bar`, `Year Picker`, `Time Only`, `Date Template`, `Fluid`, `Filled`) render visibly with non-empty code blocks and interactive behavior
+
+### REQ DTP-024: Typed input mask
+While `maskInput` is true (default) in single-selection mode, typed text SHALL be reduced to its digits and reformatted with the separators of `dateFormat`, discarding digits beyond the format's capacity and zero-padding a day or month first digit that cannot start a two-digit value. With `maskInput` false the text SHALL be left untouched.
+
+#### Scenario DTP-024.S1: Digits become a formatted date
+- **Given** `dateFormat` is `dd/mm/yyyy`
+- **When** the user types `06041983`
+- **Then** the field shows `06/04/1983` and the value is 6 April 1983
+
+#### Scenario DTP-024.S2: Mask disabled
+- **Given** `maskInput` is false
+- **When** the user types `7/5/2026`
+- **Then** the field shows exactly `7/5/2026`

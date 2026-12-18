@@ -198,12 +198,12 @@ const YEAR_LIST_WINDOW = 100;
               } @else {
                 <span class="w-6"></span>
               }
-              @if (navigation() === 'drilldown') {
+              @if (pickerView() === 'year') {
+                <span class="text-sm font-semibold">{{ viewYear() }}</span>
+              } @else {
                 <button type="button" [disabled]="disabled()" class="rounded-sm px-2 py-1 text-sm font-semibold hover:bg-surface-100 dark:hover:bg-surface-700" (click)="goToYearView()">
                   {{ viewYear() }}
                 </button>
-              } @else {
-                <span class="text-sm font-semibold">{{ viewYear() }}</span>
               }
               @if (navigation() === 'calendar') {
                 <button
@@ -263,8 +263,8 @@ const YEAR_LIST_WINDOW = 100;
                       <span class="w-6"></span>
                     }
 
-                    @if (navigation() === 'drilldown' && offset === 0) {
-                      <button type="button" [disabled]="disabled()" class="rounded-sm px-2 py-1 text-sm font-semibold hover:bg-surface-100 dark:hover:bg-surface-700" (click)="goToMonthView()">
+                    @if (navigation() === 'drilldown' ? offset === 0 : true) {
+                      <button type="button" [disabled]="disabled()" class="rounded-sm px-2 py-1 text-sm font-semibold hover:bg-surface-100 dark:hover:bg-surface-700" (click)="navigation() === 'drilldown' ? goToMonthView() : goToYearView(offset)">
                         {{ monthYearLabelForOffset(offset) }}
                       </button>
                     } @else {
@@ -939,15 +939,28 @@ export class DatePickerPanelComponent implements OnInit {
   }
 
   protected goToMonthView(): void {
-    if (!this.disabled() && this.navigation() === 'drilldown') {
+    if (!this.disabled()) {
       this.view.set('month');
     }
   }
 
-  protected goToYearView(): void {
-    if (!this.disabled() && this.navigation() === 'drilldown') {
-      this.view.set('year');
+  /**
+   * Opens the year view from a header label. In `navigation="calendar"` the
+   * day header is clickable too (year -> month -> day), `monthOffset` being
+   * the visible month whose label was clicked when several are shown side by
+   * side.
+   */
+  protected goToYearView(monthOffset = 0): void {
+    if (this.disabled()) {
+      return;
     }
+    if (monthOffset !== 0) {
+      const shifted = dateFromAbsoluteMonth(this.viewYear() * 12 + this.viewMonth() + monthOffset, 1);
+      this.viewYear.set(shifted.getFullYear());
+      this.viewMonth.set(shifted.getMonth());
+    }
+    this.focusedYear.set(this.viewYear());
+    this.view.set('year');
   }
 
   protected onDayPointerDown(event: Event, cell: DateGridCell): void {

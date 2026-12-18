@@ -14,7 +14,7 @@
       "prefix": "med",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/medra/ui/tsconfig.lib.prod.json"
@@ -23,7 +23,17 @@
               "tsConfig": "projects/medra/ui/tsconfig.lib.json"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "outputPath": "dist/medra/ui",
+            "assets": [
+              {
+                "glob": "LICENSE",
+                "input": "projects/medra/ui",
+                "output": "."
+              }
+            ]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",

@@ -187,3 +187,64 @@ export function formatTime(date: Date, hourFormat: '12' | '24'): string {
   const period = date.getHours() < 12 ? 'AM' : 'PM';
   return `${hour12}:${minutes} ${period}`;
 }
+
+/**
+ * Applies an input mask derived from `format` to whatever the user typed:
+ * every non-digit is dropped, the remaining digits are distributed over the
+ * format's day/month/year fields and the format's literal separators are
+ * re-inserted between them (`'06041983'` with `'dd/mm/yyyy'` becomes
+ * `'06/04/1983'`). Digits beyond the format's capacity are discarded.
+ *
+ * Day and month fields auto-pad a first digit that can't start a two-digit
+ * value (`'5'` -> `'05'` for a day or a month, `'4'` for a day -> `'04'`),
+ * so the caret moves on to the next field without the user typing the zero.
+ * A literal is only emitted once a digit follows it, which keeps Backspace
+ * natural: deleting the last digit never gets the separator re-added.
+ */
+export function maskDateText(text: string, format: string): string {
+  const digits = text.replace(/\D/g, '');
+  let cursor = 0;
+  let out = '';
+  let pendingLiteral = '';
+  for (const token of tokenizeFormat(format)) {
+    if (token.kind === 'literal') {
+      pendingLiteral += token.value;
+      continue;
+    }
+    if (cursor >= digits.length) {
+      break;
+    }
+    let width: number = token.kind === 'year' ? token.digits : 2;
+    const firstDigit = Number(digits[cursor]);
+    if ((token.kind === 'day' && firstDigit > 3) || (token.kind === 'month' && firstDigit > 1)) {
+      width = 1;
+    }
+    const chunk = digits.slice(cursor, cursor + width);
+    cursor += chunk.length;
+    out += pendingLiteral + (width === 1 ? '0' + chunk : chunk);
+    pendingLiteral = '';
+  }
+  return out;
+}
+
+/** Number of digits in `text` before `position` — used to put the caret back after `maskDateText` rewrote the field. */
+export function digitsBefore(text: string, position: number): number {
+  return text.slice(0, position).replace(/\D/g, '').length;
+}
+
+/** Index in the masked `text` right after its `count`-th digit (`0` when `count` is `0`). */
+export function caretAfterDigits(text: string, count: number): number {
+  if (count <= 0) {
+    return 0;
+  }
+  let seen = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (/\d/.test(text[i])) {
+      seen++;
+      if (seen === count) {
+        return i + 1;
+      }
+    }
+  }
+  return text.length;
+}

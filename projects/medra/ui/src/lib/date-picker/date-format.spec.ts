@@ -1,4 +1,4 @@
-import { formatDate, formatRange, formatTime, parseDate, startOfDay } from './date-format';
+import { formatDate, formatRange, formatTime, maskDateText, parseDate, startOfDay } from './date-format';
 
 describe('formatDate', () => {
   it('formats mm/dd/yyyy with zero-padding', () => {
@@ -96,5 +96,40 @@ describe('startOfDay', () => {
     const result = startOfDay(original);
     expect(result).toEqual(new Date(2026, 6, 5, 0, 0, 0, 0));
     expect(original.getHours()).toBe(14);
+  });
+});
+
+describe('maskDateText', () => {
+  it('inserts the separators of the format while typing', () => {
+    expect(maskDateText('0', 'dd/mm/yyyy')).toBe('0');
+    expect(maskDateText('06', 'dd/mm/yyyy')).toBe('06');
+    expect(maskDateText('060', 'dd/mm/yyyy')).toBe('06/0');
+    expect(maskDateText('06041983', 'dd/mm/yyyy')).toBe('06/04/1983');
+  });
+
+  it('drops non-digits and anything beyond the format capacity', () => {
+    expect(maskDateText('06/04/1983999', 'dd/mm/yyyy')).toBe('06/04/1983');
+    expect(maskDateText('ab06-04', 'dd/mm/yyyy')).toBe('06/04');
+  });
+
+  it('follows the configured format order and separators', () => {
+    expect(maskDateText('19830406', 'yyyy-mm-dd')).toBe('1983-04-06');
+    expect(maskDateText('040683', 'mm.dd.yy')).toBe('04.06.83');
+  });
+
+  it('auto-pads a first digit that cannot start a two-digit day or month', () => {
+    expect(maskDateText('5', 'dd/mm/yyyy')).toBe('05');
+    expect(maskDateText('65', 'dd/mm/yyyy')).toBe('06/5'.replace('5', '05'));
+    expect(maskDateText('1', 'mm/dd/yyyy')).toBe('1');
+    expect(maskDateText('2', 'mm/dd/yyyy')).toBe('02');
+  });
+
+  it('does not re-add a separator once the last digit is deleted', () => {
+    expect(maskDateText('06/', 'dd/mm/yyyy')).toBe('06');
+  });
+
+  it('is idempotent', () => {
+    const once = maskDateText('06041983', 'dd/mm/yyyy');
+    expect(maskDateText(once, 'dd/mm/yyyy')).toBe(once);
   });
 });

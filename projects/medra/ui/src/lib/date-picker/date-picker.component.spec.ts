@@ -135,8 +135,26 @@ describe('DatePickerComponent', () => {
     expect(received).toEqual([new Date(2026, 6, 5)]);
   });
 
+  it('masks typed digits according to dateFormat and commits the date', () => {
+    const fixture = createDatePicker();
+    fixture.componentRef.setInput('dateFormat', 'dd/mm/yyyy');
+    fixture.detectChanges();
+    typeText(fixture, '06041983');
+    expect(trigger(fixture).value).toBe('06/04/1983');
+    expect(fixture.componentInstance.value()).toEqual(new Date(1983, 3, 6));
+  });
+
+  it('leaves typed text alone when maskInput is false', () => {
+    const fixture = createDatePicker();
+    fixture.componentRef.setInput('maskInput', false);
+    fixture.detectChanges();
+    typeText(fixture, '7/5/2026');
+    expect(trigger(fixture).value).toBe('7/5/2026');
+  });
+
   it('never commits unparseable text, and reverts the displayed text to the last committed value on blur', () => {
     const fixture = createDatePicker();
+    fixture.componentRef.setInput('maskInput', false);
     fixture.componentInstance.writeValue(new Date(2026, 6, 5));
     const received: DatePickerValue[] = [];
     fixture.componentInstance.registerOnChange((value) => received.push(value));

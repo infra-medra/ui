@@ -1,3 +1,5 @@
 ## Format
 
 `dateFormat` accepts numeric token strings such as `dd/mm/yy` or `yy-mm-dd` to control how dates are formatted and parsed in the input field. It is independent of `locale`, which only affects month and weekday names in the calendar panel.
+
+While typing, an input mask derived from `dateFormat` keeps only digits and inserts the separators for you: with `dd/mm/yyyy`, typing `06041983` produces `06/04/1983`. A day or month whose first digit cannot start a two-digit value is zero-padded (`5` becomes `05`). Set `[maskInput]="false"` to accept free text instead.

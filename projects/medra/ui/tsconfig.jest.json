@@ -3,6 +3,7 @@
   "compilerOptions": {
     "outDir": "../../../out-tsc/jest",
     "module": "esnext",
+    "esModuleInterop": true,
     "moduleResolution": "bundler",
     "types": ["jest", "node"]
   },

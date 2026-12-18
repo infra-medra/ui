@@ -53,7 +53,7 @@ describe('Docs site SSR server mode', () => {
 
   it('is registered in the site Vite config', () => {
     const source = fs.readFileSync(VITE_CONFIG_FILE, 'utf8');
-    expect(source).toMatch(/import \{ ssrServerModePlugin \} from '\.\/vite-ssr-server-mode'/);
+    expect(source).toMatch(/import \{ ssrServerModePlugin \} from '\.\/vite-ssr-server-mode\.ts'/);
     expect(source).toMatch(/plugins:\s*\[[\s\S]*ssrServerModePlugin\(\)/);
   });
 });

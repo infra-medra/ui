@@ -8,6 +8,7 @@ import { DatePickerComponent } from '@medra.dev/ui';
   templateUrl: './date-picker-format.demo.html',
 })
 export class DatePickerFormatDemo {
+  protected maskedDate: Date | null = null;
   protected shortDate: Date | null = new Date(2026, 4, 15);
   protected isoDate: Date | null = new Date(2026, 4, 15);
 }

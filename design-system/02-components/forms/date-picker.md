@@ -20,6 +20,7 @@ Range mode's input is `readOnly` (still focusable/keyboard-openable, just not fr
 | `selectionMode` | `DatePickerSelectionMode` | `'single'` | `date-picker.component.ts:107` |
 | `navigation` | `'calendar' \| 'drilldown'` | `'calendar'` | `date-picker.component.ts:108` |
 | `dateFormat` | `string` | `'mm/dd/yyyy'` | Governs typed/displayed value formatting only — `date-picker.component.ts:109` |
+| `maskInput` | `boolean` | `true` | Input mask derived from `dateFormat` while typing (digits only, separators inserted, day/month first digit zero-padded when it can't start a two-digit value); `false` accepts free text — `date-picker.component.ts`, `maskDateText` in `date-format.ts` |
 | `locale` | `string` | `'en-US'` | Drives `Intl`-based month/weekday names in the calendar chrome only — `date-picker.component.ts:110` |
 | `firstDayOfWeek` | `number` | `0` | `date-picker.component.ts:111` |
 | `rangeSeparator` | `string` | `' - '` | `date-picker.component.ts:112` |

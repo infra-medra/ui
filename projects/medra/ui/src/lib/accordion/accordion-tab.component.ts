@@ -36,7 +36,7 @@ export interface AccordionToggleIconContext {
 @Component({
   selector: 'med-accordion-tab',
   standalone: true,
-  imports: [NgTemplateOutlet, IconComponent, AccordionTabHeaderDirective],
+  imports: [NgTemplateOutlet, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block border-b border-surface-200 last:border-b-0 dark:border-surface-700' },
   template: `

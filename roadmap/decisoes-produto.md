@@ -66,3 +66,6 @@
 
 ### 2026-11-19
 - **Mudança de modelo**: a MedraUi deixa de ser um produto comercial e passa a ser uma biblioteca **pública e de código aberto, sob licença MIT**, sem license key, sem cobrança e sem servidor de licença. Removidos o módulo `license` de `@medra.dev/ui` (e a dependência `jose`), o `license-server` e o painel do cliente.
+
+### 2026-12-18
+- **DatePicker: cabeçalho clicável e máscara de digitação** (feedback do usuário ao tentar selecionar 06/04/1983): no modo `navigation="calendar"` (padrão) o título do cabeçalho agora abre a grade de anos, seguida da grade de meses e do calendário (fluxo ano→mês→dia como no PrimeNG), mantendo as setas de mês; o rótulo do ano na grade de meses também sobe para a grade de anos. Antes só o modo `drilldown` tinha esse caminho. Novo input `maskInput` (padrão `true`): a digitação aplica uma máscara derivada de `dateFormat` (só dígitos, separadores inseridos automaticamente, primeiro dígito de dia/mês que não abre número de dois dígitos recebe zero à esquerda). `[maskInput]="false"` mantém texto livre.

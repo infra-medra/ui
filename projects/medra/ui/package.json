@@ -28,6 +28,8 @@
   },
   "sideEffects": false,
   "exports": {
+    ".": "./src/public-api.ts",
+    "./router": "./router/src/public-api.ts",
     "./styles.css": "./styles.css"
   }
 }
