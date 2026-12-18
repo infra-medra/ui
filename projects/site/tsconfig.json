@@ -2,7 +2,6 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
     "paths": {
       "@medra.dev/ui": ["../../dist/medra/ui"],
       "@medra.dev/ui/router": ["../../dist/medra/ui/router"]
@@ -16,7 +15,6 @@
     "noFallthroughCasesInSwitch": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
