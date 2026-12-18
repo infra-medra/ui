@@ -9,7 +9,7 @@ import { FieldVariant, InputTextSize, inputTextVariants } from '../input-text/in
 import { SELECT_PANEL_CLASS } from '../select/select.styles';
 import { DATE_PICKER_TRAILING_PADDING_REM } from './date-picker.styles';
 import { DatePickerPanelComponent } from './date-picker-panel.component';
-import { formatDate, formatRange, formatTime, parseDate, startOfDay } from './date-format';
+import { caretAfterDigits, digitsBefore, formatDate, formatRange, formatTime, maskDateText, parseDate, startOfDay } from './date-format';
 import { DatePickerDateTemplateContext, DatePickerSelectionMode, DatePickerValue, DatePickerView, DateRange } from './date-picker.types';
 
 let nextDatePickerId = 0;
@@ -198,6 +198,8 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
   readonly navigation = input<'calendar' | 'drilldown'>('calendar');
   readonly inline = input(false, { transform: booleanAttribute });
   readonly dateFormat = input('mm/dd/yyyy');
+  /** Applies an input mask derived from `dateFormat` while typing (digits only, separators inserted automatically). Set to `false` to accept free text. */
+  readonly maskInput = input(true, { transform: booleanAttribute });
   readonly locale = input('en-US');
   readonly firstDayOfWeek = input(0, { transform: numberAttribute });
   readonly rangeSeparator = input(' - ');
@@ -371,7 +373,20 @@ export class DatePickerComponent implements ControlValueAccessor, OnDestroy {
   });
 
   protected onInput(event: Event): void {
-    const text = (event.target as HTMLInputElement).value;
+    const element = event.target as HTMLInputElement;
+    let text = element.value;
+    if (this.maskInput()) {
+      const caret = element.selectionStart ?? text.length;
+      const masked = maskDateText(text, this.dateFormat());
+      if (masked !== text) {
+        const caretAtEnd = caret >= text.length;
+        const digitsLeft = digitsBefore(text, caret);
+        element.value = masked;
+        const position = caretAtEnd ? masked.length : caretAfterDigits(masked, digitsLeft);
+        element.setSelectionRange(position, position);
+        text = masked;
+      }
+    }
     this.editingText.set(true);
     this.rawText.set(text);
     const parsed = parseDate(text, this.dateFormat());

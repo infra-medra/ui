@@ -176,7 +176,7 @@ describe('DatePickerPanelComponent - calendar mode (day grid)', () => {
     });
     const buttons = fixture.nativeElement.querySelectorAll('button');
     expect((buttons[0] as HTMLButtonElement).disabled).toBe(true); // previous month
-    expect((buttons[1] as HTMLButtonElement).disabled).toBe(true); // next month
+    expect((buttons[2] as HTMLButtonElement).disabled).toBe(true); // next month (buttons[1] is the clickable header)
   });
 
   describe('disabledDates / disabledDays', () => {
@@ -326,7 +326,7 @@ describe('DatePickerPanelComponent - calendar mode (day grid)', () => {
 
     it('the next chevron slides the whole window forward by one month, not by the full span', () => {
       const fixture = createPanel({ initialViewDate: new Date(2026, 6, 15), numberOfMonths: 2 });
-      const nextButton = fixture.nativeElement.querySelectorAll('button')[1] as HTMLButtonElement; // only offset 0 renders the previous/next chevrons
+      const nextButton = fixture.nativeElement.querySelectorAll('button')[2] as HTMLButtonElement; // only offset 0 renders the previous/next chevrons; [1] is the clickable header
       nextButton.click();
       fixture.detectChanges();
 
@@ -713,5 +713,41 @@ describe('DatePickerPanelComponent - parity features (DTP-017..DTP-021)', () => 
     expect(todayCell!.textContent?.trim()).toBe('15!');
     expect(todayCell!.getAttribute('data-today')).toBe('true');
     expect(todayCell!.getAttribute('data-outside')).toBe('false');
+  });
+});
+
+describe('DatePickerPanelComponent - calendar mode header drill-down', () => {
+  it('picks a year, then a month, then lands on that month in the day grid', () => {
+    const fixture = createPanel({ initialViewDate: new Date(2026, 6, 15), autoFocus: false });
+    fixture.detectChanges();
+    const header = Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>).find((b) => b.textContent?.includes('2026'))!;
+    expect(header).toBeTruthy();
+    header.click();
+    fixture.detectChanges();
+
+    // Decade grid containing 2026 -> go back to the 1980s.
+    const prev = fixture.nativeElement.querySelector('button[aria-label]') as HTMLButtonElement;
+    prev.click();
+    prev.click();
+    prev.click();
+    prev.click();
+    fixture.detectChanges();
+    const yearCell = Array.from(fixture.nativeElement.querySelectorAll('[role="gridcell"]') as NodeListOf<HTMLElement>).find((c) => c.textContent?.trim() === '1983')!;
+    yearCell.dispatchEvent(new Event('pointerdown', { cancelable: true }));
+    fixture.detectChanges();
+
+    const monthCells = fixture.nativeElement.querySelectorAll('[role="gridcell"]') as NodeListOf<HTMLElement>;
+    expect(monthCells.length).toBe(12);
+    monthCells[3].dispatchEvent(new Event('pointerdown', { cancelable: true }));
+    fixture.detectChanges();
+
+    const dayCell = fixture.nativeElement.querySelector('[id$="-day-1983-3-6"]') as HTMLElement;
+    expect(dayCell).toBeTruthy();
+  });
+
+  it('keeps the previous/next chevrons in the day header', () => {
+    const fixture = createPanel({ autoFocus: false });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('button[aria-label]').length).toBeGreaterThanOrEqual(2);
   });
 });
