@@ -34,15 +34,17 @@ import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
  * collapse (including `collapseAll()`) possible from outside the tree.
  */
 @Component({
-  selector: 'med-panel-menu-node',
+  selector: 'li[med-panel-menu-node]',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // The host *is* the `<li>`, so every `<ul>` has `<li>` children directly (axe `list` / `listitem`:
+  // custom-element wrappers, `role="none"`/`"presentation"` and `<li role="separator">` are all rejected
+  // as direct list children). A separator row is a plain list item holding a `role="separator"` element.
   imports: [IconComponent, PanelMenuNodeComponent, MenuRouterLinkDirective],
   template: `
     @if (item().separator) {
-      <li role="separator" class="my-1 h-px bg-surface-200 dark:bg-surface-700" [style.marginInlineStart.rem]="level() * 1.25"></li>
+      <div role="separator" class="my-1 h-px bg-surface-200 dark:bg-surface-700" [style.marginInlineStart.rem]="level() * 1.25"></div>
     } @else if (hasChildren()) {
-      <li>
         <button
           type="button"
           [disabled]="item().disabled"
@@ -60,19 +62,18 @@ import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
         @if (expanded()) {
           <ul>
             @for (child of shownChildren(); track $index) {
-              <med-panel-menu-node
+              <li
+                med-panel-menu-node
                 [item]="child"
                 [level]="level() + 1"
                 [expandedItems]="expandedItems()"
                 (activated)="activated.emit($event)"
                 (toggleRequested)="toggleRequested.emit($event)"
-              />
+              ></li>
             }
           </ul>
         }
-      </li>
     } @else if (item().routerLink !== undefined && !item().disabled) {
-      <li>
         <a
           [medMenuRouterLink]="item()"
           [target]="item().target ?? null"
@@ -88,9 +89,7 @@ import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
             <span class="shrink-0 rounded-full bg-surface-100 px-1.5 py-0.5 text-xs font-medium text-surface-600 dark:bg-surface-700 dark:text-surface-300">{{ item().badge }}</span>
           }
         </a>
-      </li>
     } @else if (item().url && !item().disabled) {
-      <li>
         <a
           [href]="item().url!"
           [target]="item().target ?? null"
@@ -106,9 +105,7 @@ import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
             <span class="shrink-0 rounded-full bg-surface-100 px-1.5 py-0.5 text-xs font-medium text-surface-600 dark:bg-surface-700 dark:text-surface-300">{{ item().badge }}</span>
           }
         </a>
-      </li>
     } @else {
-      <li>
         <button
           type="button"
           [disabled]="item().disabled"
@@ -124,7 +121,6 @@ import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
             <span class="shrink-0 rounded-full bg-surface-100 px-1.5 py-0.5 text-xs font-medium text-surface-600 dark:bg-surface-700 dark:text-surface-300">{{ item().badge }}</span>
           }
         </button>
-      </li>
     }
   `,
 })

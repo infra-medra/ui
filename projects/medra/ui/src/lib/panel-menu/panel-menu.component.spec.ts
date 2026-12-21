@@ -263,4 +263,17 @@ describe('PanelMenuComponent', () => {
       expect(buttonByText(fixture, 'Undo')).toBeUndefined();
     });
   });
+
+  it('keeps list structure valid: every <ul> has only <li> children and separators sit inside a list item', () => {
+    const fixture = create();
+    buttonByText(fixture, 'File').click();
+    fixture.detectChanges();
+    const lists = Array.from(fixture.nativeElement.querySelectorAll('ul')) as HTMLElement[];
+    expect(lists.length).toBeGreaterThan(1);
+    for (const list of lists) {
+      expect(Array.from(list.children).every((child) => child.tagName === 'LI' && !child.hasAttribute('role'))).toBe(true);
+    }
+    const separator = fixture.nativeElement.querySelector('[role="separator"]') as HTMLElement;
+    expect(separator.parentElement?.tagName).toBe('LI');
+  });
 });
