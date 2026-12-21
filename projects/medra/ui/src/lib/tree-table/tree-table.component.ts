@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, contentChildren, input, linkedSignal, model, numberAttribute, output, signal, viewChild, viewChildren, inject } from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
-import { IconComponent } from '../icon/icon.component';
-import { PaginatorComponent } from '../paginator/paginator.component';
-import { TableSortMeta, TableSortMode, TableSortOrder } from '../data-table/data-table.types';
-import { TableColumnComponent } from '../data-table/table-column.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { PaginatorComponent } from '@medra.dev/ui/paginator';
+import { TableSortMeta, TableSortMode, TableSortOrder } from '@medra.dev/ui/data-table';
+import { TableColumnComponent } from '@medra.dev/ui/data-table';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { TreeTableNode, TreeTableNodeContextMenuEvent } from './tree-table.types';
 
 interface VisibleRow<T> {

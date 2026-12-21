@@ -18,17 +18,17 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ChipComponent } from '../chip/chip.component';
-import { IconComponent } from '../icon/icon.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { FieldVariant } from '../input-text/input-text.styles';
-import { mergeClasses } from '../utils/merge-classes';
-import { SelectPanelComponent } from '../select/select-panel.component';
-import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '../select/select.styles';
-import { SelectFilterEvent, SelectFilterMatchMode } from '../select/select.types';
+import { ChipComponent } from '@medra.dev/ui/chip';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { FieldVariant } from '@medra.dev/ui/input-text';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { SelectPanelComponent } from '@medra.dev/ui/select';
+import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '@medra.dev/ui/select';
+import { SelectFilterEvent, SelectFilterMatchMode } from '@medra.dev/ui/select';
 import { MultiSelectChangeEvent, MultiSelectChipRemoveEvent, MultiSelectChipRemoveLabelFn, MultiSelectSelectAllEvent, MultiSelectValueContext } from './multi-select.types';
-import { SelectOption, SelectOptionContext, SelectOptionDisabled, SelectOptionsInput } from '../select/select.types';
-import { isSameOptionValue, normalizeSelectOptions } from '../select/select-options';
+import { SelectOption, SelectOptionContext, SelectOptionDisabled, SelectOptionsInput } from '@medra.dev/ui/select';
+import { isSameOptionValue, normalizeSelectOptions } from '@medra.dev/ui/select';
 
 let nextMultiSelectId = 0;
 

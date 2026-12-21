@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { SOLID_SEVERITY_TEXT } from '../button/button.styles';
+import { SOLID_SEVERITY_TEXT } from '@medra.dev/ui/button';
 
 export type RatingSize = 'sm' | 'default' | 'lg';
 

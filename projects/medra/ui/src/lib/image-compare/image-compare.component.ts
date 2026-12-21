@@ -14,8 +14,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 let nextId = 0;
 

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { InputTextSize } from '../input-text/input-text.styles';
+import { InputTextSize } from '@medra.dev/ui/input-text';
 
 /** Space reserved on the input for the overlaid mask-toggle button — same rationale as DatePicker's own trailing-padding constant. */
 export const PASSWORD_TOGGLE_TRAILING_PADDING_REM: Record<InputTextSize, string> = {

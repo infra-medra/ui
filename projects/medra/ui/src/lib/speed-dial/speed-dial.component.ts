@@ -18,14 +18,14 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { ButtonSeverity, buttonVariants } from '../button/button.styles';
-import { IconComponent } from '../icon/icon.component';
-import { InactiveLinkScopeDirective } from '../menu/inactive-link-scope.directive';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { MenuItem } from '../menu/menu.types';
-import { RippleDirective } from '../ripple/ripple.directive';
-import { TooltipDirective, TooltipPosition } from '../tooltip/tooltip.directive';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, buttonVariants } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { InactiveLinkScopeDirective } from '@medra.dev/ui/menu';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { RippleDirective } from '@medra.dev/ui/ripple';
+import { TooltipDirective, TooltipPosition } from '@medra.dev/ui/tooltip';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   DIRECTION_CLOSED_OFFSET_CLASS,
   DIRECTION_CONTAINER_CLASS,

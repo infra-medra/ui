@@ -2,8 +2,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { IconComponent } from '../icon/icon.component';
-import { MenuItem } from '../menu/menu.types';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MenuItem } from '@medra.dev/ui/menu';
 import { SplitButtonComponent } from './split-button.component';
 
 @Component({

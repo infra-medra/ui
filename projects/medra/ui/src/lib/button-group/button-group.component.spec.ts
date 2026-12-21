@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ButtonDirective } from '../button/button.directive';
+import { ButtonDirective } from '@medra.dev/ui/button';
 import { ButtonGroupComponent } from './button-group.component';
 import { buttonGroupVariants } from './button-group.styles';
 

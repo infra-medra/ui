@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, booleanAttribute, computed, contentChildren, effect, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { TabComponent } from './tab.component';
 
 let nextTabsId = 0;

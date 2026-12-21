@@ -18,12 +18,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { FieldVariant } from '../input-text/input-text.styles';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '../select/select.styles';
-import { TreeNode, TreeSelectionMode } from '../tree/tree.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { FieldVariant } from '@medra.dev/ui/input-text';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '@medra.dev/ui/select';
+import { TreeNode, TreeSelectionMode } from '@medra.dev/ui/tree';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { TreeSelectPanelComponent } from './tree-select-panel.component';
 
 export type TreeSelectValue = TreeNode | readonly TreeNode[] | null;

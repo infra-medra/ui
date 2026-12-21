@@ -1,11 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, signal, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ButtonSize, INVALID_RING_CLASS, buttonVariants } from '../button/button.styles';
-import { MED_FLUID_CONTEXT } from '../fluid/fluid.directive';
-import { RippleDirective } from '../ripple/ripple.directive';
-import { SelectOption } from '../select/select.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSize, INVALID_RING_CLASS, buttonVariants } from '@medra.dev/ui/button';
+import { MED_FLUID_CONTEXT } from '@medra.dev/ui/fluid';
+import { RippleDirective } from '@medra.dev/ui/ripple';
+import { SelectOption } from '@medra.dev/ui/select';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Context passed to the optional `#item` template for each option button. */
 export interface SelectButtonItemContext<T = unknown> {

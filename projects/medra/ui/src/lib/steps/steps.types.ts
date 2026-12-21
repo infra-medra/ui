@@ -1,4 +1,4 @@
-import type { MenuItemRouterLink } from '../menu/menu-link';
+import type { MenuItemRouterLink } from '@medra.dev/ui/menu';
 import type { StepState } from './steps.styles';
 
 export interface StepItem {

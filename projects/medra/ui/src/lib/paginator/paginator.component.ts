@@ -18,10 +18,10 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { SelectComponent } from '../select/select.component';
-import { SelectOption } from '../select/select.types';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { SelectComponent } from '@medra.dev/ui/select';
+import { SelectOption } from '@medra.dev/ui/select';
 import { DEFAULT_SUMMARY_LABEL } from './paginator-defaults';
 
 export interface PaginatorPageEvent {

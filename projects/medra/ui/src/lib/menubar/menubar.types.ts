@@ -1,4 +1,4 @@
-import { MenuItem } from '../menu/menu.types';
+import { MenuItem } from '@medra.dev/ui/menu';
 
 /**
  * A top-level Menubar entry. Extends `MenuItem` with one extra field:

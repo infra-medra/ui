@@ -4,7 +4,7 @@ import {
   MED_MENU_LINK_STRATEGY,
   MENU_ROUTER_LINK_MISSING_MESSAGE,
   MenuLinkStrategy,
-} from '../menu/menu-link';
+} from '@medra.dev/ui/menu';
 import { StepsComponent } from './steps.component';
 import { StepItem } from './steps.types';
 

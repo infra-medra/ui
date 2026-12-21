@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MegaMenuComponent } from '../mega-menu/mega-menu.component';
-import { MenubarComponent } from '../menubar/menubar.component';
-import { PanelMenuComponent } from '../panel-menu/panel-menu.component';
-import { TabMenuComponent } from '../tab-menu/tab-menu.component';
-import { TieredMenuComponent } from '../tiered-menu/tiered-menu.component';
+import { MegaMenuComponent } from '@medra.dev/ui/mega-menu';
+import { MenubarComponent } from '@medra.dev/ui/menubar';
+import { PanelMenuComponent } from '@medra.dev/ui/panel-menu';
+import { TabMenuComponent } from '@medra.dev/ui/tab-menu';
+import { TieredMenuComponent } from '@medra.dev/ui/tiered-menu';
 import { MenuComponent } from './menu.component';
 import { MenuItem } from './menu.types';
 

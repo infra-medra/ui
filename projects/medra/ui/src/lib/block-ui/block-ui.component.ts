@@ -17,10 +17,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
-import { DEFAULT_BACKDROP_CLASS } from '../overlay/overlay-defaults';
-import { ProgressSpinnerComponent } from '../progress-spinner/progress-spinner.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { OverlayService, OverlayTemplateHandle } from '@medra.dev/ui/overlay';
+import { DEFAULT_BACKDROP_CLASS } from '@medra.dev/ui/overlay';
+import { ProgressSpinnerComponent } from '@medra.dev/ui/progress-spinner';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 const MASK_CLASS =
   'absolute inset-0 z-10 flex items-center justify-center bg-surface-0/70 backdrop-blur-[1px] dark:bg-surface-900/70';

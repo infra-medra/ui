@@ -7,9 +7,9 @@ import {
   input,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { MESSAGE_SEVERITY_ICON, MessageSeverity, MessageSize } from '../message/message.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MESSAGE_SEVERITY_ICON, MessageSeverity, MessageSize } from '@medra.dev/ui/message';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Text color per severity: there is no card background, so the severity tone goes on the text itself. */
 const TEXT_CLASS: Record<MessageSeverity, string> = {

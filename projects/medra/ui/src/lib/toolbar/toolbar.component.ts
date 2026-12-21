@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { ToolbarCenterDirective } from './toolbar.directives';
 
 const START_CLASS = 'flex flex-1 flex-wrap items-center gap-2';

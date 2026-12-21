@@ -6,7 +6,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Keys that scroll the panel by `step`, as `[axis, direction]`. */
 const STEP_KEYS: Record<string, ['top' | 'left', 1 | -1]> = {

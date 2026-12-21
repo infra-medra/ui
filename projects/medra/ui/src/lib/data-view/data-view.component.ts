@@ -15,17 +15,17 @@ import {
   untracked,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { InputTextDirective } from '../input-text/input-text.directive';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { InputTextDirective } from '@medra.dev/ui/input-text';
 import {
   PaginatorComponent,
   PaginatorDropdownOptionContext,
   PaginatorPageEvent,
   PaginatorRowsPerPageOption,
   PaginatorTemplateContext,
-} from '../paginator/paginator.component';
-import { DEFAULT_SUMMARY_LABEL } from '../paginator/paginator-defaults';
-import { mergeClasses } from '../utils/merge-classes';
+} from '@medra.dev/ui/paginator';
+import { DEFAULT_SUMMARY_LABEL } from '@medra.dev/ui/paginator';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   DataViewItemTemplateContext,
   DataViewLayout,

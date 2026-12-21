@@ -1,6 +1,6 @@
 import { Directive, computed, input } from '@angular/core';
 import { cva } from 'class-variance-authority';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 export type InputGroupAddonSize = 'sm' | 'default' | 'lg';
 

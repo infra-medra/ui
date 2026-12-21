@@ -1,10 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, computed, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { IconComponent } from '../icon/icon.component';
-import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
-import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { selectOptionVariants } from '../select/select.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MENU_PANEL_CLASS } from '@medra.dev/ui/menu';
+import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { selectOptionVariants } from '@medra.dev/ui/select';
 import { CascadeSelectOption, CascadeSelectOptionContext } from './cascade-select.types';
 
 let nextCascadePanelId = 0;

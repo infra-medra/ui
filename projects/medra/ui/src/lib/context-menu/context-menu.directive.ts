@@ -1,11 +1,11 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Directive, ElementRef, OnDestroy, PLATFORM_ID, TemplateRef, booleanAttribute, effect, inject, input, numberAttribute, output } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
-import { MenuItem } from '../menu/menu.types';
-import { ConnectedOverlayOpenOptions, OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { TieredMenuPanelComponent } from '../tiered-menu/tiered-menu-panel.component';
-import { TieredMenuItem, TieredMenuItemContext } from '../tiered-menu/tiered-menu.types';
+import { MENU_PANEL_CLASS } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { ConnectedOverlayOpenOptions, OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { TieredMenuPanelComponent } from '@medra.dev/ui/tiered-menu';
+import { TieredMenuItem, TieredMenuItemContext } from '@medra.dev/ui/tiered-menu';
 
 let nextContextMenuId = 0;
 

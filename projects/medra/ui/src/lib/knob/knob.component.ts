@@ -11,9 +11,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ButtonSeverity, SOLID_SEVERITY_TEXT } from '../button/button.styles';
-import { roundToStepPrecision } from '../input-number/number-format';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, SOLID_SEVERITY_TEXT } from '@medra.dev/ui/button';
+import { roundToStepPrecision } from '@medra.dev/ui/input-number';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Degrees, in the convention 0° = 3 o'clock, 90° = 6 o'clock (SVG's y-axis points down, so angles increase clockwise). */
 const START_ANGLE = 135;

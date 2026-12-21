@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, input, model, output } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartNodeComponent } from './org-chart-node.component';
 import { OrgChartHost } from './organization-chart.tokens';
 import {

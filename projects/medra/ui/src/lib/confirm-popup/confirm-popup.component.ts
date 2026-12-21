@@ -9,8 +9,8 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { ButtonSeverity } from '../button/button.styles';
-import { MessageSeverity } from '../message/message.styles';
+import { ButtonSeverity } from '@medra.dev/ui/button';
+import { MessageSeverity } from '@medra.dev/ui/message';
 import { ConfirmPopupService } from './confirm-popup.service';
 import { ConfirmPopupData } from './confirm-popup.types';
 

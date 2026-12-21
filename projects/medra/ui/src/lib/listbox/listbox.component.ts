@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, afterNextRender, booleanAttribute, computed, contentChild, forwardRef, input, output, signal } from '@angular/core';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { SelectPanelComponent } from '../select/select-panel.component';
-import { selectCheckboxIndicatorVariants, selectOptionVariants } from '../select/select.styles';
-import { isSameOptionValue, normalizeSelectOptions } from '../select/select-options';
-import { SelectFilterEvent, SelectFilterMatchMode, SelectOption, SelectOptionContext, SelectOptionDisabled, SelectOptionsInput } from '../select/select.types';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { SelectPanelComponent } from '@medra.dev/ui/select';
+import { selectCheckboxIndicatorVariants, selectOptionVariants } from '@medra.dev/ui/select';
+import { isSameOptionValue, normalizeSelectOptions } from '@medra.dev/ui/select';
+import { SelectFilterEvent, SelectFilterMatchMode, SelectOption, SelectOptionContext, SelectOptionDisabled, SelectOptionsInput } from '@medra.dev/ui/select';
 import { ListboxChangeEvent, ListboxOptionEvent, ListboxSelectAllEvent } from './listbox.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 let nextListboxId = 0;
 

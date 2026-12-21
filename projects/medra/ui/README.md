@@ -52,6 +52,28 @@ import { ButtonDirective } from '@medra.dev/ui';
 export class Example {}
 ```
 
+## Code splitting with secondary entry points
+
+Every component family is also published as its own entry point, named after its folder:
+`@medra.dev/ui/button`, `@medra.dev/ui/icon`, `@medra.dev/ui/data-table`, `@medra.dev/ui/date-picker`,
+and so on (`@medra.dev/ui/router` is unchanged). Importing from the barrel (`@medra.dev/ui`) keeps
+working exactly as before, but bundlers cannot split the library across lazy routes through it:
+once the initial bundle uses any symbol from the barrel, the rest of the library tends to land in a
+shared initial chunk. To keep heavy components (data table, date picker, ...) out of the initial
+bundle, import them by subpath:
+
+```ts
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+// in a lazy route only:
+import { DataTableComponent } from '@medra.dev/ui/data-table';
+```
+
+In a measured Angular 22 production build, an app with a Button/Icon shell and one lazy data-table
+route went from a 716 kB initial bundle (barrel imports) to 308 kB with the data table in its own lazy chunk.
+Entry points may also expose internal helpers that the barrel keeps private; treat anything not
+exported from `@medra.dev/ui` as unstable.
+
 ## Theming & dark mode
 
 - **Dark mode:** toggle the `dark` class on `<html>` (`document.documentElement.classList.toggle('dark')`).

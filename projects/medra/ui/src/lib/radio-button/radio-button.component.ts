@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FieldVariant } from '../input-text/input-text.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { FieldVariant } from '@medra.dev/ui/input-text';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { DOT_SIZE_CLASS, RadioButtonSize, radioRingVariants } from './radio-button.styles';
 
 /**

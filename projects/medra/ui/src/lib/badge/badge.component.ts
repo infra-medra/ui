@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
-import { ButtonSeverity, FILLED_SEVERITY_CLASSES } from '../button/button.styles';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { ButtonSeverity, FILLED_SEVERITY_CLASSES } from '@medra.dev/ui/button';
 
 export type BadgeSize = 'sm' | 'default' | 'lg' | 'xl';
 

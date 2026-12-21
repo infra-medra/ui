@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { SpeedDialComponent } from './speed-dial.component';
-import { MenuItem } from '../menu/menu.types';
+import { MenuItem } from '@medra.dev/ui/menu';
 
 const editSpy = jest.fn();
 const deleteSpy = jest.fn();

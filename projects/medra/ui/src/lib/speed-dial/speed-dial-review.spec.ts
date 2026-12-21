@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
-import { MenuItem } from '../menu/menu.types';
+import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
 import { SpeedDialComponent } from './speed-dial.component';
 
 @Component({

@@ -1,7 +1,7 @@
 import { Component, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { MessageComponent } from './message.component';
 import { MessageSize } from './message.styles';
 

@@ -1,9 +1,9 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { DatePickerComponent } from '../date-picker/date-picker.component';
-import { IconComponent } from '../icon/icon.component';
-import { MultiSelectComponent } from '../multi-select/multi-select.component';
+import { DatePickerComponent } from '@medra.dev/ui/date-picker';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MultiSelectComponent } from '@medra.dev/ui/multi-select';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
 import { TableColumnFilters } from './data-table.types';

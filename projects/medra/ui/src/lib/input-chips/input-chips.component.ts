@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, booleanAttribute, computed, forwardRef, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ChipComponent } from '../chip/chip.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { ChipComponent } from '@medra.dev/ui/chip';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { InputChipsSize, inputChipsWrapperVariants } from './input-chips.styles';
 
 /**

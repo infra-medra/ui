@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { MESSAGE_SEVERITY_ICON, MESSAGE_SEVERITY_ICON_CLASS } from '../message/message.styles';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { MESSAGE_SEVERITY_ICON, MESSAGE_SEVERITY_ICON_CLASS } from '@medra.dev/ui/message';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
 import type { ConfirmPopupComponent } from './confirm-popup.component';
 import { ConfirmPopupContentComponent } from './confirm-popup-content.component';
 import { ConfirmPopupOptions } from './confirm-popup.types';

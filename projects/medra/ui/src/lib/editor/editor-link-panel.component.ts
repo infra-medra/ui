@@ -1,5 +1,5 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
-import { ButtonDirective } from '../button/button.directive';
+import { ButtonDirective } from '@medra.dev/ui/button';
 
 /**
  * Internal overlay content for `EditorComponent`'s link-insertion toolbar

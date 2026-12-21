@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, TemplateRef, computed, contentChild, input, output, signal } from '@angular/core';
-import { ButtonSeverity, SOLID_SEVERITY_LABEL_CLASSES } from '../button/button.styles';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, SOLID_SEVERITY_LABEL_CLASSES } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { AVATAR_ICON_SIZE_CLASS, AVATAR_SHAPE_CLASS, AvatarShape, AVATAR_SIZE_CLASS, AvatarSize } from './avatar.styles';
 
 /**

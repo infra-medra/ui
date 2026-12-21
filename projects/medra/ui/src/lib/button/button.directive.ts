@@ -1,6 +1,6 @@
 import { DestroyRef, Directive, ElementRef, Renderer2, booleanAttribute, computed, effect, inject, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
-import { RippleDirective } from '../ripple/ripple.directive';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { RippleDirective } from '@medra.dev/ui/ripple';
 import { ButtonSeverity, ButtonSize, ButtonStyleVariant, INVALID_RING_CLASS, PLAIN_CLASS, RAISED_CLASS, SOLID_SEVERITY_LABEL_CLASSES, buttonVariants } from './button.styles';
 
 /**

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PanelMenuComponent } from './panel-menu.component';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 
 const renameSpy = jest.fn();
 const deleteSpy = jest.fn();

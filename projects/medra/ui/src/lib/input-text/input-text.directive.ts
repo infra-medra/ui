@@ -1,7 +1,7 @@
 import { Directive, ElementRef, booleanAttribute, computed, forwardRef, inject, input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MED_FLUID_CONTEXT } from '../fluid/fluid.directive';
-import { mergeClasses } from '../utils/merge-classes';
+import { MED_FLUID_CONTEXT } from '@medra.dev/ui/fluid';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { FieldVariant, InputTextSize, inputTextVariants } from './input-text.styles';
 
 /**

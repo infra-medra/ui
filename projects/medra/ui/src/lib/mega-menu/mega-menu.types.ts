@@ -1,4 +1,4 @@
-import { MenuItem } from '../menu/menu.types';
+import { MenuItem } from '@medra.dev/ui/menu';
 
 /** One column inside a top-level MegaMenu item's panel — a flat `items` list, no further nesting (a mega menu column is a simple list in every real-world reference; deeper nesting is TieredMenu's job, not this component's). */
 export interface MegaMenuColumn {

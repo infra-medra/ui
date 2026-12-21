@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, input, model, viewChildren } from '@angular/core';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { visibleEntries } from '../menu/menu-visibility';
-import { MenuItem } from '../menu/menu.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { visibleEntries } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /**
  * TabMenu primitive (Tier 4, last item — completes Tier 4). Visually the

@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, input, output, signal, viewChild } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { IconComponent } from '../icon/icon.component';
-import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { selectOptionVariants } from '../select/select.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { selectOptionVariants } from '@medra.dev/ui/select';
 import { MenuRouterLinkDirective } from './menu-router-link.directive';
 import { visibleGroups, visibleItems } from './menu-visibility';
 import { MenuItem, MenuItemGroup } from './menu.types';

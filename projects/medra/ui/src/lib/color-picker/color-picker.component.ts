@@ -1,7 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttribute, computed, effect, forwardRef, inject, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { ColorPickerPanelComponent } from './color-picker-panel.component';
 import { Hsb, hexToHsb, hexToRgb, hsbToHex, hsbToHsbString, parseHsbString, parseRgbString, rgbToHex, rgbToRgbString } from './color-picker.utils';
 

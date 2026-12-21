@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Direction the events flow in: top to bottom (`vertical`) or left to right (`horizontal`). */
 export type TimelineLayout = 'vertical' | 'horizontal';

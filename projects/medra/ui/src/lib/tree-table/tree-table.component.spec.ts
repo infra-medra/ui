@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TableColumnComponent } from '../data-table/table-column.component';
+import { TableColumnComponent } from '@medra.dev/ui/data-table';
 import { TreeTableComponent } from './tree-table.component';
 import { TreeTableNode } from './tree-table.types';
 

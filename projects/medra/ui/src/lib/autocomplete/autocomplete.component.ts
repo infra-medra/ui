@@ -17,15 +17,15 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { ChipComponent } from '../chip/chip.component';
-import { IconComponent } from '../icon/icon.component';
-import { ProgressSpinnerComponent } from '../progress-spinner/progress-spinner.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
-import { InputTextSize, inputTextVariants } from '../input-text/input-text.styles';
-import { inputChipsWrapperVariants } from '../input-chips/input-chips.styles';
-import { SELECT_PANEL_CLASS } from '../select/select.styles';
-import { SelectOption } from '../select/select.types';
+import { ChipComponent } from '@medra.dev/ui/chip';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ProgressSpinnerComponent } from '@medra.dev/ui/progress-spinner';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { InputTextSize, inputTextVariants } from '@medra.dev/ui/input-text';
+import { inputChipsWrapperVariants } from '@medra.dev/ui/input-chips';
+import { SELECT_PANEL_CLASS } from '@medra.dev/ui/select';
+import { SelectOption } from '@medra.dev/ui/select';
 import { AutocompletePanelComponent } from './autocomplete-panel.component';
 import { AutocompleteGroupContext, AutocompleteItemContext } from './autocomplete.types';
 

@@ -2,7 +2,7 @@ import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 
 const ITEMS: TieredMenuItem[] = [{ label: 'Rename' }, { label: 'Delete' }];
 

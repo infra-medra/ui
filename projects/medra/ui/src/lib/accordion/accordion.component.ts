@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, contentChildren, effect, input, model, output } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { AccordionTabComponent } from './accordion-tab.component';
 import { AccordionHost, AccordionTabLike } from './accordion.tokens';
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, TemplateRef, booleanAttribute, contentChild, inject, input, output } from '@angular/core';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
 import { MenuPanelComponent, openMenuPanel } from './menu-panel.component';
 import { MenuItem, MenuItemGroup } from './menu.types';
 

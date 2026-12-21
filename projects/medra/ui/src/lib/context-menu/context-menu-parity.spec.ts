@@ -2,8 +2,8 @@ import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
-import { TieredMenuComponent } from '../tiered-menu/tiered-menu.component';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { TieredMenuComponent } from '@medra.dev/ui/tiered-menu';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 
 const ITEMS: TieredMenuItem[] = [
   { label: 'Share', items: [{ label: 'Copy link' }, { label: 'Email' }] },

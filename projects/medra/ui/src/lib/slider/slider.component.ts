@@ -11,8 +11,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { roundToStepPrecision } from '../input-number/number-format';
-import { mergeClasses } from '../utils/merge-classes';
+import { roundToStepPrecision } from '@medra.dev/ui/input-number';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { SliderOrientation, SliderSize, sliderThumbVariants, trackBarVariants, trackFillVariants, trackWrapperVariants } from './slider.styles';
 import { SliderRange, SliderValue } from './slider.types';
 

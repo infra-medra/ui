@@ -1,7 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, output, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { ButtonDirective } from '../button/button.directive';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ButtonDirective } from '@medra.dev/ui/button';
 import { ConfirmPopupData } from './confirm-popup.types';
 
 /**

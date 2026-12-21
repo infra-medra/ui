@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { DialogRef } from '../dialog/dialog.tokens';
-import { DialogService } from '../dialog/dialog.service';
-import { MESSAGE_SEVERITY_ICON, MESSAGE_SEVERITY_ICON_CLASS } from '../message/message.styles';
+import { DialogRef } from '@medra.dev/ui/dialog';
+import { DialogService } from '@medra.dev/ui/dialog';
+import { MESSAGE_SEVERITY_ICON, MESSAGE_SEVERITY_ICON_CLASS } from '@medra.dev/ui/message';
 import type { ConfirmDialogComponent } from './confirm-dialog.component';
 import { ConfirmDialogOptions } from './confirm-dialog.types';
 import { ConfirmDialogContentComponent } from './confirm-dialog-content.component';

@@ -1,5 +1,5 @@
 import { Directive, ElementRef, Renderer2, effect, inject, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Accepted class binding types for ClassNamesDirective. */
 export type ClassNamesValue =

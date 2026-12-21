@@ -2,9 +2,9 @@ import { OverlayModule } from '@angular/cdk/overlay';
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
-import { MenuItem } from '../menu/menu.types';
-import { TooltipDirective, type TooltipPosition } from '../tooltip/tooltip.directive';
+import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { TooltipDirective, type TooltipPosition } from '@medra.dev/ui/tooltip';
 import { DockComponent, DockPosition } from './dock.component';
 
 const reportsCommand = jest.fn();

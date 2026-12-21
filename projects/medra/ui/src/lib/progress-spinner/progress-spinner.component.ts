@@ -6,8 +6,8 @@ import {
   input,
   numberAttribute,
 } from '@angular/core';
-import { ButtonSeverity, SOLID_SEVERITY_TEXT } from '../button/button.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, SOLID_SEVERITY_TEXT } from '@medra.dev/ui/button';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { PROGRESS_SPINNER_SIZE_CLASS, ProgressSpinnerSize } from './progress-spinner.styles';
 
 /** Circumference of the 20-unit radius circle in the 50x50 view box. */

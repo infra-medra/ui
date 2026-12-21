@@ -1,4 +1,4 @@
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /** Context of the `#item` template of `med-autocomplete`: the suggestion is the implicit value. */
 export interface AutocompleteItemContext<T = unknown> {

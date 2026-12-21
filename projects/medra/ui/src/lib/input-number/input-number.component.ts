@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, forwardRef, input, numberAttribute, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
-import { FieldVariant, InputTextSize, inputTextVariants } from '../input-text/input-text.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { FieldVariant, InputTextSize, inputTextVariants } from '@medra.dev/ui/input-text';
 import { INPUT_NUMBER_STACKED_TRAILING_PADDING_REM, InputNumberButtonLayout, stepButtonVariants } from './input-number.styles';
 import { InputNumberCurrencyDisplay, InputNumberMode, NumberFormatOptions, formatNumber, parseNumber, roundToStepPrecision } from './number-format';
 

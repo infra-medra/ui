@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ListboxComponent } from './listbox.component';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 // jsdom has no layout, so `cdk-virtual-scroll-viewport` measures a zero-height
 // viewport and renders no rows. Give it a real measured size so the rendered

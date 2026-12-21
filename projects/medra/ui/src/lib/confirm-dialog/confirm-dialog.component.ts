@@ -9,9 +9,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { ButtonSeverity } from '../button/button.styles';
-import { MessageSeverity } from '../message/message.styles';
-import { GlobalOverlayPosition } from '../overlay/overlay.service';
+import { ButtonSeverity } from '@medra.dev/ui/button';
+import { MessageSeverity } from '@medra.dev/ui/message';
+import { GlobalOverlayPosition } from '@medra.dev/ui/overlay';
 import { ConfirmDialogService } from './confirm-dialog.service';
 import { ConfirmDialogData } from './confirm-dialog.types';
 

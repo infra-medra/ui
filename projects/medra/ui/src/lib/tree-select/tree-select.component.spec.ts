@@ -1,9 +1,9 @@
 import { Component, getDebugNode, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { TreeComponent } from '../tree/tree.component';
+import { TreeComponent } from '@medra.dev/ui/tree';
 import { TreeSelectComponent } from './tree-select.component';
-import { TreeNode } from '../tree/tree.types';
+import { TreeNode } from '@medra.dev/ui/tree';
 
 const OPTIONS: TreeNode[] = [
   {

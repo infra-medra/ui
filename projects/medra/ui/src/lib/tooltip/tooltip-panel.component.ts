@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, TemplateRef, computed, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 const PANEL_BASE_CLASS =
   'max-w-xs rounded-md bg-surface-900 px-2 py-1 text-xs text-surface-0 shadow-overlay-sm dark:bg-surface-700';

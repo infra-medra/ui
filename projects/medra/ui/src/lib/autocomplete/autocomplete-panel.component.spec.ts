@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { AutocompletePanelComponent } from './autocomplete-panel.component';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 const FRUITS: SelectOption<string>[] = [
   { label: 'Apple', value: 'apple' },

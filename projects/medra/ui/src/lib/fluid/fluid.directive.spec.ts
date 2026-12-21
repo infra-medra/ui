@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Fluid, FluidDirective, MED_FLUID_CONTEXT } from './fluid.directive';
-import { InputTextDirective } from '../input-text/input-text.directive';
+import { InputTextDirective } from '@medra.dev/ui/input-text';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,

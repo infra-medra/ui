@@ -16,10 +16,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { GlobalOverlayPosition, OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { GlobalOverlayPosition, OverlayService, OverlayTemplateHandle } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 let nextDeclarativeDialogId = 0;
 
