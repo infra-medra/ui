@@ -209,7 +209,7 @@ describe('PaginatorComponent', () => {
 
   it('role="toolbar" wraps Prev, the page buttons, and Next as a single group', () => {
     const fixture = create(35, 10);
-    expect(fixture.nativeElement.querySelector('ul[role="toolbar"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('div[role="toolbar"]')).not.toBeNull();
   });
 
   it('roving tabindex: only one control is in the Tab order at a time, defaulting to the current page', () => {
@@ -745,5 +745,12 @@ describe('PaginatorComponent parity features', () => {
         expect(icon.classList.contains('size-4')).toBe(true);
       }
     });
+  });
+
+  it('does not use list markup inside the toolbar (a toolbar strips list semantics, so <li> would be orphaned)', () => {
+    const fixture = create(100);
+    const toolbar = fixture.nativeElement.querySelector('[role="toolbar"]') as HTMLElement;
+    expect(toolbar.querySelector('ul, ol, li')).toBeNull();
+    expect(toolbar.querySelectorAll('button').length).toBeGreaterThan(0);
   });
 });

@@ -117,9 +117,9 @@ const SHOW_ALL = 'all' as const;
       @if (showSummary() && totalRecords() > 0) {
         <span aria-live="polite" class="text-surface-500 dark:text-surface-400">{{ summaryLabel() }}</span>
       }
-      <ul class="flex items-center gap-1" role="toolbar" [attr.aria-label]="ariaLabel()">
+      <div class="flex items-center gap-1" role="toolbar" [attr.aria-label]="ariaLabel()">
         @if (showFirstLastIcon()) {
-          <li>
+          <div>
             <button
               #navButton
               medButton
@@ -136,9 +136,9 @@ const SHOW_ALL = 'all' as const;
             >
               <med-icon [name]="firstPageIcon()" variant="mini" class="size-4" />
             </button>
-          </li>
+          </div>
         }
-        <li>
+        <div>
           <button
             #navButton
             medButton
@@ -155,9 +155,9 @@ const SHOW_ALL = 'all' as const;
           >
             <med-icon [name]="previousPageIcon()" variant="mini" class="size-4" />
           </button>
-        </li>
+        </div>
         @for (page of renderedPages(); track page; let i = $index) {
-          <li>
+          <div>
             <button
               #navButton
               medButton
@@ -175,9 +175,9 @@ const SHOW_ALL = 'all' as const;
             >
               {{ formatNumber(page + 1) }}
             </button>
-          </li>
+          </div>
         }
-        <li>
+        <div>
           <button
             #navButton
             medButton
@@ -194,9 +194,9 @@ const SHOW_ALL = 'all' as const;
           >
             <med-icon [name]="nextPageIcon()" variant="mini" class="size-4" />
           </button>
-        </li>
+        </div>
         @if (showFirstLastIcon()) {
-          <li>
+          <div>
             <button
               #navButton
               medButton
@@ -213,9 +213,9 @@ const SHOW_ALL = 'all' as const;
             >
               <med-icon [name]="lastPageIcon()" variant="mini" class="size-4" />
             </button>
-          </li>
+          </div>
         }
-      </ul>
+      </div>
       @if (showJumpToPageInput()) {
         <label class="flex items-center gap-1.5 text-surface-500 dark:text-surface-400">
           {{ jumpToPageLabel() }}

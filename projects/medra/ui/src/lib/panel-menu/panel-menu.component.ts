@@ -36,12 +36,13 @@ import { PanelMenuNodeComponent } from './panel-menu-node.component';
   template: `
     <ul [attr.aria-label]="ariaLabel()">
       @for (item of shownItems(); track $index) {
-        <med-panel-menu-node
+        <li
+          med-panel-menu-node
           [item]="item"
           [expandedItems]="expandedItems()"
           (activated)="itemSelect.emit($event)"
           (toggleRequested)="onToggleRequested($event)"
-        />
+        ></li>
       }
     </ul>
   `,
