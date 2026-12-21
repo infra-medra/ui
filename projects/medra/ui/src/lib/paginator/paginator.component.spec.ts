@@ -2,7 +2,7 @@ import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { PaginatorComponent, PaginatorPageEvent } from './paginator.component';
 
 function create(totalRecords: number, rows = 10) {

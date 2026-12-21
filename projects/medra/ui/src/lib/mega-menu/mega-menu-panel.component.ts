@@ -1,9 +1,9 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, computed, input, output, signal, viewChild } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { selectOptionVariants } from '../select/select.styles';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { visibleItems } from '../menu/menu-visibility';
-import { MenuItem } from '../menu/menu.types';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { selectOptionVariants } from '@medra.dev/ui/select';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { visibleItems } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
 import { MegaMenuColumn } from './mega-menu.types';
 
 /**

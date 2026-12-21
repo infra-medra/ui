@@ -2,11 +2,11 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, SecurityContext, afterRenderEffect, booleanAttribute, computed, forwardRef, inject, input, model, signal, viewChild, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { SELECT_PANEL_CLASS } from '../select/select.styles';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { SELECT_PANEL_CLASS } from '@medra.dev/ui/select';
 import { EditorLinkPanelComponent } from './editor-link-panel.component';
 
 type ToolbarCommand = 'bold' | 'italic' | 'underline' | 'insertUnorderedList' | 'insertOrderedList' | 'undo' | 'redo';

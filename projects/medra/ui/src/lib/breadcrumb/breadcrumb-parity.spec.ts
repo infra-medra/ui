@@ -1,6 +1,6 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
+import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '@medra.dev/ui/menu';
 import { BreadcrumbComponent } from './breadcrumb.component';
 import { BreadcrumbHomeItem, BreadcrumbItem } from './breadcrumb.types';
 

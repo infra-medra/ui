@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewContainerRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { ButtonDirective } from '../button/button.directive';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ButtonDirective } from '@medra.dev/ui/button';
 import { DIALOG_REF, DIALOG_SHELL_OPTIONS } from './dialog.tokens';
 
 let nextHeaderId = 0;

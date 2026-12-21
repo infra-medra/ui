@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { visibleItems } from '../menu/menu-visibility';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { visibleItems } from '@medra.dev/ui/menu';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 
 /**
  * One node of `<med-panel-menu>`'s tree — recursive (lists itself in its

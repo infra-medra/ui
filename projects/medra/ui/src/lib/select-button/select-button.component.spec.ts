@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { FluidDirective } from '../fluid/fluid.directive';
-import { SelectOption } from '../select/select.types';
+import { FluidDirective } from '@medra.dev/ui/fluid';
+import { SelectOption } from '@medra.dev/ui/select';
 import { SelectButtonComponent } from './select-button.component';
 
 const OPTIONS: SelectOption<string>[] = [

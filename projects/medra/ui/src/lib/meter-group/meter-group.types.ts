@@ -1,4 +1,4 @@
-import { ButtonSeverity } from '../button/button.styles';
+import { ButtonSeverity } from '@medra.dev/ui/button';
 
 export interface MeterItem {
   readonly label: string;

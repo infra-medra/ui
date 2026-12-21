@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
-import { InputTextSize, inputTextVariants } from '../input-text/input-text.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { InputTextSize, inputTextVariants } from '@medra.dev/ui/input-text';
 import {
   PASSWORD_CLEAR_AND_TOGGLE_TRAILING_PADDING_REM,
   PASSWORD_CLEAR_TRAILING_PADDING_REM,

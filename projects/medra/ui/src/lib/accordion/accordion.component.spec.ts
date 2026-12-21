@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { AccordionTabHeaderDirective } from './accordion-tab.directives';
 import { AccordionTabComponent } from './accordion-tab.component';
 import { AccordionComponent } from './accordion.component';

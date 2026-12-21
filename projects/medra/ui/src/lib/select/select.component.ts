@@ -19,10 +19,10 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
-import { FieldVariant, inputTextVariants } from '../input-text/input-text.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { FieldVariant, inputTextVariants } from '@medra.dev/ui/input-text';
 import { isSameOptionValue, normalizeSelectOptions } from './select-options';
 import { SelectPanelComponent } from './select-panel.component';
 import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from './select.styles';

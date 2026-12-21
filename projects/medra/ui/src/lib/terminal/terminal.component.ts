@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, computed, input, output, signal, viewChild } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { TerminalLine } from './terminal.types';
 
 /**

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, booleanAttribute, inject, input, output } from '@angular/core';
-import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
-import { MenuItem } from '../menu/menu.types';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { MENU_PANEL_CLASS } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
 import { TieredMenuPanelComponent } from './tiered-menu-panel.component';
 import { TieredMenuItem } from './tiered-menu.types';
 

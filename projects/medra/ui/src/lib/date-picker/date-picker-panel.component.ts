@@ -1,7 +1,7 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, TemplateRef, booleanAttribute, computed, effect, inject, input, numberAttribute, output, signal, viewChild, viewChildren } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { selectOptionVariants } from '../select/select.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { selectOptionVariants } from '@medra.dev/ui/select';
 import { startOfDay } from './date-format';
 import { dayCellVariants, monthCellVariants } from './date-picker.styles';
 import { DatePickerDateTemplateContext, DatePickerSelectionMode, DatePickerView, DateRange } from './date-picker.types';

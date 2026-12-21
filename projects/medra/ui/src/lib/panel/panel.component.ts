@@ -12,9 +12,9 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   PanelFooterDirective,
   PanelHeaderDirective,

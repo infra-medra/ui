@@ -1,13 +1,13 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { IconComponent } from '../icon/icon.component';
-import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { selectOptionVariants } from '../select/select.styles';
-import { MENU_PANEL_CLASS } from '../menu/menu-panel.component';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { visibleItems } from '../menu/menu-visibility';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ConnectedOverlayOrigin, OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { selectOptionVariants } from '@medra.dev/ui/select';
+import { MENU_PANEL_CLASS } from '@medra.dev/ui/menu';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { visibleItems } from '@medra.dev/ui/menu';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { TieredMenuItem, TieredMenuItemContext } from './tiered-menu.types';
 
 let nextTieredPanelId = 0;

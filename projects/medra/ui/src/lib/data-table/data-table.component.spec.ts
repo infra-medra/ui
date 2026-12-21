@@ -1,14 +1,14 @@
 import { Component, DebugElement, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { ContextMenuDirective } from '../context-menu/context-menu.directive';
-import { IconComponent } from '../icon/icon.component';
-import { MenuItem } from '../menu/menu.types';
-import { SelectComponent } from '../select/select.component';
+import { ContextMenuDirective } from '@medra.dev/ui/context-menu';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { SelectComponent } from '@medra.dev/ui/select';
 import { DataTableComponent } from './data-table.component';
 import { TableColumnComponent } from './table-column.component';
 import { TableColumnFilter, TableColumnFilters, TableContextMenuSelectEvent, TableFilterMatchMode, TableLazyLoadEvent } from './data-table.types';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
 function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {

@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, input, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { ToggleSwitchSize, thumbVariants, trackVariants } from './toggle-switch.styles';
 
 /** Template context exposed to `#handle` inside `ToggleSwitchComponent`. */

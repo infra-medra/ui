@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, model, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { ButtonSize, INVALID_RING_CLASS, buttonVariants } from '../button/button.styles';
-import { RippleDirective } from '../ripple/ripple.directive';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ButtonSize, INVALID_RING_CLASS, buttonVariants } from '@medra.dev/ui/button';
+import { RippleDirective } from '@medra.dev/ui/ripple';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /**
  * ToggleButton primitive (Tier 2). A labeled two-state button — the

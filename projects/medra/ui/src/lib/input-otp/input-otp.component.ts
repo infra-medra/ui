@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, input, numberAttribute, signal, viewChildren } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FieldVariant } from '../input-text/input-text.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { FieldVariant } from '@medra.dev/ui/input-text';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { InputOtpSize, otpBoxVariants } from './input-otp.styles';
 
 /**

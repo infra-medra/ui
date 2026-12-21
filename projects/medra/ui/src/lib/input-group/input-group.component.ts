@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /**
  * InputGroup primitive (Tier 3): a flex wrapper that visually joins an

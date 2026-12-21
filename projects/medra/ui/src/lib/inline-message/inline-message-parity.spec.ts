@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { IconComponent } from '../icon/icon.component';
-import { MessageSeverity } from '../message/message.styles';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MessageSeverity } from '@medra.dev/ui/message';
 import { InlineMessageComponent } from './inline-message.component';
 
 @Component({

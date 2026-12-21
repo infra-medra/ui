@@ -13,9 +13,9 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { ImagePreviewComponent } from './image-preview.component';
 
 /** Context of Image's `#image` template. */

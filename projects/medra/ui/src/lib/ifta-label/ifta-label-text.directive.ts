@@ -1,5 +1,5 @@
 import { Directive, computed, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** The small, always-visible top label inside `<med-ifta-label>` — `<label medIftaLabelText for="...">`. */
 @Directive({

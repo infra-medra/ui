@@ -19,9 +19,9 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { ImageComponent } from '../image/image.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ImageComponent } from '@medra.dev/ui/image';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { GalleriaItem, GalleriaPosition, GalleriaResponsiveOption } from './galleria.types';
 
 const THUMB_SIZE_PX = 56;

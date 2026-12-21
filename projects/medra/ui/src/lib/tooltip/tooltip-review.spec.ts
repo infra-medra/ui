@@ -1,7 +1,7 @@
 import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { OverlayService } from '../overlay/overlay.service';
+import { OverlayService } from '@medra.dev/ui/overlay';
 import { TooltipDirective } from './tooltip.directive';
 
 @Component({

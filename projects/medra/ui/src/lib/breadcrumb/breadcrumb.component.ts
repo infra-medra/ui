@@ -8,11 +8,11 @@ import {
   output,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { InactiveLinkScopeDirective } from '../menu/inactive-link-scope.directive';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { MenuItem } from '../menu/menu.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { InactiveLinkScopeDirective } from '@medra.dev/ui/menu';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { BreadcrumbHomeItem, BreadcrumbItem, BreadcrumbItemContext } from './breadcrumb.types';
 
 // `length:` tells tailwind-merge the variable is a ring width, so it is not dropped as a conflict with the ring color.

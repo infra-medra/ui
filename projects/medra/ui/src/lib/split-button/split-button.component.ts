@@ -1,12 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, contentChild, inject, input, output, signal, viewChild } from '@angular/core';
-import { ButtonSeverity, ButtonSize, ButtonStyleVariant, buttonVariants } from '../button/button.styles';
-import { IconComponent } from '../icon/icon.component';
-import { MenuPanelComponent, openMenuPanel } from '../menu/menu-panel.component';
-import { MenuItem } from '../menu/menu.types';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { RippleDirective } from '../ripple/ripple.directive';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, ButtonSize, ButtonStyleVariant, buttonVariants } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MenuPanelComponent, openMenuPanel } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { RippleDirective } from '@medra.dev/ui/ripple';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 let nextSplitButtonId = 0;
 

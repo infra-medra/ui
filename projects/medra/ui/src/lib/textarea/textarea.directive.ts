@@ -1,7 +1,7 @@
 import { Directive, ElementRef, afterNextRender, booleanAttribute, computed, forwardRef, inject, input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { mergeClasses } from '../utils/merge-classes';
-import { FieldVariant, InputTextSize, inputTextVariants } from '../input-text/input-text.styles';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { FieldVariant, InputTextSize, inputTextVariants } from '@medra.dev/ui/input-text';
 
 /**
  * Textarea primitive (Tier 1). Same attribute-directive pattern as

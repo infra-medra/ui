@@ -21,8 +21,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** One breakpoint tier for `responsiveOptions`; `breakpoint` is a pixel length such as `'768px'`, compared with `window.innerWidth`. */
 export interface CarouselResponsiveOption {

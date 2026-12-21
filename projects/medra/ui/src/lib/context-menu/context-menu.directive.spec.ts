@@ -2,8 +2,8 @@ import { Component, PLATFORM_ID, ViewChild, ChangeDetectionStrategy } from '@ang
 import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { ContextMenuDirective } from './context-menu.directive';
-import { MenuItem } from '../menu/menu.types';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,

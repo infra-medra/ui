@@ -10,6 +10,7 @@ module.exports = {
   moduleNameMapper: {
     '^@medra.dev/ui$': '<rootDir>/projects/medra/ui/src/public-api.ts',
     '^@medra.dev/ui/router$': '<rootDir>/projects/medra/ui/router/src/public-api.ts',
+    '^@medra.dev/ui/([a-z0-9-]+)$': '<rootDir>/projects/medra/ui/src/lib/$1/index.ts',
   },
   transform: {
     '^.+\\.(ts|mts|mjs|js|html)$': [

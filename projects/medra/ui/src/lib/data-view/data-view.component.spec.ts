@@ -2,8 +2,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DataViewComponent } from './data-view.component';
-import { SelectComponent } from '../select/select.component';
-import { SelectOption } from '../select/select.types';
+import { SelectComponent } from '@medra.dev/ui/select';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /** Picks the option at `index` in the embedded paginator's page-size `med-select`, by keyboard (jsdom does not lay out its virtualized option rows). */
 function choosePageSize(fixture: ComponentFixture<unknown>, index: number): void {

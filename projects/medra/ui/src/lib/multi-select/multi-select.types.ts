@@ -1,4 +1,4 @@
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /** Payload of `selectionChanged`: the whole new list of chosen values and the option that was toggled. */
 export interface MultiSelectChangeEvent<T = unknown> {

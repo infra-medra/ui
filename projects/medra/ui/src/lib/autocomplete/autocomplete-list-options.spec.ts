@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { AutocompleteComponent } from './autocomplete.component';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /** List options of the autocomplete: UI-018.S1 (autoHighlight), UI-018.S2 and UI-018.S3 (unique). */
 

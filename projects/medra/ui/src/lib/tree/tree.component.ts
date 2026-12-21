@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, numberAttribute, input, model, output, signal, viewChild, inject } from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { TreeNodeTemplateDirective } from './tree-node-template.directive';
 import { TreeNodeComponent } from './tree-node.component';
 import { TreeHost } from './tree.tokens';

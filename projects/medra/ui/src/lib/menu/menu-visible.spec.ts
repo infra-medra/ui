@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { MegaMenuComponent } from '../mega-menu/mega-menu.component';
-import { MegaMenuItem } from '../mega-menu/mega-menu.types';
-import { MenubarComponent } from '../menubar/menubar.component';
-import { MenubarItem } from '../menubar/menubar.types';
-import { PanelMenuComponent } from '../panel-menu/panel-menu.component';
-import { TabMenuComponent } from '../tab-menu/tab-menu.component';
-import { TieredMenuComponent } from '../tiered-menu/tiered-menu.component';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { MegaMenuComponent } from '@medra.dev/ui/mega-menu';
+import { MegaMenuItem } from '@medra.dev/ui/mega-menu';
+import { MenubarComponent } from '@medra.dev/ui/menubar';
+import { MenubarItem } from '@medra.dev/ui/menubar';
+import { PanelMenuComponent } from '@medra.dev/ui/panel-menu';
+import { TabMenuComponent } from '@medra.dev/ui/tab-menu';
+import { TieredMenuComponent } from '@medra.dev/ui/tiered-menu';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 import { MenuComponent } from './menu.component';
 import { MenuItem, MenuItemGroup } from './menu.types';
 

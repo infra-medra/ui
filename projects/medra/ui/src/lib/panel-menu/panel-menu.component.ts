@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { visibleItems } from '../menu/menu-visibility';
-import { MenuItem } from '../menu/menu.types';
-import { TieredMenuItem } from '../tiered-menu/tiered-menu.types';
+import { visibleItems } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { TieredMenuItem } from '@medra.dev/ui/tiered-menu';
 import { PanelMenuNodeComponent } from './panel-menu-node.component';
 
 /**

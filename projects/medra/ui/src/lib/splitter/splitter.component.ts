@@ -14,7 +14,7 @@ import {
   numberAttribute,
   output,
 } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { SplitterGutterComponent } from './splitter-gutter.component';
 import { SplitterPanelComponent } from './splitter-panel.component';
 import { SplitterGutterLike, SplitterHost } from './splitter.tokens';

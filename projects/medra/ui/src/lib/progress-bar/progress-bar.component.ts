@@ -9,8 +9,8 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { ButtonSeverity, SOLID_SEVERITY_BG } from '../button/button.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, SOLID_SEVERITY_BG } from '@medra.dev/ui/button';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   PROGRESS_BAR_INSIDE_TEXT_CLASS,
   PROGRESS_BAR_INSIDE_TRACK_SIZE_CLASS,

@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, booleanAttri
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Subscription } from 'rxjs';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { RejectedFile, formatFileSize, matchesAccept } from './file-upload.utils';
 
 export type FileUploadStatus = 'pending' | 'uploading' | 'done' | 'error';

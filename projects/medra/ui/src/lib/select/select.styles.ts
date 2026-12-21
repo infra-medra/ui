@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { InputTextSize } from '../input-text/input-text.styles';
+import { InputTextSize } from '@medra.dev/ui/input-text';
 
 export type SelectSize = InputTextSize;
 

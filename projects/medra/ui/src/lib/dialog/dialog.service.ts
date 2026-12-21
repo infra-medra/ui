@@ -1,7 +1,7 @@
 import { ComponentType } from '@angular/cdk/portal';
 import { Injectable, Injector, inject } from '@angular/core';
 import { Subject } from 'rxjs';
-import { GlobalOverlayPosition, OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { GlobalOverlayPosition, OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
 import { DIALOG_DATA, DIALOG_REF, DIALOG_SHELL_OPTIONS, DialogRef } from './dialog.tokens';
 import { DialogShellComponent } from './dialog-shell.component';
 

@@ -1,7 +1,7 @@
 import { Component, Directive, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '../menu/menu-link';
+import { MED_MENU_LINK_STRATEGY, MenuLinkStrategy } from '@medra.dev/ui/menu';
 import { BreadcrumbComponent } from './breadcrumb.component';
 import { BreadcrumbItem } from './breadcrumb.types';
 

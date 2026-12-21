@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { RatingComponent } from './rating.component';
 
 function buttons(fixture: { nativeElement: HTMLElement }): HTMLButtonElement[] {

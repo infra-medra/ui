@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, WritableSignal, booleanAttribute, computed, contentChild, contentChildren, inject, input, model, output, signal, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { isSameOptionValue, matchesFilter } from '../select/select-options';
-import { selectCheckboxIndicatorVariants } from '../select/select.styles';
-import { SelectFilterMatchMode } from '../select/select.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { isSameOptionValue, matchesFilter } from '@medra.dev/ui/select';
+import { selectCheckboxIndicatorVariants } from '@medra.dev/ui/select';
+import { SelectFilterMatchMode } from '@medra.dev/ui/select';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { PickListFilterEvent, PickListFilterOptions, PickListFilterTemplateContext, PickListItemTemplateContext } from './pick-list.types';
 
 type ListKey = 'source' | 'target';

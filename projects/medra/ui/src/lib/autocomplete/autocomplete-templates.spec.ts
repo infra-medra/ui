@@ -2,7 +2,7 @@ import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { AutocompleteComponent } from './autocomplete.component';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /** Consumer templates for the list: UI-019.S1 (#item), UI-019.S2 (#group), UI-019.S3 (#empty), UI-019.S4 (#loader). */
 

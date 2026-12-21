@@ -8,7 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { SplitterHost } from './splitter.tokens';
 import { SplitterOrientation } from './splitter.types';
 

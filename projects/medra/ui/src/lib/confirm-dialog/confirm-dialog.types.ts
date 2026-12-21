@@ -1,7 +1,7 @@
 import { TemplateRef } from '@angular/core';
-import { MessageSeverity } from '../message/message.styles';
-import { ButtonSeverity } from '../button/button.styles';
-import { GlobalOverlayPosition } from '../overlay/overlay.service';
+import { MessageSeverity } from '@medra.dev/ui/message';
+import { ButtonSeverity } from '@medra.dev/ui/button';
+import { GlobalOverlayPosition } from '@medra.dev/ui/overlay';
 
 export interface ConfirmDialogOptions {
   /** Exact key targeting a declarative `<med-confirm-dialog key="...">` host (`M-04`). */

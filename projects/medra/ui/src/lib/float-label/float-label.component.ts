@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, effect, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { FloatLabelTextDirective, FloatLabelVariant } from './float-label-text.directive';
 
 /**

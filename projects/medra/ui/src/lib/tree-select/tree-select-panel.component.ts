@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, TemplateRef, input, output } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { TreeComponent } from '../tree/tree.component';
-import { TreeNode, TreeSelectionMode } from '../tree/tree.types';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { TreeComponent } from '@medra.dev/ui/tree';
+import { TreeNode, TreeSelectionMode } from '@medra.dev/ui/tree';
 
 /**
  * Internal overlay content for TreeSelect (not part of the public API —

@@ -24,8 +24,8 @@ import {
   CdkVirtualForOf,
   CdkVirtualScrollViewport,
 } from '@angular/cdk/scrolling';
-import { ProgressSpinnerComponent } from '../progress-spinner/progress-spinner.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { ProgressSpinnerComponent } from '@medra.dev/ui/progress-spinner';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import type {
   VirtualScrollerItemContext,
   VirtualScrollerLazyLoadEvent,

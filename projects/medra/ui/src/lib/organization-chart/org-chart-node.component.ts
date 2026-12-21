@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartHost } from './organization-chart.tokens';
 import { OrgChartCheckboxIconContext, OrgChartCollapseButtonContext, OrgChartNode, OrgChartNodeTemplateContext } from './organization-chart.types';
 

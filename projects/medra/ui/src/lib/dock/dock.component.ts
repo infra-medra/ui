@@ -12,12 +12,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { InactiveLinkScopeDirective } from '../menu/inactive-link-scope.directive';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { MenuItem } from '../menu/menu.types';
-import { TooltipDirective, TooltipPosition } from '../tooltip/tooltip.directive';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { InactiveLinkScopeDirective } from '@medra.dev/ui/menu';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { TooltipDirective, TooltipPosition } from '@medra.dev/ui/tooltip';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** The screen edge a dock stands against: `bottom` and `top` lay the items out in a row, `left` and `right` in a column. */
 export type DockPosition = 'bottom' | 'top' | 'left' | 'right';

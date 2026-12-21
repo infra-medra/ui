@@ -4,7 +4,7 @@ import { By } from '@angular/platform-browser';
 import { CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ListboxComponent } from './listbox.component';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 const OPTIONS: SelectOption<string>[] = [
   { label: 'Small', value: 'sm' },

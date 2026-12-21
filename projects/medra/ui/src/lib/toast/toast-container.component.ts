@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { MessageComponent } from '../message/message.component';
+import { MessageComponent } from '@medra.dev/ui/message';
 import { ToastCloseEvent, ToastMessage } from './toast.types';
 
 /**

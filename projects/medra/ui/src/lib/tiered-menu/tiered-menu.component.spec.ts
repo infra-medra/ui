@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { TieredMenuComponent } from './tiered-menu.component';
 import { TieredMenuItem } from './tiered-menu.types';
-import { MenuItem } from '../menu/menu.types';
+import { MenuItem } from '@medra.dev/ui/menu';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,

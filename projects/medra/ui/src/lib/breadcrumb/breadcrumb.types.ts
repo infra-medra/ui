@@ -1,4 +1,4 @@
-import { MenuItemRouterLink } from '../menu/menu-link';
+import { MenuItemRouterLink } from '@medra.dev/ui/menu';
 
 export interface BreadcrumbItem {
   readonly label: string;

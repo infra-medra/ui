@@ -1,11 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, OnInit, ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, effect, input, output, signal, viewChild } from '@angular/core';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { selectCheckboxIndicatorVariants, selectOptionVariants } from './select.styles';
 import { isSameOptionValue, matchesFilter } from './select-options';
 import { SelectFilterMatchMode, SelectOption, SelectOptionContext } from './select.types';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /** Row height in px — must match the `px-3 py-2 text-sm` row classes below; kept in sync manually since `CdkFixedSizeVirtualScroll` needs a fixed number, not a CSS value. */
 const OPTION_ROW_HEIGHT = 36;

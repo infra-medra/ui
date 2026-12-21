@@ -1,5 +1,5 @@
 import { Directive, InjectionToken, Signal, booleanAttribute, computed, inject, input } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /**
  * Injection token exposing the active fluid layout state from an ancestor `Fluid` (`medFluid`) container.

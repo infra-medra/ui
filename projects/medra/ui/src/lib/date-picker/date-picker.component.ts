@@ -1,12 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, numberAttribute, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { MED_FLUID_CONTEXT } from '../fluid/fluid.directive';
-import { IconComponent } from '../icon/icon.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
-import { FieldVariant, InputTextSize, inputTextVariants } from '../input-text/input-text.styles';
-import { SELECT_PANEL_CLASS } from '../select/select.styles';
+import { MED_FLUID_CONTEXT } from '@medra.dev/ui/fluid';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import { FieldVariant, InputTextSize, inputTextVariants } from '@medra.dev/ui/input-text';
+import { SELECT_PANEL_CLASS } from '@medra.dev/ui/select';
 import { DATE_PICKER_TRAILING_PADDING_REM } from './date-picker.styles';
 import { DatePickerPanelComponent } from './date-picker-panel.component';
 import { caretAfterDigits, digitsBefore, formatDate, formatRange, formatTime, maskDateText, parseDate, startOfDay } from './date-format';

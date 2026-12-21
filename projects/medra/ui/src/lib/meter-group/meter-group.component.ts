@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, input, numberAttribute } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { ButtonSeverity, SOLID_SEVERITY_BG } from '../button/button.styles';
-import { IconComponent } from '../icon/icon.component';
-import { PROGRESS_BAR_TRACK_SIZE_CLASS, ProgressBarSize } from '../progress-bar/progress-bar.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonSeverity, SOLID_SEVERITY_BG } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { PROGRESS_BAR_TRACK_SIZE_CLASS, ProgressBarSize } from '@medra.dev/ui/progress-bar';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { MeterItem } from './meter-group.types';
 
 /** Rotates through the palette by position for any item that doesn't set its own `severity`. */

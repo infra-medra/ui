@@ -4,7 +4,7 @@
   "compilerOptions": {
     "paths": {
       "@medra.dev/ui": ["../../dist/medra/ui"],
-      "@medra.dev/ui/router": ["../../dist/medra/ui/router"]
+      "@medra.dev/ui/*": ["../../dist/medra/ui/types/medra.dev-ui-*.d.ts"]
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,

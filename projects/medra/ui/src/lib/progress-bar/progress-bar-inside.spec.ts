@@ -1,6 +1,6 @@
 import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ButtonSeverity } from '../button/button.styles';
+import { ButtonSeverity } from '@medra.dev/ui/button';
 import { ProgressBarComponent } from './progress-bar.component';
 import * as styles from './progress-bar.styles';
 

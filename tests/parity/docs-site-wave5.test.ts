@@ -73,33 +73,41 @@ describe('Docs Site API Content — Wave 5 (SITE-007.S1, SITE-007.S2)', () => {
 
   it('exports all Wave 5 symbols in @medra.dev/ui public-api.ts (SITE-007.S2)', () => {
     const publicApi = fs.readFileSync(PUBLIC_API_PATH, 'utf8');
-    expect(publicApi).toContain('./lib/chart/chart.component');
-    expect(publicApi).toContain('./lib/style-class/style-class.directive');
-    expect(publicApi).toContain('./lib/class-names/class-names.directive');
-    expect(publicApi).toContain('./lib/bind/bind.directive');
+    expect(publicApi).toContain("from '@medra.dev/ui/chart'");
+    expect(publicApi).toContain("from '@medra.dev/ui/style-class'");
+    expect(publicApi).toContain("from '@medra.dev/ui/class-names'");
+    expect(publicApi).toContain("from '@medra.dev/ui/bind'");
   });
 
   it('re-exports ChartComponent, StyleClassDirective, ClassNamesDirective, BindDirective and public types (UI-013.S5)', () => {
     const publicApi = fs.readFileSync(PUBLIC_API_PATH, 'utf8');
     const uiSrcDir = path.dirname(PUBLIC_API_PATH);
-    const expectedModules: Array<{ specifier: string; file: string; symbols: string[] }> = [
+    const expectedModules: Array<{ specifier: string; entry: string; entryExport: string; file: string; symbols: string[] }> = [
       {
-        specifier: "export * from './lib/chart/chart.component';",
+        specifier: "from '@medra.dev/ui/chart';",
+        entry: path.join(uiSrcDir, 'lib/chart/index.ts'),
+        entryExport: "export * from './chart.component';",
         file: path.join(uiSrcDir, 'lib/chart/chart.component.ts'),
         symbols: ['export class ChartComponent', 'export type ChartType', 'export interface ChartDataSelectEvent'],
       },
       {
-        specifier: "export * from './lib/style-class/style-class.directive';",
+        specifier: "from '@medra.dev/ui/style-class';",
+        entry: path.join(uiSrcDir, 'lib/style-class/index.ts'),
+        entryExport: "export * from './style-class.directive';",
         file: path.join(uiSrcDir, 'lib/style-class/style-class.directive.ts'),
         symbols: ['export class StyleClassDirective'],
       },
       {
-        specifier: "export * from './lib/class-names/class-names.directive';",
+        specifier: "from '@medra.dev/ui/class-names';",
+        entry: path.join(uiSrcDir, 'lib/class-names/index.ts'),
+        entryExport: "export * from './class-names.directive';",
         file: path.join(uiSrcDir, 'lib/class-names/class-names.directive.ts'),
         symbols: ['export class ClassNamesDirective', 'export type ClassNamesValue'],
       },
       {
-        specifier: "export * from './lib/bind/bind.directive';",
+        specifier: "from '@medra.dev/ui/bind';",
+        entry: path.join(uiSrcDir, 'lib/bind/index.ts'),
+        entryExport: "export * from './bind.directive';",
         file: path.join(uiSrcDir, 'lib/bind/bind.directive.ts'),
         symbols: ['export class BindDirective', 'export type BindMap'],
       },
@@ -107,6 +115,7 @@ describe('Docs Site API Content — Wave 5 (SITE-007.S1, SITE-007.S2)', () => {
 
     for (const mod of expectedModules) {
       expect(publicApi).toContain(mod.specifier);
+      expect(fs.readFileSync(mod.entry, 'utf8')).toContain(mod.entryExport);
       const source = fs.readFileSync(mod.file, 'utf8');
       for (const symbol of mod.symbols) {
         expect(source).toContain(symbol);

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { MegaMenuComponent } from './mega-menu.component';
 import { MegaMenuItem } from './mega-menu.types';
-import { MenuItem } from '../menu/menu.types';
+import { MenuItem } from '@medra.dev/ui/menu';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,

@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, computed, contentChild, inject, input, output, signal, viewChildren } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { MenuPanelComponent, openMenuPanel } from '../menu/menu-panel.component';
-import { MenuRouterLinkDirective } from '../menu/menu-router-link.directive';
-import { visibleItems } from '../menu/menu-visibility';
-import { MenuItem } from '../menu/menu.types';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { MenuPanelComponent, openMenuPanel } from '@medra.dev/ui/menu';
+import { MenuRouterLinkDirective } from '@medra.dev/ui/menu';
+import { visibleItems } from '@medra.dev/ui/menu';
+import { MenuItem } from '@medra.dev/ui/menu';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
 import { MenubarItem } from './menubar.types';
 
 let nextMenubarId = 0;

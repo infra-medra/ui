@@ -10,7 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { GlobalOverlayPosition } from '../overlay/overlay.service';
+import { GlobalOverlayPosition } from '@medra.dev/ui/overlay';
 import { ToastService } from './toast.service';
 import { ToastCloseEvent, ToastMessageContext } from './toast.types';
 

@@ -7,7 +7,7 @@ import {
   numberAttribute,
   signal,
 } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 let nextPanelId = 0;
 

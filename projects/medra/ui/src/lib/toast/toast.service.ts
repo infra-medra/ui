@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { Observable, Subject } from 'rxjs';
-import { GlobalOverlayPosition, OverlayService } from '../overlay/overlay.service';
+import { GlobalOverlayPosition, OverlayService } from '@medra.dev/ui/overlay';
 import type { ToastComponent } from './toast.component';
 import { ToastContainerComponent } from './toast-container.component';
 import { ToastCloseEvent, ToastOptions } from './toast.types';

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, signal } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { FieldVariant } from '../input-text/input-text.styles';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { FieldVariant } from '@medra.dev/ui/input-text';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { CheckboxSize, checkboxBoxVariants } from './checkbox.styles';
 
 const ICON_SIZE_CLASS: Record<CheckboxSize, string> = {

@@ -1,5 +1,5 @@
 import { Directive, computed, input, signal } from '@angular/core';
-import { mergeClasses } from '../utils/merge-classes';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 export type FloatLabelVariant = 'on' | 'in' | 'over';
 

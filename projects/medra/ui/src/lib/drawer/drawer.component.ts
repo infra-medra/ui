@@ -15,11 +15,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { DEFAULT_BACKDROP_CLASS } from '../overlay/overlay-defaults';
-import { OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { DEFAULT_BACKDROP_CLASS } from '@medra.dev/ui/overlay';
+import { OverlayService, OverlayTemplateHandle } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   DrawerPosition,
   ENTER_TRANSFORM_CLASS,

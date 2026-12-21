@@ -1,6 +1,6 @@
 import { TemplateRef } from '@angular/core';
-import { GlobalOverlayPosition } from '../overlay/overlay.service';
-import { MessageSeverity } from '../message/message.styles';
+import { GlobalOverlayPosition } from '@medra.dev/ui/overlay';
+import { MessageSeverity } from '@medra.dev/ui/message';
 
 export interface ToastOptions {
   /** Exact channel key targeting a declarative `<med-toast key="...">` host (`M-04`). */

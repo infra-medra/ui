@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Directive, ElementRef, OnDestroy, TemplateRef, booleanAttribute, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
 import { TooltipPanelComponent } from './tooltip-panel.component';
 
 export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';

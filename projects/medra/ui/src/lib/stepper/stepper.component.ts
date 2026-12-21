@@ -15,11 +15,11 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { ButtonDirective } from '../button/button.directive';
-import { IconComponent } from '../icon/icon.component';
-import { StepsComponent } from '../steps/steps.component';
-import { CONNECTOR_CLASS, StepState, stepCircleVariants } from '../steps/steps.styles';
-import { StepItem, StepTemplateContext } from '../steps/steps.types';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { StepsComponent } from '@medra.dev/ui/steps';
+import { CONNECTOR_CLASS, StepState, stepCircleVariants } from '@medra.dev/ui/steps';
+import { StepItem, StepTemplateContext } from '@medra.dev/ui/steps';
 import { StepPanelComponent } from './step-panel.component';
 
 /**

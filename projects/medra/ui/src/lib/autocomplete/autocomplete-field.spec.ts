@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { AutocompleteComponent } from './autocomplete.component';
-import { SelectOption } from '../select/select.types';
+import { SelectOption } from '@medra.dev/ui/select';
 
 /**
  * Field behavior of the autocomplete added by the `add-autocomplete-parity`

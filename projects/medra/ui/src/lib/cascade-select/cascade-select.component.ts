@@ -1,11 +1,11 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, TemplateRef, booleanAttribute, computed, contentChild, forwardRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { OverlayHandle, OverlayService } from '../overlay/overlay.service';
-import { ProgressSpinnerComponent } from '../progress-spinner/progress-spinner.component';
-import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '../select/select.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { OverlayHandle, OverlayService } from '@medra.dev/ui/overlay';
+import { ProgressSpinnerComponent } from '@medra.dev/ui/progress-spinner';
+import { SELECT_PANEL_CLASS, SelectSize, selectTriggerVariants } from '@medra.dev/ui/select';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { CascadeSelectPanelComponent } from './cascade-select-panel.component';
 import { CascadeSelectMapping, normalizeOptions } from './cascade-select.normalize';
 import { CascadeSelectGroupEvent, CascadeSelectOption, CascadeSelectOptionContext, CascadeSelectSelectEvent, CascadeSelectValueContext } from './cascade-select.types';

@@ -75,6 +75,16 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     mainFields: ['module'],
+    // The library's entry points (`@medra.dev/ui/<name>`) are imported by name from inside
+    // `dist/medra/ui/fesm2022`, but `node_modules/@medra.dev/ui` is the workspace symlink to the
+    // library *sources*, so Node-style resolution would load TypeScript. Point them at the built
+    // bundles instead (`tsconfigPaths` below only knows the declaration files).
+    alias: [
+      {
+        find: /^@medra\.dev\/ui\/([a-z0-9-]+)$/,
+        replacement: fileURLToPath(new URL('../../dist/medra/ui/fesm2022/medra.dev-ui-$1.mjs', import.meta.url)),
+      },
+    ],
     // Resolves the "@medra.dev/ui" import to `../../dist/medra/ui` (see tsconfig.json),
     // the same alias @angular/build honors for the library's own builds.
     tsconfigPaths: true,

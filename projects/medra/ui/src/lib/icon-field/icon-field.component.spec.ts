@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { IconFieldComponent } from './icon-field.component';
 import { IconFieldIconDirective } from './icon-field-icon.directive';
 

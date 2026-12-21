@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, TemplateRef, ViewContainerRef, booleanAttribute, contentChild, inject, input, output, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ConnectedPosition } from '@angular/cdk/overlay';
-import { OverlayService, OverlayTemplateHandle } from '../overlay/overlay.service';
-import { mergeClasses } from '../utils/merge-classes';
+import { OverlayService, OverlayTemplateHandle } from '@medra.dev/ui/overlay';
+import { mergeClasses } from '@medra.dev/ui/utils';
 
 /**
  * Applied via `panelClass` straight onto `.cdk-overlay-pane` (like Menu's

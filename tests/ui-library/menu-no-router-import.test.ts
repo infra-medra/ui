@@ -29,7 +29,8 @@ describe('menu router integration boundary', () => {
 
   it('exports the link strategy token and contract types from the primary public API', () => {
     const publicApi = fs.readFileSync(path.join(UI_ROOT, 'src/public-api.ts'), 'utf8');
-    expect(publicApi).toContain("export * from './lib/menu/menu-link'");
+    expect(publicApi).toMatch(/MED_MENU_LINK_STRATEGY[^;]*from '@medra\.dev\/ui\/menu'/);
+    expect(fs.readFileSync(path.join(LIB_DIR, 'menu/index.ts'), 'utf8')).toContain("export * from './menu-link'");
     const menuLink = fs.readFileSync(path.join(LIB_DIR, 'menu/menu-link.ts'), 'utf8');
     expect(menuLink).toMatch(/export const MED_MENU_LINK_STRATEGY/);
     expect(menuLink).toMatch(/export interface MenuLinkStrategy/);

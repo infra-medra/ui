@@ -1,6 +1,6 @@
 import { TemplateRef } from '@angular/core';
-import { MessageSeverity } from '../message/message.styles';
-import { ButtonSeverity } from '../button/button.styles';
+import { MessageSeverity } from '@medra.dev/ui/message';
+import { ButtonSeverity } from '@medra.dev/ui/button';
 
 export interface ConfirmPopupOptions {
   /** Routes the call to the `<med-confirm-popup>` host with the same `key`, whose inputs become defaults. Matched exactly. */

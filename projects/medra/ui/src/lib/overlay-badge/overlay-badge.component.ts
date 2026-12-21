@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
-import { BadgeComponent, BadgeSize } from '../badge/badge.component';
-import { ButtonSeverity } from '../button/button.styles';
-import { mergeClasses } from '../utils/merge-classes';
+import { BadgeComponent, BadgeSize } from '@medra.dev/ui/badge';
+import { ButtonSeverity } from '@medra.dev/ui/button';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { OverlayBadgePosition } from './overlay-badge.types';
 
 const POSITION_CLASS: Record<OverlayBadgePosition, string> = {

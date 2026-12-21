@@ -3,6 +3,7 @@
 {
   "extends": "../../../tsconfig.json",
   "compilerOptions": {
+    "paths": {"@medra.dev/ui": ["./src/public-api.ts"], "@medra.dev/ui/router": ["./router/src/public-api.ts"], "@medra.dev/ui/*": ["./src/lib/*/index.ts"]},
     "outDir": "../../../out-tsc/spec",
     "types": ["jest"]
   },

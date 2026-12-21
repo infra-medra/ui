@@ -1,8 +1,8 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IconComponent } from '../icon/icon.component';
-import { ButtonDirective } from '../button/button.directive';
-import { DIALOG_DATA, DIALOG_REF, DialogRef } from '../dialog/dialog.tokens';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { DIALOG_DATA, DIALOG_REF, DialogRef } from '@medra.dev/ui/dialog';
 import { ConfirmDialogData } from './confirm-dialog.types';
 
 /**

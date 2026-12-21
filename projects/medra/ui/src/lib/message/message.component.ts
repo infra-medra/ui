@@ -12,9 +12,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { ButtonDirective } from '../button/button.directive';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { ButtonDirective } from '@medra.dev/ui/button';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   MESSAGE_CLOSE_ICON_SIZE_CLASS,
   MESSAGE_ICON_SIZE_CLASS,

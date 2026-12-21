@@ -1,10 +1,10 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { CdkFixedSizeVirtualScroll, CdkVirtualForOf, CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { ChangeDetectionStrategy, Component, TemplateRef, computed, effect, input, output, viewChild, inject } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
-import { buildPanelRows, PanelRow } from '../select/select-panel.component';
-import { selectOptionVariants } from '../select/select.styles';
-import { SelectOption } from '../select/select.types';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { buildPanelRows, PanelRow } from '@medra.dev/ui/select';
+import { selectOptionVariants } from '@medra.dev/ui/select';
+import { SelectOption } from '@medra.dev/ui/select';
 import { AutocompleteGroupContext, AutocompleteItemContext } from './autocomplete.types';
 
 /** How many rows from the end of the virtual list count as "near the end" for `lazy`. */

@@ -14,8 +14,8 @@ import {
   viewChildren,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '../icon/icon.component';
-import { mergeClasses } from '../utils/merge-classes';
+import { IconComponent } from '@medra.dev/ui/icon';
+import { mergeClasses } from '@medra.dev/ui/utils';
 import { ACTIVE_STAR_CLASS, INACTIVE_STAR_CLASS, RatingSize, STAR_ICON_SIZE_CLASS, starButtonVariants } from './rating.styles';
 
 /**
