@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChild, inject, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
-import { CanvasComponent } from '@medra.dev/ui/canvas';
+import { CanvasComponent, CanvasMinimapItem } from '@medra.dev/ui/canvas';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartNodeComponent } from './org-chart-node.component';
 import { OrgChartDirection, OrgChartNodeSize, OrgChartOrientation, computeOrgChartLayout, orgChartEdgePath } from './org-chart-layout';
@@ -124,13 +125,49 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
 @Component({
   selector: 'med-organization-chart',
   standalone: true,
-  imports: [OrgChartNodeComponent, CanvasComponent],
+  imports: [OrgChartNodeComponent, CanvasComponent, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },
   providers: [{ provide: OrgChartHost, useExisting: OrganizationChartComponent }],
   template: `
     @if (viewport() === 'canvas') {
-      <med-canvas class="size-full" [contentSize]="layout().bounds" [ariaLabel]="canvasLabel()">
+      <med-canvas
+        class="size-full"
+        [contentSize]="layout().bounds"
+        [ariaLabel]="canvasLabel()"
+        [showMinimap]="showMinimap()"
+        [minimapItems]="minimapItems()"
+        [showToolbar]="showToolbar()"
+      >
+        <ng-template #toolbar>
+          <label class="relative flex items-center">
+            <input
+              type="search"
+              class="h-8 w-40 rounded-full border border-surface-200 bg-transparent px-3 text-[13px] text-surface-900 placeholder:text-surface-400 focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-brand-500 dark:border-surface-700 dark:text-surface-50 dark:focus-visible:ring-brand-400"
+              [attr.aria-label]="searchLabel()"
+              [placeholder]="searchLabel()"
+              [value]="searchQuery()"
+              (input)="searchQuery.set($any($event.target).value)"
+              (keydown)="onSearchKeydown($event)"
+            />
+          </label>
+          <button type="button" [class]="toolButtonClass" [attr.aria-label]="previousMatchLabel()" [disabled]="matchCount() === 0" (click)="previousMatch()">
+            <med-icon name="fa-solid fa-chevron-up" class="size-4" />
+          </button>
+          <button type="button" [class]="toolButtonClass" [attr.aria-label]="nextMatchLabel()" [disabled]="matchCount() === 0" (click)="nextMatch()">
+            <med-icon name="fa-solid fa-chevron-down" class="size-4" />
+          </button>
+          <span class="mx-1.5 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
+          <button type="button" [class]="toolButtonClass" [attr.aria-label]="orientationLabel()" (click)="toggleOrientation()">
+            <med-icon [name]="orientation() === 'vertical' ? 'fa-solid fa-arrows-left-right' : 'fa-solid fa-arrows-up-down'" class="size-4" />
+          </button>
+          <button type="button" [class]="toolButtonClass" [attr.aria-label]="expandAllLabel()" (click)="expandAll()">
+            <med-icon name="fa-solid fa-square-plus" class="size-4" />
+          </button>
+          <button type="button" [class]="toolButtonClass" [attr.aria-label]="collapseAllLabel()" (click)="collapseAll()">
+            <med-icon name="fa-solid fa-square-minus" class="size-4" />
+          </button>
+        </ng-template>
         <div role="tree" class="relative" [attr.aria-multiselectable]="multiselectable() ? 'true' : null" [style.width.px]="layout().bounds.width" [style.height.px]="layout().bounds.height">
           <svg class="pointer-events-none absolute left-0 top-0 overflow-visible" aria-hidden="true" [attr.width]="layout().bounds.width" [attr.height]="layout().bounds.height">
             @for (edge of visibleEdges(); track edge.to) {
@@ -192,7 +229,7 @@ export class OrganizationChartComponent implements OrgChartHost {
   /** `native` (default) lays the chart out with CSS and scrolls it; `canvas` computes the layout from the data and renders it inside `med-canvas` (pan, zoom, culling). */
   readonly viewport = input<'native' | 'canvas'>('native');
   /** Canvas mode: whether levels run down the page (`vertical`) or across it (`horizontal`). */
-  readonly orientation = input<OrgChartOrientation>('vertical');
+  readonly orientation = model<OrgChartOrientation>('vertical');
   /** Canvas mode: `rtl` mirrors the chart. */
   readonly direction = input<OrgChartDirection>('ltr');
   /** Canvas mode: size of every node box in pixels, `[width, height]`, or a function of the node and its depth. */
@@ -203,6 +240,16 @@ export class OrganizationChartComponent implements OrgChartHost {
   readonly searchFn = input<((node: OrgChartNode, query: string) => boolean) | undefined>(undefined);
   /** Text announced politely when the number of matches changes. */
   readonly searchStatusLabel = input<(count: number) => string>((count) => (count === 1 ? '1 match' : `${count} matches`));
+  /** Canvas mode: shows the toolbar (zoom, fit, search, orientation, expand and collapse all). */
+  readonly showToolbar = input(true, { transform: booleanAttribute });
+  /** Canvas mode: shows the minimap. */
+  readonly showMinimap = input(true, { transform: booleanAttribute });
+  readonly searchLabel = input('Search');
+  readonly previousMatchLabel = input('Previous match');
+  readonly nextMatchLabel = input('Next match');
+  readonly orientationLabel = input('Toggle orientation');
+  readonly expandAllLabel = input('Expand all');
+  readonly collapseAllLabel = input('Collapse all');
   /** Canvas mode: accessible name of the canvas viewport. */
   readonly canvasLabel = input('Organization chart');
 
@@ -341,6 +388,74 @@ export class OrganizationChartComponent implements OrgChartHost {
     const snapUp = (value: number) => Math.ceil((value + CULL_MARGIN) / CULL_MARGIN) * CULL_MARGIN;
     return { left: snapDown(area.x), top: snapDown(area.y), right: snapUp(area.x + area.width), bottom: snapUp(area.y + area.height) };
   });
+
+  protected readonly toolButtonClass =
+    'inline-flex size-8 items-center justify-center rounded-full text-surface-600 transition-colors hover:bg-surface-100 focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-brand-500 disabled:pointer-events-none disabled:opacity-40 dark:text-surface-300 dark:hover:bg-surface-800 dark:focus-visible:ring-brand-400';
+
+  /** One rectangle per box for the minimap, tinted by selection and search. */
+  protected readonly minimapItems = computed<readonly CanvasMinimapItem[]>(() => {
+    const { boxes } = this.layout();
+    const selection = this.selection();
+    const selected = new Set<OrgChartNode>(selection ? (Array.isArray(selection) ? (selection as readonly OrgChartNode[]) : [selection as OrgChartNode]) : []);
+    const searching = this.searchQuery().trim().length > 0;
+    const matches = this.matchSet();
+    return boxes.map((box) => ({
+      x: box.x,
+      y: box.y,
+      width: box.width,
+      height: box.height,
+      state: selected.has(box.node) ? 'selected' : searching ? (matches.has(box.node) ? 'match' : 'dim') : undefined,
+    }));
+  });
+
+  protected onSearchKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Enter') {
+      return;
+    }
+    event.preventDefault();
+    if (event.shiftKey) {
+      this.previousMatch();
+    } else {
+      this.nextMatch();
+    }
+  }
+
+  protected toggleOrientation(): void {
+    this.orientation.set(this.orientation() === 'vertical' ? 'horizontal' : 'vertical');
+  }
+
+  /** Expands every parent. In canvas mode only; emits no per-node events. */
+  expandAll(): void {
+    this.setAllExpanded(true);
+  }
+
+  /** Collapses every parent, leaving the roots. In canvas mode only; emits no per-node events. */
+  collapseAll(): void {
+    this.setAllExpanded(false);
+  }
+
+  private setAllExpanded(expanded: boolean): void {
+    if (this.viewport() !== 'canvas') {
+      return;
+    }
+    const overrides = new Map<OrgChartNode, boolean>();
+    const keys: Record<string, boolean> = {};
+    const stack = [...this.roots()];
+    while (stack.length) {
+      const node = stack.pop() as OrgChartNode;
+      if (node.children?.length) {
+        overrides.set(node, expanded);
+        if (node.key !== undefined && !expanded) {
+          keys[node.key] = true;
+        }
+        stack.push(...node.children);
+      }
+    }
+    this.expandedOverrides.set(overrides);
+    if (this.collapsedKeys()) {
+      this.collapsedKeys.set(keys);
+    }
+  }
 
   /** Index of each laid-out node, to go from a node to its box. */
   private readonly boxIndex = computed(() => new Map(this.layout().boxes.map((box, index) => [box.node, index] as const)));
