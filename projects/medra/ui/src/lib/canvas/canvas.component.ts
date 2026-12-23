@@ -219,6 +219,9 @@ export class CanvasComponent {
     return { x: 0, y: 0, width: size.width, height: size.height };
   });
 
+  /** The part of the content currently inside the viewport, in content space; empty until the viewport is measured. */
+  readonly visibleArea = computed<CanvasRect>(() => visibleRect(this.transform(), this.viewportSize()));
+
   protected readonly transformCss = computed(() => {
     const t = this.transform();
     return `translate(${t.x}px, ${t.y}px) scale(${t.scale})`;

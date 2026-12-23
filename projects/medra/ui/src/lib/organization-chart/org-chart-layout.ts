@@ -32,6 +32,10 @@ export interface OrgChartLayoutBox {
   readonly height: number;
   /** Number of children in the data, shown or not. */
   readonly childCount: number;
+  /** 1-based position among the siblings (roots are siblings of each other). */
+  readonly position: number;
+  /** Number of siblings, the box included. */
+  readonly setSize: number;
   /** Whether the children are shown (always `true` for leaves). */
   readonly expanded: boolean;
   /** Number of descendants hidden by this node being collapsed, 0 otherwise. */
@@ -91,6 +95,7 @@ export function computeOrgChartLayout(roots: readonly OrgChartNode[], options: O
   const kids: number[][] = [];
   const shown: boolean[] = [];
   const hidden: number[] = [];
+  const positions: number[] = [];
   const widths: number[] = [];
   const heights: number[] = [];
 
@@ -116,8 +121,10 @@ export function computeOrgChartLayout(roots: readonly OrgChartNode[], options: O
     heights.push(height);
     if (parent === -1) {
       rootIndexes.push(index);
+      positions.push(rootIndexes.length);
     } else {
       kids[parent].push(index);
+      positions.push(kids[parent].length);
     }
     if (open) {
       for (let i = children.length - 1; i >= 0; i--) {
@@ -209,6 +216,8 @@ export function computeOrgChartLayout(roots: readonly OrgChartNode[], options: O
       width: widths[i],
       height: heights[i],
       childCount: nodes[i].children?.length ?? 0,
+      position: positions[i],
+      setSize: parents[i] === -1 ? rootIndexes.length : kids[parents[i]].length,
       expanded: shown[i],
       hiddenCount: hidden[i],
     });
@@ -223,3 +232,28 @@ export function computeOrgChartLayout(roots: readonly OrgChartNode[], options: O
     bounds: { x: 0, y: 0, width: vertical ? crossTotal : mainTotal, height: vertical ? mainTotal : crossTotal },
   };
 }
+
+/**
+ * SVG path of the connector from a parent box to one of its children: an elbow that leaves the side
+ * of the parent facing the children, runs to halfway between the two boxes, shifts across and
+ * enters the child. The side follows the orientation and, for a horizontal chart, the direction.
+ */
+export function orgChartEdgePath(from: OrgChartBox, to: OrgChartBox, orientation: OrgChartOrientation, direction: OrgChartDirection): string {
+  if (orientation === 'vertical') {
+    const startX = from.x + from.width / 2;
+    const startY = from.y + from.height;
+    const endX = to.x + to.width / 2;
+    const midY = (startY + to.y) / 2;
+    return `M${startX} ${startY} V${midY} H${endX} V${to.y}`;
+  }
+  const rtl = direction === 'rtl';
+  const startX = rtl ? from.x : from.x + from.width;
+  const startY = from.y + from.height / 2;
+  const endX = rtl ? to.x + to.width : to.x;
+  const endY = to.y + to.height / 2;
+  const midX = (startX + endX) / 2;
+  return `M${startX} ${startY} H${midX} V${endY} H${endX}`;
+}
+
+/** The rectangle of a box. */
+type OrgChartBox = Pick<OrgChartLayoutBox, 'x' | 'y' | 'width' | 'height'>;

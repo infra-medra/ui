@@ -1,4 +1,4 @@
-import { computeOrgChartLayout, OrgChartLayoutOptions } from './org-chart-layout';
+import { computeOrgChartLayout, orgChartEdgePath, OrgChartLayoutOptions } from './org-chart-layout';
 import { OrgChartNode } from './organization-chart.types';
 
 const options = (overrides: Partial<OrgChartLayoutOptions> = {}): OrgChartLayoutOptions => ({
@@ -184,6 +184,37 @@ describe('computeOrgChartLayout', () => {
 
       expect(layout.boxes.length).toBe(30001);
       expect(layout.boxes[30000].level).toBe(30001);
+    });
+  });
+
+  describe('sibling position', () => {
+    it('S1: records each box position among its siblings and the sibling count, roots included', () => {
+      const layout = computeOrgChartLayout([tree('p', leaf('a'), leaf('b'), leaf('c')), leaf('r2')], options());
+      const at = (label: string) => [byLabel(layout, label).position, byLabel(layout, label).setSize];
+
+      expect(at('p')).toEqual([1, 2]);
+      expect(at('r2')).toEqual([2, 2]);
+      expect(at('a')).toEqual([1, 3]);
+      expect(at('c')).toEqual([3, 3]);
+    });
+  });
+
+  describe('ORG-L05 connector paths', () => {
+    const layout = computeOrgChartLayout([tree('p', leaf('a'), leaf('b'))], options());
+    const [p, a] = [byLabel(layout, 'p'), byLabel(layout, 'a')];
+
+    it('S1: a vertical edge leaves the bottom of the parent and enters the top of the child through an elbow', () => {
+      expect(orgChartEdgePath(p, a, 'vertical', 'ltr')).toBe('M110 40 V60 H50 V80');
+    });
+
+    it('S2: a horizontal edge leaves the right side of the parent in ltr and the left side in rtl', () => {
+      const horizontal = computeOrgChartLayout([tree('p', leaf('a'), leaf('b'))], options({ orientation: 'horizontal', gap: [60, 10] }));
+      const [hp, ha] = [byLabel(horizontal, 'p'), byLabel(horizontal, 'a')];
+      expect(orgChartEdgePath(hp, ha, 'horizontal', 'ltr')).toBe('M100 45 H130 V20 H160');
+
+      const rtl = computeOrgChartLayout([tree('p', leaf('a'), leaf('b'))], options({ orientation: 'horizontal', direction: 'rtl', gap: [60, 10] }));
+      const [rp, ra] = [byLabel(rtl, 'p'), byLabel(rtl, 'a')];
+      expect(orgChartEdgePath(rp, ra, 'horizontal', 'rtl')).toBe('M160 45 H130 V20 H100');
     });
   });
 });

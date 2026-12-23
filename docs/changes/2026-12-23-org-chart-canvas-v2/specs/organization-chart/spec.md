@@ -45,3 +45,6 @@ Arrow keys SHALL move along the layout (mirrored in RTL) and pan the canvas to t
 
 ### REQ ORG-T01: Toolbar and minimap
 The toolbar SHALL offer search, orientation toggle and expand/collapse all; the minimap SHALL show layout boxes with selected/match/dim states.
+
+### REQ CNV-009: Visible area (canvas, added in slice 2)
+`med-canvas` SHALL expose `visibleArea()`, the part of the content inside the viewport in content space, so content can render only what is visible.

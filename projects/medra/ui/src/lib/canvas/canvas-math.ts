@@ -84,8 +84,9 @@ export function focusTransform(viewport: CanvasSize, rect: CanvasRect, current: 
 /** The part of the content currently visible, in content space. */
 export function visibleRect(transform: CanvasTransform, viewport: CanvasSize): CanvasRect {
   return {
-    x: -transform.x / transform.scale,
-    y: -transform.y / transform.scale,
+    // `+ 0` turns a negative zero into a plain zero.
+    x: -transform.x / transform.scale + 0,
+    y: -transform.y / transform.scale + 0,
     width: viewport.width / transform.scale,
     height: viewport.height / transform.scale,
   };

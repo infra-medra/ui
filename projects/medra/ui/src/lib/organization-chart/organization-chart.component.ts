@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, effect, input, model, output, signal, viewChild } from '@angular/core';
+import { CanvasComponent } from '@medra.dev/ui/canvas';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartNodeComponent } from './org-chart-node.component';
+import { OrgChartDirection, OrgChartNodeSize, OrgChartOrientation, computeOrgChartLayout, orgChartEdgePath } from './org-chart-layout';
 import { OrgChartHost } from './organization-chart.tokens';
 import {
   OrgChartCheckboxIconContext,
@@ -11,6 +13,9 @@ import {
   OrgChartSelectionMode,
   OrgChartTogglerIconContext,
 } from './organization-chart.types';
+
+/** Margin in pixels around the visible area that is still rendered, and the grid the culling window snaps to. */
+const CULL_MARGIN = 128;
 
 /** Selectable (i.e. not explicitly opted out) direct children of `node`. */
 function selectableChildren(node: OrgChartNode): readonly OrgChartNode[] {
@@ -114,12 +119,36 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
 @Component({
   selector: 'med-organization-chart',
   standalone: true,
-  imports: [OrgChartNodeComponent],
+  imports: [OrgChartNodeComponent, CanvasComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },
   providers: [{ provide: OrgChartHost, useExisting: OrganizationChartComponent }],
   template: `
-    @if (roots().length) {
+    @if (viewport() === 'canvas') {
+      <med-canvas class="size-full" [contentSize]="layout().bounds" [ariaLabel]="canvasLabel()">
+        <div role="tree" class="relative" [attr.aria-multiselectable]="multiselectable() ? 'true' : null" [style.width.px]="layout().bounds.width" [style.height.px]="layout().bounds.height">
+          <svg class="pointer-events-none absolute left-0 top-0 overflow-visible" aria-hidden="true" [attr.width]="layout().bounds.width" [attr.height]="layout().bounds.height">
+            @for (edge of visibleEdges(); track edge.to) {
+              <path data-org-chart-edge [attr.d]="edge.d" fill="none" class="stroke-surface-300 dark:stroke-surface-600" stroke-width="1" />
+            }
+          </svg>
+          @for (box of visibleBoxes(); track box.node) {
+            <div data-org-chart-box class="absolute" [style.left.px]="box.x" [style.top.px]="box.y" [style.width.px]="box.width" [style.height.px]="box.height">
+              <med-org-chart-node
+                [flat]="true"
+                [node]="box.node"
+                [level]="box.level"
+                [position]="box.position"
+                [setSize]="box.setSize"
+                [hiddenCount]="box.hiddenCount"
+                [expandLabel]="expandLabel()"
+                [collapseLabel]="collapseLabel()"
+              />
+            </div>
+          }
+        </div>
+      </med-canvas>
+    } @else if (roots().length) {
       <ul role="tree" class="flex" [attr.aria-multiselectable]="multiselectable() ? 'true' : null">
         @for (root of roots(); track root) {
           <li role="none" class="flex flex-col items-center" [style.padding-left.px]="gapPx()[0] / 2" [style.padding-right.px]="gapPx()[0] / 2">
@@ -147,6 +176,16 @@ export class OrganizationChartComponent implements OrgChartHost {
   readonly expandLabel = input('Expand');
   readonly collapseLabel = input('Collapse');
   readonly class = input('', { alias: 'class' });
+  /** `native` (default) lays the chart out with CSS and scrolls it; `canvas` computes the layout from the data and renders it inside `med-canvas` (pan, zoom, culling). */
+  readonly viewport = input<'native' | 'canvas'>('native');
+  /** Canvas mode: whether levels run down the page (`vertical`) or across it (`horizontal`). */
+  readonly orientation = input<OrgChartOrientation>('vertical');
+  /** Canvas mode: `rtl` mirrors the chart. */
+  readonly direction = input<OrgChartDirection>('ltr');
+  /** Canvas mode: size of every node box in pixels, `[width, height]`, or a function of the node and its depth. */
+  readonly nodeSize = input<OrgChartNodeSize>([176, 56]);
+  /** Canvas mode: accessible name of the canvas viewport. */
+  readonly canvasLabel = input('Organization chart');
 
   readonly nodeExpand = output<OrgChartNode>();
   readonly nodeCollapse = output<OrgChartNode>();
@@ -174,12 +213,69 @@ export class OrganizationChartComponent implements OrgChartHost {
 
   protected readonly multiselectable = computed(() => this.selectionMode() === 'multiple' || this.selectionMode() === 'checkbox');
 
+  /** Expand state of nodes toggled in canvas mode that have no key (or no `collapsedKeys`): the layout needs it centrally. */
+  private readonly expandedOverrides = signal<ReadonlyMap<OrgChartNode, boolean>>(new Map());
+
+  protected readonly layout = computed(() =>
+    this.viewport() === 'canvas'
+      ? computeOrgChartLayout(this.roots(), {
+          nodeSize: this.nodeSize(),
+          gap: this.gapPx(),
+          orientation: this.orientation(),
+          direction: this.direction(),
+          isExpanded: (node) => this.isExpanded(node),
+        })
+      : computeOrgChartLayout([], { nodeSize: [0, 0], gap: [0, 0], orientation: 'vertical', direction: 'ltr', isExpanded: () => true }),
+  );
+
+  private readonly canvas = viewChild(CanvasComponent);
+
+  /** Culling window: the visible area plus a margin, snapped outward to a grid so panning re-renders only when it crosses a cell. */
+  private readonly cullingWindow = computed(() => {
+    const area = this.canvas()?.visibleArea();
+    if (!area || area.width <= 0 || area.height <= 0) {
+      return null;
+    }
+    const snapDown = (value: number) => Math.floor((value - CULL_MARGIN) / CULL_MARGIN) * CULL_MARGIN;
+    const snapUp = (value: number) => Math.ceil((value + CULL_MARGIN) / CULL_MARGIN) * CULL_MARGIN;
+    return { left: snapDown(area.x), top: snapDown(area.y), right: snapUp(area.x + area.width), bottom: snapUp(area.y + area.height) };
+  });
+
+  protected readonly visibleBoxes = computed(() => {
+    const boxes = this.layout().boxes;
+    const win = this.cullingWindow();
+    return win ? boxes.filter((b) => b.x < win.right && b.x + b.width > win.left && b.y < win.bottom && b.y + b.height > win.top) : boxes;
+  });
+
+  protected readonly visibleEdges = computed(() => {
+    const { boxes, edges } = this.layout();
+    const win = this.cullingWindow();
+    const orientation = this.orientation();
+    const direction = this.direction();
+    const result: { to: number; d: string }[] = [];
+    for (const edge of edges) {
+      const from = boxes[edge.from];
+      const to = boxes[edge.to];
+      if (win) {
+        const left = Math.min(from.x, to.x);
+        const right = Math.max(from.x + from.width, to.x + to.width);
+        const top = Math.min(from.y, to.y);
+        const bottom = Math.max(from.y + from.height, to.y + to.height);
+        if (right <= win.left || left >= win.right || bottom <= win.top || top >= win.bottom) {
+          continue;
+        }
+      }
+      result.push({ to: edge.to, d: orgChartEdgePath(from, to, orientation, direction) });
+    }
+    return result;
+  });
+
   readonly gapPx = computed<readonly [number, number]>(() => {
     const gap = this.gap();
     return typeof gap === 'number' ? [gap, gap] : [gap[0], gap[1]];
   });
 
-  protected readonly hostClass = computed(() => mergeClasses('inline-flex overflow-x-auto p-4', this.class()));
+  protected readonly hostClass = computed(() => mergeClasses(this.viewport() === 'canvas' ? 'block' : 'inline-flex overflow-x-auto p-4', this.class()));
 
   mode(): OrgChartSelectionMode {
     return this.selectionMode();
@@ -204,10 +300,13 @@ export class OrganizationChartComponent implements OrgChartHost {
         return !keys[node.key];
       }
     }
-    return node.expanded !== false;
+    return this.expandedOverrides().get(node) ?? node.expanded !== false;
   }
 
   reportExpandedChange(node: OrgChartNode, expanded: boolean): void {
+    if (this.viewport() === 'canvas') {
+      this.expandedOverrides.update((current) => new Map(current).set(node, expanded));
+    }
     const keys = this.collapsedKeys();
     if (keys && node.key !== undefined) {
       const next: Record<string, boolean> = { ...keys };
