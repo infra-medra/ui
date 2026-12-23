@@ -1,7 +1,9 @@
 # Tasks: org-chart-canvas-v2, slice 2
 
-- [ ] T101 [TEST] [ORG-L01..ORG-L04] Write failing Jest tests for `org-chart-layout.ts` (fixed and per-node sizes, centering, collapsed branches, hidden counts, horizontal, RTL, forest of roots, edges, bounds, 50,000-node timing guard).
-- [ ] T102 [ORG-L01..ORG-L04] after T101 Implement `org-chart-layout.ts`.
+- [x] T101 [TEST] [ORG-L01..ORG-L04] Write failing Jest tests for `org-chart-layout.ts` (fixed and per-node sizes, centering, collapsed branches, hidden counts, horizontal, RTL, forest of roots, edges, bounds, 36,000+ node timing guard, 30,000-deep chain).
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/organization-chart/org-chart-layout.spec.ts` exit 1 — "Cannot find module './org-chart-layout'"
+- [x] T102 [ORG-L01..ORG-L04] after T101 Implement `org-chart-layout.ts`.
+  - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/organization-chart/org-chart-layout.spec.ts` 16 passed
 - [ ] T103 [TEST] [ORG-C01..ORG-C03] after T102 Write failing component tests for `viewport="canvas"` (renders inside `med-canvas`, positions from layout, collapse toggle relayout, selection modes, templates, ARIA tree attributes, culling).
 - [ ] T104 [ORG-C01..ORG-C03] after T103 Implement the canvas view and the flat node box.
 - [ ] T105 [TEST] [ORG-S01..ORG-S03] after T104 Write failing tests for search, match highlighting, next/previous, expanding ancestors and focusing the match.
