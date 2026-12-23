@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, effect, input, model, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
 import { CanvasComponent } from '@medra.dev/ui/canvas';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartNodeComponent } from './org-chart-node.component';
@@ -10,12 +10,17 @@ import {
   OrgChartCollapsedKeys,
   OrgChartNode,
   OrgChartNodeTemplateContext,
+  OrgChartSearchState,
   OrgChartSelectionMode,
   OrgChartTogglerIconContext,
 } from './organization-chart.types';
 
 /** Margin in pixels around the visible area that is still rendered, and the grid the culling window snaps to. */
 const CULL_MARGIN = 128;
+
+function defaultSearch(node: OrgChartNode, query: string): boolean {
+  return node.label.toLowerCase().includes(query.toLowerCase());
+}
 
 /** Selectable (i.e. not explicitly opted out) direct children of `node`. */
 function selectableChildren(node: OrgChartNode): readonly OrgChartNode[] {
@@ -157,6 +162,7 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
         }
       </ul>
     }
+    <span data-org-chart-search-status class="sr-only" aria-live="polite">{{ searchStatus() }}</span>
   `,
 })
 export class OrganizationChartComponent implements OrgChartHost {
@@ -184,6 +190,12 @@ export class OrganizationChartComponent implements OrgChartHost {
   readonly direction = input<OrgChartDirection>('ltr');
   /** Canvas mode: size of every node box in pixels, `[width, height]`, or a function of the node and its depth. */
   readonly nodeSize = input<OrgChartNodeSize>([176, 56]);
+  /** Text to look for: matching nodes are marked and the others dimmed. Two-way bindable; empty marks nothing. */
+  readonly searchQuery = model('');
+  /** Decides whether a node matches the query; defaults to a case-insensitive "label contains". */
+  readonly searchFn = input<((node: OrgChartNode, query: string) => boolean) | undefined>(undefined);
+  /** Text announced politely when the number of matches changes. */
+  readonly searchStatusLabel = input<(count: number) => string>((count) => (count === 1 ? '1 match' : `${count} matches`));
   /** Canvas mode: accessible name of the canvas viewport. */
   readonly canvasLabel = input('Organization chart');
 
@@ -229,6 +241,88 @@ export class OrganizationChartComponent implements OrgChartHost {
   );
 
   private readonly canvas = viewChild(CanvasComponent);
+
+  /** Every node of the data that matches the search, in pre-order, collapsed branches included. */
+  private readonly matches = computed<readonly OrgChartNode[]>(() => {
+    const query = this.searchQuery().trim();
+    if (!query) {
+      return [];
+    }
+    const test = this.searchFn() ?? defaultSearch;
+    const found: OrgChartNode[] = [];
+    const stack = [...this.roots()].reverse();
+    while (stack.length) {
+      const node = stack.pop() as OrgChartNode;
+      if (test(node, query)) {
+        found.push(node);
+      }
+      const children = node.children;
+      if (children) {
+        for (let i = children.length - 1; i >= 0; i--) {
+          stack.push(children[i]);
+        }
+      }
+    }
+    return found;
+  });
+  private readonly matchSet = computed(() => new Set(this.matches()));
+
+  /** Number of nodes matching the search. */
+  readonly matchCount = computed(() => this.matches().length);
+  /** Index of the match the navigation is on, or -1; resets whenever the query changes. */
+  readonly activeMatchIndex = linkedSignal<string, number>({ source: () => this.searchQuery(), computation: () => -1 });
+  protected readonly searchStatus = computed(() => (this.searchQuery().trim() ? this.searchStatusLabel()(this.matchCount()) : ''));
+
+  /** Moves to the next match (wrapping), expanding what hides it and, in canvas mode, focusing it. */
+  nextMatch(): void {
+    this.stepMatch(1);
+  }
+
+  /** Moves to the previous match (wrapping). */
+  previousMatch(): void {
+    this.stepMatch(-1);
+  }
+
+  /** Expands the collapsed ancestors of `node` and, in canvas mode, pans and zooms the canvas to it. Nodes that are not in the chart are ignored. */
+  focusNode(node: OrgChartNode): void {
+    if (this.viewport() !== 'canvas') {
+      return;
+    }
+    const ancestors = findAncestorsIn(this.roots(), node);
+    if (ancestors.length === 0 && !this.roots().includes(node)) {
+      return;
+    }
+    for (const ancestor of ancestors) {
+      if (!this.isExpanded(ancestor)) {
+        this.reportExpandedChange(ancestor, true);
+      }
+    }
+    const box = this.layout().boxes.find((b) => b.node === node);
+    if (box) {
+      this.canvas()?.focus({ x: box.x, y: box.y, width: box.width, height: box.height });
+    }
+  }
+
+  private stepMatch(step: 1 | -1): void {
+    const matches = this.matches();
+    if (matches.length === 0) {
+      return;
+    }
+    const current = this.activeMatchIndex();
+    const next = step === 1 ? (current + 1) % matches.length : current <= 0 ? matches.length - 1 : current - 1;
+    this.activeMatchIndex.set(next);
+    this.focusNode(matches[next]);
+  }
+
+  searchState(node: OrgChartNode): OrgChartSearchState | null {
+    if (!this.searchQuery().trim()) {
+      return null;
+    }
+    if (!this.matchSet().has(node)) {
+      return 'dim';
+    }
+    return this.matches()[this.activeMatchIndex()] === node ? 'active' : 'match';
+  }
 
   /** Culling window: the visible area plus a margin, snapped outward to a grid so panning re-renders only when it crosses a cell. */
   private readonly cullingWindow = computed(() => {

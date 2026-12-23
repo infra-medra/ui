@@ -8,8 +8,10 @@
   - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/organization-chart/organization-chart-canvas.spec.ts` exit 1 — "NG0303: Can't bind to 'viewport' since it isn't a known property of 'med-organization-chart'"
 - [x] T104 [ORG-C01..ORG-C03] after T103 Implement the canvas view and the flat node box.
   - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/organization-chart projects/medra/ui/src/lib/canvas` organization-chart 100 passed (existing 89 untouched), canvas 66 passed
-- [ ] T105 [TEST] [ORG-S01..ORG-S03] after T104 Write failing tests for search, match highlighting, next/previous, expanding ancestors and focusing the match.
-- [ ] T106 [ORG-S01..ORG-S03] after T105 Implement search and `focusNode`.
+- [x] T105 [TEST] [ORG-S01..ORG-S03] after T104 Write failing tests for search, match highlighting, next/previous, expanding ancestors and focusing the match.
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/organization-chart/organization-chart-search.spec.ts` exit 1 — "NG0303: Can't bind to 'searchQuery' since it isn't a known property of 'med-organization-chart'"
+- [x] T106 [ORG-S01..ORG-S03] after T105 Implement search and `focusNode`.
+  - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/organization-chart projects/medra/ui/src/lib/canvas` 176 passed
 - [ ] T107 [TEST] [ORG-P01, ORG-K01] after T104 Write failing tests for path highlight, collapsed counter and layout-based keyboard navigation (including RTL mirroring).
 - [ ] T108 [ORG-P01, ORG-K01] after T107 Implement them.
 - [ ] T109 [TEST] [ORG-T01] after T108 Write failing tests for the toolbar (search pill, orientation toggle, expand/collapse all) and minimap items from the layout.

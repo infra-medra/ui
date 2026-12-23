@@ -88,6 +88,7 @@ function connectorClass(first: boolean, last: boolean): string {
         [attr.aria-level]="level()"
         [attr.aria-expanded]="hasChildren() ? expanded() : null"
         [attr.aria-owns]="!flat() && hasChildren() && expanded() ? groupId : null"
+        [attr.data-search]="searchState()"
         [attr.aria-setsize]="flat() ? setSize() : null"
         [attr.aria-posinset]="flat() ? position() : null"
         [attr.tabindex]="isSelectable() ? 0 : null"
@@ -192,6 +193,7 @@ export class OrgChartNodeComponent {
   protected readonly connectorHeight = computed(() => this.host.gapPx()[1] / 2);
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
   protected readonly mode = computed(() => this.host.mode());
+  protected readonly searchState = computed(() => this.host.searchState(this.node()));
   protected readonly isIndeterminate = computed(() => this.host.isIndeterminate(this.node()));
 
   protected readonly nodeTemplate = computed(() => this.host.nodeTemplate());
@@ -219,6 +221,9 @@ export class OrgChartNodeComponent {
     mergeClasses(
       'flex items-center gap-1 rounded-lg border px-3 py-2 text-sm transition-colors duration-(--transition-duration-base)',
       this.flat() ? 'size-full' : '',
+      this.searchState() === 'dim' ? 'opacity-40' : '',
+      this.searchState() === 'match' ? 'border-brand-400 ring-2 ring-brand-500/30' : '',
+      this.searchState() === 'active' ? 'border-brand-500 ring-2 ring-brand-500' : '',
       this.isSelected() && this.mode() !== 'checkbox'
         ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400 dark:bg-brand-500/10 dark:text-brand-300'
         : 'border-surface-200 bg-surface-0 text-surface-900 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50',
