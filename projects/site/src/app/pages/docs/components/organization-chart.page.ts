@@ -13,6 +13,8 @@ import { OrganizationChartSingleSelectionDemo } from './demos/organization-chart
 import { OrganizationChartMultipleSelectionDemo } from './demos/organization-chart-multiple-selection.demo';
 import { OrganizationChartCheckboxSelectionDemo } from './demos/organization-chart-checkbox-selection.demo';
 import { OrganizationChartAccessibilityDemo } from './demos/organization-chart-accessibility.demo';
+import { OrganizationChartCanvasDemo } from './demos/organization-chart-canvas.demo';
+import { OrganizationChartCanvasLargeDemo } from './demos/organization-chart-canvas-large.demo';
 import basicCode from './demos/organization-chart-basic.demo.html?raw';
 import collapsibleCode from './demos/organization-chart-collapsible.demo.html?raw';
 import controlledCode from './demos/organization-chart-controlled.demo.html?raw';
@@ -21,6 +23,8 @@ import singleSelectionCode from './demos/organization-chart-single-selection.dem
 import multipleSelectionCode from './demos/organization-chart-multiple-selection.demo.html?raw';
 import checkboxSelectionCode from './demos/organization-chart-checkbox-selection.demo.html?raw';
 import accessibilityCode from './demos/organization-chart-accessibility.demo.html?raw';
+import canvasCode from './demos/organization-chart-canvas.demo.html?raw';
+import canvasLargeCode from './demos/organization-chart-canvas-large.demo.html?raw';
 import apiEntries from '../../../../content/api/organization-chart.json';
 import introContent from '../../../../content/docs/organization-chart-intro.txt?raw';
 import basicContent from '../../../../content/docs/organization-chart-basic.txt?raw';
@@ -31,6 +35,8 @@ import singleSelectionContent from '../../../../content/docs/organization-chart-
 import multipleSelectionContent from '../../../../content/docs/organization-chart-multiple-selection.txt?raw';
 import checkboxSelectionContent from '../../../../content/docs/organization-chart-checkbox-selection.txt?raw';
 import accessibilityContent from '../../../../content/docs/organization-chart-accessibility.txt?raw';
+import canvasContent from '../../../../content/docs/organization-chart-canvas.txt?raw';
+import canvasLargeContent from '../../../../content/docs/organization-chart-canvas-large.txt?raw';
 
 const IMPORT_CODE = `import { OrganizationChartComponent, type OrgChartNode } from '@medra.dev/ui';`;
 
@@ -42,6 +48,8 @@ const EXAMPLES = [
   { id: 'example-single-selection', label: 'Single selection' },
   { id: 'example-multiple-selection', label: 'Multiple selection' },
   { id: 'example-checkbox-selection', label: 'Checkbox selection' },
+  { id: 'example-canvas', label: 'Canvas' },
+  { id: 'example-canvas-large', label: 'Large charts' },
   { id: 'example-accessibility', label: 'Accessibility' },
 ];
 
@@ -71,6 +79,8 @@ export const routeMeta: RouteMeta = {
     OrganizationChartMultipleSelectionDemo,
     OrganizationChartCheckboxSelectionDemo,
     OrganizationChartAccessibilityDemo,
+    OrganizationChartCanvasDemo,
+    OrganizationChartCanvasLargeDemo,
   ],
   template: `
     <app-component-doc title="OrganizationChart" slug="organization-chart" [examples]="examples">
@@ -114,6 +124,16 @@ export const routeMeta: RouteMeta = {
       <div class="mt-4"><app-organization-chart-checkbox-selection-demo /></div>
       <div class="mt-3"><app-code-block [code]="checkboxSelectionCode" /></div>
 
+      <h2 id="example-canvas" class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Canvas</h2>
+      <app-prose class="block" [content]="canvasContent" />
+      <div class="mt-4"><app-organization-chart-canvas-demo /></div>
+      <div class="mt-3"><app-code-block [code]="canvasCode" /></div>
+
+      <h2 id="example-canvas-large" class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Large charts</h2>
+      <app-prose class="block" [content]="canvasLargeContent" />
+      <div class="mt-4"><app-organization-chart-canvas-large-demo /></div>
+      <div class="mt-3"><app-code-block [code]="canvasLargeCode" /></div>
+
       <h2 id="example-accessibility" class="mt-10 mb-3 scroll-mt-24 font-display text-lg font-medium text-surface-900 dark:text-surface-50">Accessibility</h2>
       <app-prose class="block" [content]="accessibilityContent" />
       <div class="mt-4"><app-organization-chart-accessibility-demo /></div>
@@ -135,6 +155,8 @@ export default class DocsOrganizationChart {
   protected readonly multipleSelectionContent = multipleSelectionContent;
   protected readonly checkboxSelectionContent = checkboxSelectionContent;
   protected readonly accessibilityContent = accessibilityContent;
+  protected readonly canvasContent = canvasContent;
+  protected readonly canvasLargeContent = canvasLargeContent;
   protected readonly basicCode = basicCode;
   protected readonly collapsibleCode = collapsibleCode;
   protected readonly controlledCode = controlledCode;
@@ -143,5 +165,7 @@ export default class DocsOrganizationChart {
   protected readonly multipleSelectionCode = multipleSelectionCode;
   protected readonly checkboxSelectionCode = checkboxSelectionCode;
   protected readonly accessibilityCode = accessibilityCode;
+  protected readonly canvasCode = canvasCode;
+  protected readonly canvasLargeCode = canvasLargeCode;
   protected readonly apiEntries = apiEntries as ApiEntry[];
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, linkedSignal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
@@ -77,9 +77,9 @@ function connectorClass(first: boolean, last: boolean): string {
   standalone: true,
   imports: [NgTemplateOutlet, IconComponent, OrgChartNodeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { '[class]': 'flat() ? "block size-full" : "block"' },
   template: `
-    <div class="flex flex-col items-center">
+    <div [class]="flat() ? 'flex size-full flex-col items-center' : 'flex flex-col items-center'">
       <div
         #boxEl
         role="treeitem"
@@ -87,11 +87,15 @@ function connectorClass(first: boolean, last: boolean): string {
         [class]="nodeBoxClass()"
         [attr.aria-level]="level()"
         [attr.aria-expanded]="hasChildren() ? expanded() : null"
-        [attr.aria-owns]="hasChildren() && expanded() ? groupId : null"
+        [attr.aria-owns]="!flat() && hasChildren() && expanded() ? groupId : null"
+        [attr.data-search]="searchState()"
+        [attr.aria-setsize]="flat() ? setSize() : null"
+        [attr.aria-posinset]="flat() ? position() : null"
         [attr.tabindex]="isSelectable() ? 0 : null"
         [attr.aria-selected]="isSelectable() && mode() !== 'checkbox' ? isSelected() : null"
         [attr.aria-checked]="isSelectable() && mode() === 'checkbox' ? (isIndeterminate() ? 'mixed' : isSelected()) : null"
         (click)="onSelect()"
+        (focus)="onFocus()"
         (keydown)="onKeydown($event)"
       >
         @if (mode() === 'checkbox' && isSelectable()) {
@@ -109,6 +113,13 @@ function connectorClass(first: boolean, last: boolean): string {
           <span class="min-w-0" [id]="labelId"><ng-container [ngTemplateOutlet]="nodeTpl" [ngTemplateOutletContext]="nodeContext()" /></span>
         } @else {
           <span class="truncate" [id]="labelId">{{ node().label }}</span>
+        }
+        @if (hiddenCount() > 0 && !expanded()) {
+          <span
+            data-org-chart-hidden-count
+            class="ml-1 inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-surface-100 px-1.5 text-xs font-medium tabular-nums text-surface-600 dark:bg-surface-700 dark:text-surface-300"
+            >{{ hiddenCount() }}</span
+          >
         }
         @if (hasToggle()) {
           <!-- The toggle area keeps its clicks and keys from reaching the box, which would select the node (plan D-01). -->
@@ -136,7 +147,7 @@ function connectorClass(first: boolean, last: boolean): string {
         }
       </div>
 
-      @if (hasChildren() && expanded()) {
+      @if (!flat() && hasChildren() && expanded()) {
         <span data-org-chart-connector class="block w-px bg-surface-300 dark:bg-surface-600" [style.height.px]="connectorHeight()"></span>
         <ul role="group" class="relative flex" [id]="groupId">
           @for (child of node().children; track child; let first = $first; let last = $last) {
@@ -157,6 +168,14 @@ export class OrgChartNodeComponent {
   readonly node = input.required<OrgChartNode>();
   /** Depth in the chart, 1 for roots — rendered as `aria-level`. */
   readonly level = input(1);
+  /** Renders the box alone, filling its parent: the canvas view positions each box itself and draws the connectors, so no children list is rendered. */
+  readonly flat = input(false);
+  /** 1-based position among the siblings, for `aria-posinset` in the flat view. */
+  readonly position = input(1);
+  /** Number of siblings, for `aria-setsize` in the flat view. */
+  readonly setSize = input(1);
+  /** Descendants hidden by a collapse, shown as a counter on a collapsed box. */
+  readonly hiddenCount = input(0);
   /** Id of this node's children `group`, referenced by the box's `aria-owns`. */
   protected readonly groupId = `med-org-chart-group-${nextGroupId}`;
   /** Id of the label span: the treeitem is named by the label alone, not by the toggle's "Expand"/"Collapse". */
@@ -175,6 +194,7 @@ export class OrgChartNodeComponent {
   protected readonly connectorHeight = computed(() => this.host.gapPx()[1] / 2);
   protected readonly isSelected = computed(() => this.host.isSelected(this.node()));
   protected readonly mode = computed(() => this.host.mode());
+  protected readonly searchState = computed(() => this.host.searchState(this.node()));
   protected readonly isIndeterminate = computed(() => this.host.isIndeterminate(this.node()));
 
   protected readonly nodeTemplate = computed(() => this.host.nodeTemplate());
@@ -201,6 +221,10 @@ export class OrgChartNodeComponent {
   protected readonly nodeBoxClass = computed(() =>
     mergeClasses(
       'flex items-center gap-1 rounded-lg border px-3 py-2 text-sm transition-colors duration-(--transition-duration-base)',
+      this.flat() ? 'size-full' : '',
+      this.searchState() === 'dim' ? 'opacity-40' : '',
+      this.searchState() === 'match' ? 'border-brand-400 ring-2 ring-brand-500/30' : '',
+      this.searchState() === 'active' ? 'border-brand-500 ring-2 ring-brand-500' : '',
       this.isSelected() && this.mode() !== 'checkbox'
         ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400 dark:bg-brand-500/10 dark:text-brand-300'
         : 'border-surface-200 bg-surface-0 text-surface-900 dark:border-surface-700 dark:bg-surface-800 dark:text-surface-50',
@@ -239,8 +263,19 @@ export class OrgChartNodeComponent {
     }
   }
 
+  protected onFocus(): void {
+    if (this.flat()) {
+      this.host.revealNode(this.node());
+    }
+  }
+
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.isSelectable()) {
+      return;
+    }
+    if (this.flat() && (event.key.startsWith('Arrow') || event.key === 'Home' || event.key === 'End')) {
+      event.preventDefault();
+      this.host.navigate(this.node(), event.key);
       return;
     }
     switch (event.key) {
@@ -307,6 +342,15 @@ export class OrgChartNodeComponent {
   }
 
   private readonly boxRef = viewChild.required<ElementRef<HTMLElement>>('boxEl');
+
+  constructor() {
+    // In the flat view the chart focuses boxes by node, so each box tells it where its element is.
+    effect((onCleanup) => {
+      if (this.flat()) {
+        onCleanup(this.host.registerBox(this.node(), this.boxRef().nativeElement));
+      }
+    });
+  }
 
   /**
    * Every selectable sibling box, in document order — scoped to the `<ul>`

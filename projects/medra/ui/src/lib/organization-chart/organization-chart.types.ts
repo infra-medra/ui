@@ -12,6 +12,9 @@ export interface OrgChartNode<T = unknown> {
   readonly class?: string;
 }
 
+/** How a node relates to the current search: `match`, the `active` match the navigation is on, or `dim` for the rest. */
+export type OrgChartSearchState = 'match' | 'active' | 'dim';
+
 export type OrgChartSelectionMode = 'single' | 'multiple' | 'checkbox' | null;
 
 /** Collapsed state by node `key`: `true` means collapsed; a missing key means expanded. */

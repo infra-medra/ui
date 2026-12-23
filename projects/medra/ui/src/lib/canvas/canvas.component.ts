@@ -37,6 +37,8 @@ const MINIMAP_PADDING = 8;
 /** Below this spacing the grid doubles its step, so it never turns into noise when zoomed far out. */
 const MIN_GRID_STEP = 16;
 const WHEEL_ZOOM_SPEED = 0.002;
+/** Pixels a press must travel before it counts as a drag. */
+const DRAG_THRESHOLD = 4;
 
 /**
  * Canvas primitive (Tier 4): a pannable, zoomable viewport around projected
@@ -209,6 +211,8 @@ export class CanvasComponent {
   private readonly themeTick = signal(0);
   private minimapPointer: number | null = null;
   private readonly pointers = new Map<number, CanvasPoint>();
+  /** Pointers the viewport has captured, which happens once a press turns into a drag or a pinch. */
+  private readonly captured = new Set<number>();
   private pinch: { distance: number; midpoint: CanvasPoint; transform: CanvasTransform } | null = null;
   private pinchLocked = false;
 
@@ -218,6 +222,9 @@ export class CanvasComponent {
     const size = this.contentSize() ?? this.measuredContent();
     return { x: 0, y: 0, width: size.width, height: size.height };
   });
+
+  /** The part of the content currently inside the viewport, in content space; empty until the viewport is measured. */
+  readonly visibleArea = computed<CanvasRect>(() => visibleRect(this.transform(), this.viewportSize()));
 
   protected readonly transformCss = computed(() => {
     const t = this.transform();
@@ -391,6 +398,13 @@ export class CanvasComponent {
     this.apply({ x: 0, y: 0, scale: clampScale(1, this.limits()) }, true);
   }
 
+  private capture(pointerId: number): void {
+    if (!this.captured.has(pointerId)) {
+      this.captured.add(pointerId);
+      this.viewportRef().nativeElement.setPointerCapture?.(pointerId);
+    }
+  }
+
   // ---- Input handling ---------------------------------------------------
 
   protected onPointerDown(event: PointerEvent): void {
@@ -399,8 +413,10 @@ export class CanvasComponent {
     }
     this.animating.set(false);
     this.pointers.set(event.pointerId, this.local(event));
-    this.viewportRef().nativeElement.setPointerCapture?.(event.pointerId);
     if (this.pointers.size === 2) {
+      for (const id of this.pointers.keys()) {
+        this.capture(id);
+      }
       this.startPinch();
     }
     this.panning.set(true);
@@ -412,6 +428,13 @@ export class CanvasComponent {
       return;
     }
     const current = this.local(event);
+    if (this.pointers.size === 1 && !this.captured.has(event.pointerId)) {
+      // A press that has not moved yet may still turn out to be a click on the content: wait for a real drag before capturing the pointer, which would redirect the click to the viewport.
+      if (this.pinchLocked || Math.hypot(current.x - previous.x, current.y - previous.y) < DRAG_THRESHOLD) {
+        return;
+      }
+      this.capture(event.pointerId);
+    }
     this.pointers.set(event.pointerId, current);
     if (this.pointers.size === 2 && this.pinch) {
       this.updatePinch();
@@ -424,7 +447,9 @@ export class CanvasComponent {
     if (!this.pointers.delete(event.pointerId)) {
       return;
     }
-    this.viewportRef().nativeElement.releasePointerCapture?.(event.pointerId);
+    if (this.captured.delete(event.pointerId)) {
+      this.viewportRef().nativeElement.releasePointerCapture?.(event.pointerId);
+    }
     this.pinch = null;
     if (this.pointers.size === 0) {
       this.pinchLocked = false;

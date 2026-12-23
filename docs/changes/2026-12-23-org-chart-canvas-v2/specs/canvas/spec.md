@@ -112,6 +112,24 @@ The viewport SHALL expose `role="group"`, an `aria-label` from `ariaLabel` (defa
 - **When** `fit()` is called
 - **Then** the transform changes without a transition
 
+### REQ CNV-009: Visible area
+
+`med-canvas` SHALL expose `visibleArea()`, the part of the content inside the viewport in content space, so content can render only what is visible.
+
+#### Scenario CNV-009.S1: Follows the transform
+- **Given** a measured viewport of 400 by 300
+- **When** the transform changes to `{ x: -200, y: -100, scale: 2 }`
+- **Then** the visible area is `{ x: 100, y: 50, width: 200, height: 150 }`
+
+### REQ CNV-010: Drag threshold
+
+A press SHALL NOT capture the pointer until it has moved at least 4 pixels, so a click on interactive-looking content (for example a selectable box that is not a button) still reaches that content. Two-finger pinches capture both pointers at once.
+
+#### Scenario CNV-010.S1: Click is not swallowed
+- **Given** a press on the canvas content
+- **When** the pointer moves less than the threshold and is released
+- **Then** the pointer was never captured and the transform is unchanged
+
 ### Known limitations
 
 Verified in Chromium only. Safari reports trackpad pinch through `gesture*` events, so Ctrl + wheel zoom (CNV-003) may not apply there; the toolbar, keyboard and touch pinch remain available. Firefox, Safari and a client-only (non-SSR) app are not yet covered by end-to-end tests.

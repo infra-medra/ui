@@ -4,6 +4,7 @@ import {
   OrgChartCollapseButtonContext,
   OrgChartNode,
   OrgChartNodeTemplateContext,
+  OrgChartSearchState,
   OrgChartSelectionMode,
   OrgChartTogglerIconContext,
 } from './organization-chart.types';
@@ -31,6 +32,14 @@ export abstract class OrgChartHost {
   abstract reportExpandedChange(node: OrgChartNode, expanded: boolean): void;
   /** Whether a node's children show: always when not `collapsible`; from `collapsedKeys` for keyed nodes while it is set; else from `node.expanded`. Nodes re-seed their local state from this answer. */
   abstract isExpanded(node: OrgChartNode): boolean;
+  /** The node's state in the current search, or `null` when there is no search. */
+  abstract searchState(node: OrgChartNode): OrgChartSearchState | null;
+  /** Flat (canvas) view: moves keyboard focus along the layout for an arrow key, `Home` or `End` pressed on `node`; expands a collapsed parent on the key that leads to its children. */
+  abstract navigate(node: OrgChartNode, key: string): void;
+  /** Flat (canvas) view: registers the element of `node`'s box so navigation can focus it; returns the function that unregisters it. */
+  abstract registerBox(node: OrgChartNode, element: HTMLElement): () => void;
+  /** Flat (canvas) view: brings `node` into view when it was focused outside the visible area. */
+  abstract revealNode(node: OrgChartNode): void;
   /** Whether nodes render a collapse toggle. */
   abstract isCollapsible(): boolean;
   /** Whether a node can be selected: selection on (`selectionMode` set and `selectable`) and the node not opted out. */
