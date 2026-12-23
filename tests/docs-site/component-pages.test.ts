@@ -5,8 +5,8 @@ const COMPONENTS_DIR = join(__dirname, '../../projects/site/src/app/pages/docs/c
 const pages = readdirSync(COMPONENTS_DIR).filter((f) => f.endsWith('.page.ts'));
 
 describe('component pages use the shared layout', () => {
-  it('SITE-013.S1 finds all 86 component pages', () => {
-    expect(pages).toHaveLength(86);
+  it('SITE-013.S1 finds all 87 component pages', () => {
+    expect(pages).toHaveLength(87);
   });
 
   // SITE-013.S1

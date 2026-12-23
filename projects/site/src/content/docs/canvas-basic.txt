@@ -1,0 +1,1 @@
+Project any content inside `med-canvas`. The viewport transform is a two-way `transform` model (`{ x, y, scale }`) and `viewportChange` emits every navigation. `minZoom` and `maxZoom` bound the scale, `wheelZoom="always"` makes every wheel event zoom, and `[showToolbar]="false"` hides the floating controls.
