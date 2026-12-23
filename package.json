@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "ng": "ng",
-    "build:ui": "ng build @medra.dev/ui",
+    "build:ui": "node projects/medra/ui/scripts/generate-subpath-map.mjs && ng build @medra.dev/ui",
     "build:css": "tailwindcss -i ./projects/medra/ui/src/styles/entry.css -o ./dist/medra/ui/styles.css --minify",
     "build": "npm run build:ui && npm run build:css",
     "dev:site": "npm run -w projects/site dev",
