@@ -111,3 +111,7 @@ The viewport SHALL expose `role="group"`, an `aria-label` from `ariaLabel` (defa
 - **Given** the user prefers reduced motion
 - **When** `fit()` is called
 - **Then** the transform changes without a transition
+
+### Known limitations
+
+Verified in Chromium only. Safari reports trackpad pinch through `gesture*` events, so Ctrl + wheel zoom (CNV-003) may not apply there; the toolbar, keyboard and touch pinch remain available. Firefox, Safari and a client-only (non-SSR) app are not yet covered by end-to-end tests.

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-A pannable, zoomable viewport around projected content, with fit-to-content, programmatic navigation, a floating toolbar and an overview minimap. It knows nothing about what it shows; the organization chart, and later diagram and viewer components, build on it.
+A pannable, zoomable viewport around projected content, with fit-to-content, programmatic navigation, a floating toolbar and an overview minimap. The dotted background grid pans and scales with the content and doubles its step when zoomed far out; the minimap keeps an inner margin and clamps the viewport rectangle inside its box. It knows nothing about what it shows; the organization chart, and later diagram and viewer components, build on it.
 
 ## Requirements
 
@@ -111,3 +111,7 @@ The viewport SHALL expose `role="group"`, an `aria-label` from `ariaLabel` (defa
 - **Given** the user prefers reduced motion
 - **When** `fit()` is called
 - **Then** the transform changes without a transition
+
+### Known limitations
+
+Verified in Chromium only. Safari reports trackpad pinch through `gesture*` events, so Ctrl + wheel zoom (CNV-003) may not apply there; the toolbar, keyboard and touch pinch remain available. Firefox, Safari and a client-only (non-SSR) app are not yet covered by end-to-end tests.
