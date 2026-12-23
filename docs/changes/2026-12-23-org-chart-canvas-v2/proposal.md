@@ -61,7 +61,9 @@ Recorded after review of the first draft (2026-12-23).
 4. **Scale target:** design goal of 50,000 nodes with smooth pan and zoom. This is an architectural constraint, not a late optimization: in canvas mode the layout is computed from the data model (a linear-time tidy-tree algorithm), not measured from the DOM, so only the nodes inside the viewport (plus a margin) are rendered, connectors are drawn per visible chunk, and below a zoom threshold nodes render as simplified blocks (level of detail). The price is that canvas-mode nodes have a declared size (`nodeWidth` / `nodeHeight`, optionally per level) instead of a measured one. The current DOM-measured layout stays for the non-canvas mode.
 5. **Delivery:** one release per slice, canvas first, then the org chart on top of it.
 
+6. **Node size:** an input accepting either a fixed size or an accessor, `nodeSize: readonly [number, number] | ((node, level) => readonly [number, number])`, defaulting to a fixed size. Per-node sizes are supported from the first version. The layout is a variable-size tidy tree that runs in linear time, so the layout cost does not depend on whether sizes vary. Because every node position is computed up front, viewport culling and the cached minimap layer work the same either way (culling uses a spatial index over the computed rectangles). This follows what existing libraries expose: a uniform default with a per-node override, or a per-node size function.
+7. **Layout thread:** main thread first, with the layout engine kept pure (no DOM, no Angular) so it can move to a Web Worker later without an API change.
+
 ## Open Questions
 
-1. Per-level node sizes (`nodeSize(level)`): is a fixed size per level enough, or do some charts need per-node sizes? Per-node sizes are supported by the layout algorithm but make virtualization and the cached minimap layer more expensive.
-2. Should the layout computation move to a Web Worker from the start, or only when a measured threshold is exceeded? Recommendation: main thread first, with the layout engine kept pure so it can move to a worker without API changes.
+None blocking. To revisit during planning: the exact spatial index used for culling (uniform grid vs. interval tree) once the layout engine exists and can be measured.
