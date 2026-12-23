@@ -12,8 +12,10 @@
   - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas/canvas-toolbar.spec.ts` exit 1 — "NG0303: Can't bind to 'zoomInLabel' since it isn't a known property of 'med-canvas'"
 - [x] T006 [CNV-006] after T005 Implement the toolbar.
   - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/canvas` 54 passed
-- [ ] T007 [TEST] [CNV-007] after T006 Write failing tests for the minimap (paint call, overlay rectangle tracking, press and drag pan, `aria-hidden`).
-- [ ] T008 [CNV-007] after T007 Implement the minimap (`paintMinimap`, overlay, interactions).
+- [x] T007 [TEST] [CNV-007] after T006 Write failing tests for the minimap (paint call, overlay rectangle tracking, press and drag pan, `aria-hidden`).
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas/canvas-minimap.spec.ts` exit 1 — "NG0303: Can't bind to 'showMinimap' since it isn't a known property of 'med-canvas'"
+- [x] T008 [CNV-007] after T007 Implement the minimap (`paintMinimap`, overlay, interactions).
+  - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/canvas && npm run build:ui` 63 passed, build without warnings
 - [ ] T009 [TEST] [CNV-001..CNV-008] after T008 Write failing Playwright checks on the docs page: real drag, wheel, Ctrl+wheel, pinch via touch events, minimap drag, toolbar, focus ring.
 - [ ] T010 [CNV-001..CNV-008] after T009 Add the `Canvas` docs page (demos, English prose, API table, nav entry) so the e2e checks pass.
 - [ ] T011 after T010 Update `docs/specs/canvas/spec.md` from the change delta, add the `minor` changeset, run `npm test`, `npm run build:ui`, `npm run build:site` and the new e2e.

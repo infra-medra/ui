@@ -11,11 +11,17 @@ import {
   clampScale,
   fitTransform,
   focusTransform,
+  fromMinimap,
+  minimapMapping,
   panBy,
+  toMinimap,
+  visibleRect,
   zoomAt,
 } from './canvas-math';
+import { CanvasMinimapItem, DEFAULT_MINIMAP_PALETTE, MinimapPalette, MinimapSwatch, itemsBounds, paintMinimap } from './canvas-minimap';
 
 export type CanvasWheelZoom = 'ctrl' | 'always';
+export type CanvasMinimapPosition = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
 
 export interface CanvasFocusOptions {
   /** Scale to apply while centering; the current scale is kept when omitted. */
@@ -111,6 +117,29 @@ const WHEEL_ZOOM_SPEED = 0.002;
         }
       </div>
     }
+    @if (showMinimap()) {
+      <div
+        data-canvas-minimap
+        aria-hidden="true"
+        [class]="minimapClass()"
+        [style.width.px]="minimapWidth()"
+        [style.height.px]="minimapHeight()"
+        (pointerdown)="onMinimapDown($event)"
+        (pointermove)="onMinimapMove($event)"
+        (pointerup)="onMinimapUp($event)"
+        (pointercancel)="onMinimapUp($event)"
+      >
+        <canvas #minimapCanvas class="absolute inset-0 size-full"></canvas>
+        <div
+          data-canvas-minimap-viewport
+          class="pointer-events-none absolute rounded-[5px] border-[1.5px] border-brand-500 bg-brand-500/10"
+          [style.left.px]="viewportRect().x"
+          [style.top.px]="viewportRect().y"
+          [style.width.px]="viewportRect().width"
+          [style.height.px]="viewportRect().height"
+        ></div>
+      </div>
+    }
   `,
 })
 export class CanvasComponent {
@@ -129,6 +158,12 @@ export class CanvasComponent {
   readonly showGrid = input(true, { transform: booleanAttribute });
   readonly ariaLabel = input('Canvas');
   readonly showToolbar = input(true, { transform: booleanAttribute });
+  readonly showMinimap = input(false, { transform: booleanAttribute });
+  /** Rectangles of the overview, in content space. The minimap draws these, never the DOM. */
+  readonly minimapItems = input<readonly CanvasMinimapItem[]>([]);
+  readonly minimapWidth = input(200, { transform: numberAttribute });
+  readonly minimapHeight = input(128, { transform: numberAttribute });
+  readonly minimapPosition = input<CanvasMinimapPosition>('bottom-right');
   readonly toolbarLabel = input('Canvas controls');
   readonly zoomOutLabel = input('Zoom out');
   readonly zoomInLabel = input('Zoom in');
@@ -141,6 +176,7 @@ export class CanvasComponent {
   /** Extra toolbar controls, projected after the built-in ones: `<ng-template #toolbar>...</ng-template>`. */
   protected readonly toolbarTemplate = contentChild<TemplateRef<unknown>>('toolbar');
 
+  private readonly minimapCanvas = viewChild<ElementRef<HTMLCanvasElement>>('minimapCanvas');
   private readonly viewportRef = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly layerRef = viewChild.required<ElementRef<HTMLElement>>('layer');
 
@@ -149,6 +185,9 @@ export class CanvasComponent {
   private readonly viewportSize = signal<CanvasSize>({ width: 0, height: 0 });
   private readonly measuredContent = signal<CanvasSize>({ width: 0, height: 0 });
 
+  /** Bumped when the theme changes so the minimap repaints with the new palette. */
+  private readonly themeTick = signal(0);
+  private minimapPointer: number | null = null;
   private readonly pointers = new Map<number, CanvasPoint>();
   private pinch: { distance: number; midpoint: CanvasPoint; transform: CanvasTransform } | null = null;
   private pinchLocked = false;
@@ -166,6 +205,29 @@ export class CanvasComponent {
   });
   protected readonly gridSize = computed(() => (this.showGrid() ? `${GRID_SIZE * this.transform().scale}px ${GRID_SIZE * this.transform().scale}px` : null));
   protected readonly gridPosition = computed(() => (this.showGrid() ? `${this.transform().x}px ${this.transform().y}px` : null));
+
+  /** Bounds the minimap maps to its box: the content, or the items when the content is not measured yet. */
+  private readonly minimapBounds = computed<CanvasRect>(() => {
+    const content = this.contentBounds();
+    return content.width > 0 && content.height > 0 ? content : itemsBounds(this.minimapItems());
+  });
+  private readonly mapping = computed(() => minimapMapping(this.minimapBounds(), { width: this.minimapWidth(), height: this.minimapHeight() }));
+  /** The visible area as a rectangle in minimap pixels. Depends on the transform, never repaints the items. */
+  protected readonly viewportRect = computed(() => {
+    const mapping = this.mapping();
+    const visible = visibleRect(this.transform(), this.viewportSize());
+    const origin = toMinimap(mapping, visible);
+    const round = (value: number) => Math.round(value * 100) / 100;
+    return { x: round(origin.x), y: round(origin.y), width: round(visible.width * mapping.scale), height: round(visible.height * mapping.scale) };
+  });
+
+  protected readonly minimapClass = computed(() =>
+    mergeClasses(
+      'absolute z-10 touch-none overflow-hidden rounded-2xl border border-surface-200 bg-white/80 shadow-overlay-lg backdrop-blur-md',
+      'cursor-pointer dark:border-surface-800 dark:bg-surface-900/80',
+      { 'bottom-6 right-6': this.minimapPosition() === 'bottom-right', 'bottom-6 left-6': this.minimapPosition() === 'bottom-left', 'right-6 top-6': this.minimapPosition() === 'top-right', 'left-6 top-6': this.minimapPosition() === 'top-left' },
+    ),
+  );
 
   protected readonly zoomPercent = computed(() => Math.round(this.transform().scale * 100));
 
@@ -213,6 +275,35 @@ export class CanvasComponent {
       observer.observe(viewport);
       observer.observe(layer);
       onCleanup(() => observer.disconnect());
+    });
+
+    effect((onCleanup) => {
+      if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') {
+        return;
+      }
+      const observer = new MutationObserver(() => this.themeTick.update((tick) => tick + 1));
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      onCleanup(() => observer.disconnect());
+    });
+
+    // Paints only the items: it reads the items, the mapping and the theme, never the transform.
+    effect(() => {
+      const canvas = this.minimapCanvas()?.nativeElement;
+      const items = this.minimapItems();
+      const mapping = this.mapping();
+      const width = this.minimapWidth();
+      const height = this.minimapHeight();
+      this.themeTick();
+      const ctx = canvas?.getContext('2d');
+      if (!canvas || !ctx) {
+        return;
+      }
+      const ratio = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      }
+      paintMinimap(ctx, items, mapping, width, height, this.readPalette(canvas), ratio);
     });
   }
 
@@ -355,6 +446,51 @@ export class CanvasComponent {
         return;
     }
     event.preventDefault();
+  }
+
+  // ---- Minimap ----------------------------------------------------------
+
+  protected onMinimapDown(event: PointerEvent): void {
+    event.preventDefault();
+    this.minimapPointer = event.pointerId;
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    this.animating.set(false);
+    this.centerOnMinimapPoint(event);
+  }
+
+  protected onMinimapMove(event: PointerEvent): void {
+    if (this.minimapPointer === event.pointerId) {
+      this.centerOnMinimapPoint(event);
+    }
+  }
+
+  protected onMinimapUp(event: PointerEvent): void {
+    if (this.minimapPointer === event.pointerId) {
+      (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+      this.minimapPointer = null;
+    }
+  }
+
+  private centerOnMinimapPoint(event: MouseEvent): void {
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const point = fromMinimap(this.mapping(), { x: event.clientX - box.left, y: event.clientY - box.top });
+    this.apply(focusTransform(this.viewportSize(), { x: point.x, y: point.y, width: 0, height: 0 }, this.transform(), null, this.limits()), false);
+  }
+
+  /** Reads the minimap colors from the design-token CSS variables, falling back to the defaults. */
+  private readPalette(canvas: HTMLCanvasElement): MinimapPalette {
+    if (typeof getComputedStyle === 'undefined') {
+      return DEFAULT_MINIMAP_PALETTE;
+    }
+    const style = getComputedStyle(canvas);
+    const swatch = (variable: string, fallback: MinimapSwatch): MinimapSwatch => ({ color: style.getPropertyValue(variable).trim() || fallback.color, alpha: fallback.alpha });
+    const d = DEFAULT_MINIMAP_PALETTE;
+    return {
+      item: swatch('--color-surface-400', d.item),
+      selected: swatch('--color-brand-500', d.selected),
+      match: swatch('--color-brand-300', d.match),
+      dim: swatch('--color-surface-400', d.dim),
+    };
   }
 
   // ---- Internals --------------------------------------------------------
