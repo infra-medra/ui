@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, linkedSignal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
@@ -95,6 +95,7 @@ function connectorClass(first: boolean, last: boolean): string {
         [attr.aria-selected]="isSelectable() && mode() !== 'checkbox' ? isSelected() : null"
         [attr.aria-checked]="isSelectable() && mode() === 'checkbox' ? (isIndeterminate() ? 'mixed' : isSelected()) : null"
         (click)="onSelect()"
+        (focus)="onFocus()"
         (keydown)="onKeydown($event)"
       >
         @if (mode() === 'checkbox' && isSelectable()) {
@@ -262,8 +263,19 @@ export class OrgChartNodeComponent {
     }
   }
 
+  protected onFocus(): void {
+    if (this.flat()) {
+      this.host.revealNode(this.node());
+    }
+  }
+
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.isSelectable()) {
+      return;
+    }
+    if (this.flat() && (event.key.startsWith('Arrow') || event.key === 'Home' || event.key === 'End')) {
+      event.preventDefault();
+      this.host.navigate(this.node(), event.key);
       return;
     }
     switch (event.key) {
@@ -330,6 +342,15 @@ export class OrgChartNodeComponent {
   }
 
   private readonly boxRef = viewChild.required<ElementRef<HTMLElement>>('boxEl');
+
+  constructor() {
+    // In the flat view the chart focuses boxes by node, so each box tells it where its element is.
+    effect((onCleanup) => {
+      if (this.flat()) {
+        onCleanup(this.host.registerBox(this.node(), this.boxRef().nativeElement));
+      }
+    });
+  }
 
   /**
    * Every selectable sibling box, in document order — scoped to the `<ul>`

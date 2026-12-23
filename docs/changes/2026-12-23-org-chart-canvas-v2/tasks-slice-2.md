@@ -12,8 +12,10 @@
   - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/organization-chart/organization-chart-search.spec.ts` exit 1 — "NG0303: Can't bind to 'searchQuery' since it isn't a known property of 'med-organization-chart'"
 - [x] T106 [ORG-S01..ORG-S03] after T105 Implement search and `focusNode`.
   - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/organization-chart projects/medra/ui/src/lib/canvas` 176 passed
-- [ ] T107 [TEST] [ORG-P01, ORG-K01] after T104 Write failing tests for path highlight, collapsed counter and layout-based keyboard navigation (including RTL mirroring).
-- [ ] T108 [ORG-P01, ORG-K01] after T107 Implement them.
+- [x] T107 [TEST] [ORG-P01, ORG-K01] after T104 Write failing tests for path highlight, collapsed counter and layout-based keyboard navigation (including RTL mirroring).
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/organization-chart/organization-chart-navigation.spec.ts` 7 failed, 2 passed
+- [x] T108 [ORG-P01, ORG-K01] after T107 Implement them.
+  - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/organization-chart projects/medra/ui/src/lib/canvas` 185 passed
 - [ ] T109 [TEST] [ORG-T01] after T108 Write failing tests for the toolbar (search pill, orientation toggle, expand/collapse all) and minimap items from the layout.
 - [ ] T110 [ORG-T01] after T109 Implement the toolbar and minimap wiring.
 - [ ] T111 [TEST] after T110 Write failing Playwright checks on the docs page (canvas mode, search focus, horizontal, RTL, culling with a large chart).

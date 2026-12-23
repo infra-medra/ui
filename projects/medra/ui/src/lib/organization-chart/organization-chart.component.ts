@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChild, inject, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
 import { CanvasComponent } from '@medra.dev/ui/canvas';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartNodeComponent } from './org-chart-node.component';
@@ -134,7 +134,14 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
         <div role="tree" class="relative" [attr.aria-multiselectable]="multiselectable() ? 'true' : null" [style.width.px]="layout().bounds.width" [style.height.px]="layout().bounds.height">
           <svg class="pointer-events-none absolute left-0 top-0 overflow-visible" aria-hidden="true" [attr.width]="layout().bounds.width" [attr.height]="layout().bounds.height">
             @for (edge of visibleEdges(); track edge.to) {
-              <path data-org-chart-edge [attr.d]="edge.d" fill="none" class="stroke-surface-300 dark:stroke-surface-600" stroke-width="1" />
+              <path
+                data-org-chart-edge
+                [attr.data-active]="edge.active ? 'true' : null"
+                [attr.d]="edge.d"
+                fill="none"
+                [class]="edge.active ? 'stroke-brand-500 dark:stroke-brand-400' : 'stroke-surface-300 dark:stroke-surface-600'"
+                [attr.stroke-width]="edge.active ? 2 : 1"
+              />
             }
           </svg>
           @for (box of visibleBoxes(); track box.node) {
@@ -335,6 +342,139 @@ export class OrganizationChartComponent implements OrgChartHost {
     return { left: snapDown(area.x), top: snapDown(area.y), right: snapUp(area.x + area.width), bottom: snapUp(area.y + area.height) };
   });
 
+  /** Index of each laid-out node, to go from a node to its box. */
+  private readonly boxIndex = computed(() => new Map(this.layout().boxes.map((box, index) => [box.node, index] as const)));
+
+  /** Children and siblings of every box by index, for keyboard navigation. */
+  private readonly family = computed(() => {
+    const { boxes } = this.layout();
+    const children: number[][] = boxes.map(() => []);
+    const roots: number[] = [];
+    boxes.forEach((box, index) => (box.parent === -1 ? roots : children[box.parent]).push(index));
+    return { children, roots };
+  });
+
+  /** Indexes of the boxes whose edge to their parent is on the path from a root to a selected node. */
+  private readonly activeEdges = computed<ReadonlySet<number>>(() => {
+    const mode = this.selectionMode();
+    const selection = this.selection();
+    if (this.viewport() !== 'canvas' || !selection || mode === null || mode === 'checkbox') {
+      return new Set();
+    }
+    const selected = Array.isArray(selection) ? (selection as readonly OrgChartNode[]) : [selection as OrgChartNode];
+    const { boxes } = this.layout();
+    const index = this.boxIndex();
+    const path = new Set<number>();
+    for (const node of selected) {
+      let at = index.get(node) ?? -1;
+      while (at !== -1 && !path.has(at)) {
+        if (boxes[at].parent !== -1) {
+          path.add(at);
+        }
+        at = boxes[at].parent;
+      }
+    }
+    return path;
+  });
+
+  private readonly injector = inject(Injector);
+  private readonly boxElements = new Map<OrgChartNode, HTMLElement>();
+
+  registerBox(node: OrgChartNode, element: HTMLElement): () => void {
+    this.boxElements.set(node, element);
+    return () => {
+      if (this.boxElements.get(node) === element) {
+        this.boxElements.delete(node);
+      }
+    };
+  }
+
+  revealNode(node: OrgChartNode): void {
+    const area = this.canvas()?.visibleArea();
+    const box = this.layout().boxes[this.boxIndex().get(node) ?? -1];
+    if (!area || !box || area.width <= 0 || area.height <= 0) {
+      return;
+    }
+    const inside = box.x >= area.x && box.y >= area.y && box.x + box.width <= area.x + area.width && box.y + box.height <= area.y + area.height;
+    if (!inside) {
+      this.canvas()?.focus({ x: box.x, y: box.y, width: box.width, height: box.height });
+    }
+  }
+
+  navigate(node: OrgChartNode, key: string): void {
+    const move = this.keyMove(key);
+    const at = this.boxIndex().get(node);
+    if (!move || at === undefined) {
+      return;
+    }
+    const { boxes } = this.layout();
+    const { children, roots } = this.family();
+    let target = -1;
+    if (move === 'parent') {
+      target = boxes[at].parent;
+    } else if (move === 'child') {
+      if (boxes[at].childCount > 0 && !boxes[at].expanded) {
+        this.reportExpandedChange(node, true);
+        return;
+      }
+      target = children[at][0] ?? -1;
+    } else {
+      const siblings = boxes[at].parent === -1 ? roots : children[boxes[at].parent];
+      const here = siblings.indexOf(at);
+      const step = move === 'next' || move === 'last' ? 1 : -1;
+      let candidate = move === 'first' ? 0 : move === 'last' ? siblings.length - 1 : here + step;
+      const edgeStep = move === 'first' ? 1 : move === 'last' ? -1 : step;
+      while (candidate >= 0 && candidate < siblings.length && !this.canSelect(boxes[siblings[candidate]].node)) {
+        candidate += edgeStep;
+      }
+      target = candidate >= 0 && candidate < siblings.length ? siblings[candidate] : -1;
+    }
+    if (target === -1 || !this.canSelect(boxes[target].node)) {
+      return;
+    }
+    this.focusBox(boxes[target].node);
+  }
+
+  /** Focuses the element of `node`; when culling dropped it, pans the canvas there first and focuses it once rendered. */
+  private focusBox(node: OrgChartNode): void {
+    const element = this.boxElements.get(node);
+    if (element) {
+      element.focus();
+      return;
+    }
+    const box = this.layout().boxes[this.boxIndex().get(node) ?? -1];
+    if (box) {
+      this.canvas()?.focus({ x: box.x, y: box.y, width: box.width, height: box.height });
+      afterNextRender(() => this.boxElements.get(node)?.focus(), { injector: this.injector });
+    }
+  }
+
+  /** What an arrow key, `Home` or `End` means in this chart's orientation and direction. */
+  private keyMove(key: string): 'parent' | 'child' | 'previous' | 'next' | 'first' | 'last' | null {
+    if (key === 'Home') {
+      return 'first';
+    }
+    if (key === 'End') {
+      return 'last';
+    }
+    const rtl = this.direction() === 'rtl';
+    if (this.orientation() === 'horizontal') {
+      const down = key === 'ArrowDown' ? 'next' : key === 'ArrowUp' ? 'previous' : null;
+      const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+      const back = rtl ? 'ArrowRight' : 'ArrowLeft';
+      return down ?? (key === forward ? 'child' : key === back ? 'parent' : null);
+    }
+    if (key === 'ArrowDown') {
+      return 'child';
+    }
+    if (key === 'ArrowUp') {
+      return 'parent';
+    }
+    const next = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const previous = rtl ? 'ArrowRight' : 'ArrowLeft';
+    return key === next ? 'next' : key === previous ? 'previous' : null;
+  }
+
   protected readonly visibleBoxes = computed(() => {
     const boxes = this.layout().boxes;
     const win = this.cullingWindow();
@@ -346,7 +486,8 @@ export class OrganizationChartComponent implements OrgChartHost {
     const win = this.cullingWindow();
     const orientation = this.orientation();
     const direction = this.direction();
-    const result: { to: number; d: string }[] = [];
+    const active = this.activeEdges();
+    const result: { to: number; d: string; active: boolean }[] = [];
     for (const edge of edges) {
       const from = boxes[edge.from];
       const to = boxes[edge.to];
@@ -359,7 +500,7 @@ export class OrganizationChartComponent implements OrgChartHost {
           continue;
         }
       }
-      result.push({ to: edge.to, d: orgChartEdgePath(from, to, orientation, direction) });
+      result.push({ to: edge.to, d: orgChartEdgePath(from, to, orientation, direction), active: active.has(edge.to) });
     }
     return result;
   });
