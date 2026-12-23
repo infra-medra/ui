@@ -51,10 +51,17 @@ A visual prototype (light, dark and a states sheet) was approved on 2026-12-23: 
 - **Data:** none.
 - **Dependencies:** none planned. PNG and SVG export use the browser (serialize to SVG, rasterize on a canvas). PDF goes through the browser's print dialog instead of a bundled PDF library, to keep the package dependency-free (`tslib` only).
 
+## Decisions
+
+Recorded after review of the first draft (2026-12-23).
+
+1. **Canvas mode:** explicit opt-in input on the org chart (`viewport="canvas"`), implemented on top of `med-canvas`, which stays usable on its own.
+2. **Minimap:** drawn on a `<canvas>` element from the layout model, not from the DOM. Node rectangles are painted once into a cached layer (redrawn only when the layout, selection or search result changes), and the draggable viewport rectangle is a separate overlay element, so panning and zooming never trigger a repaint of the nodes. It reads its colors from the design-token CSS variables and repaints on theme change. It is `aria-hidden`; the keyboard equivalent lives in the toolbar. Clicking or dragging on it pans the canvas.
+3. **PDF:** v1 ships SVG export (vector) and a print layout that fits the chart to the page, so "Save as PDF" in the browser produces a vector, text-selectable PDF with no dependency. A generated multi-page PDF is deferred; if it is needed later it is added as an optional, lazily imported peer dependency, never as a hard dependency of the package.
+4. **Scale target:** design goal of 50,000 nodes with smooth pan and zoom. This is an architectural constraint, not a late optimization: in canvas mode the layout is computed from the data model (a linear-time tidy-tree algorithm), not measured from the DOM, so only the nodes inside the viewport (plus a margin) are rendered, connectors are drawn per visible chunk, and below a zoom threshold nodes render as simplified blocks (level of detail). The price is that canvas-mode nodes have a declared size (`nodeWidth` / `nodeHeight`, optionally per level) instead of a measured one. The current DOM-measured layout stays for the non-canvas mode.
+5. **Delivery:** one release per slice, canvas first, then the org chart on top of it.
+
 ## Open Questions
 
-1. **Canvas vs. native scroll.** Should the canvas mode be an explicit opt-in input on the org chart (`viewport="canvas"`), or a separate wrapper component the consumer composes (`<med-canvas><med-organization-chart/></med-canvas>`)? The proposal assumes both are possible and recommends the explicit input for discoverability, with the wrapper as the underlying mechanism.
-2. **Minimap rendering.** Scaled-down DOM clone, a `<canvas>` drawing of node rectangles, or an SVG built from the layout model. The prototype uses simple rectangles, which suggests drawing from the layout model (cheapest and independent of node templates).
-3. **PDF.** Is "print to PDF through the browser" acceptable for v1, or is a generated multi-page PDF a hard requirement? The latter needs a dependency (or a lot of own code) and would change the package's dependency-free posture.
-4. **Scale target.** What is the largest organization the chart must handle smoothly (for example 500, 5,000 or 50,000 nodes)? It decides whether slice 5 is virtualization or only level-of-detail rendering.
-5. **Delivery.** One release per slice (recommended: canvas first, then org chart on canvas) or a single release at the end.
+1. Per-level node sizes (`nodeSize(level)`): is a fixed size per level enough, or do some charts need per-node sizes? Per-node sizes are supported by the layout algorithm but make virtualization and the cached minimap layer more expensive.
+2. Should the layout computation move to a Web Worker from the start, or only when a measured threshold is exceeded? Recommendation: main thread first, with the layout engine kept pure so it can move to a worker without API changes.
