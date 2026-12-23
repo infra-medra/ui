@@ -54,6 +54,7 @@ class HostComponent {
 }
 
 function setup(viewport?: { width: number; height: number }) {
+  jest.spyOn(CanvasComponent.prototype, 'fit').mockImplementation(() => undefined);
   const fixture = TestBed.createComponent(HostComponent);
   fixture.detectChanges();
   const el = fixture.nativeElement as HTMLElement;

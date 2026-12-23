@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CanvasComponent } from '@medra.dev/ui/canvas';
 import { OrganizationChartComponent } from './organization-chart.component';
 import { OrgChartNode } from './organization-chart.types';
 import { OrgChartDirection, OrgChartOrientation } from './org-chart-layout';
@@ -91,6 +92,7 @@ describe('OrganizationChartComponent viewport="canvas"', () => {
   });
   afterEach(() => {
     globalThis.ResizeObserver = original;
+    jest.restoreAllMocks();
   });
 
   describe('ORG-C01 canvas mode', () => {
@@ -221,6 +223,7 @@ describe('OrganizationChartComponent viewport="canvas"', () => {
 
   describe('ORG-C03 culling', () => {
     it('S1: only boxes intersecting the visible area plus a margin are in the DOM', () => {
+      jest.spyOn(CanvasComponent.prototype, 'fit').mockImplementation(() => undefined);
       const { fixture, el } = setup();
       const viewport = el.querySelector('[data-canvas-viewport]') as Element;
       for (const observer of FakeResizeObserver.instances.filter((o) => o.targets.includes(viewport))) {

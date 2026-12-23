@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChild, inject, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChild, effect, inject, input, linkedSignal, model, output, signal, untracked, viewChild } from '@angular/core';
 import { CanvasComponent, CanvasMinimapItem } from '@medra.dev/ui/canvas';
 import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
@@ -15,6 +15,9 @@ import {
   OrgChartSelectionMode,
   OrgChartTogglerIconContext,
 } from './organization-chart.types';
+
+/** Charts with at most this many boxes open fitted to the viewport; bigger ones open on the first root at the current scale, since fitting them would make every box tiny and render all of them. */
+const FIT_LIMIT = 200;
 
 /** Margin in pixels around the visible area that is still rendered, and the grid the culling window snaps to. */
 const CULL_MARGIN = 128;
@@ -490,6 +493,26 @@ export class OrganizationChartComponent implements OrgChartHost {
       }
     }
     return path;
+  });
+
+  private initialViewDone = false;
+
+  /** Opens the canvas on the chart once the viewport has a size: fitted when small, on the first root when large. Only the first time. */
+  private readonly initialView = effect(() => {
+    const canvas = this.canvas();
+    const area = canvas?.visibleArea();
+    const { boxes } = this.layout();
+    if (this.initialViewDone || !canvas || !area || area.width <= 0 || area.height <= 0 || boxes.length === 0) {
+      return;
+    }
+    this.initialViewDone = true;
+    untracked(() => {
+      if (boxes.length <= FIT_LIMIT) {
+        canvas.fit();
+      } else {
+        canvas.focus({ x: boxes[0].x, y: boxes[0].y, width: boxes[0].width, height: boxes[0].height });
+      }
+    });
   });
 
   private readonly injector = inject(Injector);
