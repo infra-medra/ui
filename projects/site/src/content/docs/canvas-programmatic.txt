@@ -1,0 +1,1 @@
+The component exposes `zoomIn()`, `zoomOut()`, `zoomTo(scale, origin?)`, `panBy(dx, dy)`, `panTo(x, y)`, `fit(padding?)`, `focus(target, { scale? })` and `reset()`. `focus` takes an element or a content-space rectangle and centers it. A `#toolbar` template adds your own controls after the built-in ones.

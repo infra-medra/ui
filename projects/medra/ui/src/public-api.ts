@@ -19,7 +19,7 @@ export type { ButtonSeverity, ButtonStyleVariant, ButtonSize, ButtonVariantProps
 export { ButtonGroupComponent } from '@medra.dev/ui/button-group';
 export { buttonGroupVariants } from '@medra.dev/ui/button-group';
 export { CanvasComponent } from '@medra.dev/ui/canvas';
-export type { CanvasFocusOptions, CanvasWheelZoom, CanvasPoint, CanvasRect, CanvasSize, CanvasTransform } from '@medra.dev/ui/canvas';
+export type { CanvasFocusOptions, CanvasMinimapItem, CanvasMinimapItemState, CanvasMinimapPosition, CanvasWheelZoom, CanvasPoint, CanvasRect, CanvasSize, CanvasTransform } from '@medra.dev/ui/canvas';
 export type { ButtonGroupVariantProps } from '@medra.dev/ui/button-group';
 export { CheckboxComponent } from '@medra.dev/ui/checkbox';
 export { checkboxBoxVariants } from '@medra.dev/ui/checkbox';

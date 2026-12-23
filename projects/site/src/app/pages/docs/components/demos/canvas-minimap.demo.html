@@ -1,0 +1,16 @@
+<div data-testid="canvas-demo-minimap" class="h-[420px] overflow-hidden rounded-2xl border border-surface-200 dark:border-surface-700">
+  <med-canvas ariaLabel="Tile overview" [showMinimap]="true" [minimapItems]="items">
+    <div class="relative" [style.width.px]="width" [style.height.px]="height">
+      @for (tile of tiles; track tile.id) {
+        <div
+          class="absolute flex h-[72px] w-[208px] items-center rounded-2xl border bg-white px-4 text-sm font-medium shadow-sm dark:bg-surface-900"
+          [class]="tile.selected ? 'border-brand-500 text-brand-600 dark:text-brand-400' : 'border-surface-200 text-surface-700 dark:border-surface-700 dark:text-surface-200'"
+          [style.left.px]="tile.x"
+          [style.top.px]="tile.y"
+        >
+          Tile {{ tile.id + 1 }}
+        </div>
+      }
+    </div>
+  </med-canvas>
+</div>

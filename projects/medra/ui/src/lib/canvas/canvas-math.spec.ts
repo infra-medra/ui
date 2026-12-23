@@ -126,6 +126,14 @@ describe('minimap mapping', () => {
     expect(back.y).toBeCloseTo(p.y, 9);
   });
 
+  it('keeps a padding on every side', () => {
+    const padded = minimapMapping(content, { width: 200, height: 150 }, 10);
+    expect(padded.scale).toBeCloseTo(0.09, 9);
+    expect(toMinimap(padded, { x: 0, y: 0 }).x).toBeCloseTo(10, 9);
+    expect(toMinimap(padded, { x: 2000, y: 1000 }).x).toBeCloseTo(190, 9);
+    expect(toMinimap(padded, { x: 0, y: 0 }).y).toBeCloseTo(10 + (130 - 90) / 2, 9);
+  });
+
   it('does not produce NaN for empty content', () => {
     const empty = minimapMapping({ x: 0, y: 0, width: 0, height: 0 }, { width: 200, height: 150 });
     expect(Number.isFinite(empty.scale)).toBe(true);

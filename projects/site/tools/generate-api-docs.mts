@@ -67,6 +67,7 @@ const COMPONENTS: { slug: string; files: string[]; optionTypes?: string[] }[] = 
     ],
   },
   { slug: 'block-ui', files: [resolve(libRoot, 'block-ui/block-ui.component.ts')] },
+  { slug: 'canvas', files: [resolve(libRoot, 'canvas/canvas.component.ts')] },
   { slug: 'divider', files: [resolve(libRoot, 'divider/divider.component.ts')] },
   { slug: 'inplace', files: [resolve(libRoot, 'inplace/inplace.component.ts')] },
   { slug: 'scroll-panel', files: [resolve(libRoot, 'scroll-panel/scroll-panel.component.ts')] },

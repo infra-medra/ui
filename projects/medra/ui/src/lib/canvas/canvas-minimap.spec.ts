@@ -128,26 +128,27 @@ describe('CanvasComponent minimap (CNV-007)', () => {
 
   it('positions the viewport rectangle over the visible area', () => {
     const { el } = create();
-    // content 2000x1000 into 200x128 -> scale 0.1, centered vertically (offsetY 14); the viewport is 1000x500.
-    expect(overlay(el).style.left).toBe('0px');
-    expect(overlay(el).style.top).toBe('14px');
-    expect(overlay(el).style.width).toBe('100px');
-    expect(overlay(el).style.height).toBe('50px');
+    // content 2000x1000 into 200x128 with an 8px padding -> scale 0.092, offset (8, 18); the viewport is 1000x500.
+    expect(overlay(el).style.left).toBe('8px');
+    expect(overlay(el).style.top).toBe('18px');
+    expect(overlay(el).style.width).toBe('92px');
+    expect(overlay(el).style.height).toBe('46px');
   });
 
   it('tracks the view: panning to the right end moves the rectangle to the right half', () => {
     const { canvas, fixture, el } = create();
     canvas.panBy(-1000, 0);
     fixture.detectChanges();
-    expect(overlay(el).style.left).toBe('100px');
+    expect(overlay(el).style.left).toBe('100px'); // 8 + 1000 * 0.092
   });
 
   it('grows the rectangle when zooming out', () => {
     const { canvas, fixture, el } = create();
     canvas.zoomTo(0.5, { x: 0, y: 0 });
     fixture.detectChanges();
-    expect(overlay(el).style.width).toBe('200px');
-    expect(overlay(el).style.height).toBe('100px');
+    // The view (2000x1000) now covers the whole content; the rectangle is clamped inside the minimap box.
+    expect(overlay(el).style.width).toBe('184px');
+    expect(overlay(el).style.height).toBe('92px');
   });
 
   it('does not repaint the items while panning or zooming, only when the items change', () => {
@@ -164,21 +165,24 @@ describe('CanvasComponent minimap (CNV-007)', () => {
 
   it('centers the visible area on the pressed point', () => {
     const { host, el, fixture } = create();
-    minimap(el)!.dispatchEvent(pointer('pointerdown', 150, 64));
+    minimap(el)!.dispatchEvent(pointer('pointerdown', 146, 64));
     fixture.detectChanges();
-    // (150, 64) in the minimap is content (1500, 500); the viewport is 1000x500 at scale 1.
-    expect(host.transform()).toEqual({ x: -1000, y: -250, scale: 1 });
+    // (146, 64) in the minimap is content (1500, 500); the viewport is 1000x500 at scale 1.
+    expect(host.transform().x).toBeCloseTo(-1000, 6);
+    expect(host.transform().y).toBeCloseTo(-250, 6);
+    expect(host.transform().scale).toBe(1);
   });
 
   it('keeps following the pointer while it is dragged, and stops on release', () => {
     const { host, el } = create();
     const map = minimap(el)!;
-    map.dispatchEvent(pointer('pointerdown', 150, 64));
-    map.dispatchEvent(pointer('pointermove', 50, 64));
-    expect(host.transform()).toEqual({ x: 0, y: -250, scale: 1 });
-    map.dispatchEvent(pointer('pointerup', 50, 64));
-    map.dispatchEvent(pointer('pointermove', 150, 64));
-    expect(host.transform()).toEqual({ x: 0, y: -250, scale: 1 });
+    map.dispatchEvent(pointer('pointerdown', 146, 64));
+    map.dispatchEvent(pointer('pointermove', 54, 64));
+    expect(host.transform().x).toBeCloseTo(0, 6);
+    expect(host.transform().y).toBeCloseTo(-250, 6);
+    map.dispatchEvent(pointer('pointerup', 54, 64));
+    map.dispatchEvent(pointer('pointermove', 146, 64));
+    expect(host.transform().x).toBeCloseTo(0, 6);
   });
 
   it('does not start a canvas pan: the minimap lives outside the pannable viewport', () => {

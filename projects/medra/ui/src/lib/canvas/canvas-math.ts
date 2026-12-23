@@ -91,16 +91,18 @@ export function visibleRect(transform: CanvasTransform, viewport: CanvasSize): C
   };
 }
 
-/** Maps `content` bounds into a `minimap` box, preserving the aspect ratio and centering. */
-export function minimapMapping(content: CanvasRect, minimap: CanvasSize): MinimapMapping {
+/** Maps `content` bounds into a `minimap` box (minus `padding` on every side), preserving the aspect ratio and centering. */
+export function minimapMapping(content: CanvasRect, minimap: CanvasSize, padding = 0): MinimapMapping {
+  const innerWidth = Math.max(1, minimap.width - 2 * padding);
+  const innerHeight = Math.max(1, minimap.height - 2 * padding);
   if (content.width <= 0 || content.height <= 0) {
-    return { scale: 1, offsetX: 0, offsetY: 0, originX: content.x, originY: content.y };
+    return { scale: 1, offsetX: padding, offsetY: padding, originX: content.x, originY: content.y };
   }
-  const scale = Math.min(minimap.width / content.width, minimap.height / content.height);
+  const scale = Math.min(innerWidth / content.width, innerHeight / content.height);
   return {
     scale,
-    offsetX: (minimap.width - content.width * scale) / 2,
-    offsetY: (minimap.height - content.height * scale) / 2,
+    offsetX: padding + (innerWidth - content.width * scale) / 2,
+    offsetY: padding + (innerHeight - content.height * scale) / 2,
     originX: content.x,
     originY: content.y,
   };

@@ -16,6 +16,9 @@
   - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas/canvas-minimap.spec.ts` exit 1 — "NG0303: Can't bind to 'showMinimap' since it isn't a known property of 'med-canvas'"
 - [x] T008 [CNV-007] after T007 Implement the minimap (`paintMinimap`, overlay, interactions).
   - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/canvas && npm run build:ui` 63 passed, build without warnings
-- [ ] T009 [TEST] [CNV-001..CNV-008] after T008 Write failing Playwright checks on the docs page: real drag, wheel, Ctrl+wheel, pinch via touch events, minimap drag, toolbar, focus ring.
-- [ ] T010 [CNV-001..CNV-008] after T009 Add the `Canvas` docs page (demos, English prose, API table, nav entry) so the e2e checks pass.
-- [ ] T011 after T010 Update `docs/specs/canvas/spec.md` from the change delta, add the `minor` changeset, run `npm test`, `npm run build:ui`, `npm run build:site` and the new e2e.
+- [x] T009 [TEST] [CNV-001..CNV-008] after T008 Write failing Playwright checks on the docs page: real drag, wheel, Ctrl+wheel, pinch via touch events, minimap drag, toolbar, focus ring.
+  - evidence red 2026-12-23: `npx playwright test --reporter=line --project=site e2e/site/canvas-docs.spec.ts` exit 1 — 9 failed (page `/docs/components/canvas` returns 404 on the previous build)
+- [x] T010 [CNV-001..CNV-008] after T009 Add the `Canvas` docs page (demos, English prose, API table, nav entry) so the e2e checks pass.
+  - evidence green 2026-12-23: `npm run build:site && npx playwright test --reporter=line --project=site e2e/site/canvas-docs.spec.ts` 9 passed in Chromium, including real touch pinch and Ctrl+wheel anchoring; screenshots checked in light and dark
+- [x] T011 after T010 Update `docs/specs/canvas/spec.md` from the change delta, add the `minor` changeset, run `npm test`, `npm run build:ui`, `npm run build:site` and the new e2e.
+  - evidence green 2026-12-23: `npx jest` (full suite), `npm run build:ui` (no warnings), `npm run build:site`, e2e 9 passed

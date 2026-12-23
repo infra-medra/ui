@@ -1,5 +1,5 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, effect, input, model, numberAttribute, output, signal, viewChild } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, effect, inject, input, model, numberAttribute, output, signal, viewChild } from '@angular/core';
 import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import {
@@ -32,6 +32,10 @@ export interface CanvasFocusOptions {
 const INTERACTIVE_SELECTOR = 'button, a[href], input, select, textarea, summary, [contenteditable=""], [contenteditable="true"], [role="button"], [data-canvas-no-pan]';
 
 const GRID_SIZE = 24;
+/** Inner margin of the minimap, in pixels, so the items never touch its border. */
+const MINIMAP_PADDING = 8;
+/** Below this spacing the grid doubles its step, so it never turns into noise when zoomed far out. */
+const MIN_GRID_STEP = 16;
 const WHEEL_ZOOM_SPEED = 0.002;
 
 /**
@@ -143,9 +147,13 @@ const WHEEL_ZOOM_SPEED = 0.002;
   `,
 })
 export class CanvasComponent {
+  private readonly document = inject(DOCUMENT);
+
   /** The viewport transform, two-way bindable. */
   readonly transform = model<CanvasTransform>({ x: 0, y: 0, scale: 1 });
+  /** Smallest allowed scale. */
   readonly minZoom = input(0.1, { transform: numberAttribute });
+  /** Largest allowed scale. */
   readonly maxZoom = input(4, { transform: numberAttribute });
   /** Factor of one zoom step (toolbar, keyboard, double-click). */
   readonly zoomStep = input(1.2, { transform: numberAttribute });
@@ -155,19 +163,31 @@ export class CanvasComponent {
   readonly wheelZoom = input<CanvasWheelZoom>('ctrl');
   /** Overrides the measured size of the content, in content pixels. */
   readonly contentSize = input<CanvasSize | null>(null);
+  /** Draws the dotted background grid, which pans and scales with the content. */
   readonly showGrid = input(true, { transform: booleanAttribute });
+  /** Accessible name of the viewport; describe what the canvas holds. */
   readonly ariaLabel = input('Canvas');
+  /** Shows the floating toolbar (zoom out, percentage, zoom in, fit). */
   readonly showToolbar = input(true, { transform: booleanAttribute });
+  /** Shows the overview minimap in a corner (see `minimapPosition`). */
   readonly showMinimap = input(false, { transform: booleanAttribute });
   /** Rectangles of the overview, in content space. The minimap draws these, never the DOM. */
   readonly minimapItems = input<readonly CanvasMinimapItem[]>([]);
+  /** Minimap width in CSS pixels. */
   readonly minimapWidth = input(200, { transform: numberAttribute });
+  /** Minimap height in CSS pixels. */
   readonly minimapHeight = input(128, { transform: numberAttribute });
+  /** Corner the minimap sits in. */
   readonly minimapPosition = input<CanvasMinimapPosition>('bottom-right');
+  /** Accessible name of the toolbar. */
   readonly toolbarLabel = input('Canvas controls');
+  /** Accessible name of the zoom out button. */
   readonly zoomOutLabel = input('Zoom out');
+  /** Accessible name of the zoom in button. */
   readonly zoomInLabel = input('Zoom in');
+  /** Accessible name of the fit button. */
   readonly fitLabel = input('Fit to screen');
+  /** Extra classes for the host, merged with the defaults. Give the host (or its parent) a height. */
   readonly class = input('', { alias: 'class' });
 
   /** Emits after every navigation (drag, pinch, wheel, keyboard, API). */
@@ -203,7 +223,17 @@ export class CanvasComponent {
     const t = this.transform();
     return `translate(${t.x}px, ${t.y}px) scale(${t.scale})`;
   });
-  protected readonly gridSize = computed(() => (this.showGrid() ? `${GRID_SIZE * this.transform().scale}px ${GRID_SIZE * this.transform().scale}px` : null));
+  protected readonly gridSize = computed(() => {
+    if (!this.showGrid()) {
+      return null;
+    }
+    let step = GRID_SIZE * this.transform().scale;
+    while (step < MIN_GRID_STEP) {
+      step *= 2;
+    }
+    const rounded = Math.round(step * 100) / 100;
+    return `${rounded}px ${rounded}px`;
+  });
   protected readonly gridPosition = computed(() => (this.showGrid() ? `${this.transform().x}px ${this.transform().y}px` : null));
 
   /** Bounds the minimap maps to its box: the content, or the items when the content is not measured yet. */
@@ -211,14 +241,21 @@ export class CanvasComponent {
     const content = this.contentBounds();
     return content.width > 0 && content.height > 0 ? content : itemsBounds(this.minimapItems());
   });
-  private readonly mapping = computed(() => minimapMapping(this.minimapBounds(), { width: this.minimapWidth(), height: this.minimapHeight() }));
+  private readonly mapping = computed(() => minimapMapping(this.minimapBounds(), { width: this.minimapWidth(), height: this.minimapHeight() }, MINIMAP_PADDING));
   /** The visible area as a rectangle in minimap pixels. Depends on the transform, never repaints the items. */
   protected readonly viewportRect = computed(() => {
     const mapping = this.mapping();
     const visible = visibleRect(this.transform(), this.viewportSize());
     const origin = toMinimap(mapping, visible);
     const round = (value: number) => Math.round(value * 100) / 100;
-    return { x: round(origin.x), y: round(origin.y), width: round(visible.width * mapping.scale), height: round(visible.height * mapping.scale) };
+    // Clamped to the minimap box (1px inset): fully zoomed out the view is larger than the content, and the rectangle must stay visible.
+    const maxX = this.minimapWidth() - 1;
+    const maxY = this.minimapHeight() - 1;
+    const left = Math.min(maxX, Math.max(1, origin.x));
+    const top = Math.min(maxY, Math.max(1, origin.y));
+    const right = Math.min(maxX, Math.max(1, origin.x + visible.width * mapping.scale));
+    const bottom = Math.min(maxY, Math.max(1, origin.y + visible.height * mapping.scale));
+    return { x: round(left), y: round(top), width: round(right - left), height: round(bottom - top) };
   });
 
   protected readonly minimapClass = computed(() =>
@@ -278,11 +315,11 @@ export class CanvasComponent {
     });
 
     effect((onCleanup) => {
-      if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') {
+      if (typeof MutationObserver === 'undefined') {
         return;
       }
       const observer = new MutationObserver(() => this.themeTick.update((tick) => tick + 1));
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      observer.observe(this.document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
       onCleanup(() => observer.disconnect());
     });
 
@@ -298,7 +335,7 @@ export class CanvasComponent {
       if (!canvas || !ctx) {
         return;
       }
-      const ratio = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+      const ratio = this.document.defaultView?.devicePixelRatio || 1;
       if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
@@ -309,10 +346,12 @@ export class CanvasComponent {
 
   // ---- Programmatic API -------------------------------------------------
 
+  /** Zooms in by one `zoomStep` around the viewport center. */
   zoomIn(): void {
     this.zoomBy(this.zoomStep(), true);
   }
 
+  /** Zooms out by one `zoomStep` around the viewport center. */
   zoomOut(): void {
     this.zoomBy(1 / this.zoomStep(), true);
   }
@@ -322,10 +361,12 @@ export class CanvasComponent {
     this.apply(zoomAt(this.transform(), scale, origin ?? this.viewportCenter(), this.limits()), true);
   }
 
+  /** Moves the content by `dx` and `dy` pixels. */
   panBy(dx: number, dy: number): void {
     this.apply(panBy(this.transform(), dx, dy), false);
   }
 
+  /** Sets the content offset to `x` and `y` pixels. */
   panTo(x: number, y: number): void {
     this.apply({ ...this.transform(), x, y }, false);
   }
@@ -345,6 +386,7 @@ export class CanvasComponent {
     this.apply(focusTransform(this.viewportSize(), rect, this.transform(), options.scale ?? null, this.limits()), true);
   }
 
+  /** Returns to scale 1 at the origin. */
   reset(): void {
     this.apply({ x: 0, y: 0, scale: clampScale(1, this.limits()) }, true);
   }
@@ -479,10 +521,11 @@ export class CanvasComponent {
 
   /** Reads the minimap colors from the design-token CSS variables, falling back to the defaults. */
   private readPalette(canvas: HTMLCanvasElement): MinimapPalette {
-    if (typeof getComputedStyle === 'undefined') {
+    const view = this.document.defaultView;
+    if (!view) {
       return DEFAULT_MINIMAP_PALETTE;
     }
-    const style = getComputedStyle(canvas);
+    const style = view.getComputedStyle(canvas);
     const swatch = (variable: string, fallback: MinimapSwatch): MinimapSwatch => ({ color: style.getPropertyValue(variable).trim() || fallback.color, alpha: fallback.alpha });
     const d = DEFAULT_MINIMAP_PALETTE;
     return {
@@ -553,6 +596,7 @@ export class CanvasComponent {
   }
 
   private prefersReducedMotion(): boolean {
-    return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const view = this.document.defaultView;
+    return !!view && typeof view.matchMedia === 'function' && view.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 }

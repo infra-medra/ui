@@ -359,6 +359,20 @@ describe('CanvasComponent', () => {
     });
   });
 
+  describe('background grid', () => {
+    it('scales with the content and doubles its step when zoomed far out so it never turns into noise', () => {
+      const { canvas, viewport, fixture } = create();
+      expect(viewport.style.backgroundSize).toBe('24px 24px');
+      canvas.zoomTo(2, { x: 0, y: 0 });
+      fixture.detectChanges();
+      expect(viewport.style.backgroundSize).toBe('48px 48px');
+      canvas.zoomTo(0.2, { x: 0, y: 0 });
+      fixture.detectChanges();
+      // 24 * 0.2 = 4.8px, doubled until it reaches the 16px minimum step.
+      expect(viewport.style.backgroundSize).toBe('19.2px 19.2px');
+    });
+  });
+
   describe('accessibility and motion (CNV-008)', () => {
     it('exposes a labelled group with a canvas role description', () => {
       const { viewport, host, fixture } = create();

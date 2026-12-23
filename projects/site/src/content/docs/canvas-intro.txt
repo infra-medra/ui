@@ -1,0 +1,5 @@
+Canvas is a pannable, zoomable viewport around any content. It knows nothing about what it shows: drop a board, a diagram or an organization chart inside it and it adds pan, zoom, fit-to-content, an overview minimap and a floating toolbar.
+
+The canvas fills its parent, so give the parent a height. Navigation works with a mouse (drag the background, Ctrl or Cmd + wheel to zoom, plain wheel to pan, double-click to zoom in), with touch (one finger pans, two fingers pinch) and with the keyboard (arrow keys pan, `+` and `-` zoom, `0` fits the content, Home resets). A drag that starts on a button, link or input inside the content is left to that control; mark any other element `data-canvas-no-pan` to opt it out of panning too.
+
+For assistive technology the viewport is a focusable, labelled group; set `ariaLabel` to describe what it holds. Programmatic fit and focus animate with a short transition that is skipped when the user prefers reduced motion.

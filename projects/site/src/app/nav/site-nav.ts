@@ -96,6 +96,7 @@ export const COMPONENT_GROUPS: NavGroup[] = [
     items: [
       { slug: 'accordion', label: 'Accordion' },
       { slug: 'block-ui', label: 'BlockUI' },
+      { slug: 'canvas', label: 'Canvas' },
       { slug: 'divider', label: 'Divider' },
       { slug: 'fieldset', label: 'Fieldset' },
       { slug: 'inplace', label: 'Inplace' },

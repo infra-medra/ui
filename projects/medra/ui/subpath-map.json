@@ -139,6 +139,18 @@
     "entry": "@medra.dev/ui/canvas",
     "type": true
   },
+  "CanvasMinimapItem": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasMinimapItemState": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasMinimapPosition": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
   "CanvasPoint": {
     "entry": "@medra.dev/ui/canvas",
     "type": true
