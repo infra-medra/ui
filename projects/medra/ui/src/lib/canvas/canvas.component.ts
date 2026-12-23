@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, effect, input, model, numberAttribute, output, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, TemplateRef, booleanAttribute, computed, contentChild, effect, input, model, numberAttribute, output, signal, viewChild } from '@angular/core';
+import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import {
   CanvasPoint,
@@ -58,6 +60,7 @@ const WHEEL_ZOOM_SPEED = 0.002;
   selector: 'med-canvas',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [IconComponent, NgTemplateOutlet],
   host: { '[class]': 'hostClass()' },
   template: `
     <div
@@ -89,6 +92,25 @@ const WHEEL_ZOOM_SPEED = 0.002;
         <ng-content />
       </div>
     </div>
+    @if (showToolbar()) {
+      <div role="toolbar" [attr.aria-label]="toolbarLabel()" [class]="toolbarClass">
+        <button type="button" [class]="toolButtonClass" [attr.aria-label]="zoomOutLabel()" [disabled]="transform().scale <= minZoom()" (click)="zoomOut()">
+          <med-icon name="fa-solid fa-minus" class="size-4" />
+        </button>
+        <span class="min-w-12 select-none text-center text-[13px] font-medium tabular-nums text-surface-900 dark:text-surface-50">{{ zoomPercent() }}%</span>
+        <button type="button" [class]="toolButtonClass" [attr.aria-label]="zoomInLabel()" [disabled]="transform().scale >= maxZoom()" (click)="zoomIn()">
+          <med-icon name="fa-solid fa-plus" class="size-4" />
+        </button>
+        <span class="mx-1.5 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
+        <button type="button" [class]="toolButtonClass" [attr.aria-label]="fitLabel()" (click)="fit()">
+          <med-icon name="fa-solid fa-expand" class="size-4" />
+        </button>
+        @if (toolbarTemplate(); as tpl) {
+          <span class="mx-1.5 h-5 w-px bg-surface-200 dark:bg-surface-700" aria-hidden="true"></span>
+          <ng-container [ngTemplateOutlet]="tpl" />
+        }
+      </div>
+    }
   `,
 })
 export class CanvasComponent {
@@ -107,10 +129,17 @@ export class CanvasComponent {
   readonly showGrid = input(true, { transform: booleanAttribute });
   readonly ariaLabel = input('Canvas');
   readonly showToolbar = input(true, { transform: booleanAttribute });
+  readonly toolbarLabel = input('Canvas controls');
+  readonly zoomOutLabel = input('Zoom out');
+  readonly zoomInLabel = input('Zoom in');
+  readonly fitLabel = input('Fit to screen');
   readonly class = input('', { alias: 'class' });
 
   /** Emits after every navigation (drag, pinch, wheel, keyboard, API). */
   readonly viewportChange = output<CanvasTransform>();
+
+  /** Extra toolbar controls, projected after the built-in ones: `<ng-template #toolbar>...</ng-template>`. */
+  protected readonly toolbarTemplate = contentChild<TemplateRef<unknown>>('toolbar');
 
   private readonly viewportRef = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly layerRef = viewChild.required<ElementRef<HTMLElement>>('layer');
@@ -137,6 +166,20 @@ export class CanvasComponent {
   });
   protected readonly gridSize = computed(() => (this.showGrid() ? `${GRID_SIZE * this.transform().scale}px ${GRID_SIZE * this.transform().scale}px` : null));
   protected readonly gridPosition = computed(() => (this.showGrid() ? `${this.transform().x}px ${this.transform().y}px` : null));
+
+  protected readonly zoomPercent = computed(() => Math.round(this.transform().scale * 100));
+
+  protected readonly toolbarClass = mergeClasses(
+    'absolute bottom-6 left-1/2 z-10 flex h-12 -translate-x-1/2 items-center gap-0.5 rounded-full px-2',
+    'border border-surface-200 bg-white/80 text-surface-600 shadow-overlay-lg backdrop-blur-md',
+    'dark:border-surface-800 dark:bg-surface-900/80 dark:text-surface-300',
+  );
+  protected readonly toolButtonClass = mergeClasses(
+    'inline-flex size-[34px] items-center justify-center rounded-full outline-none transition-colors',
+    'hover:bg-surface-100 hover:text-surface-900 focus-visible:ring-2 focus-visible:ring-brand-500',
+    'disabled:pointer-events-none disabled:opacity-(--opacity-disabled)',
+    'dark:hover:bg-surface-800 dark:hover:text-surface-50',
+  );
 
   protected readonly hostClass = computed(() => mergeClasses('relative block h-full w-full overflow-hidden', this.class()));
   protected readonly viewportClass = computed(() =>

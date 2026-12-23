@@ -8,8 +8,10 @@
   - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas/canvas.component.spec.ts` exit 1 — "Cannot find module './canvas.component'"
 - [x] T004 [CNV-001, CNV-002, CNV-003, CNV-004, CNV-005, CNV-008] after T003 Implement `CanvasComponent`, `index.ts`, barrel line, `package.json` export, regenerate `subpath-map.json`.
   - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/canvas` 46 passed
-- [ ] T005 [TEST] [CNV-006] after T004 Write failing tests for the toolbar (labels, disabled at limits, host template slot).
-- [ ] T006 [CNV-006] after T005 Implement the toolbar.
+- [x] T005 [TEST] [CNV-006] after T004 Write failing tests for the toolbar (labels, disabled at limits, host template slot).
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas/canvas-toolbar.spec.ts` exit 1 — "NG0303: Can't bind to 'zoomInLabel' since it isn't a known property of 'med-canvas'"
+- [x] T006 [CNV-006] after T005 Implement the toolbar.
+  - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/canvas` 54 passed
 - [ ] T007 [TEST] [CNV-007] after T006 Write failing tests for the minimap (paint call, overlay rectangle tracking, press and drag pan, `aria-hidden`).
 - [ ] T008 [CNV-007] after T007 Implement the minimap (`paintMinimap`, overlay, interactions).
 - [ ] T009 [TEST] [CNV-001..CNV-008] after T008 Write failing Playwright checks on the docs page: real drag, wheel, Ctrl+wheel, pinch via touch events, minimap drag, toolbar, focus ring.
