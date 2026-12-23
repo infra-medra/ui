@@ -132,6 +132,33 @@
   "buttonVariants": {
     "entry": "@medra.dev/ui/button"
   },
+  "CanvasComponent": {
+    "entry": "@medra.dev/ui/canvas"
+  },
+  "CanvasFocusOptions": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasPoint": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasRect": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasSize": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasTransform": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
+  "CanvasWheelZoom": {
+    "entry": "@medra.dev/ui/canvas",
+    "type": true
+  },
   "CardComponent": {
     "entry": "@medra.dev/ui/card"
   },

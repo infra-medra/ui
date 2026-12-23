@@ -1,0 +1,379 @@
+import { ChangeDetectionStrategy, Component, ElementRef, booleanAttribute, computed, effect, input, model, numberAttribute, output, signal, viewChild } from '@angular/core';
+import { mergeClasses } from '@medra.dev/ui/utils';
+import {
+  CanvasPoint,
+  CanvasRect,
+  CanvasSize,
+  CanvasTransform,
+  ZoomLimits,
+  clampScale,
+  fitTransform,
+  focusTransform,
+  panBy,
+  zoomAt,
+} from './canvas-math';
+
+export type CanvasWheelZoom = 'ctrl' | 'always';
+
+export interface CanvasFocusOptions {
+  /** Scale to apply while centering; the current scale is kept when omitted. */
+  readonly scale?: number;
+}
+
+/** Elements that keep their own pointer and keyboard behavior inside the canvas. */
+const INTERACTIVE_SELECTOR = 'button, a[href], input, select, textarea, summary, [contenteditable=""], [contenteditable="true"], [role="button"], [data-canvas-no-pan]';
+
+const GRID_SIZE = 24;
+const WHEEL_ZOOM_SPEED = 0.002;
+
+/**
+ * Canvas primitive (Tier 4): a pannable, zoomable viewport around projected
+ * content. It knows nothing about what it shows; the organization chart, and
+ * later diagram and viewer components, build on it.
+ *
+ * **Transform.** The content layer is moved with `translate(x, y) scale(s)`
+ * (origin top-left), so `screen = content * scale + (x, y)`. The current
+ * `{ x, y, scale }` is the two-way `transform` model, and `viewportChange`
+ * emits every navigation. The scale stays within `[minZoom, maxZoom]`.
+ *
+ * **Navigation.** Dragging the background pans (pointer and one finger), two
+ * fingers pinch-zoom around their midpoint, a double-click zooms in around the
+ * pointer, the wheel pans (`wheelZoom="ctrl"`, default: Ctrl/Meta + wheel, which
+ * is also the trackpad pinch gesture, zooms) or always zooms
+ * (`wheelZoom="always"`). A drag that starts on an interactive child (button,
+ * link, input, ...) or on an element marked `data-canvas-no-pan` is left to that
+ * element. With the viewport focused: arrows pan (Shift: 4x), `+`/`=` and `-`
+ * zoom around the center, `0` fits the content and Home resets.
+ *
+ * **Measuring.** The viewport and the content layer are observed with a
+ * `ResizeObserver` (layout boxes, unaffected by the transform), so `fit()` and
+ * the minimap need no layout reads while navigating. `contentSize` overrides the
+ * measured content size.
+ *
+ * **Motion.** Programmatic `zoomIn`/`zoomOut`/`zoomTo`/`fit`/`focus`/`reset`
+ * animate with a short CSS transition on the content layer; dragging, the wheel
+ * and the keyboard never do, and `prefers-reduced-motion` turns it off.
+ */
+@Component({
+  selector: 'med-canvas',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class]': 'hostClass()' },
+  template: `
+    <div
+      #viewport
+      data-canvas-viewport
+      role="group"
+      aria-roledescription="canvas"
+      tabindex="0"
+      [attr.aria-label]="ariaLabel()"
+      [class]="viewportClass()"
+      [style.backgroundSize]="gridSize()"
+      [style.backgroundPosition]="gridPosition()"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)"
+      (wheel)="onWheel($event)"
+      (dblclick)="onDoubleClick($event)"
+      (keydown)="onKeydown($event)"
+    >
+      <div
+        #layer
+        data-canvas-content
+        class="absolute left-0 top-0 origin-top-left will-change-transform data-[animating=true]:transition-transform data-[animating=true]:duration-200 data-[animating=true]:ease-out motion-reduce:transition-none"
+        [attr.data-animating]="animating()"
+        [style.transform]="transformCss()"
+        (transitionend)="animating.set(false)"
+      >
+        <ng-content />
+      </div>
+    </div>
+  `,
+})
+export class CanvasComponent {
+  /** The viewport transform, two-way bindable. */
+  readonly transform = model<CanvasTransform>({ x: 0, y: 0, scale: 1 });
+  readonly minZoom = input(0.1, { transform: numberAttribute });
+  readonly maxZoom = input(4, { transform: numberAttribute });
+  /** Factor of one zoom step (toolbar, keyboard, double-click). */
+  readonly zoomStep = input(1.2, { transform: numberAttribute });
+  /** Pixels per arrow-key press; Shift multiplies it by 4. */
+  readonly keyboardPanStep = input(48, { transform: numberAttribute });
+  /** `'ctrl'`: Ctrl/Meta + wheel zooms and a plain wheel pans. `'always'`: the wheel always zooms. */
+  readonly wheelZoom = input<CanvasWheelZoom>('ctrl');
+  /** Overrides the measured size of the content, in content pixels. */
+  readonly contentSize = input<CanvasSize | null>(null);
+  readonly showGrid = input(true, { transform: booleanAttribute });
+  readonly ariaLabel = input('Canvas');
+  readonly showToolbar = input(true, { transform: booleanAttribute });
+  readonly class = input('', { alias: 'class' });
+
+  /** Emits after every navigation (drag, pinch, wheel, keyboard, API). */
+  readonly viewportChange = output<CanvasTransform>();
+
+  private readonly viewportRef = viewChild.required<ElementRef<HTMLElement>>('viewport');
+  private readonly layerRef = viewChild.required<ElementRef<HTMLElement>>('layer');
+
+  protected readonly animating = signal(false);
+  protected readonly panning = signal(false);
+  private readonly viewportSize = signal<CanvasSize>({ width: 0, height: 0 });
+  private readonly measuredContent = signal<CanvasSize>({ width: 0, height: 0 });
+
+  private readonly pointers = new Map<number, CanvasPoint>();
+  private pinch: { distance: number; midpoint: CanvasPoint; transform: CanvasTransform } | null = null;
+  private pinchLocked = false;
+
+  protected readonly limits = computed<ZoomLimits>(() => ({ min: this.minZoom(), max: this.maxZoom() }));
+  /** Content bounds in content space; the origin is the layer's top-left. */
+  protected readonly contentBounds = computed<CanvasRect>(() => {
+    const size = this.contentSize() ?? this.measuredContent();
+    return { x: 0, y: 0, width: size.width, height: size.height };
+  });
+
+  protected readonly transformCss = computed(() => {
+    const t = this.transform();
+    return `translate(${t.x}px, ${t.y}px) scale(${t.scale})`;
+  });
+  protected readonly gridSize = computed(() => (this.showGrid() ? `${GRID_SIZE * this.transform().scale}px ${GRID_SIZE * this.transform().scale}px` : null));
+  protected readonly gridPosition = computed(() => (this.showGrid() ? `${this.transform().x}px ${this.transform().y}px` : null));
+
+  protected readonly hostClass = computed(() => mergeClasses('relative block h-full w-full overflow-hidden', this.class()));
+  protected readonly viewportClass = computed(() =>
+    mergeClasses(
+      'absolute inset-0 touch-none select-none overflow-hidden outline-none',
+      'bg-surface-50 dark:bg-surface-950',
+      'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500',
+      this.showGrid() &&
+        '[background-image:radial-gradient(var(--color-surface-300)_1.1px,transparent_1.1px)] dark:[background-image:radial-gradient(var(--color-surface-800)_1.1px,transparent_1.1px)]',
+      this.panning() ? 'cursor-grabbing' : 'cursor-grab',
+    ),
+  );
+
+  constructor() {
+    effect((onCleanup) => {
+      const viewport = this.viewportRef().nativeElement;
+      const layer = this.layerRef().nativeElement;
+      if (typeof ResizeObserver === 'undefined') {
+        return;
+      }
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const size = { width: entry.contentRect.width, height: entry.contentRect.height };
+          if (entry.target === viewport) {
+            this.viewportSize.set(size);
+          } else if (entry.target === layer) {
+            this.measuredContent.set(size);
+          }
+        }
+      });
+      observer.observe(viewport);
+      observer.observe(layer);
+      onCleanup(() => observer.disconnect());
+    });
+  }
+
+  // ---- Programmatic API -------------------------------------------------
+
+  zoomIn(): void {
+    this.zoomBy(this.zoomStep(), true);
+  }
+
+  zoomOut(): void {
+    this.zoomBy(1 / this.zoomStep(), true);
+  }
+
+  /** Zooms to `scale` (clamped) around `origin` in viewport pixels; the viewport center when omitted. */
+  zoomTo(scale: number, origin?: CanvasPoint): void {
+    this.apply(zoomAt(this.transform(), scale, origin ?? this.viewportCenter(), this.limits()), true);
+  }
+
+  panBy(dx: number, dy: number): void {
+    this.apply(panBy(this.transform(), dx, dy), false);
+  }
+
+  panTo(x: number, y: number): void {
+    this.apply({ ...this.transform(), x, y }, false);
+  }
+
+  /** Largest scale (within the limits) at which the content plus `padding` pixels fits the viewport, centered. */
+  fit(padding = 48): void {
+    const viewport = this.viewportSize();
+    if (viewport.width <= 0 || viewport.height <= 0) {
+      return;
+    }
+    this.apply(fitTransform(viewport, this.contentBounds(), padding, this.limits()), true);
+  }
+
+  /** Centers an element or a content-space rectangle, optionally at a given scale. */
+  focus(target: HTMLElement | CanvasRect, options: CanvasFocusOptions = {}): void {
+    const rect = target instanceof HTMLElement ? this.elementRect(target) : target;
+    this.apply(focusTransform(this.viewportSize(), rect, this.transform(), options.scale ?? null, this.limits()), true);
+  }
+
+  reset(): void {
+    this.apply({ x: 0, y: 0, scale: clampScale(1, this.limits()) }, true);
+  }
+
+  // ---- Input handling ---------------------------------------------------
+
+  protected onPointerDown(event: PointerEvent): void {
+    if ((event.pointerType === 'mouse' && event.button !== 0) || this.isInteractive(event.target)) {
+      return;
+    }
+    this.animating.set(false);
+    this.pointers.set(event.pointerId, this.local(event));
+    this.viewportRef().nativeElement.setPointerCapture?.(event.pointerId);
+    if (this.pointers.size === 2) {
+      this.startPinch();
+    }
+    this.panning.set(true);
+  }
+
+  protected onPointerMove(event: PointerEvent): void {
+    const previous = this.pointers.get(event.pointerId);
+    if (!previous) {
+      return;
+    }
+    const current = this.local(event);
+    this.pointers.set(event.pointerId, current);
+    if (this.pointers.size === 2 && this.pinch) {
+      this.updatePinch();
+    } else if (this.pointers.size === 1 && !this.pinchLocked) {
+      this.apply(panBy(this.transform(), current.x - previous.x, current.y - previous.y), false);
+    }
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    if (!this.pointers.delete(event.pointerId)) {
+      return;
+    }
+    this.viewportRef().nativeElement.releasePointerCapture?.(event.pointerId);
+    this.pinch = null;
+    if (this.pointers.size === 0) {
+      this.pinchLocked = false;
+      this.panning.set(false);
+    }
+  }
+
+  protected onWheel(event: WheelEvent): void {
+    event.preventDefault();
+    this.animating.set(false);
+    const zoom = this.wheelZoom() === 'always' || event.ctrlKey || event.metaKey;
+    if (zoom) {
+      const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+      const current = this.transform();
+      this.apply(zoomAt(current, current.scale * Math.exp(-delta * WHEEL_ZOOM_SPEED), this.local(event), this.limits()), false);
+    } else {
+      this.apply(panBy(this.transform(), -event.deltaX, -event.deltaY), false);
+    }
+  }
+
+  protected onDoubleClick(event: MouseEvent): void {
+    if (this.isInteractive(event.target)) {
+      return;
+    }
+    const current = this.transform();
+    this.apply(zoomAt(current, current.scale * this.zoomStep(), this.local(event), this.limits()), false);
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.target !== this.viewportRef().nativeElement && this.isInteractive(event.target)) {
+      return;
+    }
+    const pan = this.keyboardPanStep() * (event.shiftKey ? 4 : 1);
+    switch (event.key) {
+      case 'ArrowRight':
+        this.panBy(pan, 0);
+        break;
+      case 'ArrowLeft':
+        this.panBy(-pan, 0);
+        break;
+      case 'ArrowDown':
+        this.panBy(0, pan);
+        break;
+      case 'ArrowUp':
+        this.panBy(0, -pan);
+        break;
+      case '+':
+      case '=':
+        this.zoomBy(this.zoomStep(), false);
+        break;
+      case '-':
+        this.zoomBy(1 / this.zoomStep(), false);
+        break;
+      case '0':
+        this.fit();
+        break;
+      case 'Home':
+        this.reset();
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+  }
+
+  // ---- Internals --------------------------------------------------------
+
+  private zoomBy(factor: number, animate: boolean): void {
+    const current = this.transform();
+    this.apply(zoomAt(current, current.scale * factor, this.viewportCenter(), this.limits()), animate);
+  }
+
+  private apply(next: CanvasTransform, animate: boolean): void {
+    const current = this.transform();
+    if (next.x === current.x && next.y === current.y && next.scale === current.scale) {
+      return;
+    }
+    this.animating.set(animate && !this.prefersReducedMotion());
+    this.transform.set(next);
+    this.viewportChange.emit(next);
+  }
+
+  private startPinch(): void {
+    const [a, b] = [...this.pointers.values()];
+    this.pinch = { distance: Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, transform: this.transform() };
+    this.pinchLocked = true;
+  }
+
+  private updatePinch(): void {
+    const pinch = this.pinch;
+    if (!pinch) {
+      return;
+    }
+    const [a, b] = [...this.pointers.values()];
+    const midpoint = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const distance = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y));
+    const scale = clampScale(pinch.transform.scale * (distance / pinch.distance), this.limits());
+    // The content point that was under the initial midpoint follows the current midpoint.
+    const anchor = { x: (pinch.midpoint.x - pinch.transform.x) / pinch.transform.scale, y: (pinch.midpoint.y - pinch.transform.y) / pinch.transform.scale };
+    this.apply({ x: midpoint.x - anchor.x * scale, y: midpoint.y - anchor.y * scale, scale }, false);
+  }
+
+  private viewportCenter(): CanvasPoint {
+    const size = this.viewportSize();
+    return { x: size.width / 2, y: size.height / 2 };
+  }
+
+  /** Pointer position in viewport pixels. */
+  private local(event: MouseEvent): CanvasPoint {
+    const rect = this.viewportRef().nativeElement.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  }
+
+  private elementRect(element: HTMLElement): CanvasRect {
+    const layer = this.layerRef().nativeElement.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const scale = this.transform().scale;
+    return { x: (box.left - layer.left) / scale, y: (box.top - layer.top) / scale, width: box.width / scale, height: box.height / scale };
+  }
+
+  private isInteractive(target: EventTarget | null): boolean {
+    return target instanceof Element && target.closest(INTERACTIVE_SELECTOR) !== null && this.viewportRef().nativeElement.contains(target);
+  }
+
+  private prefersReducedMotion(): boolean {
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+}

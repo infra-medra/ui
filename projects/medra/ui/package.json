@@ -40,6 +40,7 @@
     "./breadcrumb": "./src/lib/breadcrumb/index.ts",
     "./button": "./src/lib/button/index.ts",
     "./button-group": "./src/lib/button-group/index.ts",
+    "./canvas": "./src/lib/canvas/index.ts",
     "./card": "./src/lib/card/index.ts",
     "./carousel": "./src/lib/carousel/index.ts",
     "./cascade-select": "./src/lib/cascade-select/index.ts",

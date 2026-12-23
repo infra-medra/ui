@@ -18,6 +18,8 @@ export { FILLED_SEVERITY_CLASSES, SOLID_SEVERITY_BG, SOLID_SEVERITY_LABEL_CLASSE
 export type { ButtonSeverity, ButtonStyleVariant, ButtonSize, ButtonVariantProps } from '@medra.dev/ui/button';
 export { ButtonGroupComponent } from '@medra.dev/ui/button-group';
 export { buttonGroupVariants } from '@medra.dev/ui/button-group';
+export { CanvasComponent } from '@medra.dev/ui/canvas';
+export type { CanvasFocusOptions, CanvasWheelZoom, CanvasPoint, CanvasRect, CanvasSize, CanvasTransform } from '@medra.dev/ui/canvas';
 export type { ButtonGroupVariantProps } from '@medra.dev/ui/button-group';
 export { CheckboxComponent } from '@medra.dev/ui/checkbox';
 export { checkboxBoxVariants } from '@medra.dev/ui/checkbox';

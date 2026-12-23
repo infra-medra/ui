@@ -1,9 +1,13 @@
 # Tasks: org-chart-canvas-v2, slice 1
 
-- [ ] T001 [TEST] [CNV-001, CNV-003, CNV-005, CNV-007] Write failing Jest tests for `canvas-math.ts` (clamp, zoom at origin keeps the point fixed, pan, fit, focus, visible rect, minimap mapping both ways).
-- [ ] T002 [CNV-001, CNV-003, CNV-005, CNV-007] after T001 Implement `canvas-math.ts`.
-- [ ] T003 [TEST] [CNV-001, CNV-002, CNV-003, CNV-004, CNV-005, CNV-008] after T002 Write failing component tests: transform model and `viewportChange`, drag pan, interactive-child exemption, wheel zoom/pan, pinch, double-click, keyboard, programmatic API, reduced motion, ARIA.
-- [ ] T004 [CNV-001, CNV-002, CNV-003, CNV-004, CNV-005, CNV-008] after T003 Implement `CanvasComponent`, `index.ts`, barrel line, `package.json` export, regenerate `subpath-map.json`.
+- [x] T001 [TEST] [CNV-001, CNV-003, CNV-005, CNV-007] Write failing Jest tests for `canvas-math.ts` (clamp, zoom at origin keeps the point fixed, pan, fit, focus, visible rect, minimap mapping both ways).
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas` exit 1 — "Cannot find module './canvas-math'"
+- [x] T002 [CNV-001, CNV-003, CNV-005, CNV-007] after T001 Implement `canvas-math.ts`.
+  - evidence green 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas` 16 passed
+- [x] T003 [TEST] [CNV-001, CNV-002, CNV-003, CNV-004, CNV-005, CNV-008] after T002 Write failing component tests: transform model and `viewportChange`, drag pan, interactive-child exemption, wheel zoom/pan, pinch, double-click, keyboard, programmatic API, reduced motion, ARIA.
+  - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/canvas/canvas.component.spec.ts` exit 1 — "Cannot find module './canvas.component'"
+- [x] T004 [CNV-001, CNV-002, CNV-003, CNV-004, CNV-005, CNV-008] after T003 Implement `CanvasComponent`, `index.ts`, barrel line, `package.json` export, regenerate `subpath-map.json`.
+  - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/canvas` 46 passed
 - [ ] T005 [TEST] [CNV-006] after T004 Write failing tests for the toolbar (labels, disabled at limits, host template slot).
 - [ ] T006 [CNV-006] after T005 Implement the toolbar.
 - [ ] T007 [TEST] [CNV-007] after T006 Write failing tests for the minimap (paint call, overlay rectangle tracking, press and drag pan, `aria-hidden`).
