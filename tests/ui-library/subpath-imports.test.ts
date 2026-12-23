@@ -62,4 +62,31 @@ describe('subpath imports map and codemod', () => {
     const source = "import { ButtonDirective } from '@medra.dev/ui/button';\nimport { x } from '@medra.dev/ui-other';\n";
     expect(runCodemod(source).result).toBe(source);
   });
+
+  it('runs when invoked through a symlink, as npx does via node_modules/.bin', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'med-subpath-link-'));
+    fs.mkdirSync(path.join(dir, 'src'));
+    fs.writeFileSync(path.join(dir, 'src/a.ts'), "import { ButtonDirective } from '@medra.dev/ui';\n");
+    const link = path.join(dir, 'medra-ui-subpath-imports');
+    fs.symlinkSync(CODEMOD, link);
+    const run = spawnSync('node', [link, '--write', path.join(dir, 'src')], { encoding: 'utf8' });
+    expect(run.status).toBe(0);
+    expect(fs.readFileSync(path.join(dir, 'src/a.ts'), 'utf8')).toContain("from '@medra.dev/ui/button'");
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('processes every path given, not only the first, and fails on a missing one', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'med-subpath-multi-'));
+    for (const [name, symbol] of [['a', 'ButtonDirective'], ['b', 'IconComponent']]) {
+      fs.mkdirSync(path.join(dir, name));
+      fs.writeFileSync(path.join(dir, name, 'x.ts'), `import { ${symbol} } from '@medra.dev/ui';\n`);
+    }
+    const run = spawnSync('node', [CODEMOD, '--write', path.join(dir, 'a'), path.join(dir, 'b')], { encoding: 'utf8' });
+    expect(run.stdout).toContain('2 import statement(s) in 2 file(s)');
+    expect(fs.readFileSync(path.join(dir, 'b/x.ts'), 'utf8')).toContain("from '@medra.dev/ui/icon'");
+    const missing = spawnSync('node', [CODEMOD, path.join(dir, 'nope')], { encoding: 'utf8' });
+    expect(missing.status).toBe(1);
+    expect(missing.stderr).toContain('Path not found');
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
 });

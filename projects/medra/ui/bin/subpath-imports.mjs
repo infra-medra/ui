@@ -9,7 +9,7 @@
  * Only named imports are rewritten. A symbol missing from `subpath-map.json` stays in an
  * import from the barrel and is reported.
  */
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,14 +57,22 @@ function* walk(path) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// `realpathSync`: via npx/`node_modules/.bin`, argv[1] is a symlink to this file, and a plain
+// `resolve` would not match `import.meta.url`, silently skipping the CLI.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   const args = process.argv.slice(2);
   const write = args.includes('--write');
   const targets = args.filter((a) => !a.startsWith('--'));
   let files = 0;
   let statements = 0;
   const unknown = new Set();
-  for (const file of walk(resolve(targets.length ? targets[0] : 'src'))) {
+  const roots = targets.length ? targets : ['src'];
+  const missing = roots.filter((root) => !existsSync(resolve(root)));
+  if (missing.length) {
+    console.error(`Path not found: ${missing.join(', ')}`);
+    process.exit(1);
+  }
+  for (const file of roots.flatMap((root) => [...walk(resolve(root))])) {
     const source = readFileSync(file, 'utf8');
     const result = rewriteSource(source);
     result.unknown.forEach((name) => unknown.add(name));
