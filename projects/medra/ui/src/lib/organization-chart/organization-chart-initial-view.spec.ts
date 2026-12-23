@@ -78,4 +78,15 @@ describe('OrganizationChartComponent canvas initial view (ORG-C04)', () => {
     // 300 children of 160px with 20px gaps: 300 * 160 + 299 * 20 = 53980 wide, the root centered over them.
     expect(focus.mock.calls[0][0]).toEqual({ x: (53980 - 160) / 2, y: 0, width: 160, height: 40 });
   });
+
+  it('S3: before the viewport is measured a small chart renders every box and a large one none, so a server render stays small', () => {
+    const small = TestBed.createComponent(HostComponent);
+    small.detectChanges();
+    expect((small.nativeElement as HTMLElement).querySelectorAll('[data-org-chart-box]').length).toBe(3);
+
+    const large = TestBed.createComponent(HostComponent);
+    large.componentInstance.value.set(wide(300));
+    large.detectChanges();
+    expect((large.nativeElement as HTMLElement).querySelectorAll('[data-org-chart-box]').length).toBe(0);
+  });
 });

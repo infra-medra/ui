@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Injector, TemplateRef, afterNextRender, booleanAttribute, computed, contentChild, effect, inject, input, linkedSignal, model, output, signal, untracked, viewChild } from '@angular/core';
-import { CanvasComponent, CanvasMinimapItem } from '@medra.dev/ui/canvas';
+import { CanvasComponent, CanvasMinimapItem, CanvasMinimapPosition } from '@medra.dev/ui/canvas';
 import { IconComponent } from '@medra.dev/ui/icon';
 import { mergeClasses } from '@medra.dev/ui/utils';
 import { OrgChartNodeComponent } from './org-chart-node.component';
@@ -139,6 +139,7 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
         [contentSize]="layout().bounds"
         [ariaLabel]="canvasLabel()"
         [showMinimap]="showMinimap()"
+        [minimapPosition]="minimapPosition()"
         [minimapItems]="minimapItems()"
         [showToolbar]="showToolbar()"
       >
@@ -146,7 +147,7 @@ function findAncestors(root: OrgChartNode, target: OrgChartNode): OrgChartNode[]
           <label class="relative flex items-center">
             <input
               type="search"
-              class="h-8 w-40 rounded-full border border-surface-200 bg-transparent px-3 text-[13px] text-surface-900 placeholder:text-surface-400 focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-brand-500 dark:border-surface-700 dark:text-surface-50 dark:focus-visible:ring-brand-400"
+              class="h-8 w-36 rounded-full border border-surface-200 bg-transparent px-3 text-[13px] text-surface-900 placeholder:text-surface-400 focus-visible:outline-none focus-visible:ring-(--focus-ring-width) focus-visible:ring-brand-500 dark:border-surface-700 dark:text-surface-50 dark:focus-visible:ring-brand-400"
               [attr.aria-label]="searchLabel()"
               [placeholder]="searchLabel()"
               [value]="searchQuery()"
@@ -247,11 +248,19 @@ export class OrganizationChartComponent implements OrgChartHost {
   readonly showToolbar = input(true, { transform: booleanAttribute });
   /** Canvas mode: shows the minimap. */
   readonly showMinimap = input(true, { transform: booleanAttribute });
+  /** Canvas mode: corner the minimap sits in; the top right by default, clear of the toolbar along the bottom. */
+  readonly minimapPosition = input<CanvasMinimapPosition>('top-right');
+  /** Accessible name and placeholder of the toolbar search box. */
   readonly searchLabel = input('Search');
+  /** Accessible name of the toolbar button that goes to the previous search match. */
   readonly previousMatchLabel = input('Previous match');
+  /** Accessible name of the toolbar button that goes to the next search match. */
   readonly nextMatchLabel = input('Next match');
+  /** Accessible name of the toolbar button that toggles the orientation. */
   readonly orientationLabel = input('Toggle orientation');
+  /** Accessible name of the toolbar button that expands every branch. */
   readonly expandAllLabel = input('Expand all');
+  /** Accessible name of the toolbar button that collapses every branch. */
   readonly collapseAllLabel = input('Collapse all');
   /** Canvas mode: accessible name of the canvas viewport. */
   readonly canvasLabel = input('Organization chart');
@@ -616,7 +625,11 @@ export class OrganizationChartComponent implements OrgChartHost {
   protected readonly visibleBoxes = computed(() => {
     const boxes = this.layout().boxes;
     const win = this.cullingWindow();
-    return win ? boxes.filter((b) => b.x < win.right && b.x + b.width > win.left && b.y < win.bottom && b.y + b.height > win.top) : boxes;
+    if (!win) {
+      // Not measured yet (server render, first frame): a small chart shows everything, a large one waits for its viewport instead of putting thousands of boxes in the page.
+      return boxes.length <= FIT_LIMIT ? boxes : [];
+    }
+    return boxes.filter((b) => b.x < win.right && b.x + b.width > win.left && b.y < win.bottom && b.y + b.height > win.top);
   });
 
   protected readonly visibleEdges = computed(() => {
@@ -626,6 +639,9 @@ export class OrganizationChartComponent implements OrgChartHost {
     const direction = this.direction();
     const active = this.activeEdges();
     const result: { to: number; d: string; active: boolean }[] = [];
+    if (!win && boxes.length > FIT_LIMIT) {
+      return result;
+    }
     for (const edge of edges) {
       const from = boxes[edge.from];
       const to = boxes[edge.to];

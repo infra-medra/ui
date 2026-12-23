@@ -20,5 +20,8 @@
   - evidence red 2026-12-23: `npx jest projects/medra/ui/src/lib/organization-chart/organization-chart-toolbar.spec.ts` exit 1 — "NG0303: Can't bind to 'showToolbar' since it isn't a known property of 'med-organization-chart'"
 - [x] T110 [ORG-T01] after T109 Implement the toolbar and minimap wiring.
   - evidence green 2026-12-23: `npx tsc --noEmit -p projects/medra/ui/tsconfig.lib.json && npx jest projects/medra/ui/src/lib/organization-chart projects/medra/ui/src/lib/canvas` 192 passed
-- [ ] T111 [TEST] after T110 Write failing Playwright checks on the docs page (canvas mode, search focus, horizontal, RTL, culling with a large chart).
-- [ ] T112 after T111 Docs: demos, prose, API table, spec delta into `docs/specs/data-display/spec.md`, `minor` changeset; run `npm test`, `npm run build:ui`, `npm run build:site` and the e2e.
+- [x] T111 [TEST] after T110 Write failing Playwright checks on the docs page (canvas mode, search focus, horizontal, RTL, culling with a large chart).
+  - evidence red 2026-12-23: `npx playwright test --reporter=line --project=site e2e/site/organization-chart-canvas.spec.ts` exit 1 — 6 failed (demos not on the page yet)
+- [x] T112 after T111 Docs: demos, prose, API table, spec delta into `docs/specs/data-display/spec.md`, `minor` changeset; run `npm test`, `npm run build:ui`, `npm run build:site` and the e2e.
+  - evidence green 2026-12-23: full `npx jest` 273 suites / 8151 tests passed; `npm run build:ui` no warnings; `npx playwright test --project=site e2e/site/organization-chart-canvas.spec.ts e2e/site/canvas-docs.spec.ts` 16 passed in Chromium (7 new: render fitted, search + Enter, orientation, click select + path highlight, arrow keys, RTL, 9,331-node chart with far search); screenshots checked in light and dark
+- Found while verifying in a real browser and fixed with a test first: (1) the pointer was captured on press, so a click on a box never reached it (canvas drag threshold, CNV-010); (2) before the viewport was measured a large chart rendered every box (initial-view S3); (3) the minimap overlapped the wider toolbar (minimap moves to the top right).

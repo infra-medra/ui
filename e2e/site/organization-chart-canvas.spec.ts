@@ -58,6 +58,18 @@ test.describe('Organization chart canvas mode (ORG-C01..ORG-T01)', () => {
     await expect.poll(async () => insideViewport(demo, active)).toBe(true);
   });
 
+  test('clicking a box selects it and highlights the path from the root', async ({ page }) => {
+    await openPage(page);
+    const demo = page.getByTestId('org-chart-demo-canvas');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo.locator('path[data-org-chart-edge][data-active="true"]')).toHaveCount(0);
+
+    await treeitem(demo, 'Omar').click();
+
+    await expect(treeitem(demo, 'Omar')).toHaveAttribute('aria-selected', 'true');
+    await expect(demo.locator('path[data-org-chart-edge][data-active="true"]')).toHaveCount(2);
+  });
+
   test('the orientation button turns the levels sideways', async ({ page }) => {
     await openPage(page);
     const demo = page.getByTestId('org-chart-demo-canvas');

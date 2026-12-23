@@ -1,0 +1,5 @@
+Set `viewport="canvas"` to render the chart inside the canvas: pan by dragging, zoom with Ctrl or Cmd + wheel or pinch, and use the floating toolbar and the minimap to move around. In this mode the layout is computed from the data instead of measured from the page, so every box has a declared size (`nodeSize`, one `[width, height]` for all or a function of the node and its level) and the chart gives you `orientation` (`vertical` or `horizontal`, two-way) and `direction` (`rtl` mirrors it).
+
+The toolbar adds a search box (Enter goes to the next match, Shift + Enter to the previous one, and collapsed branches that hide a match open on their own), an orientation toggle and expand and collapse all. The edges from the root to the selected node are highlighted, and a collapsed box shows how many people it hides. Arrow keys follow the layout, whatever its orientation and direction.
+
+The canvas fills its parent, so give the chart a height, as the example does.

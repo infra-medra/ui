@@ -209,7 +209,7 @@ export { TableColumnComponent } from '@medra.dev/ui/data-table';
 export type { TableSortOrder, TableSize, TableLoadingMode, TableSelectionMode, TableColumnAlign, TableSortMode, TableSortMeta, TableSortCompare, TableLazyLoadEvent, TableRowReorderEvent, TableColumnReorderEvent, TableRowEditEvent, TableFilterType, TableFilterMatchMode, TableFilterScalar, TableFilterValue, TableColumnFilter, TableColumnFilterOperator, TableColumnFilterGroup, TableFilterDisplay, TableColumnFilterTemplateContext, TableColumnFilters, TableCellSelection, TableContextMenuSelectEvent } from '@medra.dev/ui/data-table';
 export { OrganizationChartComponent } from '@medra.dev/ui/organization-chart';
 export { OrgChartNodeComponent } from '@medra.dev/ui/organization-chart';
-export type { OrgChartNode, OrgChartSelectionMode, OrgChartCollapsedKeys, OrgChartNodeTemplateContext, OrgChartTogglerIconContext, OrgChartCollapseButtonContext, OrgChartCheckboxIconContext } from '@medra.dev/ui/organization-chart';
+export type { OrgChartNode, OrgChartSelectionMode, OrgChartSearchState, OrgChartOrientation, OrgChartDirection, OrgChartNodeSize, OrgChartCollapsedKeys, OrgChartNodeTemplateContext, OrgChartTogglerIconContext, OrgChartCollapseButtonContext, OrgChartCheckboxIconContext } from '@medra.dev/ui/organization-chart';
 export { KnobComponent } from '@medra.dev/ui/knob';
 export { TerminalComponent } from '@medra.dev/ui/terminal';
 export type { TerminalLine } from '@medra.dev/ui/terminal';

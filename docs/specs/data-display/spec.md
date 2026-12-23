@@ -2517,3 +2517,49 @@ The ScrollPanel docs page SHALL list, in its "On this page" index, the sections 
 - **When** a visitor uses each section's demo
 - **Then** each section is listed in "On this page" and shows its prose, demo and code block
 - **And** Basic shows a named region whose content overflows vertically; Horizontal scrolls sideways with the arrow keys; Custom shows a scrollbar whose color differs from the Basic one; Scroll to moves the panel to its bottom and back to its top from outside buttons; Keyboard step scrolls by its `step` on ArrowDown; Accessibility shows a focusable region named by a visible heading
+
+### REQ DAT-095: Organization chart layout engine
+
+The pure function `computeOrgChartLayout` SHALL position every visible node of an organization chart from the data alone (no DOM measurement): each parent centered over the span between its first and last visible child, siblings separated by the sibling gap, levels separated by the level gap, rows aligned by the tallest box of the level (shorter boxes centered), several roots side by side. `nodeSize` SHALL accept one `[width, height]` or a function of `(node, level)`. Collapsed nodes SHALL lay out as leaves and report the number of hidden descendants. `orientation="horizontal"` SHALL swap the axes and `direction="rtl"` SHALL mirror the cross axis of a vertical chart or the main axis of a horizontal one. The cost SHALL be linear in the number of visible nodes and SHALL NOT depend on the call stack depth. Each box SHALL carry its 1-based position among its siblings and the sibling count, and `orgChartEdgePath` SHALL return an elbow connector that leaves the side of the parent facing the children.
+
+#### Scenario DAT-095.S1: Parent centered over children
+
+- **Given** a parent with two children of width 100 and a sibling gap of 20
+- **When** the layout is computed
+- **Then** the children are 120 apart and the parent center is the midpoint of the children centers
+
+### REQ DAT-096: Organization chart canvas mode
+
+With `viewport="canvas"` `med-organization-chart` SHALL render inside `med-canvas`, each box absolutely positioned from the layout, the connectors in one SVG, as a `role="tree"` of flat `treeitem` boxes carrying `aria-level`, `aria-setsize` and `aria-posinset` (no `aria-owns`). Selection modes, `collapsedKeys`, `nodeExpand`/`nodeCollapse`, `nodeSelect`/`nodeUnselect` and the node templates SHALL behave as in the native mode, and a node without a key SHALL collapse and expand too. Only the boxes and connectors intersecting the visible area plus a margin SHALL be in the DOM; before the viewport is measured a chart with at most 200 boxes SHALL render fully and a larger one SHALL render no box. The canvas SHALL open fitted when the chart has at most 200 boxes and on its first root otherwise, once. Without `viewport="canvas"` the component SHALL behave as before.
+
+#### Scenario DAT-096.S1: Toggle relays the chart out
+
+- **Given** a canvas chart with an expanded parent that has two children
+- **When** its toggle is clicked
+- **Then** the children leave the DOM, `nodeCollapse` emits and the parent shows a counter with 2
+
+### REQ DAT-097: Organization chart search
+
+`searchQuery` (two-way, default match: case-insensitive label contains, or `searchFn`) SHALL mark matching nodes (`data-search="match"`), dim the others and announce the match count politely. `nextMatch()` and `previousMatch()` SHALL move through the matches with wrap-around, mark the current one `active`, expand the collapsed ancestors of the target (emitting `nodeExpand`) and focus it in the canvas; `focusNode(node)` SHALL do the same for any node of the chart and ignore others; changing the query SHALL reset the active match. In the toolbar Enter SHALL go to the next match and Shift+Enter to the previous one.
+
+#### Scenario DAT-097.S1: Match inside a collapsed branch
+
+- **Given** a collapsed parent whose child matches the query
+- **When** `nextMatch()` is called
+- **Then** the parent expands, `nodeExpand` emits for it, the child is the active match and the canvas is focused on its box
+
+### REQ DAT-098: Organization chart path highlight and counter
+
+In canvas mode the connectors from a root down to each selected node (single and multiple selection) SHALL be highlighted, and a collapsed parent SHALL show the number of descendants it hides.
+
+### REQ DAT-099: Organization chart keyboard in canvas mode
+
+In canvas mode arrow keys SHALL follow the layout: in a vertical chart ArrowDown goes to the first child (expanding a collapsed parent without moving), ArrowUp to the parent, and the sideways arrows to the previous or next sibling; in a horizontal chart the roles of the axes swap; in `rtl` the sideways keys are mirrored. Home and End SHALL go to the first and last sibling. Nodes that are not selectable SHALL be skipped. Focusing a box outside the visible area SHALL pan the canvas to it.
+
+### REQ DAT-100: Organization chart toolbar and minimap
+
+In canvas mode the toolbar (`showToolbar`) SHALL add to the zoom controls a search box, previous and next match buttons (disabled without matches), an orientation toggle that updates the two-way `orientation`, and expand all and collapse all buttons; every label SHALL be an input with an English default. The minimap (`showMinimap`, in the corner given by `minimapPosition`, top right by default) SHALL draw one rectangle per box at its layout position, tinted for the selected, matching and dimmed nodes.
+
+### REQ DAT-101: Organization chart canvas documentation
+
+The organization chart docs page SHALL include a Canvas example (search, orientation, right to left, selection) and a Large charts example of more than nine thousand nodes whose DOM stays small and where a far node is found by search.

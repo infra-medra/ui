@@ -967,6 +967,10 @@
     "entry": "@medra.dev/ui/organization-chart",
     "type": true
   },
+  "OrgChartDirection": {
+    "entry": "@medra.dev/ui/organization-chart",
+    "type": true
+  },
   "OrgChartNode": {
     "entry": "@medra.dev/ui/organization-chart",
     "type": true
@@ -974,7 +978,19 @@
   "OrgChartNodeComponent": {
     "entry": "@medra.dev/ui/organization-chart"
   },
+  "OrgChartNodeSize": {
+    "entry": "@medra.dev/ui/organization-chart",
+    "type": true
+  },
   "OrgChartNodeTemplateContext": {
+    "entry": "@medra.dev/ui/organization-chart",
+    "type": true
+  },
+  "OrgChartOrientation": {
+    "entry": "@medra.dev/ui/organization-chart",
+    "type": true
+  },
+  "OrgChartSearchState": {
     "entry": "@medra.dev/ui/organization-chart",
     "type": true
   },
