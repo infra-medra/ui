@@ -31,6 +31,16 @@
                 "glob": "LICENSE",
                 "input": "projects/medra/ui",
                 "output": "."
+              },
+              {
+                "glob": "subpath-map.json",
+                "input": "projects/medra/ui",
+                "output": "."
+              },
+              {
+                "glob": "subpath-imports.mjs",
+                "input": "projects/medra/ui/bin",
+                "output": "bin"
               }
             ]
           }

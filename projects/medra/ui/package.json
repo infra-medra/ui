@@ -132,6 +132,10 @@
     "./utils": "./src/lib/utils/index.ts",
     "./virtual-scroller": "./src/lib/virtual-scroller/index.ts",
     "./router": "./router/src/public-api.ts",
-    "./styles.css": "./styles.css"
+    "./styles.css": "./styles.css",
+    "./subpath-map.json": "./subpath-map.json"
+  },
+  "bin": {
+    "medra-ui-subpath-imports": "./bin/subpath-imports.mjs"
   }
 }

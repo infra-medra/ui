@@ -69,6 +69,18 @@ import { IconComponent } from '@medra.dev/ui/icon';
 import { DataTableComponent } from '@medra.dev/ui/data-table';
 ```
 
+Rewriting existing barrel imports by hand is tedious, so the package ships a codemod. It is a dry run
+unless you pass `--write`, and it leaves any symbol it does not know on the barrel (and reports it):
+
+```bash
+npx @medra.dev/ui src            # list the files that would change
+npx @medra.dev/ui --write src    # rewrite them
+```
+
+`@medra.dev/ui/subpath-map.json` maps every exported symbol to its entry point, if you prefer to
+drive an ESLint rule or your own script from it. (The barrel cannot be made to split chunks:
+once the initial bundle imports it, the bundler keeps an edge to every module that a lazy route also uses.)
+
 In a measured Angular 22 production build, an app with a Button/Icon shell and one lazy data-table
 route went from a 716 kB initial bundle (barrel imports) to 308 kB with the data table in its own lazy chunk.
 Entry points may also expose internal helpers that the barrel keeps private; treat anything not
