@@ -1,0 +1,14 @@
+# Tasks: org-chart-canvas-v2, slice 2
+
+- [ ] T101 [TEST] [ORG-L01..ORG-L04] Write failing Jest tests for `org-chart-layout.ts` (fixed and per-node sizes, centering, collapsed branches, hidden counts, horizontal, RTL, forest of roots, edges, bounds, 50,000-node timing guard).
+- [ ] T102 [ORG-L01..ORG-L04] after T101 Implement `org-chart-layout.ts`.
+- [ ] T103 [TEST] [ORG-C01..ORG-C03] after T102 Write failing component tests for `viewport="canvas"` (renders inside `med-canvas`, positions from layout, collapse toggle relayout, selection modes, templates, ARIA tree attributes, culling).
+- [ ] T104 [ORG-C01..ORG-C03] after T103 Implement the canvas view and the flat node box.
+- [ ] T105 [TEST] [ORG-S01..ORG-S03] after T104 Write failing tests for search, match highlighting, next/previous, expanding ancestors and focusing the match.
+- [ ] T106 [ORG-S01..ORG-S03] after T105 Implement search and `focusNode`.
+- [ ] T107 [TEST] [ORG-P01, ORG-K01] after T104 Write failing tests for path highlight, collapsed counter and layout-based keyboard navigation (including RTL mirroring).
+- [ ] T108 [ORG-P01, ORG-K01] after T107 Implement them.
+- [ ] T109 [TEST] [ORG-T01] after T108 Write failing tests for the toolbar (search pill, orientation toggle, expand/collapse all) and minimap items from the layout.
+- [ ] T110 [ORG-T01] after T109 Implement the toolbar and minimap wiring.
+- [ ] T111 [TEST] after T110 Write failing Playwright checks on the docs page (canvas mode, search focus, horizontal, RTL, culling with a large chart).
+- [ ] T112 after T111 Docs: demos, prose, API table, spec delta into `docs/specs/data-display/spec.md`, `minor` changeset; run `npm test`, `npm run build:ui`, `npm run build:site` and the e2e.
